@@ -56,8 +56,8 @@ function mandjeTeller() {
 function inflatieStaven() {
   const max = 10;
   const staven = INFLATIE_BE.map(([j, pct]) => h('div', { class: 'staaf' },
-    h('b', {}, `± ${String(pct).replace('.', ',')}%`),
-    h('i', { class: pct > 5 ? 'accent' : '', style: { height: `${Math.max(8, (pct / max) * 96)}px` } }),
+    h('div', { class: 'staaf-top' }, h('b', {}, `± ${String(pct).replace('.', ',')}%`),
+      h('i', { class: pct > 5 ? 'accent' : '', style: { height: `${Math.max(8, (pct / max) * 96)}px` } })),
     h('span', {}, String(j))));
   return h('div', { class: 'kaart visual' }, h('h3', {}, 'Inflatie in België'),
     h('div', { class: 'staven compact', style: { height: '150px' } }, staven),
@@ -73,8 +73,8 @@ function renteVsInflatie() {
   const mand = h('i', { style: { height: '60px' } });
   const potB = h('b', {}, '€ 30'); const mandB = h('b', {}, '€ 30');
   const teller = h('span', { class: 'klein' }, 'Start: allebei € 30');
-  const staafPot = h('div', { class: 'staaf' }, potB, pot, h('span', {}, 'je spaarrekening (1% rente)'));
-  const staafMand = h('div', { class: 'staaf' }, mandB, mand, h('span', {}, 'het mandje (3% inflatie)'));
+  const staafPot = h('div', { class: 'staaf' }, h('div', { class: 'staaf-top' }, potB, pot), h('span', {}, 'je spaarrekening (1% rente)'));
+  const staafMand = h('div', { class: 'staaf' }, h('div', { class: 'staaf-top' }, mandB, mand), h('span', {}, 'het mandje (3% inflatie)'));
   let timer;
   const speel = () => {
     clearInterval(timer);
@@ -102,8 +102,8 @@ function spaarpotTerug(ctx) {
     keuze ? h('div', { class: `melding ${juist ? 'goed' : ''}`, style: juist ? {} : { background: 'var(--spoor)' } },
       `Jij koos: ${keuze.toLowerCase()}`) : null,
     h('div', { class: 'staven', style: { height: '150px' } },
-      h('div', { class: 'staaf' }, h('b', {}, '€ 100'), h('i', { style: { height: '110px' } }), h('span', {}, 'in je spaarpot')),
-      h('div', { class: 'staaf' }, h('b', {}, '± € 82'), h('i', { class: 'accent', style: { height: '90px' } }), h('span', {}, 'wat je er na 10 jaar mee koopt'))),
+      h('div', { class: 'staaf' }, h('div', { class: 'staaf-top' }, h('b', {}, '€ 100'), h('i', { style: { height: '110px' } })), h('span', {}, 'in je spaarpot')),
+      h('div', { class: 'staaf' }, h('div', { class: 'staaf-top' }, h('b', {}, '± € 82'), h('i', { class: 'accent', style: { height: '90px' } })), h('span', {}, 'wat je er na 10 jaar mee koopt'))),
     h('p', { class: 'klein', style: { margin: 0 } }, 'Voorbeeld met 2% prijsstijging per jaar en geen rente.'));
 }
 

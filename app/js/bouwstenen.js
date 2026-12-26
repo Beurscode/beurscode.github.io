@@ -63,7 +63,7 @@ function staven(spec) {
   const delen = spec.items.map((it) => {
     const balk = h('i', { class: it.accent ? 'accent' : it.kleur || '', style: { height: '4px', background: it.kleur ? kleurVan(it.kleur) : undefined } });
     const lab = h('b', {}, spec.statisch && !spec.verborgenWaarden ? (it.tekst ?? opmaak(it.waarde, spec.eenheid, spec.decimalen)) : '');
-    return { it, balk, lab, el: h('div', { class: 'staaf' }, lab, balk, h('span', {}, it.label)) };
+    return { it, balk, lab, el: h('div', { class: 'staaf' }, h('div', { class: 'staaf-top' }, lab, balk), h('span', {}, it.label)) };
   });
   const zet = (aan) => delen.forEach((d, k) => {
     const doe = () => { if (!d.balk.isConnected) return; d.balk.style.height = `${Math.max(4, (Math.abs(d.it.waarde) / max) * hoogte)}px`; d.lab.textContent = d.it.tekst ?? opmaak(d.it.waarde, spec.eenheid, spec.decimalen); };

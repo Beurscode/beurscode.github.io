@@ -151,13 +151,16 @@ h3 { font-size: 16px; font-weight: 800; }
 
 /* Visuals */
 .visual { display: flex; flex-direction: column; gap: 12px; }
-.staven { display: flex; align-items: flex-end; gap: 10px; height: 170px; }
-.staaf { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.staven { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; column-gap: 10px; row-gap: 6px; height: 170px; }
+/* Elke staaf: waarde en balk bovenaan, het label eronder. Alle balken staan op één lijn, ook als een label over meer regels loopt. */
+.staaf { display: contents; }
+.staaf-top { grid-row: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 6px; min-height: 0; }
+.staaf > span { grid-row: 2; align-self: start; }
 .staaf b { font-size: 17px; }
 .staaf i { width: 56%; max-width: 56px; border-radius: 10px 10px 4px 4px; background: var(--paneel-rand); transition: height .6s; }
 .staaf i.accent { background: var(--accent); }
 .staven.compact .staaf b { font-size: 14px; white-space: nowrap; }
-.staven.compact { gap: 4px; }
+.staven.compact { column-gap: 4px; }
 .sim { gap: 8px; padding: 12px 14px; }
 .met-sim { --ballon-h: clamp(80px, 14dvh, 130px); }
 .sim .groot-getal { font-size: 32px; }
