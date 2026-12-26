@@ -521,3 +521,16 @@ svg.grafiek.kaart-wereld { width: 100%; height: auto; max-height: none; }
 .icoon-img { width: 1.1em; height: 1.1em; vertical-align: -0.15em; display: inline-block; }
 .rij-verschil > .vakje { align-self: stretch; justify-content: center; }
 .feest-naam { font-size: 18px; color: var(--accent-donker, var(--accent)); }
+
+/* Level 14: drie manieren om elke maand € 50 te beleggen */
+.strat-rijen { display: flex; flex-direction: column; gap: 6px; }
+.strat-chip { min-height: 32px; padding: 0 10px; font-size: 13px; }
+.strat-rij { display: flex; flex-direction: column; gap: 2px; }
+.strat-rij > small { color: var(--zacht); font-size: 11.5px; }
+.strat-kop { display: flex; align-items: center; gap: 6px; font-size: 14px; }
+.strat-kop .strat-waarde { margin-left: auto; font-size: 16px; font-variant-numeric: tabular-nums; }
+.strat-stip { width: 10px; height: 10px; border-radius: 999px; flex: none; }
+.strat-balk { position: relative; height: 10px; border-radius: 999px; background: var(--spoor); }
+.strat-balk i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 999px; }
+.strat-balk u { position: absolute; top: -3px; bottom: -3px; width: 2px; margin-left: -1px; background: var(--tekst); text-decoration: none; }
+.strat-bank { color: var(--zacht); font-size: 11.5px; }

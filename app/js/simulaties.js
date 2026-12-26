@@ -582,24 +582,80 @@ function fraude(sim, ctx) {
 // ---------- Level 14: elke maand beleggen, eerst sparen, of wachten op een daling ----------
 const PERIODES = [['2006–2010', 2006], ['2010–2014', 2010], ['2015–2019', 2015], ['2021–2025', 2021]];
 function strategieen(spec) {
-  const uit = h('div', { class: 'kaartjes', style: { gridTemplateColumns: 'repeat(3, 1fr)' } });
+  // Drie figuurtjes zetten elk 5 jaar lang € 50 per maand opzij, met de echte maandkoersen.
+  // Bovenaan de koers met wanneer elk figuurtje kocht; onderaan wat elk had, tegenover wat het inlegde.
+  const KLEUR = ['#4C8DF6', '#2FB67C', '#E8833A'];
+  const NAAM = [['📅', 'Elke maand beleggen', 'koopt elke maand € 50'],
+    ['🏦', 'Eerst sparen', 'koopt één keer per jaar € 600'],
+    ['⏳', 'Wachten op een daling', 'koopt pas na een daling van 20%']];
+  const Wb = 300, Hk = 66, banen = 3, Hb = 10, H = Hk + banen * Hb + 16;
+  const svg = s('svg', { viewBox: `0 0 ${Wb} ${H}`, class: 'grafiek', 'aria-hidden': 'true' });
+  const rij = NAAM.map(([ic, t, r], k) => {
+    const waarde = h('b', { class: 'strat-waarde' }), balk = h('i', { style: { background: KLEUR[k] } }), bank = h('span', {});
+    const el = h('div', { class: 'strat-rij' },
+      h('div', { class: 'strat-kop' }, h('span', { class: 'strat-stip', style: { background: KLEUR[k] } }), h('b', {}, `${ic} ${t}`), waarde),
+      h('div', { class: 'strat-balk' }, balk, h('u', {})), h('small', {}, `${r} · `, bank));
+    return { el, waarde, balk, bank, inleg: el.querySelector('u') };
+  });
   const reken = (j0) => {
-    const a = mi(j0, 1), b = mi(j0 + 4, 12);
-    let s1 = 0, s2 = 0, c2 = 0, s3 = 0, c3 = 0, top = W[a];
+    const a = mi(j0, 1), b = mi(j0 + 4, 12), n = b - a + 1;
+    const st = [0, 1, 2].map(() => ({ stuk: 0, cash: 0, koop: [], waarde: [], bank: [] }));
+    let top = W[a];
     for (let i = a; i <= b; i++) {
-      s1 += 50 / W[i]; c2 += 50; c3 += 50;
-      if ((i - a) % 12 === 11) { s2 += c2 / W[i]; c2 = 0; }
+      const k = i - a; st.forEach((x) => { x.cash += 50; });
+      st[0].stuk += st[0].cash / W[i]; st[0].cash = 0; st[0].koop.push(k);
+      if (k % 12 === 11) { st[1].stuk += st[1].cash / W[i]; st[1].cash = 0; st[1].koop.push(k); }
       top = Math.max(top, W[i]);
-      if (W[i] <= top * 0.8 && c3) { s3 += c3 / W[i]; c3 = 0; }
+      if (W[i] <= top * 0.8 && st[2].cash) { st[2].stuk += st[2].cash / W[i]; st[2].cash = 0; st[2].koop.push(k); }
+      st.forEach((x) => { x.waarde.push(x.stuk * W[i] + x.cash); x.bank.push(x.cash); });
     }
-    const e = W[b];
-    const kaart = (icoon, titel, v) => h('div', { class: 'vakje kaartje' }, h('div', { class: 'kaartje-icoon' }, icoon), h('b', {}, titel), h('div', { class: 'kaartje-waarde' }, e0(v)));
-    uit.replaceChildren(kaart('📅', 'Elke maand beleggen', s1 * e), kaart('🏦', 'Eerst sparen', s2 * e + c2), kaart('⏳', 'Wachten op een daling', s3 * e + c3));
+    return { a, n, koers: W.slice(a, b + 1), st, j0 };
   };
-  const knoppen = PERIODES.map(([t, j]) => h('button', { class: 'chip', onclick: (e) => { knoppen.forEach((k) => k.classList.toggle('gekozen', k === e.currentTarget)); reken(j); } }, t));
-  knoppen[3].classList.add('gekozen'); reken(2021);
-  return h('div', { class: 'kaart visual' }, h('h3', {}, '5 jaar lang € 50 per maand (samen € 3.000)'), h('div', { class: 'chips' }, knoppen), uit,
-    h('p', { class: 'klein', style: { margin: 0 } }, 'Wereldaandelen in euro, met dividenden · het verleden is geen belofte voor de toekomst.'));
+  const teken = (R, tot) => {
+    svg.replaceChildren();
+    const lo = Math.min(...R.koers) * 0.95, hi = Math.max(...R.koers) * 1.03;
+    const x = (i) => 6 + (i / (R.n - 1)) * (Wb - 12), y = (v) => 4 + (1 - (v - lo) / (hi - lo)) * (Hk - 8);
+    const kop = s('text', { x: 6, y: 10, 'font-size': 10, fill: 'var(--zacht)' }); kop.textContent = 'koers wereldaandelen'; svg.append(kop);
+    const ing = s('text', { x: Wb - 6, y: 10, 'font-size': 10, 'font-weight': 700, fill: 'var(--tekst)', 'text-anchor': 'end' }); ing.textContent = `ingelegd: ${e0((tot + 1) * 50)} (streepje)`; svg.append(ing);
+    const yk = (v) => 14 + (1 - (v - lo) / (hi - lo)) * (Hk - 18);
+    svg.append(s('path', { d: R.koers.slice(0, tot + 1).map((v, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)} ${yk(v).toFixed(1)}`).join(' '), fill: 'none', stroke: 'var(--tekst)', 'stroke-width': 2, 'stroke-linejoin': 'round' }));
+    R.st.forEach((x2, k) => { // per figuurtje een baan met een stip voor elke aankoop
+      const yb = Hk + k * Hb + Hb / 2;
+      svg.append(s('line', { x1: 6, x2: Wb - 6, y1: yb, y2: yb, stroke: 'var(--rand)', 'stroke-dasharray': '2 3' }));
+      x2.koop.filter((m) => m <= tot).forEach((m) => svg.append(s('circle', { cx: x(m), cy: yb, r: k ? 4 : 2, fill: KLEUR[k] })));
+    });
+    for (let j = 0; j < 5; j++) {
+      const t = s('text', { x: x(j * 12 + 5.5), y: H - 3, 'font-size': 10, fill: 'var(--zacht)', 'text-anchor': 'middle' });
+      t.textContent = String(R.j0 + j); svg.append(t);
+    }
+    const max = Math.max(...R.st.map((q) => Math.max(...q.waarde)));
+    R.st.forEach((q, k) => {
+      const v = q.waarde[tot], inleg = (tot + 1) * 50;
+      rij[k].waarde.textContent = e0(v);
+      rij[k].balk.style.width = `${(v / max) * 100}%`;
+      rij[k].inleg.style.left = `${(inleg / max) * 100}%`;
+      rij[k].bank.textContent = q.bank[tot] ? `${e0(q.bank[tot])} nog op de bank` : 'alles belegd';
+    });
+  };
+  let beeld = 0;
+  const speel = (j0) => {
+    const R = reken(j0), mijn = ++beeld, t0 = performance.now(), D = 3500;
+    const stap = (nu) => {
+      if (mijn !== beeld) return;
+      const f = Math.min(1, (nu - t0) / D);
+      teken(R, Math.round(f * (R.n - 1)));
+      if (f < 1) requestAnimationFrame(stap);
+    };
+    requestAnimationFrame(stap);
+  };
+  const knoppen = PERIODES.map(([t, j]) => h('button', { class: 'chip strat-chip', onclick: (e) => { knoppen.forEach((k) => k.classList.toggle('gekozen', k === e.currentTarget)); speel(j); } }, t));
+  knoppen[3].classList.add('gekozen');
+  teken(reken(2021), 59);
+  const el = h('div', { class: 'kaart visual sim' }, h('h3', {}, '5 jaar lang € 50 per maand: drie manieren'), h('div', { class: 'chips' }, knoppen),
+    svg, h('div', { class: 'strat-rijen' }, rij.map((r) => r.el)),
+    h('p', { class: 'klein', style: { margin: 0 } }, 'Elke stip is een aankoop · wereldaandelen in euro, met dividenden · het verleden is geen belofte.'));
+  setTimeout(() => { if (el.isConnected) speel(2021); }, 400);
+  return el;
 }
 
 // ---------- Level 15: Snelle Sam en Hangmat-Hanne ----------

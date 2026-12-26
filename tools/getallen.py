@@ -653,6 +653,8 @@ GETALLEN = [
     dict(level=14, tekst='zoals 50 euro', soort='bron', bron='rekenvoorbeeld', status='ok', berekening='Voorbeeldbedrag voor een beleggingsplan.'),
     dict(level=14, tekst='ongeveer 2 keer op 3 meer op dan het gespreid over een jaar beleggen, volgens onderzoek van Vanguard', soort='bron', bron='vanguard-lumpsum', status='ok',
          berekening='68% → ongeveer 2 keer op 3.'),
+    dict(level=14, tekst='bracht ± 1 keer op 3 het meest op', soort='berekening', bron='vanguard-lumpsum', status='ok',
+         berekening='Alles meteen beleggen deed het in 68% van de periodes beter, gespreid instappen dus in 32% → ongeveer 1 keer op 3.', reken=lambda: 100 - 68, verwacht=32, afronding=1),
     dict(level=14, tekst='ongeveer 1 procent per jaar', soort='bron', bron='morningstar-gap-2026', status='ok', berekening='9,9% − 8,7% = 1,2 procentpunt → ongeveer 1 procent.'),
     dict(level=14, tekst='Let wel op vaste kosten per aankoop: €1 op €100 is 1%', soort='berekening', bron='rekenvoorbeeld', status='ok', berekening='1 / 100 = 1%.', reken=lambda: 1 / 100 * 100, verwacht=1, afronding=1),
     dict(level=14, tekst='Je kocht een aandeel aan €100, het staat nu op €70', soort='bron', bron='rekenvoorbeeld', status='ok', berekening='Voorbeeld in een vraag (30% lager).'),

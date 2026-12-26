@@ -279,7 +279,10 @@ C[14] = dict(
              3: {0: staven('Elke maand € 50: bij een lage koers meer stukjes', [{'label': f'{m} (koers {k})', 'waarde': afr1(50 / k), 'tekst': f"{f'{afr1(50 / k):.1f}'.replace('.', ',')} st."}
                                                                                for m, k in [('jan', 10), ('feb', 8), ('maa', 6), ('apr', 8), ('mei', 10), ('jun', 12)]],
                          opeenvolgend=True, tempo=450),
-                 4: 'strategieen'},
+                 3: 'strategieen',
+                 5: vergelijk(('🚀', 'Alles meteen beleggen', ['bracht ± 2 keer op 3 het meest op']),
+                              ('🪜', 'Gespreid over 12 maanden', ['bracht ± 1 keer op 3 het meest op', 'meestal meer dan op de bank laten staan', 'in het Engels: dollar cost averaging']),
+                              'Een grote som: meteen of gespreid?', 'Volgens onderzoek van Vanguard. Het verleden is geen belofte voor de toekomst.')},
              4: {0: vergelijk(('💸', 'Verkopen zonder doel', ['geld terug op de bank', 'de rentesneeuwbal stopt', 'kosten en beurstaks']), ('❄️', 'Laten staan tot je het nodig hebt', ['de rentesneeuwbal rolt verder', '🏠 verkopen voor een doel'], True),
                               'Je ETF staat 30% hoger')}},
     sim=None, fixes=[])
