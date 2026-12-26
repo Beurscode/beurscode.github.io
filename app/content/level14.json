@@ -182,16 +182,15 @@
       },
       {
        "id": "l14-b3-2",
-       "tekst": "In het Engels hoor je vaak dollar cost averaging. Strikt genomen gaat dat over een som die je al hebt en in stukjes belegt. Elke maand beleggen wat je verdient, is iets anders: dat geld had je nog niet. Wat dan het beste werkt, zie je hieronder.",
-       "verdieping": true
-      },
-      {
-       "id": "l14-b3-3",
        "tekst": "Staat de koers laag, dan koop je met hetzelfde bedrag meer stukjes. Staat hij hoog, dan minder. Je hoeft niet te raden of het een goed moment is. En je geld zit sneller in de markt dan wanneer je eerst een grote som spaart."
       },
       {
-       "id": "l14-b3-4",
+       "id": "l14-b3-3",
        "tekst": "Let wel op de vaste kosten per aankoop. 1 euro op 50 euro is 2 procent. Wie zelf via een broker belegt, spaart daarom vaak eerst een iets groter bedrag bijeen en belegt om de paar maanden. Er bestaan ook beleggingsplannen waarmee je elke maand automatisch een klein bedrag belegt, zoals 50 euro. Kijk dan wel wat dat per aankoop kost. Het belangrijkste: beginnen is beter dan blijven wachten op het perfecte moment."
+      },
+      {
+       "id": "l14-b3-4",
+       "tekst": "Vergelijk de drie. Kies ook eens een andere periode. In de meeste periodes eindigde wie elke maand meteen belegde het hoogst, want dat geld zat het langst in de markt. Wie wachtte op een daling, zat soms jarenlang met zijn geld op de bank, omdat die daling niet kwam."
       }
      ]
     },
@@ -200,15 +199,11 @@
      "coach": [
       {
        "id": "l14-b3-5",
-       "tekst": "Vergelijk de drie. Kies ook eens een andere periode. In de meeste periodes eindigde wie elke maand meteen belegde het hoogst, want dat geld zat het langst in de markt. Wie wachtte op een daling, zat soms jarenlang met zijn geld op de bank, omdat die daling niet kwam."
-      },
-      {
-       "id": "l14-b3-6",
        "tekst": "Soms komt het anders uit, bijvoorbeeld als er net na het begin een grote daling komt. Maar je weet op voorhand niet welke periode je krijgt. Daarom is een eenvoudig plan dat je volhoudt beter dan proberen het juiste moment te raden."
       },
       {
-       "id": "l14-b3-7",
-       "tekst": "Heb je al een grote som? Dan bracht alles meteen beleggen historisch ongeveer 2 keer op 3 meer op dan het gespreid over een jaar beleggen, volgens onderzoek van Vanguard. Gespreid instappen deed het wel meestal beter dan het geld als cash laten staan. Dus ook hier: beginnen is beter dan niet beginnen.",
+       "id": "l14-b3-6",
+       "tekst": "Heb je al een grote som? Dan bracht alles meteen beleggen historisch ongeveer 2 keer op 3 meer op dan het gespreid over een jaar beleggen, volgens onderzoek van Vanguard. Gespreid instappen deed het wel meestal beter dan het geld als cash laten staan. Dus ook hier: beginnen is beter dan niet beginnen. Een weetje: zo’n som gespreid instappen heet in het Engels dollar cost averaging. Je hoort die term ook vaak voor elke maand beleggen wat je verdient, maar dat is periodiek beleggen: dat geld had je nog niet.",
        "verdieping": true
       }
      ]
