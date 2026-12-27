@@ -291,10 +291,10 @@ C[14] = dict(
                          opeenvolgend=True, tempo=450, voetnoot='Onder elke balk: de maand en de koers van één stukje.'),
                  3: 'strategieen',
                  5: vergelijk(('🚀', 'Alles meteen beleggen', ['bracht ± 2 keer op 3 het meest op', 'in het middelste geval ± 1% meer na een jaar']),
-                              ('🪜', 'Gespreid over 3 maanden', ['bracht ± 1 keer op 3 het meest op', 'meestal meer dan op de bank laten staan', 'in het Engels: dollar cost averaging']),
+                              ('📅', 'Gespreid over 3 maanden', ['bracht ± 1 keer op 3 het meest op', 'meestal meer dan op de bank laten staan', 'in het Engels: dollar cost averaging']),
                               'Een grote som: meteen of gespreid?', 'In 8 op 10 gevallen was het verschil na een jaar hooguit 4%, in het voordeel van de ene of de andere manier (wereldaandelen in euro sinds 2001). Vanguard: wereldaandelen 1976–2022. Het verleden is geen garantie voor de toekomst.')},
-             4: {0: vergelijk(('💸', 'Verkopen zonder doel', ['geld terug op de bank', 'de rentesneeuwbal stopt', 'kosten en beurstaks']), ('❄️', 'Laten staan tot je het nodig hebt', ['de rentesneeuwbal rolt verder', '🏠 verkopen voor een doel']),
-                              'Je ETF staat 30% hoger')}},
+             4: {1: vergelijk(('💸', 'Verkopen zonder doel', ['geld terug op de bank', 'de rentesneeuwbal stopt', 'kosten en beurstaks']), ('❄️', 'Laten staan tot je het nodig hebt', ['de rentesneeuwbal rolt verder', '🏠 verkopen voor een doel']),
+                              'Je ETF staat 30% hoger') | {'naZin': True}}},
     sim=None, fixes=[])
 C[15] = dict(
     start=emoji('🥧', 'Wie krijgt welk stukje?', 'jij · broker · fonds · overheid'), badge='🧮',

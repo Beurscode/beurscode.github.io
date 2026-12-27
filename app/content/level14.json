@@ -369,7 +369,7 @@
        ]
       },
       "rechts": {
-       "icoon": "🪜",
+       "icoon": "📅",
        "titel": "Gespreid over 3 maanden",
        "regels": [
         "bracht ± 1 keer op 3 het meest op",
@@ -398,6 +398,15 @@
    "titel": "Wanneer verkoop je?",
    "kaarten": [
     {
+     "visual": null,
+     "coach": [
+      {
+       "id": "l14-b4-1",
+       "tekst": "Stel: je hebt een wereldaandelen-ETF en die staat 30 procent hoger dan toen je kocht. Moet je dan verkopen om je winst veilig te stellen?"
+      }
+     ]
+    },
+    {
      "visual": {
       "type": "vergelijk",
       "links": {
@@ -417,13 +426,10 @@
         "🏠 verkopen voor een doel"
        ]
       },
-      "titel": "Je ETF staat 30% hoger"
+      "titel": "Je ETF staat 30% hoger",
+      "naZin": true
      },
      "coach": [
-      {
-       "id": "l14-b4-1",
-       "tekst": "Stel: je hebt een wereldaandelen-ETF en die staat 30 procent hoger dan toen je kocht. Moet je dan verkopen om je winst veilig te stellen?"
-      },
       {
        "id": "l14-b4-2",
        "tekst": "Een brede ETF voor de lange termijn verkoop je pas als je het geld nodig hebt voor een doel, bijvoorbeeld een huis. Verkoop je zonder doel, dan staat het geld weer op de bank, stopt je rentesneeuwbal en betaal je kosten en beurstaks. En je moet weer raden wanneer je terug instapt."

@@ -283,13 +283,27 @@ function lijst(spec) {
   });
 }
 
-// Twee kolommen naast elkaar om te vergelijken.
+// Twee kolommen naast elkaar om te vergelijken. Beide kolommen delen dezelfde rijen (subgrid), zodat
+// titel en regels links en rechts altijd op gelijke hoogte beginnen, ook als er één over meer lijnen loopt.
 function vergelijk(spec) {
-  const kolom = (k) => h('div', { class: `vakje vergelijk-kolom${k.accent ? ' accent' : ''}` },
-    k.icoon ? h('div', { class: 'kaartje-icoon', 'aria-hidden': 'true' }, k.icoon) : null, h('b', {}, k.titel),
-    (k.regels || []).map((r) => h('span', {}, r)),
-    k.onder ? h('div', { class: 'kaartje-waarde' }, k.onder) : null);
-  return h('div', { class: 'kaart visual' }, kop(spec), h('div', { class: 'rij' }, kolom(spec.links), kolom(spec.rechts)), voet(spec));
+  const kanten = [spec.links, spec.rechts];
+  const n = Math.max(...kanten.map((k) => (k.regels || []).length));
+  const rij = (el, r) => { el.style.gridRow = String(r); return el; };
+  const kolom = (k) => {
+    const el = h('div', { class: `vakje vergelijk-kolom${k.accent ? ' accent' : ''}` },
+      k.icoon ? rij(h('div', { class: 'kaartje-icoon', 'aria-hidden': 'true' }, k.icoon), 1) : null, rij(h('b', {}, k.titel), 2),
+      (k.regels || []).map((r, i) => rij(h('span', {}, r), 3 + i)),
+      k.onder ? rij(h('div', { class: 'kaartje-waarde' }, k.onder), 3 + n) : null);
+    el.style.gridRow = `1 / span ${3 + n}`;
+    return el;
+  };
+  const vakken = h('div', { class: 'rij vergelijk-rij' }, kanten.map(kolom));
+  const el = h('div', { class: 'kaart visual' }, kop(spec), vakken, voet(spec));
+  if (spec.naZin) { // eerst enkel de titel; de vakken komen pas als de alinea uit is
+    vakken.classList.add('verborgen-zacht');
+    el.start = () => vakken.classList.remove('verborgen-zacht');
+  }
+  return el;
 }
 
 // Knoppen die een uitkomst tonen (bv. verkopen of laten staan).

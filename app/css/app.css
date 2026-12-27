@@ -560,3 +560,13 @@ svg.grafiek.kaart-wereld { width: 100%; height: auto; max-height: none; }
 
 /* Vakjes met een kop en een uitkomst: allebei even groot, alleen de kop vet */
 .vergelijk-kolom.gelijk b, .vergelijk-kolom.gelijk span { font-size: 15px; line-height: 1.3; }
+
+
+.vergelijk-rij { transition: opacity .5s; }
+/* Vergelijken: links en rechts dezelfde rijen, dus titels en regels op gelijke hoogte */
+@supports (grid-template-rows: subgrid) {
+  .vergelijk-rij { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 10px; }
+  .vergelijk-rij > .vergelijk-kolom { display: grid; grid-template-rows: subgrid; row-gap: 0; align-items: start; }
+  .vergelijk-rij > .vergelijk-kolom > * + * { margin-top: 4px; }
+}
+@media (max-width: 340px) { .vergelijk-kolom { hyphens: auto; overflow-wrap: break-word; } } /* lange woorden op een kleine telefoon */
