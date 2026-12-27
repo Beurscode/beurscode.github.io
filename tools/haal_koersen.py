@@ -68,7 +68,7 @@ except Exception as e:
     print(f'spaarrente: ophalen mislukt ({type(e).__name__}: {e})'); fout = True
 # Wisselkoers euro-dollar (ECB, referentiekoers), stand op het einde van elke maand: om dollarcijfers om te rekenen naar euro.
 try:
-    url = 'https://data-api.ecb.europa.eu/service/data/EXR/M.USD.EUR.SP00.E?format=csvdata&startPeriod=2014-12'
+    url = 'https://data-api.ecb.europa.eu/service/data/EXR/M.USD.EUR.SP00.E?format=csvdata&startPeriod=2004-12'
     req = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0', 'Accept': 'text/csv'})
     with urllib.request.urlopen(req, timeout=60) as r:
         tekst = r.read().decode('utf-8')
