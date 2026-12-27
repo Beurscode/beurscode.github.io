@@ -66,4 +66,20 @@ try:
     print('spaarrente: ' + ', '.join(f'{k} ({len(v["punten"])})' for k, v in reeksen.items()))
 except Exception as e:
     print(f'spaarrente: ophalen mislukt ({type(e).__name__}: {e})'); fout = True
+# Wisselkoers euro-dollar (ECB, referentiekoers), stand op het einde van elke maand: om dollarcijfers om te rekenen naar euro.
+try:
+    url = 'https://data-api.ecb.europa.eu/service/data/EXR/M.USD.EUR.SP00.E?format=csvdata&startPeriod=2014-12'
+    req = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0', 'Accept': 'text/csv'})
+    with urllib.request.urlopen(req, timeout=60) as r:
+        tekst = r.read().decode('utf-8')
+    import csv, io
+    punten = [[rij['TIME_PERIOD'], rij['OBS_VALUE']] for rij in csv.DictReader(io.StringIO(tekst))]
+    if not punten:
+        raise ValueError('geen punten')
+    with open(os.path.join(MAP, 'ecb_eurusd_maandeinde.json'), 'w', encoding='utf-8') as f:
+        json.dump({'bron': 'ECB Data Portal, EXR.M.USD.EUR.SP00.E (dollar per euro, einde maand)', 'url': url, 'opgehaald': datetime.date.today().isoformat(), 'punten': punten},
+                  f, ensure_ascii=False, indent=0)
+    print(f'eurusd: {len(punten)} maanden, van {punten[0][0]} tot {punten[-1][0]}')
+except Exception as e:
+    print(f'eurusd: ophalen mislukt ({type(e).__name__}: {e})'); fout = True
 sys.exit(1 if fout else 0)
