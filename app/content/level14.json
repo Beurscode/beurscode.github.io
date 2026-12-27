@@ -145,12 +145,7 @@
       },
       {
        "id": "l14-b2-5",
-       "tekst": "Er is nog een valkuil: overmoed. Na een goed jaar denken veel mensen dat het hun eigen verdienste was. Vaak was het gewoon de hele markt die steeg. Wie dan alles op één idee zet, neemt veel meer risico dan hij denkt.",
-       "verdieping": true
-      },
-      {
-       "id": "l14-b2-6",
-       "tekst": "Onderzoek van Morningstar toont dat beleggers door zulke gevoelens slechter doen dan de fondsen waarin ze beleggen, ongeveer 1 procent per jaar. Ze kopen na stijgingen en verkopen na dalingen.",
+       "tekst": "Ook overmoed is een valkuil: na een goed jaar denken veel mensen dat het hun eigen verdienste was, terwijl vaak gewoon de hele markt steeg. Volgens onderzoek van Morningstar doen beleggers door zulke gevoelens ongeveer 1 procent per jaar slechter dan de fondsen waarin ze beleggen: ze kopen na stijgingen en verkopen na dalingen.",
        "verdieping": true
       }
      ]
@@ -161,7 +156,6 @@
     "B4"
    ],
    "extra": [
-    "V3",
     "V4"
    ]
   },
@@ -219,7 +213,7 @@
       },
       {
        "id": "l14-b3-3",
-       "tekst": "Let wel op de vaste kosten per aankoop. 1 euro op 50 euro is 2 procent. Wie zelf via een broker belegt, spaart daarom vaak eerst een iets groter bedrag bijeen en belegt om de paar maanden. Er bestaan ook beleggingsplannen waarmee je elke maand automatisch een klein bedrag belegt, zoals 50 euro. Kijk dan wel wat dat per aankoop kost. Het belangrijkste: beginnen is beter dan blijven wachten op het perfecte moment."
+       "tekst": "Let wel op vaste kosten per aankoop: 1 euro op 50 euro is 2 procent. Kijk dus wat elke aankoop kost, of beleg om de paar maanden een iets groter bedrag. Het belangrijkste: beginnen is beter dan wachten op het perfecte moment."
       }
      ]
     },
@@ -228,7 +222,7 @@
      "coach": [
       {
        "id": "l14-b3-4",
-       "tekst": "Kijk naar de stippen: elke stip is een aankoop. Wie elke maand belegt, koopt 60 keer. Wie wacht op een daling, koopt soms nooit. Vergelijk dan de balken en kies ook eens een andere periode. In de meeste periodes eindigde wie elke maand meteen belegde het hoogst, want dat geld zat het langst in de markt. Wie wachtte op een daling, had zijn geld soms na 5 jaar nog altijd op de bank, omdat die daling niet kwam."
+       "tekst": "Kijk naar de stippen: elke stip is een aankoop. Wie elke maand belegt, koopt 60 keer. Wie wacht op een daling, soms nooit. In de meeste periodes eindigde elke maand beleggen het hoogst, want dat geld zat het langst in de markt."
       },
       {
        "id": "l14-b3-5",
@@ -262,7 +256,7 @@
      "coach": [
       {
        "id": "l14-b3-6",
-       "tekst": "Heb je al een grote som? Dan bracht alles meteen beleggen historisch ongeveer 2 keer op 3 meer op dan het gespreid over 3 maanden beleggen, gemeten na een jaar, volgens onderzoek van Vanguard. Hoe langer je spreidt, hoe vaker alles meteen beleggen het haalde. Gespreid instappen deed het wel meestal beter dan het geld als cash laten staan. Dus ook hier: beginnen is beter dan niet beginnen. Een weetje: zo’n som gespreid instappen heet in het Engels dollar cost averaging. Je hoort die term ook vaak voor elke maand beleggen wat je verdient, maar dat is periodiek beleggen: dat geld had je nog niet.",
+       "tekst": "Heb je al een grote som? Alles meteen beleggen bracht historisch ongeveer 2 keer op 3 meer op dan het over 3 maanden spreiden, gemeten na een jaar, volgens Vanguard. Gespreid instappen deed het wel meestal beter dan cash laten staan. Een weetje: zo’n som gespreid instappen heet in het Engels dollar cost averaging. Elke maand beleggen wat je verdient, is iets anders: periodiek beleggen.",
        "verdieping": true
       }
      ]
@@ -271,9 +265,7 @@
    "vragen": [
     "B5"
    ],
-   "extra": [
-    "V5"
-   ]
+   "extra": []
   },
   {
    "titel": "Wanneer verkoop je?",
@@ -311,27 +303,12 @@
       },
       {
        "id": "l14-b4-3",
-       "tekst": "Bij één aandeel kan winst nemen wel een overweging zijn, bijvoorbeeld als het een groot deel van je geld is geworden. Verkopen spreidt dan je risico. Een brede ETF is al gespreid over meer dan duizend bedrijven. Daar is er meestal geen reden om te verkopen, tenzij je het geld nodig hebt.",
+       "tekst": "Bij één aandeel kan winst nemen wel zinvol zijn, bijvoorbeeld als het een groot deel van je geld is geworden. Wil je je winst veilig stellen, dan kan een stop-loss order helpen: zakt de koers tot een grens die jij kiest, dan verkoopt je broker automatisch. Stijgt de koers, dan zet je die grens zelf hoger. Bij een plotse val verkoop je soms lager dan je grens. Een brede ETF verkoop je niet zo: je blijft zo lang mogelijk in de markt en verkoopt voor een doel.",
        "verdieping": true
       },
       {
        "id": "l14-b4-4",
-       "tekst": "Wil je bij één aandeel je winst veilig stellen, dan kan een stop-loss order helpen. Je legt een grens onder de koers. Zakt de koers tot daar, dan verkoopt je broker automatisch. Stijgt de koers, dan zet je die grens zelf telkens wat hoger, op een afstand die normale schommelingen opvangt. Zo hou je het grootste deel van je winst, al verkoop je bij een plotse val soms lager dan je grens. Bij een brede ETF probeer je de markt niet te timen: je wilt zo lang mogelijk in de markt blijven en verkoopt enkel voor een doel.",
-       "verdieping": true
-      },
-      {
-       "id": "l14-b4-5",
-       "tekst": "Een aandeel daalde 60 procent? Dan is het niet vanzelf goedkoop. Een koers zakt vaak om een reden, en kan nog verder zakken. Beleggers noemen dat grijpen naar een vallend mes. En stel jezelf bij een aandeel dat lager staat niet de vraag ‘hoe kom ik terug op mijn aankoopprijs?’, maar ‘zou ik het vandaag kopen, als ik het nog niet had?’",
-       "verdieping": true
-      },
-      {
-       "id": "l14-b4-6",
-       "tekst": "Heb je het geld op een vaste datum nodig, bijvoorbeeld over vijf jaar voor een studie of een huis? Dan schuif je het in de jaren ervoor geleidelijk naar veiliger plaatsen, zoals obligaties of een spaarrekening. Zo kan een daling vlak voor die datum je plan niet meer in de war sturen.",
-       "verdieping": true
-      },
-      {
-       "id": "l14-b4-7",
-       "tekst": "Bij een aandeel dat lager staat, gebeurt nog iets. Veel beleggers verkopen hun winnaars te snel en houden hun verliezers te lang, omdat een verlies toegeven pijn doet. Dat heet het dispositie-effect.",
+       "tekst": "Een aandeel daalde 60 procent? Dan is het niet vanzelf goedkoop: een koers zakt vaak om een reden. Beleggers noemen dat grijpen naar een vallend mes. Vraag je niet af hoe je terug op je aankoopprijs komt, maar of je het vandaag zou kopen. Veel beleggers houden hun verliezers te lang, omdat een verlies toegeven pijn doet.",
        "verdieping": true
       }
      ]
@@ -445,16 +422,6 @@
    "juist": 0,
    "uitleg": "Je aankoopprijs zegt niets over wat het aandeel nu waard is. Beslis op wat nu het beste is, niet op wat je ooit betaalde."
   },
-  "V3": {
-   "vraag": "Je haalde dit jaar 25% winst. Je wil nu alles in één aandeel steken. Welke denkfout dreigt?",
-   "opties": [
-    "FOMO: angst om iets te missen",
-    "Overmoed: jezelf overschatten",
-    "Verliesaversie: verlies voelt zwaarder dan winst"
-   ],
-   "juist": 1,
-   "uitleg": "Na een goed jaar denken mensen vaak dat het hun verdienste was. Vaak was het de hele markt die steeg."
-  },
   "V4": {
    "vraag": "Waarom zijn beleggers vaak slechter af dan de fondsen waarin ze beleggen?",
    "opties": [
@@ -464,16 +431,6 @@
    ],
    "juist": 2,
    "uitleg": "Onderzoek van Morningstar toont dat beleggers door verkeerd getimed kopen en verkopen jaarlijks een deel van het rendement van hun eigen fondsen mislopen."
-  },
-  "V5": {
-   "vraag": "Je kan elke maand €100 opzij zetten om te beleggen. Wat is meestal het verstandigst?",
-   "opties": [
-    "Eerst sparen tot je €1.000 hebt, en dan alles in één keer beleggen",
-    "Elke maand beleggen zodra je het geld hebt, zolang de kosten klein blijven",
-    "Wachten met beleggen tot de beurs eerst een keer gezakt is"
-   ],
-   "juist": 1,
-   "uitleg": "Zo zit je geld het langst in de markt, en dat bracht historisch meestal het meest op. Wie eerst een grote som spaart, laat zijn geld intussen gewoon als cash staan. Let wel op vaste kosten per aankoop: €1 op €100 is 1%. Wie zelf via een broker belegt, spaart bij kleine bedragen daarom vaak een paar maanden bijeen. Er bestaan ook beleggingsplannen om elke maand automatisch een klein bedrag te beleggen; kijk dan wat dat per aankoop kost. Het belangrijkste: beginnen was historisch meestal beter dan blijven wachten."
   },
   "V6": {
    "vraag": "Wat is het verschil tussen winst nemen op één aandeel en op een brede wereldaandelen-ETF?",
