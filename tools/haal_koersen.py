@@ -82,4 +82,40 @@ try:
     print(f'eurusd: {len(punten)} maanden, van {punten[0][0]} tot {punten[-1][0]}')
 except Exception as e:
     print(f'eurusd: ophalen mislukt ({type(e).__name__}: {e})'); fout = True
+# Bonuslevel: dagkoersen van echte ETF's in euro (de jaarlijkse kost zit al in de koers). Aan de gebruiker tonen we
+# enkel de index. Eerst Yahoo Finance, anders Stooq.
+BONUS = {'aandelen': ['IWDA.AS', 'EUNL.DE'], 'obligaties': ['EUNA.DE', 'AGGH.AS'], 'goud': ['4GLD.DE', 'IGLN.AS'],
+         'nasdaq': ['SXRV.DE', 'CNDX.AS'], 'bitcoin': ['BTCE.DE', 'ABTC.SW']}
+def yahoo(t):
+    url = f'https://query1.finance.yahoo.com/v8/finance/chart/{t}?range=2y&interval=1d'
+    req = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0'})
+    with urllib.request.urlopen(req, timeout=60) as r:
+        d = json.loads(r.read().decode('utf-8'))['chart']['result'][0]
+    munt = d['meta'].get('currency')
+    tijd = d['timestamp']; slot = d['indicators'].get('adjclose', [{}])[0].get('adjclose') or d['indicators']['quote'][0]['close']
+    punten = [[datetime.datetime.utcfromtimestamp(a).strftime('%Y-%m-%d'), round(b, 4)] for a, b in zip(tijd, slot) if b]
+    return munt, punten
+def stooq(t):
+    url = f'https://stooq.com/q/d/l/?s={t.lower().replace(".as", ".nl").replace(".de", ".de")}&i=d'
+    req = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0'})
+    with urllib.request.urlopen(req, timeout=60) as r:
+        rijen = r.read().decode('utf-8').strip().split('\n')[1:]
+    return None, [[x.split(',')[0], float(x.split(',')[4])] for x in rijen if x.count(',') >= 4]
+bonus = {}
+for naam, tickers in BONUS.items():
+    for t in tickers:
+        for bron, f in (('yahoo', yahoo), ('stooq', stooq)):
+            try:
+                munt, punten = f(t)
+                if len(punten) > 100:
+                    bonus[naam] = {'ticker': t, 'bron': bron, 'munt': munt, 'punten': punten}
+                    print(f'bonus {naam}: {t} via {bron} ({munt}), {len(punten)} dagen, laatste {punten[-1]}')
+                    break
+                print(f'bonus {naam}: {t} via {bron}: te weinig punten ({len(punten)})')
+            except Exception as e:
+                print(f'bonus {naam}: {t} via {bron} mislukt ({type(e).__name__}: {e})')
+        if naam in bonus: break
+if bonus:
+    with open(os.path.join(MAP, 'bonus_etf_dag.json'), 'w', encoding='utf-8') as f:
+        json.dump({'opgehaald': datetime.date.today().isoformat(), 'reeksen': bonus}, f, ensure_ascii=False, indent=0)
 sys.exit(1 if fout else 0)
