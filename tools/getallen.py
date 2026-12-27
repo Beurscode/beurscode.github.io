@@ -609,6 +609,8 @@ GETALLEN = [
     dict(level=12, tekst='Omdat er maximaal 21 miljoen kunnen bestaan', soort='bron', bron='bitcoin-whitepaper', status='ok'),
     dict(level=12, tekst='Een jaar later stond de prijs meer dan 80% lager dan die top', soort='berekening', bron='bitcoin-historiek', status='ok',
          berekening='3.200 / 19.700 − 1 = −84% → meer dan 80%.', reken=lambda: (1 - 3200 / 19700) * 100, verwacht=84, afronding=1),
+    dict(level=12, tekst='schommelt gemiddeld veel minder: ongeveer 13% per jaar, tegenover ongeveer 57% bij bitcoin', soort='berekening', bron=['msci-world-vol', 'schwab-bitcoin-vol'], status='ok',
+         berekening='Wereldaandelen 13,44% → ongeveer 13%; bitcoin 57% → ongeveer 57% (dezelfde cijfers als de staafgrafiek in level 5).', reken=lambda: 13.44, verwacht=13, afronding=1),
     dict(level=12, tekst='Begin 2015 tot eind 2017: ruim 60 keer hoger, in dollar', soort='berekening', bron=['bitcoin-2015', 'bitcoin-historiek'], status='ok',
          berekening='1 januari 2015 $ 314,25; top december 2017 ongeveer $ 19.700: 19.700 / 314,25 = 62,7 → ruim 60 keer.', reken=lambda: 19700 / 314.25, verwacht=63, afronding=1),
     dict(level=12, tekst='Eind 2018 tot eind 2021: ruim 20 keer hoger, in dollar', soort='berekening', bron='bitcoin-historiek', status='ok',

@@ -225,11 +225,11 @@
    "vraag": "Wat geldt voor bitcoin?",
    "opties": [
     "Het kan op korte tijd sterk stijgen en dalen",
-    "Het stijgt rustig, net als een wereldaandelen-ETF",
+    "Het schommelt ongeveer even sterk als een wereldaandelen-ETF",
     "Het is gegarandeerd door een centrale bank"
    ],
    "juist": 0,
-   "uitleg": "Bitcoin verloor in het verleden meerdere keren meer dan 70% van zijn waarde, en steeg daarna ook weer sterk."
+   "uitleg": "Bitcoin verloor in het verleden meerdere keren meer dan 70% van zijn waarde, en steeg daarna ook weer sterk. Ook een wereldaandelen-ETF kan sterk stijgen en dalen, maar schommelt gemiddeld veel minder: ongeveer 13% per jaar, tegenover ongeveer 57% bij bitcoin."
   },
   "B2": {
    "vraag": "Waarom kopen mensen bitcoin?",
