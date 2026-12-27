@@ -281,8 +281,8 @@ C[14] = dict(
                          opeenvolgend=True, tempo=450),
                  3: 'strategieen',
                  5: vergelijk(('🚀', 'Alles meteen beleggen', ['bracht ± 2 keer op 3 het meest op']),
-                              ('🪜', 'Gespreid over 12 maanden', ['bracht ± 1 keer op 3 het meest op', 'meestal meer dan op de bank laten staan', 'in het Engels: dollar cost averaging']),
-                              'Een grote som: meteen of gespreid?', 'Volgens onderzoek van Vanguard. Het verleden is geen belofte voor de toekomst.')},
+                              ('🪜', 'Gespreid over 3 maanden', ['bracht ± 1 keer op 3 het meest op', 'meestal meer dan op de bank laten staan', 'in het Engels: dollar cost averaging']),
+                              'Een grote som: meteen of gespreid?', 'Vanguard, wereldaandelen 1976–2022, vergeleken na een jaar. Het verleden is geen belofte voor de toekomst.')},
              4: {0: vergelijk(('💸', 'Verkopen zonder doel', ['geld terug op de bank', 'de rentesneeuwbal stopt', 'kosten en beurstaks']), ('❄️', 'Laten staan tot je het nodig hebt', ['de rentesneeuwbal rolt verder', '🏠 verkopen voor een doel'], True),
                               'Je ETF staat 30% hoger')}},
     sim=None, fixes=[])

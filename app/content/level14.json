@@ -215,7 +215,7 @@
       },
       "rechts": {
        "icoon": "🪜",
-       "titel": "Gespreid over 12 maanden",
+       "titel": "Gespreid over 3 maanden",
        "regels": [
         "bracht ± 1 keer op 3 het meest op",
         "meestal meer dan op de bank laten staan",
@@ -223,12 +223,12 @@
        ]
       },
       "titel": "Een grote som: meteen of gespreid?",
-      "voetnoot": "Volgens onderzoek van Vanguard. Het verleden is geen belofte voor de toekomst."
+      "voetnoot": "Vanguard, wereldaandelen 1976–2022, vergeleken na een jaar. Het verleden is geen belofte voor de toekomst."
      },
      "coach": [
       {
        "id": "l14-b3-6",
-       "tekst": "Heb je al een grote som? Dan bracht alles meteen beleggen historisch ongeveer 2 keer op 3 meer op dan het gespreid over een jaar beleggen, volgens onderzoek van Vanguard. Gespreid instappen deed het wel meestal beter dan het geld als cash laten staan. Dus ook hier: beginnen is beter dan niet beginnen. Een weetje: zo’n som gespreid instappen heet in het Engels dollar cost averaging. Je hoort die term ook vaak voor elke maand beleggen wat je verdient, maar dat is periodiek beleggen: dat geld had je nog niet.",
+       "tekst": "Heb je al een grote som? Dan bracht alles meteen beleggen historisch ongeveer 2 keer op 3 meer op dan het gespreid over 3 maanden beleggen, gemeten na een jaar, volgens onderzoek van Vanguard. Hoe langer je spreidt, hoe vaker alles meteen beleggen het haalde. Gespreid instappen deed het wel meestal beter dan het geld als cash laten staan. Dus ook hier: beginnen is beter dan niet beginnen. Een weetje: zo’n som gespreid instappen heet in het Engels dollar cost averaging. Je hoort die term ook vaak voor elke maand beleggen wat je verdient, maar dat is periodiek beleggen: dat geld had je nog niet.",
        "verdieping": true
       }
      ]

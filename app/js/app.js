@@ -216,7 +216,8 @@ function leerpad() {
   });
   // De eindtest: open als alle 16 levels afgewerkt zijn (de beheerder kan hem altijd testen).
   const et = eindtestStand();
-  const eindtestRij = h('button', { class: `levelrij${et.open && !et.geslaagd ? ' nu' : ''}${!et.open ? ' dicht' : ''}`, disabled: !et.open || undefined, onclick: openEindtest },
+  // Pas 'aan de beurt' (gele rand) na level 16; daarvoor ziet de beheerder hem als 'open om te testen'.
+  const eindtestRij = h('button', { class: `levelrij${et.open && et.alleLevels && !et.geslaagd ? ' nu' : ''}${!et.open ? ' dicht' : ''}`, disabled: !et.open || undefined, onclick: openEindtest },
     h('span', { class: 'nr' }, et.open ? '🔑' : svg('slot', 16)),
     h('span', { style: { display: 'flex', flexDirection: 'column' } }, h('span', { class: 'naam' }, 'Eindtest: de sleutel van de kluis'),
       h('span', { class: 'sub' }, et.geslaagd ? `Geslaagd · beste score ${et.beste} van 20` : et.pogingen ? `${et.pogingen} ${et.pogingen === 1 ? 'poging' : 'pogingen'} · beste score ${et.beste} van 20`
