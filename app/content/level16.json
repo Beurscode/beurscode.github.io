@@ -254,7 +254,7 @@
    "titel": "Wat past bij jou?",
    "kaarten": [
     {
-     "visual": "watPast",
+     "visual": null,
      "coach": [
       {
        "id": "l16-b3-1",
@@ -262,7 +262,7 @@
       },
       {
        "id": "l16-b3-2",
-       "tekst": "Een eenvoudige vraag helpt: als deze belegging de helft van haar waarde verliest, blijf ik dan rustig? Of wil ik dan verkopen? Wil je dan verkopen, dan is ze waarschijnlijk niet voor jou."
+       "tekst": "Hoe je reageert als het daalt, weet je pas echt als je het meemaakt. Daarom beginnen veel mensen met een klein bedrag: zo leer je jezelf kennen, zonder dat er veel op het spel staat. En hoe vroeger je begint, hoe langer je rentesneeuwbal kan rollen."
       },
       {
        "id": "l16-b3-3",

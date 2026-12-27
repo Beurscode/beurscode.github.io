@@ -320,7 +320,7 @@ C[16] = dict(
                      {'icoon': '🪙', 'label': 'goud', 'x': 15, 'y': 14, 'dx': -14, 'dy': -8}, {'icoon': '💻', 'label': 'Nasdaq-100', 'x': 18, 'y': 19}],
                      'buiten': {'icoon': '₿', 'tekst': 'bitcoin: ± 57% schommeling, ± 69% per jaar, ver buiten de grafiek'},
                      'voetnoot': 'Dezelfde voorbeeldcijfers als in de tabel. Het verleden is geen garantie voor de toekomst.'}},
-             3: {0: 'watPast'}},
+             },
     sim=dict(type='daling', sleutels={'Coach bij de start': 'start', 'Coach na een paar keer': 'naPaarKeer'}), fixes=[])
 
 
