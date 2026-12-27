@@ -672,17 +672,21 @@ function strategieen(spec) {
 
 // ---------- Level 15: Snelle Sam en Hangmat-Hanne ----------
 function samHanne(spec) {
+  // Allebei elk jaar +7%. Hanne koopt één keer en laat staan. Sam betaalt bij elke aankoop en elke verkoop
+  // € 1 aan de broker en 0,35% beurstaks op wat hij dan heeft. Bij 0 keer hebben ze dus evenveel.
   let keer = 10;
   const sam = h('b', {}); const hanne = h('b', {}); const stapels = h('div', { class: 'klein' });
   const reken = () => {
     let v = 1000, br = 0, ov = 0;
     for (let j = 0; j < 10; j++) { v *= 1.07; for (let t = 0; t < 2 * keer; t++) { const tax = 0.0035 * v; v -= 1 + tax; br += 1; ov += tax; } }
-    sam.textContent = e0(v); hanne.textContent = e0(1000 * 1.068 ** 10);
-    stapels.textContent = keer ? `Bij Sam ging ${e0(br)} naar de broker en ${e0(ov)} naar de overheid.` : 'Sam handelt niet: dan doet hij bijna hetzelfde als Hanne.';
+    sam.textContent = e0(v); hanne.textContent = e0(1000 * 1.07 ** 10);
+    stapels.textContent = keer ? `Sam: ${2 * keer} keer per jaar kopen of verkopen. Samen ging ${eRond(br)} naar de broker en ${eRond(ov)} naar de overheid.` : 'Sam handelt niet: dan heeft hij evenveel als Hanne.';
   };
-  const el = h('div', { class: 'kaart visual' }, h('div', { class: 'klein', style: { textAlign: 'center' } }, 'Rekenvoorbeeld, geen voorspelling · allebei € 1.000, 7% per jaar vóór kosten, 10 jaar'),
-    h('div', { class: 'rij' }, vak('🏃 Snelle Sam', sam), vak('🌴 Hangmat-Hanne', hanne)), stapels,
-    schuif({ label: 'Sam koopt en verkoopt per jaar', min: 0, max: 10, stap: 1, waarde: keer, toon: (v) => `${v}×`, opWijzig: (v) => { keer = v; reken(); } }));
+  const uitleg = (t) => h('small', { class: 'klein', style: { display: 'block', marginTop: '2px' } }, t);
+  const el = h('div', { class: 'kaart visual' }, h('div', { class: 'klein', style: { textAlign: 'center' } }, 'Rekenvoorbeeld · allebei € 1.000, elk jaar 7% erbij, 10 jaar'),
+    h('div', { class: 'rij' }, vak('🏃 Snelle Sam', sam, uitleg('koopt en verkoopt aandelen')), vak('🌴 Hangmat-Hanne', hanne, uitleg('koopt één keer een wereld-ETF en laat die staan'))), stapels,
+    schuif({ label: 'Sam koopt en verkoopt per jaar', min: 0, max: 10, stap: 1, waarde: keer, toon: (v) => `${v}×`, opWijzig: (v) => { keer = v; reken(); } }),
+    h('p', { class: 'klein', style: { margin: 0 } }, 'Elke aankoop en elke verkoop kost Sam € 1 aan de broker en 0,35% beurstaks.'));
   reken();
   return el;
 }

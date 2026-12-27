@@ -147,11 +147,11 @@
      "coach": [
       {
        "id": "l15-b4-1",
-       "tekst": "Sam en Hanne beginnen allebei met 1.000 euro. En om eerlijk te zijn: Sam kiest even goed als de markt. Hij wint niet meer en verliest niet meer. Het enige verschil is hoe vaak ze kopen en verkopen."
+       "tekst": "Sam en Hanne beginnen allebei met 1.000 euro. Hanne koopt één keer een wereldaandelen-ETF en laat die 10 jaar staan. Sam koopt en verkoopt elk jaar aandelen. En om eerlijk te zijn: Sam kiest even goed als de markt. Hij wint niet meer en verliest niet meer. Het enige verschil is hoe vaak ze kopen en verkopen."
       },
       {
        "id": "l15-b4-2",
-       "tekst": "Kijk naar het einde. Hanne heeft na 10 jaar ongeveer 1.930 euro, na haar kleine jaarlijkse kost. Sam heeft ongeveer 780 euro: minder dan waarmee hij begon. Twintig keer per jaar kosten en beurstaks betalen, op aandelen 0,35 procent per keer, vreet zijn winst op. Kijk naar de twee stapels: ongeveer 200 euro ging naar de broker, en ongeveer 650 euro naar de overheid."
+       "tekst": "Kijk naar het einde. Hanne heeft na 10 jaar ongeveer 1.970 euro: elk jaar kwam er 7 procent bij. Sam heeft ongeveer 780 euro: minder dan waarmee hij begon. Twintig keer per jaar kosten en beurstaks betalen, op aandelen 0,35 procent per keer, vreet zijn winst op. Kijk naar de twee stapels: ongeveer 200 euro ging naar de broker, en ongeveer 650 euro naar de overheid."
       },
       {
        "id": "l15-b4-3",
@@ -296,7 +296,7 @@
     "Ze hebben evenveel, want ze haalden hetzelfde rendement"
    ],
    "juist": 1,
-   "uitleg": "Twintig transacties per jaar kosten elk jaar opnieuw geld. In het voorbeeld in de les starten ze allebei met €1.000. Na 10 jaar heeft Hanne ongeveer €1.930 (na haar jaarlijkse kost van 0,2%) en Sam ongeveer €780. Van Sams kosten ging ongeveer €200 naar de broker en ongeveer €650 naar beurstaks."
+   "uitleg": "Twintig transacties per jaar kosten elk jaar opnieuw geld. In het voorbeeld in de les starten ze allebei met €1.000. Na 10 jaar heeft Hanne ongeveer €1.970 en Sam ongeveer €780. Van Sams kosten ging ongeveer €200 naar de broker en ongeveer €650 naar beurstaks."
   },
   "V2": {
    "vraag": "Waarom houdt een kapitaliserende ETF in België geen jaarlijkse roerende voorheffing in?",
