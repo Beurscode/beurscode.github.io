@@ -687,11 +687,23 @@ function samHanne(spec) {
     stapels.textContent = `Sam: ${2 * keer} keer per jaar kopen of verkopen. Samen ging ${eRond(br)} naar de broker en ${eRond(ov)} naar de overheid.`;
   };
   const uitleg = (t) => h('small', { class: 'klein', style: { display: 'block', marginTop: '2px' } }, t);
+  // Opdracht (tweede keer dat het beeld komt): zet de schuif op een bepaald aantal keer en zie wat dat met de kosten doet.
+  const doel = spec?.opdracht; let gelukt = false;
+  const kost = (k) => { let v = 1000, c = 0; for (let j = 0; j < 10; j++) { v *= 1.07; for (let t = 0; t < 2 * k; t++) { const tax = 0.0035 * v; v -= 1 + tax; c += 1 + tax; } } return c / 10; };
+  const opdracht = doel ? h('div', { class: 'vakje opdracht' }, h('b', {}, '👉 Opdracht'), h('span', {}, `Sam wil minder kosten betalen. Zet de schuif op ${doel} keer per jaar.`)) : null;
+  const controleer = () => {
+    if (!doel || gelukt || keer !== doel) return;
+    gelukt = true;
+    opdracht.classList.add('gelukt');
+    opdracht.replaceChildren(h('b', {}, '✓ Goed zo'), h('span', {}, `Bij ${doel} keer per jaar betaalt Sam gemiddeld ${eRond(kost(doel))} per jaar aan kosten, tegenover ${eRond(kost(10))} bij 10 keer. Veel minder, maar nog altijd meer dan Hanne.`));
+    el.dispatchEvent(new Event('gekozen'));
+  };
   const el = h('div', { class: 'kaart visual' }, h('div', { class: 'klein', style: { textAlign: 'center' } }, 'Rekenvoorbeeld · allebei € 1.000, 7% per jaar vóór kosten, 10 jaar'),
     h('div', { class: 'rij' }, vak('🏃 Snelle Sam', sam, uitleg('koopt en verkoopt aandelen')), vak('🌴 Hangmat-Hanne', hanne, uitleg('koopt één keer een wereld-ETF en laat die staan'))), perJaar, stapels,
-    schuif({ label: 'Sam koopt en verkoopt per jaar', min: 1, max: 10, stap: 1, waarde: keer, toon: (v) => `${v}×`, opWijzig: (v) => { keer = v; reken(); } }),
+    schuif({ label: 'Sam koopt en verkoopt per jaar', min: 1, max: 10, stap: 1, waarde: keer, toon: (v) => `${v}×`, opWijzig: (v) => { keer = v; reken(); controleer(); } }), opdracht,
     h('p', { class: 'klein', style: { margin: 0 } }, 'Elke aankoop en elke verkoop kost Sam € 1 aan de broker en 0,35% beurstaks. Hanne betaalt 0,2% kost per jaar voor haar ETF.'));
   reken();
+  if (doel) el.wachtOpKeuze = true; // de les gaat pas verder als de opdracht gelukt is
   return el;
 }
 
@@ -735,42 +747,6 @@ function watPast(spec) {
 }
 
 
-// ---------- Level 15: wie krijgt welk stukje? ----------
-// Rekenvoorbeeld: € 10.000 in een wereldaandelen-ETF, 10 jaar, 7% per jaar vóór kosten (5% koers + 2% dividend),
-// kost van de ETF 0,2% per jaar, beurstaks 0,12% per aan- of verkoop, broker € 1 per order.
-export function taartReken(kapitaliserend, keer) {
-  let v = 10000, broker = 0, fonds = 0, overheid = 0;
-  for (let j = 0; j < 10; j++) {
-    const koers = v * 0.05, dividend = v * 0.02, kost = v * 0.002;
-    fonds += kost; v += koers - kost;
-    if (kapitaliserend) v += dividend; // het fonds herbelegt het dividend zelf
-    else { const rv = dividend * 0.3, netto = dividend - rv, taks = netto * 0.0012; overheid += rv + taks; broker += 1; v += netto - taks - 1; }
-    for (let t = 0; t < 2 * keer; t++) { const taks = v * 0.0012; overheid += taks; broker += 1; v -= taks + 1; }
-  }
-  return { jij: v - 10000, broker, fonds, overheid, eind: v };
-}
-function taart(sim, ctx) {
-  let kap = true, keer = 0, beurten = 0;
-  const DELEN = [['jij', 'Jouw winst', '#2FB67C'], ['broker', 'Broker', '#4C8DF6'], ['fonds', 'Fonds (kost van de ETF)', '#9B7BE0'], ['overheid', 'Overheid (taksen)', '#E8833A']];
-  const R = 46, C = 2 * Math.PI * R;
-  const ring = s('svg', { viewBox: '0 0 120 120', class: 'taart', 'aria-hidden': 'true' });
-  const bogen = DELEN.map(([, , kleur]) => { const c = s('circle', { cx: 60, cy: 60, r: R, fill: 'none', stroke: kleur, 'stroke-width': 22, transform: 'rotate(-90 60 60)' }); ring.append(c); return c; });
-  const legende = h('div', { class: 'taart-legende' });
-  const teken = () => {
-    const r = taartReken(kap, keer), totaal = DELEN.reduce((a, [k]) => a + r[k], 0); let start = 0;
-    DELEN.forEach(([k], i) => { const deel = r[k] / totaal * C; bogen[i].style.strokeDasharray = `${deel} ${C - deel}`; bogen[i].style.strokeDashoffset = `${-start}`; start += deel; });
-    legende.replaceChildren(...DELEN.map(([k, naam, kleur]) => h('div', { class: 'taart-rij' }, h('span', { class: 'strat-stip', style: { background: kleur } }), h('span', {}, naam), h('b', {}, eRond(r[k])))));
-  };
-  const kies = (opties, opWijzig) => { const knoppen = opties.map(([t, w], i) => h('button', { class: `chip strat-chip${i === 0 ? ' gekozen' : ''}`, onclick: (e) => {
-    knoppen.forEach((b) => b.classList.toggle('gekozen', b === e.currentTarget)); opWijzig(w); teken(); if (++beurten === 3) ctx.zeg('naPaarKeer'); } }, t)); return h('div', { class: 'chips' }, knoppen); };
-  teken();
-  return h('div', { class: 'kaart visual sim' }, h('h3', {}, 'Wie krijgt welk stukje van de opbrengst?'),
-    h('small', { class: 'klein' }, 'Soort ETF'), kies([['Kapitaliserend', true], ['Uitkerend', false]], (w) => { kap = w; }),
-    h('small', { class: 'klein' }, 'Hoe vaak verkoop en koop je alles opnieuw, per jaar?'), kies([['Nooit', 0], ['2 keer', 2], ['10 keer', 10]], (w) => { keer = w; }),
-    h('div', { class: 'taart-rij-groot' }, ring, legende),
-    h('p', { class: 'klein', style: { margin: 0 } }, 'Voorbeeld: € 10.000, 10 jaar, 7% per jaar vóór kosten (waarvan 2% dividend), kost van de ETF 0,2%, beurstaks 0,12%, broker € 1 per order.'));
-}
-
 // ---------- Level 16: als het daalt ----------
 // Jaarcijfers 2016–2025 in euro (zie KOERSEN.mixJaren): wat werd € 1.000, en hoe zag het slechtste jaar eruit in euro?
 export const BELEGGINGEN = [['Spaarrekening', 'spaar'], ['Obligaties', 'obligaties'], ['Wereldaandelen', 'aandelen'], ['Goud', 'goud'], ['Bitcoin', 'bitcoin']];
@@ -810,5 +786,5 @@ function daling(sim, ctx) {
     h('p', { class: 'klein', style: { margin: 0 } }, 'In euro, zonder kosten. De schaal past zich aan. Eén periode van 10 jaar: het verleden is geen garantie voor de toekomst.'));
 }
 
-export const SIMULATIES = { sneeuwbal, frituur, broker, blijven, spreiding, wereldkaart, kostenschuif, beheerders, rentewip, goudcrisis, instap, fraude, taart, daling };
+export const SIMULATIES = { sneeuwbal, frituur, broker, blijven, spreiding, wereldkaart, kostenschuif, beheerders, rentewip, goudcrisis, instap, fraude, daling };
 export const EXTRA_BEELDEN = { strategieen, samHanne, ladder, tabel, watPast };

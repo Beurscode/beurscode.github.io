@@ -4,8 +4,8 @@
  "badge": "Rekenmeester",
  "badgeIcoon": "🧮",
  "duur": {
-  "basis": 15,
-  "verdieping": 17
+  "basis": 12,
+  "verdieping": 14
  },
  "stem": false,
  "start": {
@@ -156,9 +156,21 @@
       {
        "id": "l15-b4-3",
        "tekst": "En dan gingen we er nog van uit dat Sam even goed kiest als de markt. Je zag al dat zelfs de meeste experts de markt niet verslaan. Rustig laten staan is dus niet lui. Het is vaak de beste keuze."
-      },
+      }
+     ]
+    },
+    {
+     "visual": {
+      "type": "samHanne",
+      "opdracht": 2
+     },
+     "coach": [
       {
        "id": "l15-b4-4",
+       "tekst": "Nu jij. Sam wil minder kosten betalen. Zet de schuif op 2 keer per jaar en kijk wat er gebeurt met zijn kosten per jaar."
+      },
+      {
+       "id": "l15-b4-5",
        "tekst": "De onderzoekers Barber en Odean bekeken de rekeningen van tienduizenden Amerikaanse beleggers. Het vijfde dat het meest kocht en verkocht, haalde per jaar ruim 6 procentpunt minder dan de markt. Vaak handelen kostte hen dus veel.",
        "verdieping": true
       }
@@ -173,20 +185,6 @@
    ]
   }
  ],
- "simulatie": {
-  "titel": "Wie krijgt welk stukje?",
-  "type": "taart",
-  "coach": {
-   "start": {
-    "id": "l15-sim-1",
-    "tekst": "Hier is de taart van bij de start. Kies een soort ETF en hoe vaak je handelt. Kijk welk stukje groeit."
-   },
-   "naPaarKeer": {
-    "id": "l15-sim-2",
-    "tekst": "Laat je een kapitaliserende ETF gewoon staan, dan houd je ongeveer 9.300 euro winst over. Bij een uitkerende ETF gaat elk jaar 30 procent van het dividend naar de overheid, samen ongeveer 800 euro. En wie tien keer per jaar alles verkoopt en opnieuw koopt, houdt maar ongeveer 4.900 euro over. Dan gaat ongeveer 3.100 euro naar de overheid."
-   }
-  }
- },
  "afsluiting": {
   "coach": {
    "id": "l15-einde-1",
