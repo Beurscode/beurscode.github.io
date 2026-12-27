@@ -162,7 +162,7 @@ function lijnen(spec) {
   });
   const eindLabels = reeksen.filter((r) => r.eindLabel).map((r) => {
     const v = r.p[r.p.length - 1];
-    const t = s('text', { x: W - mr - 2, y: y(v) + (r.eindOnder ? 14 : -6), 'font-size': 11, 'font-weight': 800, fill: kleurVan(r.kleur), 'text-anchor': 'end' });
+    const t = s('text', { x: W - mr - 2, y: y(v) + (r.eindOnder ? (r.eindAfstand || 14) : -6), 'font-size': 11, 'font-weight': 800, fill: kleurVan(r.kleur), 'text-anchor': 'end' });
     t.textContent = r.eindLabel; svg.append(t); return t;
   });
   // Waarden bij enkele punten (bv. € 100 aan de start, ± € 30 twintig jaar later)
@@ -193,7 +193,8 @@ function lijnen(spec) {
   });
   const legende = reeksen.some((r) => r.naam) ? h('div', { class: 'legende' }, reeksen.filter((r) => r.naam).map((r) =>
     h('span', {}, h('i', { style: { background: kleurVan(r.kleur) } }), r.naam))) : null;
-  const el = h('div', { class: 'kaart visual' }, kop(spec), legende, h('div', { class: 'grafiek-vak' }, svg, info),
+  const verschil = spec.verschil ? h('div', { class: 'jr-verschil' }, spec.verschil) : null; // verschijnt samen met de eindwaarden
+  const el = h('div', { class: 'kaart visual' }, kop(spec), legende, h('div', { class: 'grafiek-vak' }, svg, info), verschil,
     spec.markers?.length ? h('p', { class: 'klein', style: { margin: 0 } }, 'Tik op een rood bolletje voor meer uitleg.') : null, voet(spec));
   const teken = () => {
     paden.forEach((pd) => {
@@ -202,12 +203,12 @@ function lijnen(spec) {
       void pd.getBoundingClientRect();
       pd.style.transition = `stroke-dashoffset ${spec.duur || 2200}ms ease-in-out`; pd.style.strokeDashoffset = '0';
     });
-    [...markeringen, ...eindLabels, ...waardeLabels].forEach((m) => { m.style.opacity = 0; setTimeout(() => { m.style.transition = 'opacity .4s'; m.style.opacity = 1; }, spec.duur || 2200); });
+    [...markeringen, ...eindLabels, ...waardeLabels, ...(verschil ? [verschil] : [])].forEach((m) => { m.style.opacity = 0; setTimeout(() => { m.style.transition = 'opacity .4s'; m.style.opacity = 1; }, spec.duur || 2200); });
   };
   if (spec.statisch) return el;
   if (spec.meeschalen) { // de lijn groeit punt per punt en de y-as schuift mee omhoog
     let beeld = 0;
-    const toonLabels = (aan) => [...markeringen, ...eindLabels, ...waardeLabels].forEach((m) => { m.style.transition = aan ? 'opacity .4s' : 'none'; m.style.opacity = aan ? 1 : 0; });
+    const toonLabels = (aan) => [...markeringen, ...eindLabels, ...waardeLabels, ...(verschil ? [verschil] : [])].forEach((m) => { m.style.transition = aan ? 'opacity .4s' : 'none'; m.style.opacity = aan ? 1 : 0; });
     const speelMee = () => {
       const mijn = ++beeld, t0 = performance.now(), D = spec.duur || 2200;
       toonLabels(false);
@@ -237,7 +238,7 @@ function lijnen(spec) {
   }
   // Vóór de start: enkel de assen; de lijnen en labels verschijnen pas als de animatie loopt.
   paden.forEach((pd) => { pd.style.opacity = '0'; });
-  [...markeringen, ...eindLabels, ...waardeLabels].forEach((m) => { m.style.opacity = 0; });
+  [...markeringen, ...eindLabels, ...waardeLabels, ...(verschil ? [verschil] : [])].forEach((m) => { m.style.opacity = 0; });
   return bewegend(el, () => { paden.forEach((pd) => { pd.style.opacity = '1'; }); teken(); });
 }
 

@@ -42,6 +42,7 @@ BENADERING = 'In euro, benadering op basis van jaarcijfers. Het verleden is geen
 import corona as _corona
 _cr, _ct, _cd = _corona.reeks()
 CORONA_DAL = _cd / (len(_cr) - 1)
+CORONA_VERKOCHT = [round(v / _cr[0]['stand'] * 1000, 1) for v in _corona.verkocht()]
 CORONA_JAN2020 = next(i for i, p in enumerate(_cr) if p['datum'] >= '20200101') / (len(_cr) - 1)
 CORONA_JAN2021 = next(i for i, p in enumerate(_cr) if p['datum'] >= '20210101') / (len(_cr) - 1)
 MAANDSTANDEN = 'MSCI World in euro, met dividenden, stand op het einde van elke maand. Het verleden is geen belofte voor de toekomst.'
@@ -271,10 +272,13 @@ C[13] = dict(
     fixes=[])
 C[14] = dict(
     start=emoji('🧠', 'Verkopen! Kopen!', 'Wat gebeurt er in je hoofd?'), badge='🧘',
-    beelden={1: {0: {'type': 'lijnen', 'titel': '📱 Beurs zakt 30%', 'yAs': '€', 'eindWaarde': True, 'series': [{'bron': 'wereldCorona', 'start': 1000}],
+    beelden={1: {0: {'type': 'lijnen', 'titel': '📱 De beurs zakt: blijven of verkopen?', 'yAs': '€',
+                     'series': [{'naam': 'Verkocht, begin juni 2020 terug', 'punten': CORONA_VERKOCHT, 'kleur': 'fout', 'eindLabel': '± € 1.060', 'eindOnder': True, 'eindAfstand': 26},
+                                {'naam': 'Gebleven', 'bron': 'wereldCorona', 'start': 1000, 'eindLabel': '± € 1.430'}],
+                     'verschil': 'Eén keer paniek: ± € 370 minder',
                      'xLabels': [{'tekst': 'jan 2020', 'positie': CORONA_JAN2020}, {'tekst': 'jan 2021', 'positie': CORONA_JAN2021}],
-                     'markers': [{'positie': CORONA_DAL, 'label': 'corona', 'tekst': 'Van 19 februari tot 23 maart 2020: ongeveer een derde lager. Begin januari 2021 stond de koers terug op het niveau van februari 2020.'}],
-                     'voetnoot': 'MSCI World in euro, met dividenden, stand van elke week en van de laagste dag. Het verleden is geen belofte voor de toekomst.'}},
+                     'markers': [{'positie': CORONA_DAL, 'reeks': 1, 'label': 'corona', 'tekst': 'Van 19 februari tot 23 maart 2020: ongeveer een derde lager. Begin januari 2021 stond de koers terug op het niveau van februari 2020.'}],
+                     'voetnoot': 'Start: € 1.000 in wereldaandelen (MSCI World in euro, met dividenden), zonder kosten en taks. Streng voorbeeld: bijna niemand verkoopt net op de laagste dag. Het verleden is geen belofte.'}},
              2: {0: {'type': 'fomo', 'titel': 'Wat je hoort, en wat je plan zegt',
                      'koppen': ['‘Stijgt al maanden!’', '‘Iedereen praat erover’', '‘Nieuw record!’', '‘Snel, voor het te laat is’'],
                      'plan': ['elke maand € 50', 'breed gespreid', 'verkopen voor een doel']},
