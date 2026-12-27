@@ -557,3 +557,6 @@ svg.grafiek.kaart-wereld { width: 100%; height: auto; max-height: none; }
 .taart circle { transition: stroke-dasharray .5s, stroke-dashoffset .5s; }
 .taart-legende { display: flex; flex-direction: column; gap: 6px; font-size: 13.5px; }
 .taart-rij { display: grid; grid-template-columns: 12px 1fr auto; gap: 6px; align-items: center; }
+
+/* Vakjes met een kop en een uitkomst: allebei even groot, alleen de kop vet */
+.vergelijk-kolom.gelijk b, .vergelijk-kolom.gelijk span { font-size: 15px; line-height: 1.3; }

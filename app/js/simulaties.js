@@ -252,7 +252,7 @@ function blijven(sim, ctx) {
   };
   const el = h('div', { class: 'kaart visual sim' }, h('div', { class: 'klein', style: { textAlign: 'center' } }, 'Wereldaandelen 2006–2025 in euro, met dividenden · start € 1.000'),
     graf, h('div', { class: 'vakje', style: { textAlign: 'center' } }, h('span', { class: 'klein' }, 'Jij'), jij, verschil), daling, keuzes,
-    h('p', { class: 'klein', style: { margin: 0 } }, 'Grijze lijn: wie altijd bleef. Het verleden is geen belofte voor de toekomst.'));
+    h('p', { class: 'klein', style: { margin: 0 } }, 'Grijze lijn: wie altijd bleef. Het verleden is geen garantie voor de toekomst.'));
   setTimeout(start, 300);
   return el;
 }
@@ -507,7 +507,7 @@ function goudcrisis(sim, ctx) {
     gezien.add(`${start}-${goud}`); if (gezien.size >= 3 && new Set([...gezien].map((x) => x.split('-')[0])).size >= 2) ctx.zeg('naPaarKeer');
   };
   const el = h('div', { class: 'kaart visual sim' },
-    h('div', { class: 'klein', style: { textAlign: 'center' } }, 'Echte jaarcijfers in euro · het verleden is geen belofte voor de toekomst'),
+    h('div', { class: 'klein', style: { textAlign: 'center' } }, 'Echte jaarcijfers in euro · het verleden is geen garantie voor de toekomst'),
     inleiding,
     schuif({ label: 'Deel in goud', min: 0, max: 15, stap: 1, waarde: goud, toon: (v) => `${v}%`, opWijzig: (v) => { goud = v; reken(); } }),
     h('div', { class: 'rij-verschil' },
@@ -546,7 +546,7 @@ function instap(sim, ctx) {
     if (++beurten >= 3) ctx.zeg('naPaarKeer');
   } }, naam));
   return h('div', { class: 'kaart visual sim' }, h('div', { class: 'klein', style: { textAlign: 'center' } },
-    `€ 300 in bitcoin en € 300 in de wereldaandelen-ETF · in euro (bitcoin benaderd) · ‘nu’ = december 2026 (wereldaandelen: eind ${MAANDEN[lm - 1]}) · het verleden is geen belofte`),
+    `€ 300 in bitcoin en € 300 in de wereldaandelen-ETF · in euro (bitcoin benaderd) · ‘nu’ = december 2026 (wereldaandelen: eind ${MAANDEN[lm - 1]}) · het verleden is geen garantie voor de toekomst`),
     h('div', { class: 'chips' }, knoppen), uit);
 }
 
@@ -665,7 +665,7 @@ function strategieen(spec) {
   teken(reken(2021), 59);
   const el = h('div', { class: 'kaart visual sim' }, h('h3', {}, '5 jaar lang € 50 per maand: drie manieren'), h('div', { class: 'strat-chips' }, knoppen),
     svg, h('div', { class: 'strat-rijen' }, rij.map((r) => r.el)),
-    h('p', { class: 'klein', style: { margin: 0 } }, 'Grote stip: gespaard geld in één keer · kleine stip: € 50. Met dividenden en Belgische spaarrente, zonder aankoopkosten. Het verleden is geen belofte.'));
+    h('p', { class: 'klein', style: { margin: 0 } }, 'Grote stip: gespaard geld in één keer · kleine stip: € 50. Met dividenden en Belgische spaarrente, zonder aankoopkosten. Het verleden is geen garantie voor de toekomst.'));
   setTimeout(() => { if (el.isConnected) speel(2021); }, 400);
   return el;
 }
@@ -791,15 +791,15 @@ function daling(sim, ctx) {
     svg.append(s('path', { d: r.lijn.map((v, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)} ${y(v).toFixed(1)}`).join(' '), fill: 'none', stroke: 'var(--accent)', 'stroke-width': 2.5, 'stroke-linejoin': 'round' }));
     const i = KOERSEN.mixJaren.jaren.indexOf(r.slecht.jaar);
     svg.append(s('circle', { cx: x(i + 1), cy: y(r.slecht.na), r: 4, fill: 'var(--accent)' }));
-    uit.replaceChildren(h('div', { class: 'vakje vergelijk-kolom' }, h('b', {}, 'Na 10 jaar'), h('span', {}, `${eRond(r.eind)} (${pc(r.perJaar)} per jaar)`)),
-      r.slecht.r >= 0 ? h('div', { class: 'vakje vergelijk-kolom' }, h('b', {}, 'Slechtste jaar'), h('span', {}, 'geen daling, maar ook bijna geen rente'))
-        : h('div', { class: 'vakje vergelijk-kolom' }, h('b', {}, `Slechtste jaar: ${r.slecht.jaar}`), h('span', {}, `${pc(r.slecht.r)}: ${eRond(r.slecht.voor - r.slecht.na)} minder waard`)));
+    uit.replaceChildren(h('div', { class: 'vakje vergelijk-kolom gelijk' }, h('b', {}, 'Na 10 jaar'), h('span', {}, `${eRond(r.eind)} (${pc(r.perJaar)} per jaar)`)),
+      r.slecht.r >= 0 ? h('div', { class: 'vakje vergelijk-kolom gelijk' }, h('b', {}, 'Slechtste jaar'), h('span', {}, 'geen daling, maar ook bijna geen rente'))
+        : h('div', { class: 'vakje vergelijk-kolom gelijk' }, h('b', {}, `Slechtste jaar: ${r.slecht.jaar}`), h('span', {}, `${pc(r.slecht.r)}: ${eRond(r.slecht.voor - r.slecht.na)} minder waard`)));
   };
   const knoppen = BELEGGINGEN.map(([t, k], i) => h('button', { class: `chip${i === 2 ? ' gekozen' : ''}`, onclick: (e) => {
     knoppen.forEach((b) => b.classList.toggle('gekozen', b === e.currentTarget)); teken(k); if (++beurten === 3) ctx.zeg('naPaarKeer'); } }, t));
   teken('aandelen');
   return h('div', { class: 'kaart visual sim' }, h('h3', {}, '€ 1.000 van begin 2016 tot eind 2025'), h('div', { class: 'chips' }, knoppen), svg, uit,
-    h('p', { class: 'klein', style: { margin: 0 } }, 'In euro, zonder kosten. De schaal past zich aan. Eén periode van 10 jaar: het verleden is geen belofte voor de toekomst.'));
+    h('p', { class: 'klein', style: { margin: 0 } }, 'In euro, zonder kosten. De schaal past zich aan. Eén periode van 10 jaar: het verleden is geen garantie voor de toekomst.'));
 }
 
 export const SIMULATIES = { sneeuwbal, frituur, broker, blijven, spreiding, wereldkaart, kostenschuif, beheerders, rentewip, goudcrisis, instap, fraude, taart, daling };

@@ -24,11 +24,21 @@ export function pasIn(slot) {
   if (!binnen) return;
   const meet = () => {
     if (!binnen.isConnected) { ro.disconnect(); return; }
-    const plaats = slot.clientHeight, nodig = binnen.scrollHeight;
+    binnen.style.transform = ''; binnen.style.width = '';
+    const plaats = slot.clientHeight; let nodig = binnen.scrollHeight;
     // Lange overzichten (zoals de afsluiting) schalen niet: daar scroll je, zodat de tekst leesbaar blijft.
-    const s = nodig > plaats && !binnen.querySelector('[data-scrollen]') ? Math.max(0.62, plaats / nodig) : 1;
+    let s = nodig > plaats && !binnen.querySelector('[data-scrollen]') ? Math.max(0.62, plaats / nodig) : 1;
+    // Verkleind beeld blijft even breed als de ballon erboven: het krijgt eerst meer breedte (dus minder
+    // regels), en wordt dan verkleind tot precies de breedte van het vak.
+    for (let k = 0; k < 8 && s < 1; k++) {
+      binnen.style.width = `${(100 / s).toFixed(2)}%`;
+      nodig = binnen.scrollHeight;
+      if (nodig * s <= plaats + 1 || s <= 0.62) break;
+      s = Math.max(0.62, Math.min(s - 0.01, plaats / nodig));
+    }
+    binnen.style.transformOrigin = 'top left';
     binnen.style.transform = s < 1 ? `scale(${s.toFixed(3)})` : '';
-    slot.classList.toggle('scrolt', nodig * s > plaats + 1);
+    slot.classList.toggle('scrolt', binnen.scrollHeight * s > plaats + 1);
   };
   const ro = new ResizeObserver(() => requestAnimationFrame(meet));
   ro.observe(slot); ro.observe(binnen);

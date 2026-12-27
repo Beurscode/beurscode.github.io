@@ -35,9 +35,11 @@
       "type": "lijnen",
       "titel": "📱 De beurs zakt: blijven of verkopen?",
       "yAs": "€",
+      "yMin": 500,
+      "hoogte": 140,
       "series": [
        {
-        "naam": "Verkocht, begin juni 2020 terug",
+        "naam": "Verkocht bij −20%, in juni terug",
         "punten": [
          1000.0,
          1022.0,
@@ -81,81 +83,82 @@
          1219.1,
          1073.8,
          1047.4,
-         937.4,
-         852.0,
-         821.4,
-         821.4,
-         821.4,
-         821.4,
-         821.4,
-         821.4,
-         821.4,
-         821.4,
-         821.4,
-         821.4,
-         821.4,
-         821.4,
-         789.3,
-         810.2,
-         790.1,
-         812.9,
-         819.7,
-         824.7,
-         809.6,
-         800.7,
-         821.2,
-         828.5,
-         835.1,
-         849.4,
-         836.9,
-         823.8,
-         821.9,
-         824.5,
-         830.9,
-         853.9,
-         858.1,
-         846.5,
-         811.6,
-         857.8,
-         882.8,
-         884.2,
-         898.6,
-         897.6,
-         894.2,
-         900.1,
-         901.6,
-         908.4,
-         928.4,
-         927.9,
-         935.8,
-         905.7,
-         953.6,
-         962.0,
-         957.4,
-         929.8,
-         948.8,
-         974.1,
-         972.8,
-         988.9,
-         1002.3,
-         1015.5,
-         1023.1,
-         1015.0,
-         1013.8,
-         1019.5,
-         1006.8,
-         1004.2,
-         1017.5,
-         1025.4,
-         1035.3,
-         1037.2,
-         1053.8,
-         1059.5
+         963.2,
+         963.2,
+         963.2,
+         963.2,
+         963.2,
+         963.2,
+         963.2,
+         963.2,
+         963.2,
+         963.2,
+         963.2,
+         963.2,
+         963.2,
+         963.2,
+         963.2,
+         925.5,
+         950.1,
+         926.5,
+         953.2,
+         961.2,
+         967.1,
+         949.4,
+         938.9,
+         962.9,
+         971.6,
+         979.2,
+         996.0,
+         981.4,
+         966.0,
+         963.7,
+         966.8,
+         974.4,
+         1001.3,
+         1006.3,
+         992.7,
+         951.7,
+         1005.9,
+         1035.2,
+         1036.8,
+         1053.7,
+         1052.6,
+         1048.6,
+         1055.5,
+         1057.2,
+         1065.2,
+         1088.7,
+         1088.1,
+         1097.3,
+         1062.1,
+         1118.2,
+         1128.1,
+         1122.7,
+         1090.3,
+         1112.5,
+         1142.2,
+         1140.7,
+         1159.6,
+         1175.3,
+         1190.9,
+         1199.7,
+         1190.2,
+         1188.8,
+         1195.5,
+         1180.6,
+         1177.6,
+         1193.1,
+         1202.4,
+         1214.0,
+         1216.2,
+         1235.7,
+         1242.4
         ],
         "kleur": "fout",
-        "eindLabel": "± € 1.060",
+        "eindLabel": "± € 1.240",
         "eindOnder": true,
-        "eindAfstand": 26
+        "eindAfstand": 27
        },
        {
         "naam": "Gebleven",
@@ -164,26 +167,26 @@
         "eindLabel": "± € 1.430"
        }
       ],
-      "verschil": "Eén keer paniek: ± € 370 minder",
+      "verschil": "Eén keer paniek: ± € 190 minder",
       "xLabels": [
        {
         "tekst": "jan 2020",
-        "positie": 0.27927927927927926
+        "positie": 0.2767857142857143
        },
        {
         "tekst": "jan 2021",
-        "positie": 0.7657657657657657
+        "positie": 0.7678571428571429
        }
       ],
       "markers": [
        {
-        "positie": 0.3963963963963964,
+        "positie": 0.4017857142857143,
         "reeks": 1,
         "label": "corona",
         "tekst": "Van 19 februari tot 23 maart 2020: ongeveer een derde lager. Begin januari 2021 stond de koers terug op het niveau van februari 2020."
        }
       ],
-      "voetnoot": "Start: € 1.000 in wereldaandelen (MSCI World in euro, met dividenden), zonder kosten en taks. Streng voorbeeld: bijna niemand verkoopt net op de laagste dag. Het verleden is geen belofte."
+      "voetnoot": "Start: € 1.000 in wereldaandelen (MSCI World in euro, met dividenden), zonder kosten en taks. Verkocht op 9 maart, terug op 5 juni 2020. Het verleden is geen garantie voor de toekomst."
      },
      "coach": [
       {
@@ -234,7 +237,7 @@
      "coach": [
       {
        "id": "l14-b2-1",
-       "tekst": "Het omgekeerde gebeurt ook. Iets stijgt al maanden, het staat in de krant, mensen om je heen praten erover, en jij voelt dat je iets mist. Dat gevoel heet FOMO: fear of missing out, de angst om iets te missen. Doen wat de meeste mensen rond je doen, heet kuddegedrag."
+       "tekst": "Het omgekeerde gebeurt ook. Iets stijgt al maanden, het staat in de krant, mensen om je heen praten erover, en jij voelt dat je iets mist. Dat gevoel heet FOMO: fear of missing out, de angst om iets te missen. Door dat gevoel ga je soms doen wat de meeste mensen rond je doen, gewoon omdat zij het doen. Dat heet kuddegedrag."
       },
       {
        "id": "l14-b2-2",
@@ -249,14 +252,14 @@
       "vakken": [
        [
         "Instappen op een record",
-        "5 jaar later hoger: 96%"
+        "5 jaar later hoger in 96% van de gevallen"
        ],
        [
         "Instappen in een willekeurige maand",
-        "5 jaar later hoger: 81%"
+        "5 jaar later hoger in 81% van de gevallen"
        ]
       ],
-      "voetnoot": "MSCI World in euro, met dividenden, eind van elke maand sinds december 2000 (vlak na de top van 2000). Het verleden is geen belofte."
+      "voetnoot": "MSCI World in euro, met dividenden, eind van elke maand sinds december 2000 (vlak na de top van 2000). Het verleden is geen garantie voor de toekomst."
      },
      "coach": [
       {
@@ -375,7 +378,7 @@
        ]
       },
       "titel": "Een grote som: meteen of gespreid?",
-      "voetnoot": "In 8 op 10 gevallen was het verschil na een jaar hooguit 4%, in het voordeel van de ene of de andere manier (wereldaandelen in euro sinds 2001). Vanguard: wereldaandelen 1976–2022. Het verleden is geen belofte."
+      "voetnoot": "In 8 op 10 gevallen was het verschil na een jaar hooguit 4%, in het voordeel van de ene of de andere manier (wereldaandelen in euro sinds 2001). Vanguard: wereldaandelen 1976–2022. Het verleden is geen garantie voor de toekomst."
      },
      "coach": [
       {

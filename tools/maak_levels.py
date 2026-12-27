@@ -38,14 +38,14 @@ def afr1(x):
     return float(Decimal(str(round(x, 6))).quantize(Decimal('0.1'), rounding=ROUND_HALF_UP))
 
 
-BENADERING = 'In euro, benadering op basis van jaarcijfers. Het verleden is geen belofte voor de toekomst.'
+BENADERING = 'In euro, benadering op basis van jaarcijfers. Het verleden is geen garantie voor de toekomst.'
 import corona as _corona
 _cr, _ct, _cd = _corona.reeks()
 CORONA_DAL = _cd / (len(_cr) - 1)
 CORONA_VERKOCHT = [round(v / _cr[0]['stand'] * 1000, 1) for v in _corona.verkocht()]
 CORONA_JAN2020 = next(i for i, p in enumerate(_cr) if p['datum'] >= '20200101') / (len(_cr) - 1)
 CORONA_JAN2021 = next(i for i, p in enumerate(_cr) if p['datum'] >= '20210101') / (len(_cr) - 1)
-MAANDSTANDEN = 'MSCI World in euro, met dividenden, stand op het einde van elke maand. Het verleden is geen belofte voor de toekomst.'
+MAANDSTANDEN = 'MSCI World in euro, met dividenden, stand op het einde van elke maand. Het verleden is geen garantie voor de toekomst.'
 
 # Reeksen die in de beelden nodig zijn
 WJ = {2016: 10.73, 2017: 7.51, 2018: -4.11, 2019: 30.02, 2020: 6.33, 2021: 31.07, 2022: -12.78, 2023: 19.60, 2024: 26.60, 2025: 6.77}  # MSCI World in euro, netto (factsheets MSCI)
@@ -146,7 +146,7 @@ C[5] = dict(
                          {'positie': pos(200, n240), 'label': '2022', 'tekst': '2022, inflatie: de prijzen stegen snel, onder meer door dure energie, en daarom ging de rente snel omhoog. Over het hele jaar ongeveer 13% lager. Halfweg 2023, anderhalf jaar na de top van eind 2021, stond de koers terug op het oude niveau.'}], 'voetnoot': MAANDSTANDEN},
                  3: {'type': 'bereik', 'titel': 'Slechtste en beste rendement per jaar, naargelang je belegd bleef', 'eenheid': '%', 'items': [
                      {'label': '1 jaar', 'min': -39, 'max': 47}, {'label': '5 jaar', 'min': -3, 'max': 28}, {'label': '10 jaar', 'min': -1, 'max': 19}, {'label': '20 jaar', 'min': 6, 'max': 17}],
-                     'voetnoot': 'S&P 500 met dividenden, in dollar, 1950–2021. Bron: J.P. Morgan Asset Management, Guide to the Markets. Het verleden is geen garantie.'},
+                     'voetnoot': 'S&P 500 met dividenden, in dollar, 1950–2021. Bron: J.P. Morgan Asset Management, Guide to the Markets. Het verleden is geen garantie voor de toekomst.'},
                  5: vergelijk(('🐂', 'Stierenmarkt', ['minstens 20% boven het dieptepunt', 'de stier stoot zijn hoorns omhoog']), ('🐻', 'Berenmarkt', ['minstens 20% onder de top', 'de beer slaat zijn klauwen omlaag']), 'Een weetje')},
              3: {0: staven('Hoeveel schommelt het meestal per jaar?', [{'label': 'spaargeld', 'waarde': 0.5, 'tekst': '± 0%'}, {'label': 'obligaties', 'waarde': 5, 'tekst': '± 5%'},
                                                                         {'label': 'aandelen', 'waarde': 13, 'tekst': '± 13%'}, {'label': 'bitcoin', 'waarde': 57, 'tekst': '± 57%', 'accent': True}],
@@ -229,7 +229,7 @@ C[10] = dict(
              2: {0: kaarten([('🏛️', 'Sterk land', 'veilig · lage rente'), ('🏢', 'Stabiel bedrijf', 'iets meer risico · iets hogere rente'), ('🏚️', 'Bedrijf met veel schulden', 'meer risico · hogere rente')], 'Aan wie leen je?',
                             opeenvolgend=True, voetnoot='Meer kans dat je je geld niet terugkrijgt → meer rente.')},
              3: {0: {'type': 'lijnen', 'titel': '€ 100 over 10 jaar', 'yAs': '€', 'eindWaarde': True, 'series': [{'naam': 'wereldaandelen', 'punten': cum(WJ)}, {'naam': 'wereldobligaties', 'punten': cum(OJ), 'kleur': 'navy'}],
-                     'xLabels': ['2015', '2020', '2025'], 'voetnoot': 'In euro, met dividenden, op basis van de jaarcijfers van de indexen. Het verleden is geen belofte voor de toekomst.'}},
+                     'xLabels': ['2015', '2020', '2025'], 'voetnoot': 'In euro, met dividenden, op basis van de jaarcijfers van de indexen. Het verleden is geen garantie voor de toekomst.'}},
              4: {0: kaarten([('⬆️', 'De rente stijgt', 'bestaande obligaties dalen in waarde'), ('⬇️', 'De rente daalt', 'bestaande obligaties stijgen in waarde')], '⚖️ De rentewip')}},
     sim=dict(type='rentewip', sleutels={'Coach bij de start': 'start', 'Coach na het schuiven': 'naSchuiven', 'Coach op het einde': 'einde'}),
     fixes=[])
@@ -273,25 +273,26 @@ C[13] = dict(
 C[14] = dict(
     start=emoji('🧠', 'Verkopen! Kopen!', 'Wat gebeurt er in je hoofd?'), badge='🧘',
     beelden={1: {0: {'type': 'lijnen', 'titel': '📱 De beurs zakt: blijven of verkopen?', 'yAs': '€',
-                     'series': [{'naam': 'Verkocht, begin juni 2020 terug', 'punten': CORONA_VERKOCHT, 'kleur': 'fout', 'eindLabel': '± € 1.060', 'eindOnder': True, 'eindAfstand': 26},
+                     'yMin': 500, 'hoogte': 140,
+                     'series': [{'naam': 'Verkocht bij −20%, in juni terug', 'punten': CORONA_VERKOCHT, 'kleur': 'fout', 'eindLabel': '± € 1.240', 'eindOnder': True, 'eindAfstand': 27},
                                 {'naam': 'Gebleven', 'bron': 'wereldCorona', 'start': 1000, 'eindLabel': '± € 1.430'}],
-                     'verschil': 'Eén keer paniek: ± € 370 minder',
+                     'verschil': 'Eén keer paniek: ± € 190 minder',
                      'xLabels': [{'tekst': 'jan 2020', 'positie': CORONA_JAN2020}, {'tekst': 'jan 2021', 'positie': CORONA_JAN2021}],
                      'markers': [{'positie': CORONA_DAL, 'reeks': 1, 'label': 'corona', 'tekst': 'Van 19 februari tot 23 maart 2020: ongeveer een derde lager. Begin januari 2021 stond de koers terug op het niveau van februari 2020.'}],
-                     'voetnoot': 'Start: € 1.000 in wereldaandelen (MSCI World in euro, met dividenden), zonder kosten en taks. Streng voorbeeld: bijna niemand verkoopt net op de laagste dag. Het verleden is geen belofte.'}},
+                     'voetnoot': 'Start: € 1.000 in wereldaandelen (MSCI World in euro, met dividenden), zonder kosten en taks. Verkocht op 9 maart, terug op 5 juni 2020. Het verleden is geen garantie voor de toekomst.'}},
              2: {0: {'type': 'fomo', 'titel': 'Wat je hoort, en wat je plan zegt',
                      'koppen': ['‘Stijgt al maanden!’', '‘Iedereen praat erover’', '‘Nieuw record!’', '‘Snel, voor het te laat is’'],
                      'plan': ['elke maand € 50', 'breed gespreid', 'verkopen voor een doel']},
                  2: {'type': 'records', 'titel': 'Hoe vaak een record?',
-                     'vakken': [['Instappen op een record', '5 jaar later hoger: 96%'], ['Instappen in een willekeurige maand', '5 jaar later hoger: 81%']],
-                     'voetnoot': 'MSCI World in euro, met dividenden, eind van elke maand sinds december 2000 (vlak na de top van 2000). Het verleden is geen belofte.'}},
+                     'vakken': [['Instappen op een record', '5 jaar later hoger in 96% van de gevallen'], ['Instappen in een willekeurige maand', '5 jaar later hoger in 81% van de gevallen']],
+                     'voetnoot': 'MSCI World in euro, met dividenden, eind van elke maand sinds december 2000 (vlak na de top van 2000). Het verleden is geen garantie voor de toekomst.'}},
              3: {0: staven('Elke maand € 50: bij een lage koers meer stukjes', [{'label': f'{m}\n€ {k}', 'waarde': afr1(50 / k), 'tekst': f"{f'{afr1(50 / k):.1f}'.replace('.', ',')} st."}
                                                                                for m, k in [('jan', 10), ('feb', 8), ('maa', 6), ('apr', 8), ('mei', 10), ('jun', 12)]],
                          opeenvolgend=True, tempo=450, voetnoot='Onder elke balk: de maand en de koers van één stukje.'),
                  3: 'strategieen',
                  5: vergelijk(('🚀', 'Alles meteen beleggen', ['bracht ± 2 keer op 3 het meest op', 'in het middelste geval ± 1% meer na een jaar']),
                               ('🪜', 'Gespreid over 3 maanden', ['bracht ± 1 keer op 3 het meest op', 'meestal meer dan op de bank laten staan', 'in het Engels: dollar cost averaging']),
-                              'Een grote som: meteen of gespreid?', 'In 8 op 10 gevallen was het verschil na een jaar hooguit 4%, in het voordeel van de ene of de andere manier (wereldaandelen in euro sinds 2001). Vanguard: wereldaandelen 1976–2022. Het verleden is geen belofte.')},
+                              'Een grote som: meteen of gespreid?', 'In 8 op 10 gevallen was het verschil na een jaar hooguit 4%, in het voordeel van de ene of de andere manier (wereldaandelen in euro sinds 2001). Vanguard: wereldaandelen 1976–2022. Het verleden is geen garantie voor de toekomst.')},
              4: {0: vergelijk(('💸', 'Verkopen zonder doel', ['geld terug op de bank', 'de rentesneeuwbal stopt', 'kosten en beurstaks']), ('❄️', 'Laten staan tot je het nodig hebt', ['de rentesneeuwbal rolt verder', '🏠 verkopen voor een doel']),
                               'Je ETF staat 30% hoger')}},
     sim=None, fixes=[])
@@ -321,12 +322,12 @@ C[16] = dict(
                      'rijen': [[a, b, c.replace(' ', '\u00a0'), d.replace(' ', '\u00a0'), e.replace(' ', '\u00a0')] for a, b, c, d, e in [
                          ['Spaar\u00adrekening', 'geen', 'laag', 'geen', '–'], ['Obligaties', '2/7', '± 0%', '± 5%', '−15%'], ['Aandelen', '4/7', '± 11%', '± 13%', '−13%'],
                          ['Goud', '4/7', '± 14%', '± 15%', '−1%'], ['Nasdaq-100', '5/7', '± 19%', '± 18%', '−28%'], ['Bitcoin', '6/7', '± 69%', '± 57%', '−72%']]],
-                     'voetnoot': 'Voorbeeldcijfers in euro over 2016–2025. Het verleden is geen belofte voor de toekomst.'},
+                     'voetnoot': 'Voorbeeldcijfers in euro over 2016–2025. Het verleden is geen garantie voor de toekomst.'},
                  1: {'type': 'puntenwolk', 'titel': 'Meer schommeling, meer rendement', 'xLabel': 'schommeling', 'yLabel': 'rendement per jaar', 'xMax': 20, 'yMax': 20, 'punten': [
                      {'icoon': '🏦', 'label': 'sparen', 'x': 0, 'y': 1, 'dx': 2, 'dy': -16}, {'icoon': '📄', 'label': 'obligaties', 'x': 5, 'y': 0}, {'icoon': '🌍', 'label': 'aandelen', 'x': 13, 'y': 11, 'dx': 14, 'dy': 10},
                      {'icoon': '🪙', 'label': 'goud', 'x': 15, 'y': 14, 'dx': -14, 'dy': -8}, {'icoon': '💻', 'label': 'Nasdaq-100', 'x': 18, 'y': 19}],
                      'buiten': {'icoon': '₿', 'tekst': 'bitcoin: ± 57% schommeling, ± 69% per jaar, ver buiten de grafiek'},
-                     'voetnoot': 'Dezelfde voorbeeldcijfers als in de tabel. Het verleden is geen belofte voor de toekomst.'}},
+                     'voetnoot': 'Dezelfde voorbeeldcijfers als in de tabel. Het verleden is geen garantie voor de toekomst.'}},
              3: {0: 'watPast'}},
     sim=dict(type='daling', sleutels={'Coach bij de start': 'start', 'Coach na een paar keer': 'naPaarKeer'}), fixes=[])
 

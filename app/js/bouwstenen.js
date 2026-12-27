@@ -113,14 +113,15 @@ function mooieStap(bereik, aantal = 4) {
 const euroKort = (v) => `€ ${Math.round(v).toLocaleString('nl-BE')}`;
 
 function lijnen(spec) {
-  const W = 300, H = 170, ml = spec.yAs ? (spec.yBreed || 44) : 6, mr = 6, mt = 12, mb = 22;
+  const W = 300, H = spec.hoogte || 170, ml = spec.yAs ? (spec.yBreed || 44) : 6, mr = 6, mt = 12, mb = 22;
   const reeksen = spec.series.map((r) => ({ ...r, p: reeksUit(r) }));
   const alle = reeksen.flatMap((r) => r.p);
   const log = !!spec.log;
   const tf = (v) => (log ? Math.log10(Math.max(v, 1e-6)) : v);
   let lo = Math.min(...alle.map(tf)), hi = Math.max(...alle.map(tf));
   if (!log && spec.vanNul !== false) lo = Math.min(lo, 0);
-  const pad = (hi - lo) * 0.06; lo -= pad; hi += pad;
+  if (spec.yMin != null) lo = spec.yMin; // de y-as start bij dit bedrag in plaats van bij 0
+  const pad = (hi - lo) * 0.06; if (spec.yMin == null) lo -= pad; hi += pad;
   const loEind = lo, hiEind = hi;
   // Meeschalen: de y-as groeit mee met de hoogste waarde die al getekend is (geen logaritmische schaal nodig).
   const zetSchaal = (top) => { lo = 0; hi = top; const p = (hi - lo) * 0.06; lo -= p; hi += p; };
@@ -770,7 +771,7 @@ function records(spec) {
     t.textContent = String(jaar); svg.append(t);
   }
   const teller = h('p', { class: 'klein', style: { margin: '2px 0 0', textAlign: 'center' } });
-  const vakken = h('div', { class: 'rij' }, (spec.vakken || []).map(([t, g]) => h('div', { class: 'vakje vergelijk-kolom' }, h('b', {}, t), h('span', {}, g))));
+  const vakken = h('div', { class: 'rij' }, (spec.vakken || []).map(([t, g]) => h('div', { class: 'vakje vergelijk-kolom gelijk' }, h('b', {}, t), h('span', {}, g))));
   vakken.style.opacity = 0;
   const kaart = h('div', { class: 'kaart visual' }, spec.titel ? h('h3', {}, spec.titel) : null, svg, teller, vakken,
     spec.voetnoot ? h('p', { class: 'klein', style: { margin: 0 } }, spec.voetnoot) : null);
