@@ -49,7 +49,7 @@ except Exception as e:
 # Spaarrente in België (ECB, MIR-statistiek): deposito's met opzegtermijn tot 3 maanden (= spaarrekeningen), gezinnen.
 # Alle reeksen die passen worden bewaard, met hun sleutel; maak_koersen.py kiest de juiste.
 try:
-    ecb = 'https://data-api.ecb.europa.eu/service/data/MIR/M.BE.B.L23...2250.EUR.?format=csvdata&startPeriod=2003-01'
+    ecb = 'https://data-api.ecb.europa.eu/service/data/MIR/M.BE.B.L23.....EUR.?format=csvdata&startPeriod=2003-01'
     req = urllib.request.Request(ecb, headers={'User-Agent': 'Mozilla/5.0', 'Accept': 'text/csv'})
     with urllib.request.urlopen(req, timeout=60) as r:
         tekst = r.read().decode('utf-8')
