@@ -121,23 +121,23 @@
     {
      "visual": {
       "type": "records",
-      "titel": "Hoe vaak staat de wereldbeurs op een record?",
+      "titel": "Hoe vaak een record?",
       "vakken": [
        [
         "Instappen op een record",
-        "5 jaar later 96 op 100 hoger"
+        "5 jaar later hoger: 96%"
        ],
        [
         "Instappen in een willekeurige maand",
-        "5 jaar later 81 op 100 hoger"
+        "5 jaar later hoger: 81%"
        ]
       ],
-      "voetnoot": "MSCI World in euro, met dividenden, stand op het einde van elke maand sinds december 2000. Die periode begon vlak na de top van 2000. Het verleden is geen belofte voor de toekomst."
+      "voetnoot": "MSCI World in euro, met dividenden, eind van elke maand sinds december 2000 (vlak na de top van 2000). Het verleden is geen belofte."
      },
      "coach": [
       {
        "id": "l14-b2-3",
-       "tekst": "En als de hele wereldbeurs op een record staat? Dan voelt beginnen soms te laat. Maar sinds 2001 eindigde ongeveer 1 op 4 maanden op een record. Wie op zo’n record instapte, stond 5 jaar later in 96 van de 100 gevallen hoger. Over alle maanden samen was dat 81. Een record hoort bij een stijgende markt."
+       "tekst": "En als de hele wereldbeurs op een record staat? Dan voelt beginnen soms te laat. Maar sinds 2001 eindigde ongeveer 1 op 4 maanden op een record. Wie op zo’n record instapte, stond 5 jaar later in 96% van de gevallen hoger. Over alle maanden samen was dat 81%. Een record hoort bij een stijgende markt."
       },
       {
        "id": "l14-b2-4",
@@ -174,38 +174,39 @@
       "titel": "Elke maand € 50: bij een lage koers meer stukjes",
       "items": [
        {
-        "label": "jan (koers 10)",
+        "label": "jan\n€ 10",
         "waarde": 5.0,
         "tekst": "5,0 st."
        },
        {
-        "label": "feb (koers 8)",
+        "label": "feb\n€ 8",
         "waarde": 6.3,
         "tekst": "6,3 st."
        },
        {
-        "label": "maa (koers 6)",
+        "label": "maa\n€ 6",
         "waarde": 8.3,
         "tekst": "8,3 st."
        },
        {
-        "label": "apr (koers 8)",
+        "label": "apr\n€ 8",
         "waarde": 6.3,
         "tekst": "6,3 st."
        },
        {
-        "label": "mei (koers 10)",
+        "label": "mei\n€ 10",
         "waarde": 5.0,
         "tekst": "5,0 st."
        },
        {
-        "label": "jun (koers 12)",
+        "label": "jun\n€ 12",
         "waarde": 4.2,
         "tekst": "4,2 st."
        }
       ],
       "opeenvolgend": true,
-      "tempo": 450
+      "tempo": 450,
+      "voetnoot": "Onder elke balk: de maand en de koers van één stukje."
      },
      "coach": [
       {
@@ -242,7 +243,8 @@
        "icoon": "🚀",
        "titel": "Alles meteen beleggen",
        "regels": [
-        "bracht ± 2 keer op 3 het meest op"
+        "bracht ± 2 keer op 3 het meest op",
+        "in het middelste geval ± 1% meer na een jaar"
        ]
       },
       "rechts": {
@@ -255,7 +257,7 @@
        ]
       },
       "titel": "Een grote som: meteen of gespreid?",
-      "voetnoot": "Vanguard, wereldaandelen 1976–2022, vergeleken na een jaar. Het verschil was meestal klein: in 8 op 10 gevallen tussen 4% minder en 4% meer (wereldaandelen in euro sinds 2001). Het verleden is geen belofte voor de toekomst."
+      "voetnoot": "In 8 op 10 gevallen was het verschil na een jaar hooguit 4%, in het voordeel van de ene of de andere manier (wereldaandelen in euro sinds 2001). Vanguard: wereldaandelen 1976–2022. Het verleden is geen belofte."
      },
      "coach": [
       {

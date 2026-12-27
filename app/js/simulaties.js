@@ -594,7 +594,7 @@ function strategieen(spec) {
   const KLEUR = ['#4C8DF6', '#2FB67C', '#E8833A'];
   const NAAM = [['📅', 'Elke maand beleggen', 'koopt elke maand € 50'],
     ['🏦', 'Eerst sparen', 'koopt één keer per jaar € 600'],
-    ['⏳', 'Wachten op een daling', 'wacht op een daling van 20%, belegt dan alles in één keer en daarna elke maand']];
+    ['⏳', 'Wachten op een daling', 'na een daling van 20%: alles in één keer, daarna elke maand']];
   const Wb = 300, Hk = 66, banen = 3, Hb = 10, H = Hk + banen * Hb + 16;
   const svg = s('svg', { viewBox: `0 0 ${Wb} ${H}`, class: 'grafiek', 'aria-hidden': 'true' });
   const rij = NAAM.map(([ic, t, r], k) => {
@@ -661,9 +661,9 @@ function strategieen(spec) {
   const knoppen = PERIODES.map(([t, j]) => h('button', { class: 'chip strat-chip', onclick: (e) => { knoppen.forEach((k) => k.classList.toggle('gekozen', k === e.currentTarget)); speel(j); } }, t));
   knoppen[3].classList.add('gekozen');
   teken(reken(2021), 59);
-  const el = h('div', { class: 'kaart visual sim' }, h('h3', {}, '5 jaar lang € 50 per maand: drie manieren'), h('div', { class: 'chips' }, knoppen),
+  const el = h('div', { class: 'kaart visual sim' }, h('h3', {}, '5 jaar lang € 50 per maand: drie manieren'), h('div', { class: 'strat-chips' }, knoppen),
     svg, h('div', { class: 'strat-rijen' }, rij.map((r) => r.el)),
-    h('p', { class: 'klein', style: { margin: 0 } }, 'Grote stip: het gespaarde geld in één keer · kleine stip: € 50 · wereldaandelen in euro, met dividenden · geld op de bank krijgt de gemiddelde Belgische spaarrente · zonder kosten per aankoop · het verleden is geen belofte.'));
+    h('p', { class: 'klein', style: { margin: 0 } }, 'Grote stip: gespaard geld in één keer · kleine stip: € 50. Met dividenden en Belgische spaarrente, zonder aankoopkosten. Het verleden is geen belofte.'));
   setTimeout(() => { if (el.isConnected) speel(2021); }, 400);
   return el;
 }

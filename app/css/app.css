@@ -155,7 +155,7 @@ h3 { font-size: 16px; font-weight: 800; }
 /* Elke staaf: waarde en balk bovenaan, het label eronder. Alle balken staan op één lijn, ook als een label over meer regels loopt. */
 .staaf { display: contents; }
 .staaf-top { grid-row: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 6px; min-height: 0; }
-.staaf > span { grid-row: 2; align-self: start; }
+.staaf > span { grid-row: 2; align-self: start; white-space: pre-line; } /* een label kan een tweede regel hebben (bv. maand en koers) */
 .staaf b { font-size: 17px; }
 .staaf i { width: 56%; max-width: 56px; border-radius: 10px 10px 4px 4px; background: var(--paneel-rand); transition: height .6s; }
 .staaf i.accent { background: var(--accent); }
@@ -524,7 +524,8 @@ svg.grafiek.kaart-wereld { width: 100%; height: auto; max-height: none; }
 
 /* Level 14: drie manieren om elke maand € 50 te beleggen */
 .strat-rijen { display: flex; flex-direction: column; gap: 6px; }
-.strat-chip { min-height: 32px; padding: 0 10px; font-size: 13px; }
+.strat-chips { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+.strat-chip { min-height: 32px; padding: 0 2px; font-size: 12.5px; white-space: nowrap; justify-content: center; }
 .strat-rij { display: flex; flex-direction: column; gap: 2px; }
 .strat-rij > small { color: var(--zacht); font-size: 11.5px; }
 .strat-kop { display: flex; align-items: center; gap: 6px; font-size: 14px; }

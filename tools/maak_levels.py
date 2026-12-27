@@ -278,16 +278,16 @@ C[14] = dict(
              2: {0: {'type': 'fomo', 'titel': 'Wat je hoort, en wat je plan zegt',
                      'koppen': ['‘Stijgt al maanden!’', '‘Iedereen praat erover’', '‘Nieuw record!’', '‘Snel, voor het te laat is’'],
                      'plan': ['elke maand € 50', 'breed gespreid', 'verkopen voor een doel']},
-                 2: {'type': 'records', 'titel': 'Hoe vaak staat de wereldbeurs op een record?',
-                     'vakken': [['Instappen op een record', '5 jaar later 96 op 100 hoger'], ['Instappen in een willekeurige maand', '5 jaar later 81 op 100 hoger']],
-                     'voetnoot': 'MSCI World in euro, met dividenden, stand op het einde van elke maand sinds december 2000. Die periode begon vlak na de top van 2000. Het verleden is geen belofte voor de toekomst.'}},
-             3: {0: staven('Elke maand € 50: bij een lage koers meer stukjes', [{'label': f'{m} (koers {k})', 'waarde': afr1(50 / k), 'tekst': f"{f'{afr1(50 / k):.1f}'.replace('.', ',')} st."}
+                 2: {'type': 'records', 'titel': 'Hoe vaak een record?',
+                     'vakken': [['Instappen op een record', '5 jaar later hoger: 96%'], ['Instappen in een willekeurige maand', '5 jaar later hoger: 81%']],
+                     'voetnoot': 'MSCI World in euro, met dividenden, eind van elke maand sinds december 2000 (vlak na de top van 2000). Het verleden is geen belofte.'}},
+             3: {0: staven('Elke maand € 50: bij een lage koers meer stukjes', [{'label': f'{m}\n€ {k}', 'waarde': afr1(50 / k), 'tekst': f"{f'{afr1(50 / k):.1f}'.replace('.', ',')} st."}
                                                                                for m, k in [('jan', 10), ('feb', 8), ('maa', 6), ('apr', 8), ('mei', 10), ('jun', 12)]],
-                         opeenvolgend=True, tempo=450),
+                         opeenvolgend=True, tempo=450, voetnoot='Onder elke balk: de maand en de koers van één stukje.'),
                  3: 'strategieen',
-                 5: vergelijk(('🚀', 'Alles meteen beleggen', ['bracht ± 2 keer op 3 het meest op']),
+                 5: vergelijk(('🚀', 'Alles meteen beleggen', ['bracht ± 2 keer op 3 het meest op', 'in het middelste geval ± 1% meer na een jaar']),
                               ('🪜', 'Gespreid over 3 maanden', ['bracht ± 1 keer op 3 het meest op', 'meestal meer dan op de bank laten staan', 'in het Engels: dollar cost averaging']),
-                              'Een grote som: meteen of gespreid?', 'Vanguard, wereldaandelen 1976–2022, vergeleken na een jaar. Het verschil was meestal klein: in 8 op 10 gevallen tussen 4% minder en 4% meer (wereldaandelen in euro sinds 2001). Het verleden is geen belofte voor de toekomst.')},
+                              'Een grote som: meteen of gespreid?', 'In 8 op 10 gevallen was het verschil na een jaar hooguit 4%, in het voordeel van de ene of de andere manier (wereldaandelen in euro sinds 2001). Vanguard: wereldaandelen 1976–2022. Het verleden is geen belofte.')},
              4: {0: vergelijk(('💸', 'Verkopen zonder doel', ['geld terug op de bank', 'de rentesneeuwbal stopt', 'kosten en beurstaks']), ('❄️', 'Laten staan tot je het nodig hebt', ['de rentesneeuwbal rolt verder', '🏠 verkopen voor een doel']),
                               'Je ETF staat 30% hoger')}},
     sim=None, fixes=[])

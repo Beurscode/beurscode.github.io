@@ -755,7 +755,7 @@ function fomo(spec) {
 // Records: de wereldbeurs sinds 2001, met een stip voor elke maand die op een record eindigde.
 function records(spec) {
   const W = KOERSEN.wereldMaand.waarden, j0 = Number(KOERSEN.wereldMaand.start.slice(0, 4));
-  const Wb = 300, H = 150, ml = 6, mr = 6, mt = 8, mb = 18;
+  const Wb = 300, H = 105, ml = 6, mr = 6, mt = 6, mb = 16;
   const reeks = [100, ...W]; // december 2000 = 100
   let top = 0; const rec = reeks.map((v) => { const r = v >= top; if (r) top = v; return r; });
   const lo = Math.min(...reeks) * 0.95, hi = Math.max(...reeks) * 1.03;
@@ -769,7 +769,7 @@ function records(spec) {
     t.textContent = String(jaar); svg.append(t);
   }
   const teller = h('p', { class: 'klein', style: { margin: '2px 0 0', textAlign: 'center' } });
-  const vakken = h('div', { class: 'rij' }, (spec.vakken || []).map(([t, g]) => h('div', { class: 'vakje vergelijk-kolom' }, h('b', {}, t), h('div', { class: 'kaartje-waarde' }, g))));
+  const vakken = h('div', { class: 'rij' }, (spec.vakken || []).map(([t, g]) => h('div', { class: 'vakje vergelijk-kolom' }, h('b', {}, t), h('span', {}, g))));
   vakken.style.opacity = 0;
   const kaart = h('div', { class: 'kaart visual' }, spec.titel ? h('h3', {}, spec.titel) : null, svg, teller, vakken,
     spec.voetnoot ? h('p', { class: 'klein', style: { margin: 0 } }, spec.voetnoot) : null);
