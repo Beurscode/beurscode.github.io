@@ -299,8 +299,6 @@ C[14] = dict(
 C[15] = dict(
     start=emoji('🥧', 'Wie krijgt welk stukje?', 'jij · broker · fonds · overheid'), badge='🧮',
     beelden={1: {0: lijst('Aankoop en verkoop van € 300 in een ETF', [('Aankoop: beurstaks 0,12%', '€ 0,36'), ('Verkoop: beurstaks 0,12%', '€ 0,36')], ('Samen naar de overheid', '€ 0,72'))},
-             2: {0: staven('Winst bij verkoop in één jaar: € 12.000', [{'label': 'vrijgesteld', 'waarde': 10000, 'kleur': 'juist'}, {'label': 'belast aan 10%', 'waarde': 2000, 'kleur': 'fout'}],
-                           eenheid='€', onder=[{'label': 'belasting', 'waarde': '€ 200'}])},
              3: {0: vergelijk(('💶', 'Uitkerende ETF', ['dividend op je rekening', '30% roerende voorheffing']), ('❄️', 'Kapitaliserende ETF', ['dividend terug in het mandje', 'geen roerende voorheffing']), 'Wat gebeurt er met het dividend?')},
              4: {0: 'samHanne',
                  3: {'type': 'jaarrekening', 'titel': 'Jaarrekening van een beurshobby',
