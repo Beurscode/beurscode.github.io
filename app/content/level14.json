@@ -93,10 +93,26 @@
    "kaarten": [
     {
      "visual": {
-      "type": "emoji",
-      "icoon": "🐑🐑🐑",
-      "titel": "Stijgt al maanden!",
-      "tekst": "Met de kudde meelopen voelt veilig."
+      "type": "vergelijk",
+      "links": {
+       "icoon": "🐑",
+       "titel": "Eén populaire belegging najagen",
+       "regels": [
+        "kopen omdat iedereen het koopt",
+        "vaak al duur",
+        "kan daarna diep zakken"
+       ]
+      },
+      "rechts": {
+       "icoon": "🌍",
+       "titel": "Breed spreiden met een plan",
+       "regels": [
+        "meer dan duizend bedrijven",
+        "een record hoort bij een stijgende markt",
+        "elke maand, wat de beurs ook doet"
+       ]
+      },
+      "titel": "Met de kudde mee, of met een plan?"
      },
      "coach": [
       {

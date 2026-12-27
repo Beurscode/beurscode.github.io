@@ -275,7 +275,9 @@ C[14] = dict(
                      'xLabels': [{'tekst': 'jan 2020', 'positie': CORONA_JAN2020}, {'tekst': 'jan 2021', 'positie': CORONA_JAN2021}],
                      'markers': [{'positie': CORONA_DAL, 'label': 'corona', 'tekst': 'Van 19 februari tot 23 maart 2020: ongeveer een derde lager. Begin januari 2021 stond de koers terug op het niveau van februari 2020.'}],
                      'voetnoot': 'MSCI World in euro, met dividenden, stand van elke week en van de laagste dag. Het verleden is geen belofte voor de toekomst.'}},
-             2: {0: emoji('🐑🐑🐑', 'Stijgt al maanden!', 'Met de kudde meelopen voelt veilig.')},
+             2: {0: vergelijk(('🐑', 'Eén populaire belegging najagen', ['kopen omdat iedereen het koopt', 'vaak al duur', 'kan daarna diep zakken']),
+                              ('🌍', 'Breed spreiden met een plan', ['meer dan duizend bedrijven', 'een record hoort bij een stijgende markt', 'elke maand, wat de beurs ook doet']),
+                              'Met de kudde mee, of met een plan?')},
              3: {0: staven('Elke maand € 50: bij een lage koers meer stukjes', [{'label': f'{m} (koers {k})', 'waarde': afr1(50 / k), 'tekst': f"{f'{afr1(50 / k):.1f}'.replace('.', ',')} st."}
                                                                                for m, k in [('jan', 10), ('feb', 8), ('maa', 6), ('apr', 8), ('mei', 10), ('jun', 12)]],
                          opeenvolgend=True, tempo=450),
