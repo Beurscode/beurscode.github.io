@@ -108,7 +108,7 @@ C[3] = dict(
                      'conclusie': 'Voor € 2 krijg je 1 groot stuk of 10 kleine stukjes: evenveel pizza.'}},
              2: {0: stroom('Van friet tot winst', [('💶', 'Omzet', 'alles wat binnenkomt'), ('🥔', 'Kosten', 'aardappelen, olie, loon, huur'),
                                                  ('⭐', 'Winst', 'wat overblijft', 1), ('🔀', 'Twee keuzes', 'dividend voor de aandeelhouders, of terug in de frituur')]),
-                 3: vergelijk(('📈', 'Voor het dividend', ['aandeel € 100', 'op je rekening € 0'], False), ('💶', 'Na het dividend', ['aandeel ± € 98', 'op je rekening € 2'], True),
+                 3: vergelijk(('📈', 'Voor het dividend', ['aandeel € 100', 'op je rekening € 0']), ('💶', 'Na het dividend', ['aandeel ± € 98', 'op je rekening € 2']),
                               'Een dividend is geen gratis geld', 'In beide gevallen heb je samen € 100.')},
              3: {0: {'type': 'verloop', 'titel': 'Wat jouw aandeel waard was', 'tempo': 2300, 'punten': [
                      {'waarde': 1000, 'label': 'je koopt\n1 aandeel'}, {'waarde': 600, 'label': '2de frituur:\nweinig klanten'},
@@ -146,7 +146,7 @@ C[5] = dict(
                  3: {'type': 'bereik', 'titel': 'Slechtste en beste rendement per jaar, naargelang je belegd bleef', 'eenheid': '%', 'items': [
                      {'label': '1 jaar', 'min': -39, 'max': 47}, {'label': '5 jaar', 'min': -3, 'max': 28}, {'label': '10 jaar', 'min': -1, 'max': 19}, {'label': '20 jaar', 'min': 6, 'max': 17}],
                      'voetnoot': 'S&P 500 met dividenden, in dollar, 1950–2021. Bron: J.P. Morgan Asset Management, Guide to the Markets. Het verleden is geen garantie.'},
-                 5: vergelijk(('🐂', 'Stierenmarkt', ['minstens 20% boven het dieptepunt', 'de stier stoot zijn hoorns omhoog'], True), ('🐻', 'Berenmarkt', ['minstens 20% onder de top', 'de beer slaat zijn klauwen omlaag']), 'Een weetje')},
+                 5: vergelijk(('🐂', 'Stierenmarkt', ['minstens 20% boven het dieptepunt', 'de stier stoot zijn hoorns omhoog']), ('🐻', 'Berenmarkt', ['minstens 20% onder de top', 'de beer slaat zijn klauwen omlaag']), 'Een weetje')},
              3: {0: staven('Hoeveel schommelt het meestal per jaar?', [{'label': 'spaargeld', 'waarde': 0.5, 'tekst': '± 0%'}, {'label': 'obligaties', 'waarde': 5, 'tekst': '± 5%'},
                                                                         {'label': 'aandelen', 'waarde': 13, 'tekst': '± 13%'}, {'label': 'bitcoin', 'waarde': 57, 'tekst': '± 57%', 'accent': True}],
                          voetnoot='Afgeronde voorbeelden van de normale schommeling per jaar.'),
@@ -160,7 +160,7 @@ C[6] = dict(
              2: {0: kaarten([('🇧🇪', 'BEL20', '20 grote bedrijven op de beurs van Brussel'), ('🇪🇺', 'Euro Stoxx 50', '50 grote bedrijven uit de eurozone'),
                              ('🇺🇸', 'S&P 500', '500 grote Amerikaanse bedrijven'), ('🌍', 'Wereldaandelen-ETF', '± 8.000 bedrijven uit de hele wereld')],
                             'Indexen: lijsten van bedrijven', kolommen=2, opeenvolgend=True)},
-             3: {0: vergelijk(('✨', 'Glimmend product', ['Hoe verdient dit geld?', 'Snel gestegen, iemand raadt het aan']), ('🌍', 'Brede ETF', ['Een stukje van ± 8.000 bedrijven', 'In een paar zinnen uit te leggen'], True),
+             3: {0: vergelijk(('✨', 'Glimmend product', ['Hoe verdient dit geld?', 'Snel gestegen, iemand raadt het aan']), ('🌍', 'Brede ETF', ['Een stukje van ± 8.000 bedrijven', 'In een paar zinnen uit te leggen']),
                               'Snap je het?'),
                  2: {'type': 'raster', 'titel': 'Ongeveer 4 op de 100 aandelen waren steraandelen', 'totaal': 100, 'kolommen': 20, 'aan': 4,
                      'legende': [{'kleur': 'accent', 'tekst': 'steraandeel'}], 'voetnoot': 'Amerikaanse beursbedrijven van 1926 tot 2016 (onderzoek van Hendrik Bessembinder).'}}},
@@ -198,14 +198,14 @@ C[8] = dict(
                      {'naam': 'brede ETF (0,2% per jaar)', 'groei': 7, 'kost': 0.2, 'start': 10000, 'jaren': 30, 'eindLabel': '± € 72.000'},
                      {'naam': 'fonds via de bank (1,8% per jaar en 2% instap)', 'groei': 7, 'kost': 1.8, 'instap': 2, 'start': 10000, 'jaren': 30, 'kleur': 'fout', 'eindLabel': '± € 45.000'}],
                      'xLabels': ['start', '30 jaar'], 'duur': 3000, 'voetnoot': 'Rekenvoorbeeld, geen voorspelling.'}},
-             3: {0: vergelijk(('🏦', 'Fonds via de bank', ['instapkost, bv. 2%', 'jaarlijks vaak 1,5 à 2%']), ('💻', 'Brede ETF via een broker', ['€ 1 à € 3 per aankoop', 'beurstaks 0,12%', 'jaarlijks vaak 0,1 à 0,3%'], True),
+             3: {0: vergelijk(('🏦', 'Fonds via de bank', ['instapkost, bv. 2%', 'jaarlijks vaak 1,5 à 2%']), ('💻', 'Brede ETF via een broker', ['€ 1 à € 3 per aankoop', 'beurstaks 0,12%', 'jaarlijks vaak 0,1 à 0,3%']),
                               'Twee manieren om te beleggen'),
                  4: kaarten([('🧮', '€ 3 op € 50', '6% gaat meteen naar kosten'), ('🧮', '€ 3 op € 300', '1% gaat naar kosten')], 'Vaste kosten bij kleine bedragen')}},
     sim=dict(type='kostenschuif', sleutels={'Coach bij de start': 'start', 'Coach na de opdracht': 'na'}),
     fixes=[])
 C[9] = dict(
     start=dict(emoji('🚴', 'Beheerder tegen index', 'Wie wint de wedstrijd?'), spiegel=True), badge='🌴',
-    beelden={1: {0: vergelijk(('🧑‍💼', 'Actief beheerd fonds', ['een beheerder kiest', 'meer werk, meer kosten', 'jaarlijks ± 1,5 à 2%']), ('📋', 'Indexfonds of ETF', ['passief: volgt een index', 'niemand kiest, lage kosten', 'jaarlijks ± 0,1 à 0,3%'], True), 'Actief of passief')},
+    beelden={1: {0: vergelijk(('🧑‍💼', 'Actief beheerd fonds', ['een beheerder kiest', 'meer werk, meer kosten', 'jaarlijks ± 1,5 à 2%']), ('📋', 'Indexfonds of ETF', ['passief: volgt een index', 'niemand kiest, lage kosten', 'jaarlijks ± 0,1 à 0,3%']), 'Actief of passief')},
              2: {0: {'type': 'periodes', 'titel': 'Hoeveel fondsen versloegen hun index?',
                      'stappen': [{'label': '1 jaar', 'wint': 21}, {'label': '5 jaar', 'wint': 11}, {'label': '15 jaar', 'wint': 10}, {'label': '20 jaar', 'wint': 7}],
                      'voetnoot': 'Bron: SPIVA, S&P Dow Jones Indices, Amerikaanse fondsen voor grote bedrijven, tot eind 2025.'},
@@ -284,8 +284,8 @@ C[14] = dict(
                  3: 'strategieen',
                  5: vergelijk(('🚀', 'Alles meteen beleggen', ['bracht ± 2 keer op 3 het meest op']),
                               ('🪜', 'Gespreid over 3 maanden', ['bracht ± 1 keer op 3 het meest op', 'meestal meer dan op de bank laten staan', 'in het Engels: dollar cost averaging']),
-                              'Een grote som: meteen of gespreid?', 'Vanguard, wereldaandelen 1976–2022, vergeleken na een jaar. Het verleden is geen belofte voor de toekomst.')},
-             4: {0: vergelijk(('💸', 'Verkopen zonder doel', ['geld terug op de bank', 'de rentesneeuwbal stopt', 'kosten en beurstaks']), ('❄️', 'Laten staan tot je het nodig hebt', ['de rentesneeuwbal rolt verder', '🏠 verkopen voor een doel'], True),
+                              'Een grote som: meteen of gespreid?', 'Vanguard, wereldaandelen 1976–2022, vergeleken na een jaar. Het verschil was meestal klein: in 8 op 10 gevallen tussen 4% minder en 4% meer (wereldaandelen in euro sinds 2001). Het verleden is geen belofte voor de toekomst.')},
+             4: {0: vergelijk(('💸', 'Verkopen zonder doel', ['geld terug op de bank', 'de rentesneeuwbal stopt', 'kosten en beurstaks']), ('❄️', 'Laten staan tot je het nodig hebt', ['de rentesneeuwbal rolt verder', '🏠 verkopen voor een doel']),
                               'Je ETF staat 30% hoger')}},
     sim=None, fixes=[])
 C[15] = dict(
@@ -293,7 +293,7 @@ C[15] = dict(
     beelden={1: {0: lijst('Aankoop en verkoop van € 300 in een ETF', [('Aankoop: beurstaks 0,12%', '€ 0,36'), ('Verkoop: beurstaks 0,12%', '€ 0,36')], ('Samen naar de overheid', '€ 0,72'))},
              2: {0: staven('Winst bij verkoop in één jaar: € 12.000', [{'label': 'vrijgesteld', 'waarde': 10000, 'kleur': 'juist'}, {'label': 'belast aan 10%', 'waarde': 2000, 'kleur': 'fout'}],
                            eenheid='€', onder=[{'label': 'belasting', 'waarde': '€ 200'}])},
-             3: {0: vergelijk(('💶', 'Uitkerende ETF', ['dividend op je rekening', '30% roerende voorheffing']), ('❄️', 'Kapitaliserende ETF', ['dividend terug in het mandje', 'geen roerende voorheffing'], True), 'Wat gebeurt er met het dividend?')},
+             3: {0: vergelijk(('💶', 'Uitkerende ETF', ['dividend op je rekening', '30% roerende voorheffing']), ('❄️', 'Kapitaliserende ETF', ['dividend terug in het mandje', 'geen roerende voorheffing']), 'Wat gebeurt er met het dividend?')},
              4: {0: 'samHanne',
                  3: {'type': 'jaarrekening', 'titel': 'Jaarrekening van een beurshobby',
                      'links': {'icoon': '🌴', 'naam': 'Hangmat', 'regels': [['Kost van de ETF (0,2%)', '€ 20'], ['Kopen en verkopen', '€ 0']], 'totaal': '€ 20'},

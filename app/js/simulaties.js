@@ -581,6 +581,13 @@ function fraude(sim, ctx) {
 
 // ---------- Level 14: elke maand beleggen, eerst sparen, of wachten op een daling ----------
 const PERIODES = [['2006–2010', 2006], ['2010–2014', 2010], ['2015–2019', 2015], ['2021–2025', 2021]];
+// Spaarrente in België (% per jaar) in de maand met index i van KOERSEN.wereldMaand.
+function spaarrente(i) {
+  const S = KOERSEN.spaarrente, [sj, sm] = S.start.split('-').map(Number);
+  const k = (J0 + Math.floor((i + M0 - 1) / 12) - sj) * 12 + ((i + M0 - 1) % 12) + 1 - sm;
+  return S.waarden[Math.max(0, Math.min(S.waarden.length - 1, k))];
+}
+
 function strategieen(spec) {
   // Drie figuurtjes zetten elk 5 jaar lang € 50 per maand opzij, met de echte maandkoersen.
   // Bovenaan de koers met wanneer elk figuurtje kocht; onderaan wat elk had, tegenover wat het inlegde.
@@ -602,7 +609,8 @@ function strategieen(spec) {
     const st = [0, 1, 2].map(() => ({ stuk: 0, cash: 0, koop: [], waarde: [], bank: [] }));
     let top = W[a], gestart = false; // 'wachten op een daling': eens de daling er is, belegt het figuurtje elke maand
     for (let i = a; i <= b; i++) {
-      const k = i - a; st.forEach((x) => { x.cash += 50; });
+      // geld op de bank krijgt spaarrente (gemiddelde in België die maand, ECB), daarna komt er € 50 bij
+      const k = i - a, f = 1 + spaarrente(i) / 1200; st.forEach((x) => { x.cash = x.cash * f + 50; });
       st[0].stuk += st[0].cash / W[i]; st[0].cash = 0; st[0].koop.push(k);
       if (k % 12 === 11) { st[1].stuk += st[1].cash / W[i]; st[1].cash = 0; st[1].koop.push(k); }
       top = Math.max(top, W[i]);
@@ -655,7 +663,7 @@ function strategieen(spec) {
   teken(reken(2021), 59);
   const el = h('div', { class: 'kaart visual sim' }, h('h3', {}, '5 jaar lang € 50 per maand: drie manieren'), h('div', { class: 'chips' }, knoppen),
     svg, h('div', { class: 'strat-rijen' }, rij.map((r) => r.el)),
-    h('p', { class: 'klein', style: { margin: 0 } }, 'Grote stip: het gespaarde geld in één keer · kleine stip: € 50 · wereldaandelen in euro, met dividenden · het verleden is geen belofte.'));
+    h('p', { class: 'klein', style: { margin: 0 } }, 'Grote stip: het gespaarde geld in één keer · kleine stip: € 50 · wereldaandelen in euro, met dividenden · geld op de bank krijgt de gemiddelde Belgische spaarrente · zonder kosten per aankoop · het verleden is geen belofte.'));
   setTimeout(() => { if (el.isConnected) speel(2021); }, 400);
   return el;
 }

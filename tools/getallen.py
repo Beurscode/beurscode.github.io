@@ -151,6 +151,8 @@ BRONNEN = {
                           'url': 'https://www.msci.com/end-of-day-data-search'},
     'bitcoin-2015': {'naam': 'CoinMarketCap, historische momentopname 1 januari 2015: bitcoin $ 314,25',
                      'url': 'https://coinmarketcap.com/historical/20150101/'},
+    'ecb-spaarrente': {'naam': 'ECB Data Portal, MFI-rentestatistiek (MIR), reeks MIR.M.BE.B.L23.A.R.A.2250.EUR.N: gemiddelde rente op spaardeposito’s van gezinnen in België, per maand sinds 2003 (bv. december 2008 2,16%, december 2019 0,10%, december 2025 0,71%); volgens de NBB vóór juli 2016 alleen de basisrente, daarna met getrouwheids- en groeipremie. Opgehaald door de koersjob van de app.',
+                       'url': 'https://data.ecb.europa.eu/data/datasets/MIR/MIR.M.BE.B.L23.A.R.A.2250.EUR.N'},
     'rekenvoorbeeld': {'naam': 'Rekenvoorbeeld in de app zelf (geen externe bron nodig)', 'url': ''},
 }
 
@@ -218,13 +220,33 @@ def _wereldsim():
     return json.loads(t[t.index('{'):t.rindex('}') + 1])['wereldMaand']['waarden']
 
 
+def _spaar(i):
+    """Spaarrente (% per jaar) in de maand met index i van de wereldreeks (index 0 = januari 2001)."""
+    import json, os
+    t = open(os.path.join(os.path.dirname(__file__), '..', 'app', 'js', 'koersen.js'), encoding='utf-8').read()
+    S = json.loads(t[t.index('{'):t.rindex('}') + 1])['spaarrente']; sj, sm = map(int, S['start'].split('-'))
+    return S['waarden'][(2001 + i // 12 - sj) * 12 + (i % 12 + 1) - sm]
+
+
+def meteen_of_gespreid():
+    """Level 14: alles meteen tegenover in 3 maanden gespreid, vergeleken na een jaar, voor elke startmaand sinds eind 2000.
+    Geeft (hoe vaak meteen won in %, 10de percentiel, 90ste percentiel van het verschil in %)."""
+    P = [p for _, p in _msci()]; d = []
+    for t in range(len(P) - 12):
+        meteen = P[t + 12] / P[t]; gespreid = (P[t + 12] / P[t] + P[t + 12] / P[t + 1] + P[t + 12] / P[t + 2]) / 3
+        d.append((meteen / gespreid - 1) * 100)
+    d.sort(); n = len(d)
+    return sum(x > 0 for x in d) / n * 100, d[int(0.1 * (n - 1))], d[int(0.9 * (n - 1))]
+
+
 def strategie_beste_maandelijks():
     """Level 14: in hoeveel van de 4 periodes eindigt 'elke maand beleggen' het hoogst?"""
     W = _wereldsim(); mi = lambda j, m: (j - 2001) * 12 + (m - 1); n = 0
     for j0 in (2006, 2010, 2015, 2021):
         a, b = mi(j0, 1), mi(j0 + 4, 12); s1 = s2 = c2 = s3 = c3 = 0; top = W[a]; gestart = False
         for i in range(a, b + 1):
-            s1 += 50 / W[i]; c2 += 50; c3 += 50
+            f = 1 + _spaar(i) / 1200
+            s1 += 50 / W[i]; c2 = c2 * f + 50; c3 = c3 * f + 50
             if (i - a) % 12 == 11: s2 += c2 / W[i]; c2 = 0
             top = max(top, W[i])
             if W[i] <= top * 0.8: gestart = True
@@ -649,8 +671,8 @@ GETALLEN = [
     dict(level=14, tekst='Begin januari 2021 stond de koers terug op het niveau van februari 2020', soort='berekening', bron='msci-maandstanden', status='ok',
          berekening='Eerste dag boven de top van 19 februari 2020: 7 januari 2021 (340,05).',
          reken=lambda: 2021 if __import__('corona').reeks()[0][-1] and next(p for p in __import__('json').load(open(__import__('corona').PAD))['reeks'] if p['datum'] > '20200323' and p['stand'] >= 338.45)['datum'][:6] == '202101' else 0, verwacht=2021, afronding=1),
-    dict(level=14, tekst='In de meeste periodes eindigde wie elke maand meteen belegde het hoogst', soort='berekening', bron='msci-maandstanden', status='ok',
-         berekening='Met de echte maandstanden, 5 jaar € 50 per maand: 2006–2010 € 3.329 / € 3.337 / € 3.558 (elke maand / eerst sparen / wachten op een daling van 20% en dan elke maand beleggen); 2010–2014 € 4.412 / € 4.144 / € 3.000; 2015–2019 € 3.940 / € 3.823 / € 3.000; 2021–2025 € 4.101 / € 3.867 / € 3.000 → in 3 van de 4 periodes eindigde elke maand beleggen het hoogst.',
+    dict(level=14, tekst='In de meeste periodes eindigde wie elke maand meteen belegde het hoogst', soort='berekening', bron=['msci-maandstanden', 'ecb-spaarrente'], status='ok',
+         berekening='Met de echte maandstanden, 5 jaar € 50 per maand: 2006–2010 € 3.329 / € 3.362 / € 3.586 (elke maand / eerst sparen / wachten op een daling van 20% en dan elke maand beleggen); 2010–2014 € 4.412 / € 4.161 / € 3.053; 2015–2019 € 3.940 / € 3.825 / € 3.008; 2021–2025 € 4.101 / € 3.875 / € 3.051. Geld op de bank krijgt de gemiddelde spaarrente in België van die maand (ECB); kosten per aankoop zitten er niet in → in 3 van de 4 periodes eindigde elke maand beleggen het hoogst.',
          reken=lambda: strategie_beste_maandelijks(), verwacht=3, afronding=1),
     dict(level=14, tekst='"label": "feb (koers 8)", "waarde": 6.3', toon='Staafgrafiek elke maand € 50: 5,0 · 6,3 · 8,3 · 6,3 · 5,0 · 4,2 stukjes bij koers 10 · 8 · 6 · 8 · 10 · 12', soort='berekening', bron='rekenvoorbeeld', status='ok',
          berekening='50 / 10 = 5,0; 50 / 8 = 6,25 → 6,3; 50 / 6 = 8,33 → 8,3; 50 / 12 = 4,17 → 4,2 (stond eerst als 6,2 door een afrondingsfout, verbeterd op 26 december 2026). Samen 35 stukjes voor € 300: gemiddeld € 8,57 per stukje, terwijl de gemiddelde koers € 9 was.',
@@ -658,6 +680,9 @@ GETALLEN = [
     dict(level=14, tekst='zoals 50 euro', soort='bron', bron='rekenvoorbeeld', status='ok', berekening='Voorbeeldbedrag voor een beleggingsplan.'),
     dict(level=14, tekst='ongeveer 2 keer op 3 meer op dan het gespreid over 3 maanden beleggen, gemeten na een jaar', soort='bron', bron='vanguard-lumpsum', status='ok',
          berekening='68% → ongeveer 2 keer op 3.'),
+    dict(level=14, tekst='Het verschil was meestal klein: in 8 op 10 gevallen tussen 4% minder en 4% meer', soort='berekening', bron='msci-maandstanden', status='ok',
+         berekening='Eigen berekening met de maandstanden van MSCI World in euro (netto): voor elke startmaand van december 2000 tot november 2025 alles meteen tegenover in 3 gelijke delen, één per maand, vergeleken na een jaar. Alles meteen won in 67% van de 300 gevallen (Vanguard: 66,4% in euro). Het verschil lag in 8 op 10 gevallen tussen −3,8% en +4,0% → tussen 4% minder en 4% meer; mediaan +0,9%.',
+         reken=lambda: round(max(abs(meteen_of_gespreid()[1]), abs(meteen_of_gespreid()[2]))), verwacht=4, afronding=1),
     dict(level=14, tekst='bracht ± 1 keer op 3 het meest op', soort='berekening', bron='vanguard-lumpsum', status='ok',
          berekening='Alles meteen beleggen deed het in 68% van de periodes beter, gespreid instappen dus in 32% → ongeveer 1 keer op 3.', reken=lambda: 100 - 68, verwacht=32, afronding=1),
     dict(level=14, tekst='ongeveer 1 procent per jaar', soort='bron', bron='morningstar-gap-2026', status='ok', berekening='9,9% − 8,7% = 1,2 procentpunt → ongeveer 1 procent.'),
