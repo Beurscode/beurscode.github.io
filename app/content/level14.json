@@ -93,47 +93,63 @@
    "kaarten": [
     {
      "visual": {
-      "type": "vergelijk",
-      "links": {
-       "icoon": "🐑",
-       "titel": "Eén populaire belegging najagen",
-       "regels": [
-        "kopen omdat iedereen het koopt",
-        "vaak al duur",
-        "kan daarna diep zakken"
-       ]
-      },
-      "rechts": {
-       "icoon": "🌍",
-       "titel": "Breed spreiden met een plan",
-       "regels": [
-        "meer dan duizend bedrijven",
-        "een record hoort bij een stijgende markt",
-        "elke maand, wat de beurs ook doet"
-       ]
-      },
-      "titel": "Met de kudde mee, of met een plan?"
+      "type": "fomo",
+      "titel": "Wat je hoort, en wat je plan zegt",
+      "koppen": [
+       "‘Stijgt al maanden!’",
+       "‘Iedereen praat erover’",
+       "‘Nieuw record!’",
+       "‘Snel, voor het te laat is’"
+      ],
+      "plan": [
+       "elke maand € 50",
+       "breed gespreid",
+       "verkopen voor een doel"
+      ]
      },
      "coach": [
       {
        "id": "l14-b2-1",
-       "tekst": "Het omgekeerde gebeurt ook. Iets stijgt al maanden, al je vrienden kopen het, en jij voelt dat je iets mist. Dat gevoel heet FOMO: fear of missing out, de angst om iets te missen."
+       "tekst": "Het omgekeerde gebeurt ook. Iets stijgt al maanden, het staat in de krant, mensen om je heen praten erover, en jij voelt dat je iets mist. Dat gevoel heet FOMO: fear of missing out, de angst om iets te missen. Doen wat de meeste mensen rond je doen, heet kuddegedrag."
       },
       {
        "id": "l14-b2-2",
-       "tekst": "Je zag het al bij goud en bitcoin: als één belegging sterk gestegen is, willen veel mensen instappen, net als de prijs hoog staat. Met de kudde meelopen voelt veilig, maar zo koop je vaak iets wat al duur is. En omdat het maar één belegging is, kan ze daarna diep zakken."
-      },
+       "tekst": "Dat gevoel zegt niets over wat de koers daarna doet. Wat in het nieuws staat, weten ook alle andere beleggers, en dat zit meestal al snel in de koers. Na een sterke stijging kan iets verder stijgen of diep zakken: bitcoin verloor in het verleden meerdere keren meer dan 70%."
+      }
+     ]
+    },
+    {
+     "visual": {
+      "type": "records",
+      "titel": "Hoe vaak staat de wereldbeurs op een record?",
+      "vakken": [
+       [
+        "Instappen op een record",
+        "5 jaar later 96 op 100 hoger"
+       ],
+       [
+        "Instappen in een willekeurige maand",
+        "5 jaar later 81 op 100 hoger"
+       ]
+      ],
+      "voetnoot": "MSCI World in euro, met dividenden, stand op het einde van elke maand sinds december 2000. Die periode begon vlak na de top van 2000. Het verleden is geen belofte voor de toekomst."
+     },
+     "coach": [
       {
        "id": "l14-b2-3",
-       "tekst": "Maar wat als de hele wereldbeurs op een record staat? Dat is iets anders. Een wereldaandelen-ETF volgt meer dan duizend bedrijven die samen winst maken en groeien. Daarom staat de wereldbeurs vaak op een record. Wie met beginnen wachtte op een daling, miste historisch meestal meer dan hij won. Het verschil zit dus niet in het record, maar in waarin je belegt: één populaire belegging najagen, of breed spreiden met een vast plan."
+       "tekst": "En als de hele wereldbeurs op een record staat? Dan voelt beginnen soms te laat. Maar sinds 2001 eindigde ongeveer 1 op 4 maanden op een record. Wie op zo’n record instapte, stond 5 jaar later in 96 van de 100 gevallen hoger. Over alle maanden samen was dat 81. Een record hoort bij een stijgende markt."
       },
       {
        "id": "l14-b2-4",
+       "tekst": "Wie wachtte op een daling, miste historisch meestal meer dan hij won. Koop dus niet omdat iets populair is, en wacht niet omdat iets hoog staat. Je plan beslist."
+      },
+      {
+       "id": "l14-b2-5",
        "tekst": "Er is nog een valkuil: overmoed. Na een goed jaar denken veel mensen dat het hun eigen verdienste was. Vaak was het gewoon de hele markt die steeg. Wie dan alles op één idee zet, neemt veel meer risico dan hij denkt.",
        "verdieping": true
       },
       {
-       "id": "l14-b2-5",
+       "id": "l14-b2-6",
        "tekst": "Onderzoek van Morningstar toont dat beleggers door zulke gevoelens slechter doen dan de fondsen waarin ze beleggen, ongeveer 1 procent per jaar. Ze kopen na stijgingen en verkopen na dalingen.",
        "verdieping": true
       }

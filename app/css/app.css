@@ -534,3 +534,16 @@ svg.grafiek.kaart-wereld { width: 100%; height: auto; max-height: none; }
 .strat-balk i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 999px; }
 .strat-balk u { position: absolute; top: -3px; bottom: -3px; width: 2px; margin-left: -1px; background: var(--tekst); text-decoration: none; }
 .strat-bank { color: var(--zacht); font-size: 11.5px; }
+
+/* Level 14: FOMO-meter en plan */
+.fomo { display: grid; grid-template-columns: 1.5fr 1fr; gap: 10px; align-items: stretch; }
+.fomo-scherm { background: var(--spoor); border-radius: 14px; padding: 8px; display: flex; flex-direction: column; gap: 6px; }
+.fomo-app { color: var(--zacht); font-size: 11px; }
+.fomo-lijst { display: flex; flex-direction: column; gap: 5px; min-height: 96px; }
+.fomo-kop { font-size: 13px; font-weight: 700; padding: 6px 8px; border-radius: 10px; background: var(--kaart); opacity: 0; transform: translateY(6px); transition: opacity .4s, transform .4s; }
+.fomo-kop.zichtbaar { opacity: 1; transform: none; }
+.fomo-meter small { color: var(--zacht); font-size: 11px; }
+.fomo-balk { height: 8px; border-radius: 999px; background: var(--kaart); overflow: hidden; }
+.fomo-balk i { display: block; height: 100%; width: 0; background: #E8833A; border-radius: 999px; }
+.fomo-plan { border: 2px solid var(--rand); border-radius: 14px; padding: 8px; display: flex; flex-direction: column; gap: 4px; font-size: 13px; transition: border-color .5s; }
+.fomo-plan.licht { border-color: var(--tekst); }

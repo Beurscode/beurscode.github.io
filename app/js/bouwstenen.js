@@ -729,7 +729,70 @@ function jaarrekening(spec) {
   });
 }
 
-const BOUWSTENEN = { jaarrekening, periodes, ranglijst, plusmin, manden, wereld, emoji, kaarten, staven, lijnen, teller, raster, lijst, vergelijk, keuze, stroom, bereik, puntenwolk, verloop, pizza };
+
+// FOMO: berichten en koppen komen binnen en de 'FOMO-meter' loopt vol; het plan ernaast verandert niet.
+function fomo(spec) {
+  const koppen = spec.koppen || [];
+  const lijst = h('div', { class: 'fomo-lijst' }, koppen.map((k) => h('div', { class: 'fomo-kop' }, k)));
+  const vul = h('i', {});
+  const meter = h('div', { class: 'fomo-meter' }, h('small', {}, 'FOMO-meter'), h('div', { class: 'fomo-balk' }, vul));
+  const plan = h('div', { class: 'fomo-plan' }, h('b', {}, '📋 Mijn plan'), (spec.plan || []).map((r) => h('span', {}, r)));
+  const kaart = h('div', { class: 'kaart visual' }, spec.titel ? h('h3', {}, spec.titel) : null,
+    h('div', { class: 'fomo' }, h('div', { class: 'fomo-scherm' }, h('small', { class: 'fomo-app' }, '📱 nieuws en berichten'), lijst, meter), plan));
+  const kop = [...lijst.children];
+  const reset = () => { kop.forEach((k) => k.classList.remove('zichtbaar')); vul.style.transition = 'none'; vul.style.width = '0%'; plan.classList.remove('licht'); };
+  reset();
+  return bewegend(kaart, () => {
+    reset();
+    kop.forEach((k, i) => setTimeout(() => {
+      k.classList.add('zichtbaar');
+      vul.style.transition = 'width .6s ease'; vul.style.width = `${Math.round(((i + 1) / kop.length) * 100)}%`;
+    }, 500 + i * 900));
+    setTimeout(() => plan.classList.add('licht'), 700 + kop.length * 900);
+  });
+}
+
+// Records: de wereldbeurs sinds 2001, met een stip voor elke maand die op een record eindigde.
+function records(spec) {
+  const W = KOERSEN.wereldMaand.waarden, j0 = Number(KOERSEN.wereldMaand.start.slice(0, 4));
+  const Wb = 300, H = 150, ml = 6, mr = 6, mt = 8, mb = 18;
+  const reeks = [100, ...W]; // december 2000 = 100
+  let top = 0; const rec = reeks.map((v) => { const r = v >= top; if (r) top = v; return r; });
+  const lo = Math.min(...reeks) * 0.95, hi = Math.max(...reeks) * 1.03;
+  const x = (i) => ml + (i / (reeks.length - 1)) * (Wb - ml - mr), y = (v) => mt + (1 - (v - lo) / (hi - lo)) * (H - mt - mb);
+  const svg = s('svg', { viewBox: `0 0 ${Wb} ${H}`, class: 'grafiek', 'aria-hidden': 'true' });
+  const lijn = s('path', { fill: 'none', stroke: 'var(--tekst)', 'stroke-width': 1.6, 'stroke-linejoin': 'round' });
+  const stippen = s('g', {});
+  svg.append(lijn, stippen);
+  for (const jaar of [2005, 2010, 2015, 2020, 2025]) {
+    const i = (jaar - j0) * 12 + 1, t = s('text', { x: x(i), y: H - 4, 'font-size': 10, fill: 'var(--zacht)', 'text-anchor': 'middle' });
+    t.textContent = String(jaar); svg.append(t);
+  }
+  const teller = h('p', { class: 'klein', style: { margin: '2px 0 0', textAlign: 'center' } });
+  const vakken = h('div', { class: 'rij' }, (spec.vakken || []).map(([t, g]) => h('div', { class: 'vakje vergelijk-kolom' }, h('b', {}, t), h('div', { class: 'kaartje-waarde' }, g))));
+  vakken.style.opacity = 0;
+  const kaart = h('div', { class: 'kaart visual' }, spec.titel ? h('h3', {}, spec.titel) : null, svg, teller, vakken,
+    spec.voetnoot ? h('p', { class: 'klein', style: { margin: 0 } }, spec.voetnoot) : null);
+  let beeld = 0;
+  const teken = (tot) => {
+    lijn.setAttribute('d', reeks.slice(0, tot + 1).map((v, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)} ${y(v).toFixed(1)}`).join(' '));
+    stippen.replaceChildren(...reeks.slice(0, tot + 1).map((v, i) => rec[i] ? s('circle', { cx: x(i), cy: y(v), r: 2.6, fill: 'var(--accent)' }) : null).filter(Boolean));
+    const n = rec.slice(0, tot + 1).filter(Boolean).length;
+    teller.textContent = `${n} van de ${tot + 1} maanden eindigden op een record`;
+  };
+  teken(0); lijn.setAttribute('d', ''); stippen.replaceChildren(); teller.textContent = ' ';
+  return bewegend(kaart, () => {
+    const mijn = ++beeld, t0 = performance.now(), D = 4500; vakken.style.transition = 'none'; vakken.style.opacity = 0;
+    const stap = (nu) => {
+      if (mijn !== beeld) return;
+      const f = Math.min(1, (nu - t0) / D); teken(Math.round(f * (reeks.length - 1)));
+      if (f < 1) requestAnimationFrame(stap); else { vakken.style.transition = 'opacity .6s'; vakken.style.opacity = 1; }
+    };
+    requestAnimationFrame(stap);
+  });
+}
+
+const BOUWSTENEN = { fomo, records, jaarrekening, periodes, ranglijst, plusmin, manden, wereld, emoji, kaarten, staven, lijnen, teller, raster, lijst, vergelijk, keuze, stroom, bereik, puntenwolk, verloop, pizza };
 
 // Extra beelden die een eigen tekening nodig hebben, worden door visuals.js en simulaties.js aangevuld.
 export function bouwBeeld(spec, ctx = {}, extra = {}) {

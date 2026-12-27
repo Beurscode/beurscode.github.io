@@ -239,6 +239,16 @@ def meteen_of_gespreid():
     return sum(x > 0 for x in d) / n * 100, d[int(0.1 * (n - 1))], d[int(0.9 * (n - 1))]
 
 
+def records_wereld(jaren=5):
+    """Level 14: (aantal maanden op een record, aantal maanden, % hoger na 'jaren' bij instap op een record, % hoger bij alle maanden)."""
+    P = [p for _, p in _msci()]; top = 0; rec = []
+    for i, p in enumerate(P):
+        if p >= top: top = p; rec.append(i)
+    H = jaren * 12; n = len(P)
+    r = [P[i + H] > P[i] for i in rec if i + H < n]; a = [P[i + H] > P[i] for i in range(n - H)]
+    return len(rec), n, sum(r) / len(r) * 100, sum(a) / len(a) * 100
+
+
 def strategie_beste_maandelijks():
     """Level 14: in hoeveel van de 4 periodes eindigt 'elke maand beleggen' het hoogst?"""
     W = _wereldsim(); mi = lambda j, m: (j - 2001) * 12 + (m - 1); n = 0
@@ -663,8 +673,17 @@ GETALLEN = [
     dict(level=13, tekst='‘Op dat andere aandeel verloor ik 500 euro’', soort='bron', bron='rekenvoorbeeld', status='ok', berekening='Voorbeeld van een verlies dat mensen op een feest niet vertellen (geen echt cijfer).'),
     dict(level=13, tekst='€ 300 wordt € 5', soort='bron', bron='rekenvoorbeeld', status='ok', berekening='Simulatie fraude: verzonnen voorbeeld van geld dat bij oplichters bijna helemaal verdwijnt.'),
     # ---------- Level 14 ----------
-    dict(level=14, tekst='Een wereldaandelen-ETF volgt meer dan duizend bedrijven', soort='bron', bron='msci-world-2025-12', status='ok',
-         berekening='MSCI World: ruim 1.200 bedrijven (zie level 7) → meer dan duizend.'),
+    dict(level=14, tekst='bitcoin verloor in het verleden meerdere keren meer dan 70%', soort='berekening', bron='bitcoin-historiek', status='ok',
+         berekening='Na de top van eind 2017 −84%, na de top van 2021 −78% (zie level 12) → meerdere keren meer dan 70%.', reken=lambda: min(84, 78), verwacht=78, afronding=1),
+    dict(level=14, tekst='sinds 2001 eindigde ongeveer 1 op 4 maanden op een record', soort='berekening', bron='msci-maandstanden', status='ok',
+         berekening='Maandstanden MSCI World in euro (netto), december 2000 tot november 2026: 80 van de 312 maanden eindigden op een nieuw record → 25,6% → ongeveer 1 op 4.',
+         reken=lambda: (lambda a, n, r, al: a / n * 100)(*records_wereld()), verwacht=26, afronding=1),
+    dict(level=14, tekst='Wie op zo’n record instapte, stond 5 jaar later in 96 van de 100 gevallen hoger', soort='berekening', bron='msci-maandstanden', status='ok',
+         berekening='Van de 55 record-maanden met al 5 jaar daarna stonden er 53 hoger: 96%. Grafiek: 5 jaar later 96 op 100 hoger.',
+         reken=lambda: records_wereld()[2], verwacht=96, afronding=1),
+    dict(level=14, tekst='Over alle maanden samen was dat 81', soort='berekening', bron='msci-maandstanden', status='ok',
+         berekening='Van alle maanden met al 5 jaar daarna stond 81% 5 jaar later hoger. Grafiek: 5 jaar later 81 op 100 hoger.',
+         reken=lambda: records_wereld()[3], verwacht=81, afronding=1),
     dict(level=14, tekst='Van 19 februari tot 23 maart 2020: ongeveer een derde lager', soort='berekening', bron='msci-maandstanden', status='ok',
          berekening='Dagstanden MSCI World in euro (netto), opgehaald door de koersjob: top 19 februari 2020 (338,45), laagste 23 maart 2020 (224,18): 224,18 / 338,45 − 1 = −33,8% → ongeveer een derde.',
          reken=lambda: (lambda r, t, d: (1 - r[d]['stand'] / r[t]['stand']) * 100)(*__import__('corona').reeks()), verwacht=34, afronding=1),
