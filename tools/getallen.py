@@ -673,8 +673,6 @@ GETALLEN = [
     dict(level=13, tekst='‘Op dat andere aandeel verloor ik 500 euro’', soort='bron', bron='rekenvoorbeeld', status='ok', berekening='Voorbeeld van een verlies dat mensen op een feest niet vertellen (geen echt cijfer).'),
     dict(level=13, tekst='€ 300 wordt € 5', soort='bron', bron='rekenvoorbeeld', status='ok', berekening='Simulatie fraude: verzonnen voorbeeld van geld dat bij oplichters bijna helemaal verdwijnt.'),
     # ---------- Level 14 ----------
-    dict(level=14, tekst='bitcoin verloor in het verleden meerdere keren meer dan 70%', soort='berekening', bron='bitcoin-historiek', status='ok',
-         berekening='Na de top van eind 2017 −84%, na de top van 2021 −78% (zie level 12) → meerdere keren meer dan 70%.', reken=lambda: min(84, 78), verwacht=78, afronding=1),
     dict(level=14, tekst='sinds 2001 eindigde ongeveer 1 op 4 maanden op een record', soort='berekening', bron='msci-maandstanden', status='ok',
          berekening='Maandstanden MSCI World in euro (netto), december 2000 tot november 2026: 80 van de 312 maanden eindigden op een nieuw record → 25,6% → ongeveer 1 op 4.',
          reken=lambda: (lambda a, n, r, al: a / n * 100)(*records_wereld()), verwacht=26, afronding=1),
