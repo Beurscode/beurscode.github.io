@@ -774,7 +774,7 @@ GETALLEN = [
          berekening='Bitcoin in euro in 2018: −72% (zelfde cijfer als de tabel) → bijna drie kwart (75%). € 1.000 van begin 2016 werd ongeveer € 187.000 eind 2025.', reken=lambda: 72, verwacht=72, afronding=1),
     dict(level=16, tekst="'In euro, zonder kosten. De schaal past zich aan. Eén periode van 10 jaar: het verleden is geen garantie voor de toekomst.'", bestand='js/simulaties.js', toon='Simulatie Als het daalt: € 1.000 in 2016–2025 per belegging (spaarrekening ± € 1.000, obligaties ± € 1.000 met −15% in 2022, wereldaandelen ± € 2.900 met −13% in 2022, goud ± € 3.800 met −1% in 2017, bitcoin ± € 187.000 met −72% in 2018)', soort='berekening',
          bron=['msci-world-net-eur-jaren', 'vanguard-globalbond', 'icaria-eur', 'bitcoin-historiek', 'ecb-spaarrente'], status='ok',
-         berekening='Dezelfde jaarcijfers als de tabel (KOERSEN.mixJaren). Wereldaandelen: 1,1073 × … × 1,0677 = 2,917 → € 2.917 → ± € 2.900. Spaarrente: gemiddelde Belgische spaarrente per jaar (ECB), 2016–2025 samen +3%.',
+         berekening='Jaarcijfers 2016–2025 (KOERSEN.mixJaren). Wereldaandelen: 1,1073 × … × 1,0677 = 2,917 → € 2.917 → ± € 2.900. Spaarrente: gemiddelde Belgische spaarrente per jaar (ECB), 2016–2025 samen +3%.',
          reken=lambda: 1000 * 1.1073 * 1.0751 * 0.9589 * 1.3002 * 1.0633 * 1.3107 * 0.8722 * 1.1960 * 1.2660 * 1.0677, verwacht=2900, afronding=100),
     dict(level=16, tekst='Bitcoin krijgt 6 op 7, de hoogste score op de ladder', soort='bron', bron='ishares-bitcoin-kid', status='ok'),
     dict(level=16, tekst='Wereldaandelen krijgen 4 op 7', soort='bron', bron='kid-iwda', status='ok'),
