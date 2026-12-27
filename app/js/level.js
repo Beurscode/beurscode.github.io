@@ -480,7 +480,8 @@ export async function speelLevel({ inhoud, profiel, gebruiker, levels, naarHuis,
       h('div', {}, h('h1', {}, `Level ${L.level}`), h('p', { class: 'zacht', style: { margin: 0 } }, L.titel)),
       maakBeeld(L.start.visual),
       h('p', { class: 'klein', style: { margin: 0 } }, `Ongeveer ${L.duur[profiel.niveau === 'verdieping' ? 'verdieping' : 'basis']} minuten`)));
-    P.zetKnoppen(knop('Start', verder));
+    // Eén tik is genoeg: de knop toont meteen dat hij gehoord heeft, en een tweede tik doet niets meer.
+    P.zetKnoppen(knop('Start', (e) => { const b = e.currentTarget; if (b.disabled) return; b.disabled = true; b.textContent = 'Even geduld…'; verder(); }));
     P.blok.zeg(L.start.coach[0]);
   }
 
@@ -521,15 +522,7 @@ export async function speelLevel({ inhoud, profiel, gebruiker, levels, naarHuis,
   // kan ook verdiepingsvragen krijgen. Telt niet mee voor de score.
   async function terugblik() {
     st.fase = 1;
-    const metV = profiel.niveau === 'verdieping';
-    const pool = [];
-    for (let n = 1; n < L.level; n++) {
-      try {
-        const inh = await fetch(`content/level${n}.json`).then((r) => r.json());
-        for (const [c, v] of Object.entries(inh.vragen)) if (c.startsWith('B') || (metV && c.startsWith('V'))) pool.push({ n, c, v, sleutel: `L${n}-${c}` });
-      } catch { /* offline: dan minder keuze */ }
-    }
-    const historiek = await data.laadAntwoorden(gebruiker.id).catch(() => []);
+    const { pool, historiek } = await terugblikData;
     // Per vraag: hoe vaak herhaald, wanneer laatst gezien (volgnummer) en of het laatste antwoord fout was.
     const info = {}; const perLevel = {};
     historiek.forEach((r, k) => {
@@ -582,5 +575,19 @@ export async function speelLevel({ inhoud, profiel, gebruiker, levels, naarHuis,
     afsluiting();
   }
 
+  // De vragen voor de herhaling worden al geladen terwijl het startscherm openstaat, allemaal tegelijk,
+  // zodat "Start" meteen reageert.
+  const terugblikData = (async () => {
+    const metV = profiel.niveau === 'verdieping';
+    const levels = await Promise.all(Array.from({ length: Math.max(0, L.level - 1) }, (_, k) =>
+      fetch(`content/level${k + 1}.json`).then((r) => r.json()).catch(() => null))); // offline: dan minder keuze
+    const pool = [];
+    levels.forEach((inh, k) => {
+      if (!inh) return;
+      for (const [c, v] of Object.entries(inh.vragen)) if (c.startsWith('B') || (metV && c.startsWith('V'))) pool.push({ n: k + 1, c, v, sleutel: `L${k + 1}-${c}` });
+    });
+    const historiek = await data.laadAntwoorden(gebruiker.id).catch(() => []);
+    return { pool, historiek };
+  })();
   startScherm();
 }

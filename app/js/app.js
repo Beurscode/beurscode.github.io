@@ -226,7 +226,12 @@ function leerpad() {
     h('div', { style: { display: 'flex', flexDirection: 'column', gap: '10px' } }, rijen, eindtestRij)), navBalk('leerpad', ga));
 }
 
+let bezigMetOpenen = false;
 async function openLevel(nr) {
+  if (bezigMetOpenen) return; // een tweede tik terwijl het level laadt, doet niets
+  bezigMetOpenen = true;
+  const rij = document.querySelectorAll('.levelrij')[nr - 1];
+  rij?.classList.add('laadt');
   try {
     const inhoud = await fetch(`content/level${nr}.json`).then((r) => { if (!r.ok) throw new Error(); return r.json(); });
     speelLevel({
@@ -237,6 +242,9 @@ async function openLevel(nr) {
     });
   } catch {
     toast('Dit level kon niet geladen worden.');
+    rij?.classList.remove('laadt');
+  } finally {
+    bezigMetOpenen = false;
   }
 }
 

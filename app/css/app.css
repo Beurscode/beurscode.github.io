@@ -571,3 +571,6 @@ svg.grafiek.kaart-wereld { width: 100%; height: auto; max-height: none; }
   .vergelijk-rij > .vergelijk-kolom > * + * { margin-top: 4px; }
 }
 @media (max-width: 340px) { .vergelijk-kolom { hyphens: auto; overflow-wrap: break-word; } } /* lange woorden op een kleine telefoon */
+
+/* Een level dat aan het laden is: de rij reageert meteen op de tik */
+.levelrij.laadt { opacity: .6; }
