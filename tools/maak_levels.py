@@ -310,8 +310,8 @@ C[16] = dict(
                      {'icoon': '🌍', 'naam': 'Wereldaandelen', 'level': 'level 6 en 7', 'score': 4}, {'icoon': '🪙', 'naam': 'Goud', 'level': 'level 11', 'score': 4},
                      {'icoon': '💻', 'naam': 'Nasdaq-100', 'level': 'level 7', 'score': 5}, {'icoon': '₿', 'naam': 'Bitcoin', 'level': 'level 12', 'score': 6}],
                      'voetnoot': 'Bron: het essentiële-informatiedocument (EID) van elke belegging.'}},
-             2: {0: {'type': 'tabel', 'titel': 'Wat het verleden toont (voorbeeld, 10 jaar)', 'kolommen': ['', 'Score', 'Per jaar', 'Schom\u00admeling', 'Slecht\u00adste jaar'],
-                     'rijen': [[a, b, c.replace(' ', '\u00a0'), d.replace(' ', '\u00a0'), e.replace(' ', '\u00a0')] for a, b, c, d, e in [
+             2: {0: {'type': 'tabel', 'titel': 'Wat het verleden toont (voorbeeld, 10 jaar)', 'kolommen': ['', 'Score', 'Opbrengst per jaar', 'Slecht\u00adste jaar', 'Schom\u00admeling'],
+                     'rijen': [[a, b, c.replace(' ', '\u00a0'), e.replace(' ', '\u00a0'), d.replace(' ', '\u00a0')] for a, b, c, d, e in [  # rijen: opbrengst, schommeling, slechtste jaar; getoond: opbrengst, slechtste jaar, schommeling
                          ['Spaar\u00adrekening', 'geen', 'laag', 'geen', '–'], ['Obligaties', '2/7', '± 0%', '± 5%', '−15%'], ['Aandelen', '4/7', '± 11%', '± 13%', '−13%'],
                          ['Goud', '4/7', '± 14%', '± 15%', '−1%'], ['Nasdaq-100', '5/7', '± 19%', '± 18%', '−28%'], ['Bitcoin', '6/7', '± 69%', '± 57%', '−72%']]],
                      'voetnoot': 'Voorbeeldcijfers in euro over 2016–2025. Het verleden is geen garantie voor de toekomst.'},

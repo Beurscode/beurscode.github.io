@@ -118,52 +118,52 @@
       "kolommen": [
        "",
        "Score",
-       "Per jaar",
-       "Schom­meling",
-       "Slecht­ste jaar"
+       "Opbrengst per jaar",
+       "Slecht­ste jaar",
+       "Schom­meling"
       ],
       "rijen": [
        [
         "Spaar­rekening",
         "geen",
         "laag",
-        "geen",
-        "–"
+        "–",
+        "geen"
        ],
        [
         "Obligaties",
         "2/7",
         "± 0%",
-        "± 5%",
-        "−15%"
+        "−15%",
+        "± 5%"
        ],
        [
         "Aandelen",
         "4/7",
         "± 11%",
-        "± 13%",
-        "−13%"
+        "−13%",
+        "± 13%"
        ],
        [
         "Goud",
         "4/7",
         "± 14%",
-        "± 15%",
-        "−1%"
+        "−1%",
+        "± 15%"
        ],
        [
         "Nasdaq-100",
         "5/7",
         "± 19%",
-        "± 18%",
-        "−28%"
+        "−28%",
+        "± 18%"
        ],
        [
         "Bitcoin",
         "6/7",
         "± 69%",
-        "± 57%",
-        "−72%"
+        "−72%",
+        "± 57%"
        ]
       ],
       "voetnoot": "Voorbeeldcijfers in euro over 2016–2025. Het verleden is geen garantie voor de toekomst."
