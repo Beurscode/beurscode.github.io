@@ -310,16 +310,16 @@ C[16] = dict(
                      {'icoon': '🌍', 'naam': 'Wereldaandelen', 'level': 'level 6 en 7', 'score': 4}, {'icoon': '🪙', 'naam': 'Goud', 'level': 'level 11', 'score': 4},
                      {'icoon': '💻', 'naam': 'Nasdaq-100', 'level': 'level 7', 'score': 5}, {'icoon': '₿', 'naam': 'Bitcoin', 'level': 'level 12', 'score': 6}],
                      'voetnoot': 'Bron: het essentiële-informatiedocument (EID) van elke belegging.'}},
-             2: {0: {'type': 'tabel', 'titel': 'Wat het verleden toont (voorbeeld, 10 jaar)', 'kolommen': ['', 'Score', 'Opbrengst per jaar', 'Slecht\u00adste jaar', 'Schom\u00admeling'],
-                     'rijen': [[a, b, c.replace(' ', '\u00a0'), e.replace(' ', '\u00a0'), d.replace(' ', '\u00a0')] for a, b, c, d, e in [  # rijen: opbrengst, schommeling, slechtste jaar; getoond: opbrengst, slechtste jaar, schommeling
-                         ['Spaar\u00adrekening', 'geen', 'laag', 'geen', '–'], ['Obligaties', '2/7', '± 0%', '± 5%', '−15%'], ['Aandelen', '4/7', '± 11%', '± 13%', '−13%'],
-                         ['Goud', '4/7', '± 14%', '± 15%', '−1%'], ['Nasdaq-100', '5/7', '± 19%', '± 18%', '−28%'], ['Bitcoin', '6/7', '± 69%', '± 57%', '−72%']]],
-                     'voetnoot': 'Voorbeeldcijfers in euro over 2016–2025. Het verleden is geen garantie voor de toekomst.'},
-                 1: {'type': 'puntenwolk', 'titel': 'Meer schommeling, meer rendement', 'xLabel': 'schommeling', 'yLabel': 'rendement per jaar', 'xMax': 20, 'yMax': 20, 'punten': [
-                     {'icoon': '🏦', 'label': 'sparen', 'x': 0, 'y': 1, 'dx': 2, 'dy': -16}, {'icoon': '📄', 'label': 'obligaties', 'x': 5, 'y': 0}, {'icoon': '🌍', 'label': 'aandelen', 'x': 13, 'y': 11, 'dx': 14, 'dy': 10},
-                     {'icoon': '🪙', 'label': 'goud', 'x': 15, 'y': 14, 'dx': -14, 'dy': -8}, {'icoon': '💻', 'label': 'Nasdaq-100', 'x': 18, 'y': 19}],
-                     'buiten': {'icoon': '₿', 'tekst': 'bitcoin: ± 57% schommeling, ± 69% per jaar, ver buiten de grafiek'},
-                     'voetnoot': 'Dezelfde voorbeeldcijfers als in de tabel. Het verleden is geen garantie voor de toekomst.'}},
+             2: {0: {'type': 'tabel', 'titel': 'Wat het verleden toont (20 jaar)', 'kolommen': ['', 'Score', 'Opbrengst per jaar', 'Slecht\u00adste jaar', 'Beste jaar'],
+                     'rijen': [[a, b, c.replace(' ', '\u00a0'), d.replace(' ', '\u00a0'), e.replace(' ', '\u00a0')] for a, b, c, d, e in [
+                         ['Spaar\u00adrekening', 'geen', '± 1%', '+0%', '+2%'], ['Obligaties', '2/7', '± 2%', '−14%', '+8%'], ['Aandelen', '4/7', '± 9%', '−38%', '+31%'],
+                         ['Goud', '4/7', '± 11%', '−31%', '+48%'], ['Nasdaq-100', '5/7', '± 15%', '−38%', '+49%'], ['Bitcoin*', '6/7', '± 69%', '−72%', '+1.102%']]],
+                     'voetnoot': 'In euro, 2006–2025, met dividenden en rente, zonder kosten. *Bitcoin bestaat niet zo lang: 2016–2025. Het verleden is geen garantie voor de toekomst.'},
+                 1: {'type': 'puntenwolk', 'titel': 'Meer op en neer, meer opbrengst', 'xLabel': 'verschil tussen beste en slechtste jaar', 'yLabel': 'opbrengst per jaar', 'xMax': 100, 'yMax': 20, 'punten': [
+                     {'icoon': '🏦', 'label': 'sparen', 'x': 2, 'y': 1, 'dx': 4, 'dy': -38}, {'icoon': '📄', 'label': 'obligaties', 'x': 21, 'y': 2}, {'icoon': '🌍', 'label': 'aandelen', 'x': 69, 'y': 9, 'dx': -6, 'dy': 14},
+                     {'icoon': '🪙', 'label': 'goud', 'x': 79, 'y': 11, 'dx': -14, 'dy': -8}, {'icoon': '💻', 'label': 'Nasdaq-100', 'x': 88, 'y': 15, 'dx': -18}],
+                     'buiten': {'icoon': '₿', 'tekst': 'bitcoin (2016–2025): ± 69% per jaar, beste jaar +1.102%, ver buiten de grafiek'},
+                     'voetnoot': 'Dezelfde cijfers als in de tabel. Het verleden is geen garantie voor de toekomst.'}},
              },
     sim=dict(type='daling', sleutels={'Coach bij de start': 'start', 'Coach na een paar keer': 'naPaarKeer'}), fixes=[])
 
