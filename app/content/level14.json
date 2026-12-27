@@ -298,7 +298,7 @@
       },
       {
        "id": "l14-b4-4",
-       "tekst": "Wil je bij één aandeel je winst veilig stellen, dan kan een stop-loss order helpen. Je legt een grens onder de koers. Zakt de koers tot daar, dan verkoopt je broker automatisch. Bij een meeschuivende stop-loss schuift die grens mee omhoog als de koers stijgt, op een afstand die normale schommelingen opvangt. Zo hou je het grootste deel van je winst, al verkoop je bij een plotse val soms lager dan je grens. Bij een brede ETF probeer je de markt niet te timen: je wilt zo lang mogelijk in de markt blijven en verkoopt enkel voor een doel.",
+       "tekst": "Wil je bij één aandeel je winst veilig stellen, dan kan een stop-loss order helpen. Je legt een grens onder de koers. Zakt de koers tot daar, dan verkoopt je broker automatisch. Stijgt de koers, dan zet je die grens zelf telkens wat hoger, op een afstand die normale schommelingen opvangt. Sommige brokers kunnen dat automatisch, maar niet overal. Zo hou je het grootste deel van je winst, al verkoop je bij een plotse val soms lager dan je grens. Bij een brede ETF probeer je de markt niet te timen: je wilt zo lang mogelijk in de markt blijven en verkoopt enkel voor een doel.",
        "verdieping": true
       },
       {
@@ -324,7 +324,6 @@
    ],
    "extra": [
     "V6",
-    "V7",
     "V1",
     "V2"
    ]
@@ -467,16 +466,6 @@
    ],
    "juist": 1,
    "uitleg": "Is één aandeel een groot deel van je geld geworden, dan kan verkopen het risico spreiden. Een brede ETF is al gespreid over meer dan duizend bedrijven. Daar is er meestal geen reden om te verkopen, tenzij je het geld nodig hebt."
-  },
-  "V7": {
-   "vraag": "Wat doet een meeschuivende stop-loss order?",
-   "opties": [
-    "Hij garandeert dat je altijd precies aan je grens verkoopt",
-    "Hij verkoopt automatisch als de koers zakt tot een grens die meeschuift met de koers",
-    "Hij koopt automatisch bij telkens als de koers daalt"
-   ],
-   "juist": 1,
-   "uitleg": "Als de koers stijgt, schuift de grens mee omhoog. Zakt de koers tot aan de grens, dan verkoopt je broker. Bij een plotse val kan je wel lager verkopen dan je grens. Bij een brede ETF voor de lange termijn gebruik je dit zelden: je wilt zo lang mogelijk in de markt blijven en verkoopt voor een doel."
   }
  },
  "algemeen": {
