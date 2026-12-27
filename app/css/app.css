@@ -100,7 +100,7 @@ h3 { font-size: 16px; font-weight: 800; }
 .scherm.les .avatar { width: 64px; height: 64px; border-radius: 16px; }
 .slot { flex: 1; min-height: 0; overflow: hidden; }
 /* De ballon neemt alle vrije ruimte; het beeld staat net boven de knop, zonder lege ruimte eronder. */
-:root { --ballon-min: clamp(104px, 20dvh, 150px); }
+:root { --ballon-min: clamp(120px, 26dvh, 230px); }
 .scherm.les > .begeleider { flex: 1 1 0; min-height: var(--ballon-min); max-height: 50%; align-items: stretch; }
 .scherm.les > .begeleider > .avatar-kolom, .scherm.les > .begeleider > :first-child { align-self: flex-start; }
 .scherm.les > .begeleider .ballon.vast { height: auto; align-self: stretch; }
