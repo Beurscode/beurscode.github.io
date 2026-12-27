@@ -343,11 +343,14 @@ def maak(md):
             wacht = set(cfg.get('wacht', {}).get(b, []))
             kaarten_uit, huidige = [], None
             for i, z in enumerate(zinnen):
+                # Na een tabel gaat de tekst niet vanzelf verder naar het volgende beeld: eerst rustig lezen, dan "Verder".
+                if i in beelden and huidige is not None and isinstance(huidige['visual'], dict) and huidige['visual'].get('type') == 'tabel':
+                    wacht.add(i)
                 if i in beelden or huidige is None:
                     huidige = {'visual': beelden.get(i), 'coach': []}; kaarten_uit.append(huidige)
                 regel = {'id': f'l{n}-b{b}-{i + 1}', 'tekst': fix(z['tekst'], 'les')}
                 if z['verdieping']: regel['verdieping'] = True
-                if i in wacht and i not in beelden: regel['wachtVoor'] = True
+                if i in wacht: regel['wachtVoor'] = True
                 huidige['coach'].append(regel)
             blok = {'titel': B['titel'], 'kaarten': kaarten_uit, 'vragen': B['vragen'], 'extra': B['extra']}
             if B['enkelVerdieping']: blok['enkelVerdieping'] = True

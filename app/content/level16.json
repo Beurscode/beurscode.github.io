@@ -230,7 +230,8 @@
      "coach": [
       {
        "id": "l16-b2-2",
-       "tekst": "Zet je de beleggingen op een grafiek, dan zie je het meteen. Hoe meer een belegging schommelde, hoe meer ze gemiddeld opbracht. Rendement krijg je niet gratis: je betaalt ervoor met schommeling."
+       "tekst": "Zet je de beleggingen op een grafiek, dan zie je het meteen. Hoe meer een belegging schommelde, hoe meer ze gemiddeld opbracht. Rendement krijg je niet gratis: je betaalt ervoor met schommeling.",
+       "wachtVoor": true
       },
       {
        "id": "l16-b2-3",
