@@ -222,12 +222,13 @@ def strategie_beste_maandelijks():
     """Level 14: in hoeveel van de 4 periodes eindigt 'elke maand beleggen' het hoogst?"""
     W = _wereldsim(); mi = lambda j, m: (j - 2001) * 12 + (m - 1); n = 0
     for j0 in (2006, 2010, 2015, 2021):
-        a, b = mi(j0, 1), mi(j0 + 4, 12); s1 = s2 = c2 = s3 = c3 = 0; top = W[a]
+        a, b = mi(j0, 1), mi(j0 + 4, 12); s1 = s2 = c2 = s3 = c3 = 0; top = W[a]; gestart = False
         for i in range(a, b + 1):
             s1 += 50 / W[i]; c2 += 50; c3 += 50
             if (i - a) % 12 == 11: s2 += c2 / W[i]; c2 = 0
             top = max(top, W[i])
-            if W[i] <= top * 0.8 and c3: s3 += c3 / W[i]; c3 = 0
+            if W[i] <= top * 0.8: gestart = True
+            if gestart: s3 += c3 / W[i]; c3 = 0
         e = W[b]
         if s1 * e >= max(s2 * e + c2, s3 * e + c3): n += 1
     return n
@@ -649,7 +650,7 @@ GETALLEN = [
          berekening='Eerste dag boven de top van 19 februari 2020: 7 januari 2021 (340,05).',
          reken=lambda: 2021 if __import__('corona').reeks()[0][-1] and next(p for p in __import__('json').load(open(__import__('corona').PAD))['reeks'] if p['datum'] > '20200323' and p['stand'] >= 338.45)['datum'][:6] == '202101' else 0, verwacht=2021, afronding=1),
     dict(level=14, tekst='In de meeste periodes eindigde wie elke maand meteen belegde het hoogst', soort='berekening', bron='msci-maandstanden', status='ok',
-         berekening='Met de echte maandstanden, 5 jaar € 50 per maand: 2006–2010 € 3.329 / € 3.337 / € 3.566 (elke maand / eerst sparen / wachten op een daling); 2010–2014 € 4.412 / € 4.144 / € 3.000; 2015–2019 € 3.940 / € 3.823 / € 3.000; 2021–2025 € 4.101 / € 3.867 / € 3.000 → in 3 van de 4 periodes eindigde elke maand beleggen het hoogst.',
+         berekening='Met de echte maandstanden, 5 jaar € 50 per maand: 2006–2010 € 3.329 / € 3.337 / € 3.558 (elke maand / eerst sparen / wachten op een daling van 20% en dan elke maand beleggen); 2010–2014 € 4.412 / € 4.144 / € 3.000; 2015–2019 € 3.940 / € 3.823 / € 3.000; 2021–2025 € 4.101 / € 3.867 / € 3.000 → in 3 van de 4 periodes eindigde elke maand beleggen het hoogst.',
          reken=lambda: strategie_beste_maandelijks(), verwacht=3, afronding=1),
     dict(level=14, tekst='"label": "feb (koers 8)", "waarde": 6.3', toon='Staafgrafiek elke maand € 50: 5,0 · 6,3 · 8,3 · 6,3 · 5,0 · 4,2 stukjes bij koers 10 · 8 · 6 · 8 · 10 · 12', soort='berekening', bron='rekenvoorbeeld', status='ok',
          berekening='50 / 10 = 5,0; 50 / 8 = 6,25 → 6,3; 50 / 6 = 8,33 → 8,3; 50 / 12 = 4,17 → 4,2 (stond eerst als 6,2 door een afrondingsfout, verbeterd op 26 december 2026). Samen 35 stukjes voor € 300: gemiddeld € 8,57 per stukje, terwijl de gemiddelde koers € 9 was.',

@@ -587,7 +587,7 @@ function strategieen(spec) {
   const KLEUR = ['#4C8DF6', '#2FB67C', '#E8833A'];
   const NAAM = [['📅', 'Elke maand beleggen', 'koopt elke maand € 50'],
     ['🏦', 'Eerst sparen', 'koopt één keer per jaar € 600'],
-    ['⏳', 'Wachten op een daling', 'koopt pas na een daling van 20%']];
+    ['⏳', 'Wachten op een daling', 'wacht tot de beurs 20% onder haar top staat, belegt dan elke maand']];
   const Wb = 300, Hk = 66, banen = 3, Hb = 10, H = Hk + banen * Hb + 16;
   const svg = s('svg', { viewBox: `0 0 ${Wb} ${H}`, class: 'grafiek', 'aria-hidden': 'true' });
   const rij = NAAM.map(([ic, t, r], k) => {
@@ -600,13 +600,14 @@ function strategieen(spec) {
   const reken = (j0) => {
     const a = mi(j0, 1), b = mi(j0 + 4, 12), n = b - a + 1;
     const st = [0, 1, 2].map(() => ({ stuk: 0, cash: 0, koop: [], waarde: [], bank: [] }));
-    let top = W[a];
+    let top = W[a], gestart = false; // 'wachten op een daling': eens de daling er is, belegt het figuurtje elke maand
     for (let i = a; i <= b; i++) {
       const k = i - a; st.forEach((x) => { x.cash += 50; });
       st[0].stuk += st[0].cash / W[i]; st[0].cash = 0; st[0].koop.push(k);
       if (k % 12 === 11) { st[1].stuk += st[1].cash / W[i]; st[1].cash = 0; st[1].koop.push(k); }
       top = Math.max(top, W[i]);
-      if (W[i] <= top * 0.8 && st[2].cash) { st[2].stuk += st[2].cash / W[i]; st[2].cash = 0; st[2].koop.push(k); }
+      if (!gestart && W[i] <= top * 0.8) gestart = true;
+      if (gestart) { st[2].stuk += st[2].cash / W[i]; st[2].cash = 0; st[2].koop.push(k); }
       st.forEach((x) => { x.waarde.push(x.stuk * W[i] + x.cash); x.bank.push(x.cash); });
     }
     return { a, n, koers: W.slice(a, b + 1), st, j0 };
