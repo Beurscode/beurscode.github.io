@@ -572,3 +572,23 @@ svg.grafiek.kaart-wereld { width: 100%; height: auto; max-height: none; }
 /* Kostenregel bij Sam en Hanne: licht op als de opdracht uit de tekst gelukt is */
 .kosten-regel { font-size: 15px; line-height: 1.35; border-radius: 10px; padding: 6px 8px; margin: 0 -8px !important; transition: background .4s; }
 .kosten-regel.opgelicht { background: var(--accent-zacht); outline: 1.5px solid var(--accent); }
+
+/* Bonuslevel: beleg je € 1.000 */
+.bonus-verdeel, .bonus-lijst { display: flex; flex-direction: column; gap: 14px; }
+.bonus-rij, .bonus-kaart { display: flex; flex-direction: column; gap: 6px; }
+.bonus-kaart { background: var(--card); border: 1px solid var(--rand); border-radius: var(--radius); padding: 12px 14px; }
+.bonus-rij-kop { display: flex; align-items: center; gap: 10px; }
+.bonus-rij-kop > span:first-child { font-size: 22px; width: 28px; text-align: center; }
+.bonus-naam { flex: 1; display: flex; flex-direction: column; font-weight: 600; }
+.bonus-naam small { font-weight: 400; }
+.bonus-bedrag { min-width: 64px; text-align: right; }
+.bonus-rij input[type=range] { width: 100%; accent-color: var(--accent-donker); }
+.bonus-som { display: flex; flex-direction: column; gap: 2px; border-top: 1px solid var(--rand); padding-top: 10px; }
+.bonus-totaal { display: flex; flex-direction: column; gap: 4px; }
+.bonus-groot { font-size: 32px; }
+.bonus-totaal .grafiek { width: 100%; height: auto; margin-top: 8px; }
+.plus { color: #1B8A4B; } .min { color: #C0392B; }
+.bonus-rapport { background: var(--card); border: 1px solid var(--rand); border-radius: var(--radius); padding: 12px 14px; }
+.bonus-rapport summary { font-weight: 600; cursor: pointer; }
+.bonus-rapport .tabel { margin-top: 10px; }
+.bonus-let-op { color: #B45309; font-weight: 600; }

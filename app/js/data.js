@@ -139,3 +139,22 @@ export async function zetWeergavenaam(speler, naam) {
   const { error } = await sb.rpc('zet_weergavenaam', { p_speler: speler, p_naam: naam });
   if (error) throw error;
 }
+
+// Bonuslevel 'Beleg je € 1.000': één verdeling per speler (tabel bonus_portefeuille, zie supabase/bonus.sql).
+// Geeft null als er nog geen verdeling is; gooit 'niet-klaar' als de tabel nog niet bestaat.
+export async function laadBonus(id) {
+  const { data, error } = await sb.from('bonus_portefeuille').select('*').eq('speler', id).maybeSingle();
+  if (error) {
+    if (/does not exist|schema cache|permission|relation/i.test(error.message || '') || error.code === '42P01' || error.code === 'PGRST205') throw new Error('niet-klaar');
+    throw new Error(error.message || 'laden mislukt');
+  }
+  return data || null;
+}
+export async function bewaarBonus(rij) {
+  const { error } = await sb.from('bonus_portefeuille').insert(rij);
+  if (error) throw new Error(/duplicate/i.test(error.message || '') ? 'Je verdeling was al bewaard.' : 'Bewaren lukte niet. ' + (error.message || ''));
+}
+export async function wisBonus(id) {
+  const { error } = await sb.from('bonus_portefeuille').delete().eq('speler', id);
+  if (error) throw new Error('Wissen lukte niet. ' + (error.message || ''));
+}

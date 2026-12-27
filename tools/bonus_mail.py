@@ -1,0 +1,117 @@
+"""Bonuslevel 'Beleg je € 1.000': dagelijkse controle, gestart door de koersjob.
+
+- Staat een belegging 10% of meer onder haar hoogste stand sinds de aankoop, dan krijgt de speler één korte e-mail
+  (per top één keer). De details staan in de app.
+- In de eerste dagen van een nieuwe maand: een e-mail dat het maandrapport klaarstaat.
+
+Sleutels komen uit GitHub Secrets en worden nooit getoond. Zonder mailinstellingen (MAIL_SMTP_*) wordt er niets
+verstuurd en ook niets als verstuurd genoteerd, zodat het later alsnog kan.
+"""
+import datetime, json, os, smtplib, ssl, sys, urllib.request, urllib.error
+from email.message import EmailMessage
+
+URL = os.environ.get('SUPABASE_URL', '').rstrip('/')
+SLEUTEL = os.environ.get('SUPABASE_SECRET_KEY', '')
+APP = 'https://vangoolpieter.github.io/beleggingsapp/'
+HIER = os.path.dirname(__file__)
+MAANDEN = ['januari', 'februari', 'maart', 'april', 'mei', 'juni', 'juli', 'augustus', 'september', 'oktober', 'november', 'december']
+
+
+def api(pad, methode='GET', body=None):
+    req = urllib.request.Request(URL + pad, method=methode, data=json.dumps(body).encode() if body is not None else None,
+                                 headers={'apikey': SLEUTEL, 'Authorization': f'Bearer {SLEUTEL}', 'Content-Type': 'application/json',
+                                          'Prefer': 'return=minimal'})
+    with urllib.request.urlopen(req, timeout=60) as r:
+        tekst = r.read().decode('utf-8')
+        return json.loads(tekst) if tekst else None
+
+
+def mail_klaar():
+    return all(os.environ.get(k) for k in ('MAIL_SMTP_HOST', 'MAIL_SMTP_USER', 'MAIL_SMTP_PASS'))
+
+
+def stuur(aan, onderwerp, tekst):
+    if not mail_klaar():
+        print(f'  (geen mailinstellingen: niet verstuurd) {onderwerp}')
+        return False
+    m = EmailMessage()
+    m['Subject'] = onderwerp
+    m['From'] = os.environ.get('MAIL_VAN') or os.environ['MAIL_SMTP_USER']
+    m['To'] = aan
+    m.set_content(tekst)
+    poort = int(os.environ.get('MAIL_SMTP_PORT') or 465)
+    if poort == 465:
+        with smtplib.SMTP_SSL(os.environ['MAIL_SMTP_HOST'], poort, context=ssl.create_default_context()) as s:
+            s.login(os.environ['MAIL_SMTP_USER'], os.environ['MAIL_SMTP_PASS']); s.send_message(m)
+    else:
+        with smtplib.SMTP(os.environ['MAIL_SMTP_HOST'], poort) as s:
+            s.starttls(context=ssl.create_default_context())
+            s.login(os.environ['MAIL_SMTP_USER'], os.environ['MAIL_SMTP_PASS']); s.send_message(m)
+    print(f'  verstuurd: {onderwerp}')
+    return True
+
+
+def dalingen(port, koersen):
+    """Per belegging: (sleutel, naam, daling t.o.v. de top sinds aankoop, datum van de top) als die daling >= 10%."""
+    uit = []
+    for k, a in port['aankoop'].items():
+        b = koersen['beleggingen'].get(k)
+        if k == 'spaar' or not b or not a.get('stukken'):
+            continue
+        reeks = [(d, v) for d, v in b['punten'] if d >= a['datum']]
+        if not reeks:
+            continue
+        top_d, top = max([(a['datum'], a['koers'])] + reeks, key=lambda x: x[1])
+        nu = reeks[-1][1]
+        if nu <= top * 0.9:
+            uit.append((k, b.get('zin', b['naam']), 1 - nu / top, top_d))
+    return uit
+
+
+def main():
+    if not URL or not SLEUTEL:
+        print('bonus: geen Supabase-sleutel, overgeslagen'); return
+    try:
+        porten = api('/rest/v1/bonus_portefeuille?select=*')
+    except urllib.error.HTTPError as e:
+        print(f'bonus: tabel nog niet klaar of geen toegang ({e.code}), overgeslagen'); return
+    if not porten:
+        print('bonus: nog geen verdelingen'); return
+    koersen = json.load(open(os.path.join(HIER, '..', 'app', 'data', 'bonus.json'), encoding='utf-8'))
+    try:
+        gebruikers = {u['id']: u.get('email') for u in api('/auth/v1/admin/users?per_page=200').get('users', [])}
+    except Exception as e:
+        print(f'bonus: e-mailadressen niet op te halen ({type(e).__name__})'); gebruikers = {}
+    gemeld = {(m['speler'], m['soort'], m['sleutel']) for m in (api('/rest/v1/bonus_meldingen?select=speler,soort,sleutel&verstuurd=eq.true') or [])}
+    vandaag = datetime.date.today()
+    for p in porten:
+        aan = gebruikers.get(p['speler'])
+        start = datetime.date.fromisoformat(p['start'])
+        if not aan or vandaag > start + datetime.timedelta(days=400):
+            continue
+        print(f'speler {p["speler"][:8]}…')
+        for k, naam, daling, top_d in dalingen(p, koersen):
+            sleutel = f'{k}:{top_d}'
+            if (p['speler'], 'daling10', sleutel) in gemeld:
+                continue
+            tekst = (f'Hallo,\n\nJe belegging in {naam} in je bonusportefeuille staat nu {round(daling * 100)}% onder haar hoogste stand '
+                     f'sinds je aankoop.\n\nDalingen van 10% of meer komen geregeld voor. Je verdeling ligt vast voor een jaar, '
+                     f'dus je hoeft niets te doen. In de app zie je hoe je hele portefeuille ervoor staat:\n{APP}\n\nTot in de app!')
+            if stuur(aan, f'Kraak de kluis: {naam[0].upper() + naam[1:]} staat 10% onder de top', tekst):
+                api('/rest/v1/bonus_meldingen', 'POST', {'speler': p['speler'], 'soort': 'daling10', 'sleutel': sleutel, 'verstuurd': True,
+                                                         'inhoud': {'belegging': k, 'daling': round(daling, 4), 'top': top_d}})
+        # Maandrapport: de eerste dagen van een nieuwe maand, over de vorige maand, als de speler toen al belegde.
+        vorige = (vandaag.replace(day=1) - datetime.timedelta(days=1))
+        sleutel = vorige.strftime('%Y-%m')
+        if vandaag.day <= 5 and start <= vorige and (p['speler'], 'maandrapport', sleutel) not in gemeld:
+            tekst = (f'Hallo,\n\nJe rapport van {MAANDEN[vorige.month - 1]} {vorige.year} over je bonusportefeuille staat klaar in de app:\n{APP}\n\n'
+                     f'Je ziet er hoeveel elke belegging waard is, en hoe dat veranderde.\n\nTot in de app!')
+            if stuur(aan, f'Kraak de kluis: je rapport van {MAANDEN[vorige.month - 1]} staat klaar', tekst):
+                api('/rest/v1/bonus_meldingen', 'POST', {'speler': p['speler'], 'soort': 'maandrapport', 'sleutel': sleutel, 'verstuurd': True})
+
+
+if __name__ == '__main__':
+    try:
+        main()
+    except Exception as e:  # de koersjob mag hier niet op mislukken
+        print(f'bonus: fout ({type(e).__name__}: {e})'); sys.exit(0)

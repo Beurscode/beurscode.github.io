@@ -85,7 +85,7 @@ except Exception as e:
 # Bonuslevel: dagkoersen van echte ETF's in euro (de jaarlijkse kost zit al in de koers). Aan de gebruiker tonen we
 # enkel de index. Eerst Yahoo Finance, anders Stooq.
 BONUS = {'aandelen': ['IWDA.AS', 'EUNL.DE'], 'obligaties': ['EUNA.DE', 'AGGH.AS'], 'goud': ['4GLD.DE', 'IGLN.AS'],
-         'nasdaq': ['SXRV.DE', 'CNDX.AS'], 'bitcoin': ['BTCE.DE', 'ABTC.SW']}
+         'nasdaq': ['SXRV.DE', 'CNDX.AS'], 'bitcoin': ['VBTC.DE', 'IB1T.DE', 'BTCW.DE', 'BTCE.DE']}
 def yahoo(t):
     url = f'https://query1.finance.yahoo.com/v8/finance/chart/{t}?range=2y&interval=1d'
     req = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0'})
@@ -101,13 +101,23 @@ def stooq(t):
     with urllib.request.urlopen(req, timeout=60) as r:
         rijen = r.read().decode('utf-8').strip().split('\n')[1:]
     return None, [[x.split(',')[0], float(x.split(',')[4])] for x in rijen if x.count(',') >= 4]
+# Lukt een ophaling niet, dan blijft de vorige reeks staan. De ticker van vorige keer gaat voor, zodat aankopen
+# en latere koersen van hetzelfde product komen (behalve als die niet in euro was).
+VORIG_PAD = os.path.join(MAP, 'bonus_etf_dag.json')
+try:
+    vorig = json.load(open(VORIG_PAD, encoding='utf-8'))['reeksen']
+except Exception:
+    vorig = {}
 bonus = {}
 for naam, tickers in BONUS.items():
+    oud = vorig.get(naam, {})
+    if oud.get('ticker') in tickers and oud.get('munt') in ('EUR', None):
+        tickers = [oud['ticker']] + [t for t in tickers if t != oud['ticker']]
     for t in tickers:
         for bron, f in (('yahoo', yahoo), ('stooq', stooq)):
             try:
                 munt, punten = f(t)
-                if len(punten) > 100:
+                if len(punten) > 100 and munt in ('EUR', None):
                     bonus[naam] = {'ticker': t, 'bron': bron, 'munt': munt, 'punten': punten}
                     print(f'bonus {naam}: {t} via {bron} ({munt}), {len(punten)} dagen, laatste {punten[-1]}')
                     break
@@ -115,6 +125,9 @@ for naam, tickers in BONUS.items():
             except Exception as e:
                 print(f'bonus {naam}: {t} via {bron} mislukt ({type(e).__name__}: {e})')
         if naam in bonus: break
+    if naam not in bonus and oud.get('munt') in ('EUR', None) and oud.get('punten'):
+        bonus[naam] = oud
+        print(f'bonus {naam}: vorige reeks behouden ({oud.get("ticker")})')
 if bonus:
     with open(os.path.join(MAP, 'bonus_etf_dag.json'), 'w', encoding='utf-8') as f:
         json.dump({'opgehaald': datetime.date.today().isoformat(), 'reeksen': bonus}, f, ensure_ascii=False, indent=0)

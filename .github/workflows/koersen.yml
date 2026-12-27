@@ -2,22 +2,44 @@ name: Koersen ophalen
 on:
   push:
     branches: [check-accounts]
-    paths: ['tools/haal_koersen.py', '.github/workflows/koersen.yml']
+    paths: ['tools/haal_koersen.py', 'tools/maak_bonus.py', 'tools/bonus_mail.py', '.github/workflows/koersen.yml']
+  schedule:
+    - cron: '17 6 * * *'
   workflow_dispatch:
 permissions:
   contents: write
+  actions: write
 jobs:
   koersen:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: check-accounts
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Officiële maandstanden ophalen bij MSCI
-        run: python tools/haal_koersen.py
+      - name: Officiële maandstanden ophalen bij MSCI (en dagkoersen voor het bonuslevel)
+        run: python tools/haal_koersen.py || true
+      - name: Koersen voor het bonuslevel klaarzetten
+        run: python tools/maak_bonus.py
       - name: Bewaren in de branch
         run: |
           git config user.name "github-actions"; git config user.email "github-actions@users.noreply.github.com"
-          git add tools/data
-          if ! git diff --cached --quiet; then git commit -m "Koershistoriek bijgewerkt (MSCI)" && git pull --rebase -q && git push; fi
+          git add tools/data app/data
+          if ! git diff --cached --quiet; then git commit -m "Koershistoriek bijgewerkt" && git pull --rebase -q && git push && echo "NIEUW=1" >> $GITHUB_ENV; fi
+      - name: App opnieuw publiceren met de nieuwe koersen
+        if: env.NIEUW == '1'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh workflow run publiceren.yml --ref check-accounts
+      - name: Bonuslevel - waarschuwingen en maandrapport per e-mail
+        env:
+          SUPABASE_URL: https://hijzhdwcoybapwswkvws.supabase.co
+          SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+          MAIL_SMTP_HOST: ${{ secrets.MAIL_SMTP_HOST }}
+          MAIL_SMTP_PORT: ${{ secrets.MAIL_SMTP_PORT }}
+          MAIL_SMTP_USER: ${{ secrets.MAIL_SMTP_USER }}
+          MAIL_SMTP_PASS: ${{ secrets.MAIL_SMTP_PASS }}
+          MAIL_VAN: ${{ secrets.MAIL_VAN }}
+        run: python tools/bonus_mail.py

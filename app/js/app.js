@@ -4,6 +4,7 @@ import { speler } from './audio.js';
 import { maakWiel } from './wiel.js';
 import { speelLevel } from './level.js';
 import { speelEindtest } from './eindtest.js';
+import { speelBonus } from './bonus.js';
 import * as data from './data.js';
 import { VERSIE } from './config.js';
 
@@ -222,8 +223,14 @@ function leerpad() {
     h('span', { style: { display: 'flex', flexDirection: 'column' } }, h('span', { class: 'naam' }, 'Eindtest: de sleutel van de kluis'),
       h('span', { class: 'sub' }, et.geslaagd ? `Geslaagd · beste score ${et.beste} van 20` : et.pogingen ? `${et.pogingen} ${et.pogingen === 1 ? 'poging' : 'pogingen'} · beste score ${et.beste} van 20`
         : et.open ? (et.alleLevels ? 'Klaar om te starten' : 'Open om te testen · zonder stem') : 'Na level 16')));
+  // Bonus: na de eindtest de € 1.000 zelf beleggen en een jaar opvolgen (de beheerder kan het altijd testen).
+  const bonusOpen = et.geslaagd || st.profiel?.rol === 'beheerder';
+  const bonusRij = h('button', { class: `levelrij${et.geslaagd ? ' nu' : ''}${!bonusOpen ? ' dicht' : ''}`, disabled: !bonusOpen || undefined, onclick: openBonus },
+    h('span', { class: 'nr' }, bonusOpen ? '💶' : svg('slot', 16)),
+    h('span', { style: { display: 'flex', flexDirection: 'column' } }, h('span', { class: 'naam' }, 'Bonus: beleg je € 1.000'),
+      h('span', { class: 'sub' }, et.geslaagd ? 'Verdeel je geld en volg het een jaar' : bonusOpen ? 'Open om te testen' : 'Na de eindtest')));
   toon(h('main', { class: 'scherm met-nav' }, kop(), coach, kluisKaart, h('h3', {}, 'Leerpad'),
-    h('div', { style: { display: 'flex', flexDirection: 'column', gap: '10px' } }, rijen, eindtestRij)), navBalk('leerpad', ga));
+    h('div', { style: { display: 'flex', flexDirection: 'column', gap: '10px' } }, rijen, eindtestRij, bonusRij)), navBalk('leerpad', ga));
 }
 
 let bezigMetOpenen = false;
@@ -263,6 +270,15 @@ async function openEindtest() {
     });
   } catch {
     toast('De eindtest kon niet geladen worden.');
+  }
+}
+
+async function openBonus() {
+  try {
+    await speelBonus({ profiel: st.profiel, gebruiker: st.gebruiker, naarHuis: async () => { await herlaad(); leerpad(); } });
+  } catch (e) {
+    console.error('bonus', e);
+    toast('Het bonuslevel kon niet geladen worden.');
   }
 }
 

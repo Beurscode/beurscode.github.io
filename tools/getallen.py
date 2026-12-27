@@ -407,6 +407,11 @@ GETALLEN = [
          status='ok'),
 
     # ---------------- Level 4 ----------------
+    dict(level='eindtest', bestand='js/bonus.js', tekst='Per belegging betaal je bij de aankoop € 2 aan de broker', toon='Bonus: € 2 per aankoop aan de broker', soort='bron', bron='rekenvoorbeeld',
+         berekening='Zelfde rekenvoorbeeld als Sam in level 15: € 2 per order bij een goedkope Belgische broker.', status='ok'),
+    dict(level='eindtest', bestand='js/bonus.js', tekst='0,12% voor de ETF’s en voor bitcoin, 0,35% voor goud', toon='Bonus: beurstaks 0,12% (ETF’s, bitcoin-ETN) en 0,35% (goud-ETC)', soort='bron', bron=['wikifin-tob', 'testaankoop-tob-etc'],
+         berekening='Wereldaandelen, wereldobligaties en Nasdaq-100 volgen we met Ierse kapitalisatie-ETF’s: 0,12%. Goud met een ETC: 0,35%. Bitcoin met een ETN: 0,12%.',
+         status='verifiëren', opmerking='Of elke bitcoin-ETP fiscaal een ETN is (0,12%) en niet een ETC (0,35%), nog nakijken per product.'),
     dict(level=4, tekst='Beurstaks 0,12%', soort='bron', bron='wikifin-tob',
          berekening='Een wereldaandelen-ETF zoals IMIE is een Ierse kapitalisatie-ETF: beurstaks 0,12%.', status='ok'),
     dict(level=4, tekst='Dus koop je aan €11,02, zelfs al wilde je tot €11,05 betalen', soort='bron', bron='rekenvoorbeeld',
