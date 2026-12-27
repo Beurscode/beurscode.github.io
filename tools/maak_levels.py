@@ -300,13 +300,7 @@ C[15] = dict(
     start=emoji('🥧', 'Wie krijgt welk stukje?', 'jij · broker · fonds · overheid'), badge='🧮',
     beelden={1: {0: lijst('Aankoop en verkoop van € 300 in een ETF', [('Aankoop: beurstaks 0,12%', '€ 0,36'), ('Verkoop: beurstaks 0,12%', '€ 0,36')], ('Samen naar de overheid', '€ 0,72'))},
              3: {0: vergelijk(('💶', 'Uitkerende ETF', ['dividend op je rekening', '30% roerende voorheffing']), ('❄️', 'Kapitaliserende ETF', ['dividend terug in het mandje', 'geen roerende voorheffing']), 'Wat gebeurt er met het dividend?')},
-             4: {0: 'samHanne',
-                 3: {'type': 'jaarrekening', 'titel': 'Jaarrekening van een beurshobby',
-                     'links': {'icoon': '🌴', 'naam': 'Hangmat', 'regels': [['Kost van de ETF (0,2%)', '€ 20'], ['Kopen en verkopen', '€ 0']], 'totaal': '€ 20'},
-                     'rechts': {'icoon': '🎯', 'naam': 'Hobby', 'regels': [['Beurstaks op 12 aankopen', '€ 42'], ['Beurstaks op 12 verkopen', '€ 42'], ['Broker: 24 orders à € 2', '€ 48']], 'totaal': '€ 132'},
-                     'verschil': 'De hobby kost € 112 per jaar meer',
-                     'later': 'Na 20 jaar: ongeveer € 7.100 minder',
-                     'voetnoot': 'Elk € 10.000 belegd · elke maand een aandeel van € 1.000 wisselen · beurstaks 0,35% · 7% per jaar vóór kosten, beiden even goed als de markt.'}}},
+             4: {0: 'samHanne'}},
     sim=dict(type='taart', sleutels={'Coach bij de start': 'start', 'Coach na een paar keer': 'naPaarKeer'}),
     fixes=[])
 C[16] = dict(
