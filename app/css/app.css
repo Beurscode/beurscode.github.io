@@ -560,6 +560,7 @@ svg.grafiek.kaart-wereld { width: 100%; height: auto; max-height: none; }
 
 /* Vakjes met een kop en een uitkomst: allebei even groot, alleen de kop vet */
 .vergelijk-kolom.gelijk b, .vergelijk-kolom.gelijk span { font-size: 15px; line-height: 1.3; }
+.vergelijk-kolom.gelijk span { font-weight: 400; }
 
 
 .vergelijk-rij { transition: opacity .5s; }
