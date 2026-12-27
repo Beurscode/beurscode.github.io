@@ -182,19 +182,19 @@ def _sam_kost(keer):
     for _ in range(10):
         v *= 1.07
         for _ in range(2 * keer):
-            tax = v * 0.0035; v -= 1 + tax; c += 1 + tax
+            tax = v * 0.0035; v -= 2 + tax; c += 2 + tax
     return c / 10
 
 
 def _sam(keer=10):
-    """Snelle Sam (level 15): elk jaar +7%, dan 2 x keer transacties met € 1 kost en 0,35% beurstaks."""
+    """Snelle Sam (level 15): elk jaar +7%, dan 2 x keer transacties met € 2 kost en 0,35% beurstaks."""
     v, broker, overheid = 1000.0, 0, 0.0
     for _ in range(10):
         v *= 1.07
         for _ in range(2 * keer):
             taks = 0.0035 * v
-            v -= 1 + taks
-            broker += 1
+            v -= 2 + taks
+            broker += 2
             overheid += taks
     return v, broker, overheid
 
@@ -741,24 +741,24 @@ GETALLEN = [
     dict(level=15, tekst='op het deel van de winst dat uit rente komt 30 procent roerende voorheffing, en op de rest de meerwaardebelasting', soort='bron', bron=['wikifin-rv', 'bnp-meerwaardebelasting'], status='ok'),
     dict(level=15, tekst='0,35 procent voor losse aandelen en voor een goud-ETC', soort='bron', bron=['wikifin-tob', 'testaankoop-tob-etc'], status='ok'),
     dict(level=15, tekst='Hanne heeft na 10 jaar ongeveer 1.930 euro', soort='berekening', bron='rekenvoorbeeld', status='ok',
-         berekening='1.000 × (1,07 − 0,002)¹⁰ = 1.000 × 1,068¹⁰ = 1.930,69 euro → ongeveer 1.930. In de animatie handelt Sam minstens 1 keer per jaar: dan heeft hij ongeveer € 1.807, dus altijd minder dan Hanne.', reken=lambda: 1000 * 1.068 ** 10, verwacht=1930, afronding=10),
-    dict(level=15, tekst='`Kosten per jaar, gemiddeld: Sam ${eRond((br + ov) / 10)}, Hanne ${eRond(hk / 10)}.`', bestand='js/simulaties.js', toon='Simulatie Sam en Hanne: kosten per jaar, gemiddeld (bij 10 keer: Sam ± € 85, Hanne ± € 3)', soort='berekening', bron=['rekenvoorbeeld', 'wikifin-tob'], status='ok',
-         berekening='Sam, 10 keer per jaar: € 200 broker + € 647 beurstaks = € 847 over 10 jaar → ± € 85 per jaar. Hanne: elk jaar 0,2% van wat er staat, samen € 27 over 10 jaar → ± € 3 per jaar.',
+         berekening='1.000 × (1,07 − 0,002)¹⁰ = 1.000 × 1,068¹⁰ = 1.930,69 euro → ongeveer 1.930. In de animatie handelt Sam minstens 1 keer per jaar: dan heeft hij ongeveer € 1.781, dus altijd minder dan Hanne.', reken=lambda: 1000 * 1.068 ** 10, verwacht=1930, afronding=10),
+    dict(level=15, tekst='`Kosten per jaar, gemiddeld: Sam ${eRond((br + ov) / 10)}, Hanne ${eRond(hk / 10)}.`', bestand='js/simulaties.js', toon='Simulatie Sam en Hanne: kosten per jaar, gemiddeld (bij 10 keer: Sam ± € 98, Hanne ± € 3)', soort='berekening', bron=['rekenvoorbeeld', 'wikifin-tob'], status='ok',
+         berekening='Sam, 10 keer per jaar: € 400 broker + € 578 beurstaks = € 978 over 10 jaar → ± € 98 per jaar (broker € 2 per order, aangepast op 27 december 2026; stond eerst op € 1). Hanne: elk jaar 0,2% van wat er staat, samen € 27 over 10 jaar → ± € 3 per jaar.',
          reken=lambda: (lambda: (lambda c: c)(sum(1000 * 1.068 ** j * 0.002 for j in range(10)) / 10))(), verwacht=3, afronding=1),
-    dict(level=15, tekst='if (!doel || gelukt || keer !== doel) return;', bestand='js/simulaties.js', toon='Opdracht bij Sam en Hanne (schuif op 2 keer): de kostenregel toont dan ± € 23 per jaar, tegenover ± € 85 bij 10 keer', soort='berekening', bron=['rekenvoorbeeld', 'wikifin-tob'], status='ok',
-         berekening='Zelfde model als Sam: elk jaar +7%, per aankoop of verkoop € 1 broker en 0,35% beurstaks. 2 keer per jaar: € 40 broker + € 189 beurstaks = € 229 over 10 jaar → ± € 23 per jaar. 10 keer: € 847 → ± € 85.',
-         reken=lambda: _sam_kost(2), verwacht=23, afronding=1),
-    dict(level=15, tekst='Sam heeft ongeveer 780 euro', soort='berekening', bron=['rekenvoorbeeld', 'wikifin-tob'], status='ok',
-         berekening='Elk jaar +7%, daarna 20 transacties met elk € 1 broker en 0,35% beurstaks op wat er dan staat; na 10 jaar € 784 → ongeveer 780.',
-         reken=lambda: _sam()[0], verwacht=780, afronding=10),
-    dict(level=15, tekst='ongeveer 200 euro ging naar de broker, en ongeveer 650 euro naar de overheid', soort='berekening', bron=['rekenvoorbeeld', 'wikifin-tob'], status='ok',
-         berekening='10 jaar × 20 transacties × € 1 = € 200 broker; de beurstaks samen € 647 → ongeveer 650.', reken=lambda: _sam()[2], verwacht=650, afronding=10),
+    dict(level=15, tekst='if (!doel || gelukt || keer !== doel) return;', bestand='js/simulaties.js', toon='Opdracht bij Sam en Hanne (schuif op 2 keer): de kostenregel toont dan ± € 27 per jaar, tegenover ± € 98 bij 10 keer', soort='berekening', bron=['rekenvoorbeeld', 'wikifin-tob'], status='ok',
+         berekening='Zelfde model als Sam: elk jaar +7%, per aankoop of verkoop € 2 broker en 0,35% beurstaks. 2 keer per jaar: € 80 broker + € 185 beurstaks = € 265 over 10 jaar → ± € 27 per jaar. 10 keer: € 978 → ± € 98.',
+         reken=lambda: _sam_kost(2), verwacht=26.5, afronding=1),
+    dict(level=15, tekst='Sam heeft ongeveer 590 euro', soort='berekening', bron=['rekenvoorbeeld', 'wikifin-tob'], status='ok',
+         berekening='Elk jaar +7%, daarna 20 transacties met elk € 2 broker (gangbaar bij Belgische brokers voor kleine orders: van € 0 tot ± € 6, zie Curvo) en 0,35% beurstaks op wat er dan staat; na 10 jaar € 593 → ongeveer 590 (stond eerst als 780 met € 1 per order).',
+         reken=lambda: _sam()[0], verwacht=590, afronding=10),
+    dict(level=15, tekst='ongeveer 400 euro ging naar de broker, en ongeveer 580 euro naar de overheid', soort='berekening', bron=['rekenvoorbeeld', 'wikifin-tob'], status='ok',
+         berekening='10 jaar × 20 transacties × € 2 = € 400 broker; de beurstaks samen € 578 → ongeveer 580.', reken=lambda: _sam()[2], verwacht=580, afronding=10),
     dict(level=15, tekst='Na 10 jaar heeft Hanne ongeveer €1.930', soort='berekening', bron='rekenvoorbeeld', status='ok',
          berekening='Zelfde berekening: 1.930,69 euro.', reken=lambda: 1000 * 1.068 ** 10, verwacht=1930, afronding=10),
-    dict(level=15, tekst='ongeveer €200 naar de broker en ongeveer €650 naar beurstaks', soort='berekening', bron='rekenvoorbeeld', status='ok',
-         berekening='€ 200 en € 647 (stond eerst als €625, verbeterd op 26 december 2026).', reken=lambda: _sam()[2], verwacht=650, afronding=10),
-    dict(level=15, tekst="Rekenvoorbeeld: allebei € 1.000, 7% per jaar vóór kosten, 10 jaar. Elke aankoop en elke verkoop kost Sam € 1 aan de broker en 0,35% beurstaks. Hanne betaalt 0,2% kost per jaar voor haar ETF.", bestand='js/simulaties.js', toon='Simulatie Snelle Sam en Hangmat-Hanne (Sam handelt 1 tot 10 keer per jaar)', soort='berekening', bron='rekenvoorbeeld', status='ok',
-         berekening='Simulatie: zelfde berekening als hierboven, met de schuif voor het aantal keer kopen en verkopen.', reken=lambda: _sam()[0], verwacht=784, afronding=1),
+    dict(level=15, tekst='ongeveer €400 naar de broker en ongeveer €580 naar beurstaks', soort='berekening', bron='rekenvoorbeeld', status='ok',
+         berekening='€ 400 en € 578 (met € 2 per order; stond eerst als € 200 en € 650 met € 1 per order).', reken=lambda: _sam()[2], verwacht=580, afronding=10),
+    dict(level=15, tekst="Rekenvoorbeeld: allebei € 1.000, 7% per jaar vóór kosten, 10 jaar. Elke aankoop en elke verkoop kost Sam € 2 aan de broker en 0,35% beurstaks. Hanne betaalt 0,2% kost per jaar voor haar ETF.", bestand='js/simulaties.js', toon='Simulatie Snelle Sam en Hangmat-Hanne (Sam handelt 1 tot 10 keer per jaar)', soort='berekening', bron='rekenvoorbeeld', status='ok',
+         berekening='Simulatie: zelfde berekening als hierboven, met de schuif voor het aantal keer kopen en verkopen.', reken=lambda: _sam()[0], verwacht=593, afronding=1),
     dict(level=15, tekst='haalde per jaar ruim 6 procentpunt minder dan de markt', soort='berekening', bron='barber-odean-2000', status='ok',
          berekening='17,9% − 11,4% = 6,5 procentpunt → ruim 6.', reken=lambda: 17.9 - 11.4, verwacht=6.5, afronding=0.1),
     # ---------- Level 16 ----------

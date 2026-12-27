@@ -673,7 +673,7 @@ function strategieen(spec) {
 // ---------- Level 15: Snelle Sam en Hangmat-Hanne ----------
 function samHanne(spec) {
   // Allebei elk jaar +7% vóór kosten. Hanne koopt één keer een ETF en betaalt 0,2% per jaar. Sam betaalt bij elke
-  // aankoop en elke verkoop € 1 aan de broker en 0,35% beurstaks op wat hij dan heeft (minstens 1 keer per jaar).
+  // aankoop en elke verkoop € 2 aan de broker en 0,35% beurstaks op wat hij dan heeft (minstens 1 keer per jaar).
   let keer = 10;
   const sam = h('b', {}); const hanne = h('b', {});
   const perJaar = h('b', {}); const stapels = h('span', {});
@@ -681,7 +681,7 @@ function samHanne(spec) {
   const reken = () => {
     let v = 1000, br = 0, ov = 0, hv = 1000, hk = 0;
     for (let j = 0; j < 10; j++) {
-      v *= 1.07; for (let t = 0; t < 2 * keer; t++) { const tax = 0.0035 * v; v -= 1 + tax; br += 1; ov += tax; }
+      v *= 1.07; for (let t = 0; t < 2 * keer; t++) { const tax = 0.0035 * v; v -= 2 + tax; br += 2; ov += tax; }
       hk += hv * 0.002; hv *= 1.068; // de jaarlijkse kost van Hannes ETF
     }
     perJaar.textContent = `Kosten per jaar, gemiddeld: Sam ${eRond((br + ov) / 10)}, Hanne ${eRond(hk / 10)}.`;
@@ -701,7 +701,7 @@ function samHanne(spec) {
   const el = h('div', { class: 'kaart visual' },
     h('div', { class: 'rij' }, vak('🏃 Snelle Sam', sam, uitleg('koopt en verkoopt aandelen')), vak('🌴 Hangmat-Hanne', hanne, uitleg('koopt één keer een wereld-ETF en laat die staan'))), kosten,
     schuif({ label: 'Sam koopt en verkoopt per jaar', min: 1, max: 10, stap: 1, waarde: keer, toon: (v) => `${v}×`, opWijzig: (v) => { keer = v; reken(); controleer(); } }),
-    h('p', { class: 'klein', style: { margin: 0 } }, 'Rekenvoorbeeld: allebei € 1.000, 7% per jaar vóór kosten, 10 jaar. Elke aankoop en elke verkoop kost Sam € 1 aan de broker en 0,35% beurstaks. Hanne betaalt 0,2% kost per jaar voor haar ETF.'));
+    h('p', { class: 'klein', style: { margin: 0 } }, 'Rekenvoorbeeld: allebei € 1.000, 7% per jaar vóór kosten, 10 jaar. Elke aankoop en elke verkoop kost Sam € 2 aan de broker en 0,35% beurstaks. Hanne betaalt 0,2% kost per jaar voor haar ETF.'));
   reken();
   if (doel) el.wachtOpKeuze = true; // de les gaat pas verder als de schuif goed staat
   return el;
