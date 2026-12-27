@@ -640,6 +640,8 @@ GETALLEN = [
     dict(level=13, tekst='‘Op dat andere aandeel verloor ik 500 euro’', soort='bron', bron='rekenvoorbeeld', status='ok', berekening='Voorbeeld van een verlies dat mensen op een feest niet vertellen (geen echt cijfer).'),
     dict(level=13, tekst='€ 300 wordt € 5', soort='bron', bron='rekenvoorbeeld', status='ok', berekening='Simulatie fraude: verzonnen voorbeeld van geld dat bij oplichters bijna helemaal verdwijnt.'),
     # ---------- Level 14 ----------
+    dict(level=14, tekst='Een wereldaandelen-ETF volgt meer dan duizend bedrijven', soort='bron', bron='msci-world-2025-12', status='ok',
+         berekening='MSCI World: ruim 1.200 bedrijven (zie level 7) → meer dan duizend.'),
     dict(level=14, tekst='Van 19 februari tot 23 maart 2020: ongeveer een derde lager', soort='berekening', bron='msci-maandstanden', status='ok',
          berekening='Dagstanden MSCI World in euro (netto), opgehaald door de koersjob: top 19 februari 2020 (338,45), laagste 23 maart 2020 (224,18): 224,18 / 338,45 − 1 = −33,8% → ongeveer een derde.',
          reken=lambda: (lambda r, t, d: (1 - r[d]['stand'] / r[t]['stand']) * 100)(*__import__('corona').reeks()), verwacht=34, afronding=1),
