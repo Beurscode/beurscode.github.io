@@ -675,7 +675,9 @@ function samHanne(spec) {
   // Allebei elk jaar +7% vóór kosten. Hanne koopt één keer een ETF en betaalt 0,2% per jaar. Sam betaalt bij elke
   // aankoop en elke verkoop € 1 aan de broker en 0,35% beurstaks op wat hij dan heeft (minstens 1 keer per jaar).
   let keer = 10;
-  const sam = h('b', {}); const hanne = h('b', {}); const stapels = h('div', { class: 'klein' }); const perJaar = h('div', { style: { fontWeight: 700 } });
+  const sam = h('b', {}); const hanne = h('b', {});
+  const perJaar = h('b', {}); const stapels = h('span', {});
+  const kosten = h('p', { class: 'kosten-regel', style: { margin: 0 } }, perJaar, ' ', stapels);
   const reken = () => {
     let v = 1000, br = 0, ov = 0, hv = 1000, hk = 0;
     for (let j = 0; j < 10; j++) {
@@ -684,26 +686,24 @@ function samHanne(spec) {
     }
     perJaar.textContent = `Kosten per jaar, gemiddeld: Sam ${eRond((br + ov) / 10)}, Hanne ${eRond(hk / 10)}.`;
     sam.textContent = e0(v); hanne.textContent = e0(1000 * 1.068 ** 10);
-    stapels.textContent = `Sam: ${2 * keer} keer per jaar kopen of verkopen. Samen ging ${eRond(br)} naar de broker en ${eRond(ov)} naar de overheid.`;
+    stapels.textContent = `Over 10 jaar ging bij Sam ${eRond(br)} naar de broker en ${eRond(ov)} naar de overheid.`;
   };
   const uitleg = (t) => h('small', { class: 'klein', style: { display: 'block', marginTop: '2px' } }, t);
-  // Opdracht (tweede keer dat het beeld komt): zet de schuif op een bepaald aantal keer en zie wat dat met de kosten doet.
+  // Opdracht (de tweede keer dat het beeld komt, de vraag staat in de tekst): zodra de schuif op het gevraagde
+  // aantal staat, licht de kostenregel even op en gaat de les verder.
   const doel = spec?.opdracht; let gelukt = false;
-  const kost = (k) => { let v = 1000, c = 0; for (let j = 0; j < 10; j++) { v *= 1.07; for (let t = 0; t < 2 * k; t++) { const tax = 0.0035 * v; v -= 1 + tax; c += 1 + tax; } } return c / 10; };
-  const opdracht = doel ? h('div', { class: 'vakje opdracht' }, h('b', {}, '👉 Opdracht'), h('span', {}, `Sam wil minder kosten betalen. Zet de schuif op ${doel} keer per jaar.`)) : null;
   const controleer = () => {
     if (!doel || gelukt || keer !== doel) return;
     gelukt = true;
-    opdracht.classList.add('gelukt');
-    opdracht.replaceChildren(h('b', {}, '✓ Goed zo'), h('span', {}, `Bij ${doel} keer per jaar betaalt Sam gemiddeld ${eRond(kost(doel))} per jaar aan kosten, tegenover ${eRond(kost(10))} bij 10 keer. Veel minder, maar nog altijd meer dan Hanne.`));
+    kosten.classList.add('opgelicht');
     el.dispatchEvent(new Event('gekozen'));
   };
-  const el = h('div', { class: 'kaart visual' }, h('div', { class: 'klein', style: { textAlign: 'center' } }, 'Rekenvoorbeeld · allebei € 1.000, 7% per jaar vóór kosten, 10 jaar'),
-    h('div', { class: 'rij' }, vak('🏃 Snelle Sam', sam, uitleg('koopt en verkoopt aandelen')), vak('🌴 Hangmat-Hanne', hanne, uitleg('koopt één keer een wereld-ETF en laat die staan'))), perJaar, stapels,
-    schuif({ label: 'Sam koopt en verkoopt per jaar', min: 1, max: 10, stap: 1, waarde: keer, toon: (v) => `${v}×`, opWijzig: (v) => { keer = v; reken(); controleer(); } }), opdracht,
-    h('p', { class: 'klein', style: { margin: 0 } }, 'Elke aankoop en elke verkoop kost Sam € 1 aan de broker en 0,35% beurstaks. Hanne betaalt 0,2% kost per jaar voor haar ETF.'));
+  const el = h('div', { class: 'kaart visual' },
+    h('div', { class: 'rij' }, vak('🏃 Snelle Sam', sam, uitleg('koopt en verkoopt aandelen')), vak('🌴 Hangmat-Hanne', hanne, uitleg('koopt één keer een wereld-ETF en laat die staan'))), kosten,
+    schuif({ label: 'Sam koopt en verkoopt per jaar', min: 1, max: 10, stap: 1, waarde: keer, toon: (v) => `${v}×`, opWijzig: (v) => { keer = v; reken(); controleer(); } }),
+    h('p', { class: 'klein', style: { margin: 0 } }, 'Rekenvoorbeeld: allebei € 1.000, 7% per jaar vóór kosten, 10 jaar. Elke aankoop en elke verkoop kost Sam € 1 aan de broker en 0,35% beurstaks. Hanne betaalt 0,2% kost per jaar voor haar ETF.'));
   reken();
-  if (doel) el.wachtOpKeuze = true; // de les gaat pas verder als de opdracht gelukt is
+  if (doel) el.wachtOpKeuze = true; // de les gaat pas verder als de schuif goed staat
   return el;
 }
 

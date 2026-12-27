@@ -569,6 +569,6 @@ svg.grafiek.kaart-wereld { width: 100%; height: auto; max-height: none; }
 /* Een level dat aan het laden is: de rij reageert meteen op de tik */
 .levelrij.laadt { opacity: .6; }
 
-/* Opdracht in een beeld: eerst een vraag, daarna de uitkomst */
-.vakje.opdracht { display: flex; flex-direction: column; gap: 4px; outline: 1.5px dashed var(--accent); }
-.vakje.opdracht.gelukt { outline-style: solid; }
+/* Kostenregel bij Sam en Hanne: licht op als de opdracht uit de tekst gelukt is */
+.kosten-regel { font-size: 15px; line-height: 1.35; border-radius: 10px; padding: 6px 8px; margin: 0 -8px !important; transition: background .4s; }
+.kosten-regel.opgelicht { background: var(--accent-zacht); outline: 1.5px solid var(--accent); }
