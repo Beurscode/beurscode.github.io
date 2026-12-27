@@ -587,7 +587,7 @@ function strategieen(spec) {
   const KLEUR = ['#4C8DF6', '#2FB67C', '#E8833A'];
   const NAAM = [['📅', 'Elke maand beleggen', 'koopt elke maand € 50'],
     ['🏦', 'Eerst sparen', 'koopt één keer per jaar € 600'],
-    ['⏳', 'Wachten op een daling', 'wacht tot de beurs 20% onder haar top staat, belegt dan elke maand']];
+    ['⏳', 'Wachten op een daling', 'wacht op een daling van 20%, belegt dan alles in één keer en daarna elke maand']];
   const Wb = 300, Hk = 66, banen = 3, Hb = 10, H = Hk + banen * Hb + 16;
   const svg = s('svg', { viewBox: `0 0 ${Wb} ${H}`, class: 'grafiek', 'aria-hidden': 'true' });
   const rij = NAAM.map(([ic, t, r], k) => {
@@ -623,7 +623,8 @@ function strategieen(spec) {
     R.st.forEach((x2, k) => { // per figuurtje een baan met een stip voor elke aankoop
       const yb = Hk + k * Hb + Hb / 2;
       svg.append(s('line', { x1: 6, x2: Wb - 6, y1: yb, y2: yb, stroke: 'var(--rand)', 'stroke-dasharray': '2 3' }));
-      x2.koop.filter((m) => m <= tot).forEach((m) => svg.append(s('circle', { cx: x(m), cy: yb, r: k ? 4 : 2, fill: KLEUR[k] })));
+      // grote stip = een grote aankoop in één keer (het gespaarde geld), kleine stip = € 50
+      x2.koop.filter((m) => m <= tot).forEach((m, j) => svg.append(s('circle', { cx: x(m), cy: yb, r: k === 1 || (k === 2 && j === 0) ? 4.5 : 2, fill: KLEUR[k] })));
     });
     for (let j = 0; j < 5; j++) {
       const t = s('text', { x: x(j * 12 + 5.5), y: H - 3, 'font-size': 10, fill: 'var(--zacht)', 'text-anchor': 'middle' });
@@ -654,7 +655,7 @@ function strategieen(spec) {
   teken(reken(2021), 59);
   const el = h('div', { class: 'kaart visual sim' }, h('h3', {}, '5 jaar lang € 50 per maand: drie manieren'), h('div', { class: 'chips' }, knoppen),
     svg, h('div', { class: 'strat-rijen' }, rij.map((r) => r.el)),
-    h('p', { class: 'klein', style: { margin: 0 } }, 'Elke stip is een aankoop · wereldaandelen in euro, met dividenden · het verleden is geen belofte.'));
+    h('p', { class: 'klein', style: { margin: 0 } }, 'Grote stip: het gespaarde geld in één keer · kleine stip: € 50 · wereldaandelen in euro, met dividenden · het verleden is geen belofte.'));
   setTimeout(() => { if (el.isConnected) speel(2021); }, 400);
   return el;
 }
