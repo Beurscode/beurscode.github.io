@@ -4,8 +4,8 @@
  "badge": "Rekenmeester",
  "badgeIcoon": "🧮",
  "duur": {
-  "basis": 12,
-  "verdieping": 16
+  "basis": 15,
+  "verdieping": 19
  },
  "stem": false,
  "start": {
@@ -255,6 +255,20 @@
    ]
   }
  ],
+ "simulatie": {
+  "titel": "Wie krijgt welk stukje?",
+  "type": "taart",
+  "coach": {
+   "start": {
+    "id": "l15-sim-1",
+    "tekst": "Hier is de taart van bij de start. Kies een soort ETF en hoe vaak je handelt. Kijk welk stukje groeit."
+   },
+   "naPaarKeer": {
+    "id": "l15-sim-2",
+    "tekst": "Laat je een kapitaliserende ETF gewoon staan, dan houd je ongeveer 9.300 euro winst over. Bij een uitkerende ETF gaat elk jaar 30 procent van het dividend naar de overheid, samen ongeveer 800 euro. En wie tien keer per jaar alles verkoopt en opnieuw koopt, houdt maar ongeveer 4.900 euro over. Dan gaat ongeveer 3.100 euro naar de overheid."
+   }
+  }
+ },
  "afsluiting": {
   "coach": {
    "id": "l15-einde-1",

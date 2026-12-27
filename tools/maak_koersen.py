@@ -39,10 +39,13 @@ _basis = _echt[0]['stand']  # 29 december 2000
 wereld = [round(p['stand'] / _basis * 100, 2) for p in _echt if p['datum'] >= '20010101']  # tot de laatste maand die MSCI al publiceerde
 assert len(wereld) >= 300, len(wereld)
 WERELD_LAATST = _echt[-1]['datum']
+# Bitcoin in euro op het einde van elk jaar 2015–2025 (benadering, dezelfde punten als de bitcoinreeks hieronder)
+_BTC_EIND = [400, 920, 11500, 3200, 6400, 23800, 41000, 15500, 38500, 90000, 75000]
 import sys; sys.path.insert(0, os.path.dirname(__file__))
 from corona import reeks as _corona_reeks
 _cor = _corona_reeks()[0]
 _spaar = json.load(open(os.path.join(os.path.dirname(__file__), 'data', 'ecb_spaarrente_be.json'), encoding='utf-8'))['reeksen']['MIR.M.BE.B.L23.A.R.A.2250.EUR.N']['punten']
+_spaar_w = [float(v) for _, v in _spaar]; _sj, _sm = map(int, _spaar[0][0].split('-')[:2])
 # Goud in dollar: LBMA-goudprijs (namiddag) op het einde van elk jaar, gedeeld door de top van januari 1980 ($ 850) x 100.
 # 2026: begin december ($ 3.640). Bronnen: LBMA/World Gold Council; zie tools/getallen.py.
 GOUD_USD = {1981: 397.5, 1982: 456.9, 1983: 382.4, 1984: 308.3, 1985: 327.0, 1986: 390.9, 1987: 486.5, 1988: 410.15, 1989: 401.0, 1990: 386.2, 1991: 353.15, 1992: 333.25, 1993: 391.75, 1994: 383.25, 1995: 387.0, 1996: 369.25, 1997: 290.2, 1998: 287.45, 1999: 290.25, 2000: 272.65, 2001: 276.5, 2002: 342.75, 2003: 417.25, 2004: 435.6, 2005: 513.0, 2006: 632.0, 2007: 833.75, 2008: 869.75, 2009: 1087.5, 2010: 1405.5, 2011: 1531.0, 2012: 1657.5, 2013: 1204.5, 2014: 1206.0, 2015: 1060.0, 2016: 1145.9, 2017: 1291.0, 2018: 1279.0, 2019: 1514.75, 2020: 1887.6, 2021: 1805.85, 2022: 1812.35, 2023: 2062.4, 2024: 2609.0, 2025: 4368.0, 2026: 3640.0}
@@ -70,6 +73,13 @@ uit = {
     'opmerking': 'Wereldaandelen: echte maandstanden van MSCI World in euro (netto), januari 2001 tot de laatste gepubliceerde maand. Goud: slotprijzen per jaar. Bitcoin: benadering per kwartaal.',
     'spaarrente': {'start': _spaar[0][0], 'bron': 'ECB, MIR-statistiek: gemiddelde rente op spaardeposito’s (opzegtermijn) van gezinnen in België, % per jaar; vóór juli 2016 alleen de basisrente, zonder getrouwheidspremie',
                    'waarden': [float(v) for _, v in _spaar]},
+    'mixJaren': {'bron': 'Jaarrendement in euro 2016–2025: MSCI World netto (factsheets), Bloomberg Global Aggregate in euro afgedekt (Vanguard), goud in euro, bitcoin (benadering), gemiddelde Belgische spaarrente (ECB)',
+                 'jaren': list(range(2016, 2026)),
+                 'aandelen': [10.73, 7.51, -4.11, 30.02, 6.33, 31.07, -12.78, 19.60, 26.60, 6.77],
+                 'obligaties': [2.45, 1.16, -1.14, 5.47, 4.92, -2.61, -14.95, 4.76, 0.92, 3.04],
+                 'goud': [11.7, -1.0, 3.8, 20.7, 14.1, 3.7, 6.7, 10.6, 33.5, 48.0],
+                 'bitcoin': [round((b / a - 1) * 100, 1) for a, b in zip(_BTC_EIND[:-1], _BTC_EIND[1:])],
+                 'spaar': [round(sum(_spaar_w[(j - _sj) * 12 + m - _sm] for m in range(1, 13)) / 12, 2) for j in range(2016, 2026)]},
     'wereldCorona': {'bron': 'MSCI World Index, EUR, netto, dagstanden van eind mei 2019 tot eind juni 2021 (elke 5de beursdag, plus de top en de laagste dag)',
                      'datums': [p['datum'] for p in _cor], 'waarden': [round(p['stand'] / _cor[0]['stand'] * 100, 2) for p in _cor]},
     'wereldMaand': {'start': '2001-01', 'bron': 'MSCI World Index, EUR, netto, eindstand van de maand (MSCI End of Day Index Data)', 'laatsteMaand': WERELD_LAATST[:4] + '-' + WERELD_LAATST[4:6], 'waarden': wereld},

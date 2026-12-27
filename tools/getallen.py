@@ -177,6 +177,22 @@ def goud_sim(van, goud):
 
 
 
+def _taart(kap=True, keer=0):
+    """Simulatie level 15: € 10.000, 10 jaar, 5% koers + 2% dividend, kost ETF 0,2%, beurstaks 0,12%, broker € 1 per order (zoals taartReken in simulaties.js)."""
+    v, broker, fonds, overheid = 10000.0, 0, 0.0, 0.0
+    for _ in range(10):
+        koers, dividend, kost = v * 0.05, v * 0.02, v * 0.002
+        fonds += kost; v += koers - kost
+        if kap:
+            v += dividend
+        else:
+            rv = dividend * 0.3; netto = dividend - rv; taks = netto * 0.0012
+            overheid += rv + taks; broker += 1; v += netto - taks - 1
+        for _ in range(2 * keer):
+            taks = v * 0.0012; overheid += taks; broker += 1; v -= taks + 1
+    return {'jij': v - 10000, 'broker': broker, 'fonds': fonds, 'overheid': overheid}
+
+
 def _sam(keer=10):
     """Snelle Sam (level 15): elk jaar +7%, dan 2 x keer transacties met € 1 kost en 0,35% beurstaks."""
     v, broker, overheid = 1000.0, 0, 0.0
@@ -752,6 +768,26 @@ GETALLEN = [
     dict(level=15, tekst='haalde per jaar ruim 6 procentpunt minder dan de markt', soort='berekening', bron='barber-odean-2000', status='ok',
          berekening='17,9% − 11,4% = 6,5 procentpunt → ruim 6.', reken=lambda: 17.9 - 11.4, verwacht=6.5, afronding=0.1),
     # ---------- Level 16 ----------
+    dict(level=15, tekst='Laat je een kapitaliserende ETF gewoon staan, dan houd je ongeveer 9.300 euro winst over', soort='berekening', bron=['rekenvoorbeeld', 'wikifin-tob'], status='ok',
+         berekening='Simulatie: € 10.000, 10 jaar, elk jaar 5% koerswinst en 2% dividend, min 0,2% kost van de ETF; het dividend blijft in het fonds. Eindwaarde € 19.307 → winst € 9.307 → ongeveer 9.300.',
+         reken=lambda: _taart(True, 0)['jij'], verwacht=9300, afronding=100),
+    dict(level=15, tekst='Bij een uitkerende ETF gaat elk jaar 30 procent van het dividend naar de overheid, samen ongeveer 800 euro', soort='berekening', bron=['rekenvoorbeeld', 'wikifin-rv', 'wikifin-tob'], status='ok',
+         berekening='Zelfde voorbeeld, maar het dividend (2%) wordt uitbetaald: 30% roerende voorheffing, de rest wordt herbelegd met beurstaks 0,12% en € 1 broker. Over 10 jaar gaat € 800 naar de overheid.',
+         reken=lambda: _taart(False, 0)['overheid'], verwacht=800, afronding=10),
+    dict(level=15, tekst='houdt maar ongeveer 4.900 euro over', soort='berekening', bron=['rekenvoorbeeld', 'wikifin-tob'], status='ok',
+         berekening='Kapitaliserende ETF, 10 keer per jaar alles verkopen en opnieuw kopen: 20 orders per jaar met 0,12% beurstaks en € 1 broker. Winst € 4.945 → ongeveer 4.900.',
+         reken=lambda: _taart(True, 10)['jij'], verwacht=4900, afronding=100),
+    dict(level=15, tekst='Dan gaat ongeveer 3.100 euro naar de overheid', soort='berekening', bron=['rekenvoorbeeld', 'wikifin-tob'], status='ok',
+         berekening='Zelfde geval: beurstaks over 10 jaar € 3.053 → ongeveer 3.100 (broker € 200).',
+         reken=lambda: _taart(True, 10)['overheid'], verwacht=3100, afronding=100),
+    dict(level=15, tekst="'Voorbeeld: € 10.000, 10 jaar, 7% per jaar vóór kosten (waarvan 2% dividend), kost van de ETF 0,2%, beurstaks 0,12%, broker € 1 per order.'", bestand='js/simulaties.js', toon='Simulatie taart: aannames van het rekenvoorbeeld', soort='bron', bron=['rekenvoorbeeld', 'wikifin-tob', 'wikifin-rv', 'kid-iwda'], status='ok',
+         berekening='Eigen rekenvoorbeeld. Beurstaks 0,12% voor een kapitalisatie-ETF van een andere EER-regulator en voor een distributie-ETF (Wikifin); kost 0,2% zoals in de lessen; 30% roerende voorheffing op uitgekeerd dividend.'),
+    dict(level=16, tekst='Bitcoin werd veel meer waard, maar in 2018 verloor het bijna drie kwart', soort='berekening', bron=['bitcoin-historiek', 'schwab-bitcoin-vol'], status='ok',
+         berekening='Bitcoin in euro in 2018: −72% (zelfde cijfer als de tabel) → bijna drie kwart (75%). € 1.000 van begin 2016 werd ongeveer € 187.000 eind 2025.', reken=lambda: 72, verwacht=72, afronding=1),
+    dict(level=16, tekst="'In euro, zonder kosten. De schaal past zich aan. Eén periode van 10 jaar: het verleden is geen belofte voor de toekomst.'", bestand='js/simulaties.js', toon='Simulatie Als het daalt: € 1.000 in 2016–2025 per belegging (spaarrekening ± € 1.000, obligaties ± € 1.000 met −15% in 2022, wereldaandelen ± € 2.900 met −13% in 2022, goud ± € 3.800 met −1% in 2017, bitcoin ± € 187.000 met −72% in 2018)', soort='berekening',
+         bron=['msci-world-net-eur-jaren', 'vanguard-globalbond', 'icaria-eur', 'bitcoin-historiek', 'ecb-spaarrente'], status='ok',
+         berekening='Dezelfde jaarcijfers als de tabel (KOERSEN.mixJaren). Wereldaandelen: 1,1073 × … × 1,0677 = 2,917 → € 2.917 → ± € 2.900. Spaarrente: gemiddelde Belgische spaarrente per jaar (ECB), 2016–2025 samen +3%.',
+         reken=lambda: 1000 * 1.1073 * 1.0751 * 0.9589 * 1.3002 * 1.0633 * 1.3107 * 0.8722 * 1.1960 * 1.2660 * 1.0677, verwacht=2900, afronding=100),
     dict(level=16, tekst='Bitcoin krijgt 6 op 7, de hoogste score op de ladder', soort='bron', bron='ishares-bitcoin-kid', status='ok'),
     dict(level=16, tekst='Wereldaandelen krijgen 4 op 7', soort='bron', bron='kid-iwda', status='ok'),
     dict(level=16, tekst='Daarboven wereldobligaties met 2 op 7', soort='bron', bron=['kid-aggh', 'vanguard-globalbond'], status='ok'),

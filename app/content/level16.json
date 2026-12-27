@@ -4,8 +4,8 @@
  "badge": "Kluiskraker",
  "badgeIcoon": "🔑",
  "duur": {
-  "basis": 13,
-  "verdieping": 16
+  "basis": 16,
+  "verdieping": 19
  },
  "stem": false,
  "start": {
@@ -279,6 +279,20 @@
    ]
   }
  ],
+ "simulatie": {
+  "titel": "Als het daalt",
+  "type": "daling",
+  "coach": {
+   "start": {
+    "id": "l16-sim-1",
+    "tekst": "Kies een belegging en kijk wat 1.000 euro tussen 2016 en 2025 werd. Kijk vooral naar het slechtste jaar. Zou jij dan rustig blijven?"
+   },
+   "naPaarKeer": {
+    "id": "l16-sim-2",
+    "tekst": "Wat meer opbracht, schommelde in deze periode ook meer. Bitcoin werd veel meer waard, maar in 2018 verloor het bijna drie kwart. Wie toen verkocht, miste de stijging van de jaren erna. Hoe je reageert op zo’n daling, telt dus net zo zwaar als het rendement."
+   }
+  }
+ },
  "afsluiting": {
   "coach": {
    "id": "l16-einde-1",

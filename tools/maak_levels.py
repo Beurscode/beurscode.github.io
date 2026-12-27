@@ -304,7 +304,7 @@ C[15] = dict(
                      'verschil': 'De hobby kost € 112 per jaar meer',
                      'later': 'Na 20 jaar: ongeveer € 7.100 minder',
                      'voetnoot': 'Elk € 10.000 belegd · elke maand een aandeel van € 1.000 wisselen · beurstaks 0,35% · 7% per jaar vóór kosten, beiden even goed als de markt.'}}},
-    sim=None,
+    sim=dict(type='taart', sleutels={'Coach bij de start': 'start', 'Coach na een paar keer': 'naPaarKeer'}),
     fixes=[])
 C[16] = dict(
     start=emoji('🪜', 'De risicoladder', 'Alles op een rij'), badge='🔑',
@@ -324,7 +324,7 @@ C[16] = dict(
                      'buiten': {'icoon': '₿', 'tekst': 'bitcoin: ± 57% schommeling, ± 69% per jaar, ver buiten de grafiek'},
                      'voetnoot': 'Dezelfde voorbeeldcijfers als in de tabel. Het verleden is geen belofte voor de toekomst.'}},
              3: {0: 'watPast'}},
-    sim=None, fixes=[])
+    sim=dict(type='daling', sleutels={'Coach bij de start': 'start', 'Coach na een paar keer': 'naPaarKeer'}), fixes=[])
 
 
 def maak(md):

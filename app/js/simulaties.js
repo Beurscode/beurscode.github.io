@@ -9,6 +9,8 @@ import { getal } from './bouwstenen.js';
 const NS = 'http://www.w3.org/2000/svg';
 const s = (tag, attrs = {}) => { const el = document.createElementNS(NS, tag); for (const [k, v] of Object.entries(attrs)) if (v !== undefined) el.setAttribute(k, v); return el; };
 const e0 = (x) => euro(x, 0);
+// Afrondingsregel van de app: tot 100 op € 1, tot 1.000 op € 10, tot 10.000 op € 100, daarboven op € 1.000, met ±.
+const eRond = (x) => { const a = Math.abs(x), st = a < 100 ? 1 : a < 1000 ? 10 : a < 10000 ? 100 : 1000; return `± ${e0(Math.round(x / st) * st)}`; };
 const pct = (x, d = 1) => `${String(Number(x).toFixed(d)).replace('.', ',').replace(/,0$/, '').replace('-', '−')}%`;
 
 function schuif({ label, min, max, stap, waarde, toon, opWijzig }) {
@@ -724,5 +726,81 @@ function watPast(spec) {
   return el;
 }
 
-export const SIMULATIES = { sneeuwbal, frituur, broker, blijven, spreiding, wereldkaart, kostenschuif, beheerders, rentewip, goudcrisis, instap, fraude };
+
+// ---------- Level 15: wie krijgt welk stukje? ----------
+// Rekenvoorbeeld: € 10.000 in een wereldaandelen-ETF, 10 jaar, 7% per jaar vóór kosten (5% koers + 2% dividend),
+// kost van de ETF 0,2% per jaar, beurstaks 0,12% per aan- of verkoop, broker € 1 per order.
+export function taartReken(kapitaliserend, keer) {
+  let v = 10000, broker = 0, fonds = 0, overheid = 0;
+  for (let j = 0; j < 10; j++) {
+    const koers = v * 0.05, dividend = v * 0.02, kost = v * 0.002;
+    fonds += kost; v += koers - kost;
+    if (kapitaliserend) v += dividend; // het fonds herbelegt het dividend zelf
+    else { const rv = dividend * 0.3, netto = dividend - rv, taks = netto * 0.0012; overheid += rv + taks; broker += 1; v += netto - taks - 1; }
+    for (let t = 0; t < 2 * keer; t++) { const taks = v * 0.0012; overheid += taks; broker += 1; v -= taks + 1; }
+  }
+  return { jij: v - 10000, broker, fonds, overheid, eind: v };
+}
+function taart(sim, ctx) {
+  let kap = true, keer = 0, beurten = 0;
+  const DELEN = [['jij', 'Jouw winst', '#2FB67C'], ['broker', 'Broker', '#4C8DF6'], ['fonds', 'Fonds (kost van de ETF)', '#9B7BE0'], ['overheid', 'Overheid (taksen)', '#E8833A']];
+  const R = 46, C = 2 * Math.PI * R;
+  const ring = s('svg', { viewBox: '0 0 120 120', class: 'taart', 'aria-hidden': 'true' });
+  const bogen = DELEN.map(([, , kleur]) => { const c = s('circle', { cx: 60, cy: 60, r: R, fill: 'none', stroke: kleur, 'stroke-width': 22, transform: 'rotate(-90 60 60)' }); ring.append(c); return c; });
+  const legende = h('div', { class: 'taart-legende' });
+  const teken = () => {
+    const r = taartReken(kap, keer), totaal = DELEN.reduce((a, [k]) => a + r[k], 0); let start = 0;
+    DELEN.forEach(([k], i) => { const deel = r[k] / totaal * C; bogen[i].style.strokeDasharray = `${deel} ${C - deel}`; bogen[i].style.strokeDashoffset = `${-start}`; start += deel; });
+    legende.replaceChildren(...DELEN.map(([k, naam, kleur]) => h('div', { class: 'taart-rij' }, h('span', { class: 'strat-stip', style: { background: kleur } }), h('span', {}, naam), h('b', {}, eRond(r[k])))));
+  };
+  const kies = (opties, opWijzig) => { const knoppen = opties.map(([t, w], i) => h('button', { class: `chip strat-chip${i === 0 ? ' gekozen' : ''}`, onclick: (e) => {
+    knoppen.forEach((b) => b.classList.toggle('gekozen', b === e.currentTarget)); opWijzig(w); teken(); if (++beurten === 3) ctx.zeg('naPaarKeer'); } }, t)); return h('div', { class: 'chips' }, knoppen); };
+  teken();
+  return h('div', { class: 'kaart visual sim' }, h('h3', {}, 'Wie krijgt welk stukje van de opbrengst?'),
+    h('small', { class: 'klein' }, 'Soort ETF'), kies([['Kapitaliserend', true], ['Uitkerend', false]], (w) => { kap = w; }),
+    h('small', { class: 'klein' }, 'Hoe vaak verkoop en koop je alles opnieuw, per jaar?'), kies([['Nooit', 0], ['2 keer', 2], ['10 keer', 10]], (w) => { keer = w; }),
+    h('div', { class: 'taart-rij-groot' }, ring, legende),
+    h('p', { class: 'klein', style: { margin: 0 } }, 'Voorbeeld: € 10.000, 10 jaar, 7% per jaar vóór kosten (waarvan 2% dividend), kost van de ETF 0,2%, beurstaks 0,12%, broker € 1 per order.'));
+}
+
+// ---------- Level 16: als het daalt ----------
+// Jaarcijfers 2016–2025 in euro (zie KOERSEN.mixJaren): wat werd € 1.000, en hoe zag het slechtste jaar eruit in euro?
+export const BELEGGINGEN = [['Spaarrekening', 'spaar'], ['Obligaties', 'obligaties'], ['Wereldaandelen', 'aandelen'], ['Goud', 'goud'], ['Bitcoin', 'bitcoin']];
+export function dalingReken(sleutel) {
+  const J = KOERSEN.mixJaren; let v = 1000; const lijn = [v]; let slecht = { r: Infinity };
+  J[sleutel].forEach((r, i) => { const voor = v; v *= 1 + r / 100; lijn.push(v); if (r < slecht.r) slecht = { r, jaar: J.jaren[i], voor, na: v }; });
+  return { lijn, eind: v, slecht, perJaar: ((v / 1000) ** (1 / J.jaren.length) - 1) * 100 };
+}
+const mooiRond = (x) => { const m = 10 ** Math.floor(Math.log10(x)); return [1, 2, 2.5, 5, 10].map((f) => f * m).find((f) => f >= x); };
+function daling(sim, ctx) {
+  let beurten = 0;
+  const Wb = 300, H = 120, ml = 46, mr = 8, mt = 8, mb = 18;
+  const svg = s('svg', { viewBox: `0 0 ${Wb} ${H}`, class: 'grafiek', 'aria-hidden': 'true' });
+  const uit = h('div', { class: 'rij' });
+  const x = (i) => ml + (i / 10) * (Wb - ml - mr);
+  const pc = (p) => Math.round(p) === 0 ? '± 0%' : `${p > 0 ? '+' : '−'}${Math.abs(Math.round(p))}%`;
+  const teken = (sleutel) => {
+    const r = dalingReken(sleutel), top = mooiRond(Math.max(...r.lijn) * 1.05);
+    const y = (v) => mt + (1 - v / top) * (H - mt - mb);
+    svg.replaceChildren();
+    for (const v of [0, top / 2, top]) {
+      svg.append(s('line', { x1: ml, x2: Wb - mr, y1: y(v), y2: y(v), stroke: 'var(--rand)', 'stroke-dasharray': '2 3' }));
+      const t = s('text', { x: ml - 4, y: y(v) + 3.5, 'font-size': 9.5, fill: 'var(--zacht)', 'text-anchor': 'end' }); t.textContent = e0(v); svg.append(t);
+    }
+    for (const [i, j] of [[0, 'begin 2016'], [10, 'eind 2025']]) { const t = s('text', { x: x(i), y: H - 3, 'font-size': 9.5, fill: 'var(--zacht)', 'text-anchor': i ? 'end' : 'start' }); t.textContent = j; svg.append(t); }
+    svg.append(s('path', { d: r.lijn.map((v, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)} ${y(v).toFixed(1)}`).join(' '), fill: 'none', stroke: 'var(--accent)', 'stroke-width': 2.5, 'stroke-linejoin': 'round' }));
+    const i = KOERSEN.mixJaren.jaren.indexOf(r.slecht.jaar);
+    svg.append(s('circle', { cx: x(i + 1), cy: y(r.slecht.na), r: 4, fill: 'var(--accent)' }));
+    uit.replaceChildren(h('div', { class: 'vakje vergelijk-kolom' }, h('b', {}, 'Na 10 jaar'), h('span', {}, `${eRond(r.eind)} (${pc(r.perJaar)} per jaar)`)),
+      r.slecht.r >= 0 ? h('div', { class: 'vakje vergelijk-kolom' }, h('b', {}, 'Slechtste jaar'), h('span', {}, 'geen daling, maar ook bijna geen rente'))
+        : h('div', { class: 'vakje vergelijk-kolom' }, h('b', {}, `Slechtste jaar: ${r.slecht.jaar}`), h('span', {}, `${pc(r.slecht.r)}: ${eRond(r.slecht.voor - r.slecht.na)} minder waard`)));
+  };
+  const knoppen = BELEGGINGEN.map(([t, k], i) => h('button', { class: `chip${i === 2 ? ' gekozen' : ''}`, onclick: (e) => {
+    knoppen.forEach((b) => b.classList.toggle('gekozen', b === e.currentTarget)); teken(k); if (++beurten === 3) ctx.zeg('naPaarKeer'); } }, t));
+  teken('aandelen');
+  return h('div', { class: 'kaart visual sim' }, h('h3', {}, '€ 1.000 van begin 2016 tot eind 2025'), h('div', { class: 'chips' }, knoppen), svg, uit,
+    h('p', { class: 'klein', style: { margin: 0 } }, 'In euro, zonder kosten. De schaal past zich aan. Eén periode van 10 jaar: het verleden is geen belofte voor de toekomst.'));
+}
+
+export const SIMULATIES = { sneeuwbal, frituur, broker, blijven, spreiding, wereldkaart, kostenschuif, beheerders, rentewip, goudcrisis, instap, fraude, taart, daling };
 export const EXTRA_BEELDEN = { strategieen, samHanne, ladder, tabel, watPast };
