@@ -46,4 +46,24 @@ try:
     print(f'msci_world dagstanden: {len(reeks)}, van {reeks[0]["datum"]} tot {reeks[-1]["datum"]}')
 except Exception as e:
     print(f'dagstanden: ophalen mislukt ({type(e).__name__}: {e})'); fout = True
+# Spaarrente in België (ECB, MIR-statistiek): deposito's met opzegtermijn tot 3 maanden (= spaarrekeningen), gezinnen.
+# Alle reeksen die passen worden bewaard, met hun sleutel; maak_koersen.py kiest de juiste.
+try:
+    ecb = 'https://data-api.ecb.europa.eu/service/data/MIR/M.BE.B.L23...2250.EUR.?format=csvdata&startPeriod=2003-01'
+    req = urllib.request.Request(ecb, headers={'User-Agent': 'Mozilla/5.0', 'Accept': 'text/csv'})
+    with urllib.request.urlopen(req, timeout=60) as r:
+        tekst = r.read().decode('utf-8')
+    import csv, io
+    rijen = list(csv.DictReader(io.StringIO(tekst)))
+    reeksen = {}
+    for rij in rijen:
+        reeksen.setdefault(rij['KEY'], {'titel': rij.get('TITLE', ''), 'punten': []})['punten'].append([rij['TIME_PERIOD'], rij['OBS_VALUE']])
+    if not reeksen:
+        raise ValueError('geen reeksen')
+    with open(os.path.join(MAP, 'ecb_spaarrente_be.json'), 'w', encoding='utf-8') as f:
+        json.dump({'bron': 'ECB Data Portal, MFI interest rate statistics (MIR)', 'url': ecb, 'opgehaald': datetime.date.today().isoformat(), 'reeksen': reeksen},
+                  f, ensure_ascii=False, indent=0)
+    print('spaarrente: ' + ', '.join(f'{k} ({len(v["punten"])})' for k, v in reeksen.items()))
+except Exception as e:
+    print(f'spaarrente: ophalen mislukt ({type(e).__name__}: {e})'); fout = True
 sys.exit(1 if fout else 0)
