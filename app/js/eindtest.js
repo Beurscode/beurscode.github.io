@@ -59,7 +59,7 @@ export async function speelEindtest({ profiel, gebruiker, levels, naarHuis, naar
     P.zetSlot(
       h('div', { class: 'kaart', style: { textAlign: 'center', display: 'flex', flexDirection: 'column', gap: '8px', alignItems: 'center' } },
         h('div', { style: { fontSize: '48px' }, 'aria-hidden': 'true' }, '🔑'),
-        h('h2', { style: { margin: 0 } }, 'De sleutel van de kluis'),
+        h('h2', { style: { margin: 0 } }, profiel.ouder ? 'De eindtest' : 'De sleutel van de kluis'),
         h('div', { class: 'rij', style: { width: '100%' } },
           h('div', { class: 'vakje' }, h('span', {}, 'vragen'), h('b', {}, '20')),
           h('div', { class: 'vakje' }, h('span', {}, 'thema’s'), h('b', {}, '10')),
@@ -67,7 +67,8 @@ export async function speelEindtest({ profiel, gebruiker, levels, naarHuis, naar
       pogingen ? h('p', { class: 'zacht', style: { margin: 0, textAlign: 'center' } }, `Poging ${pogingen + 1} · je beste score tot nu toe: ${beste} van 20`) : null,
       verdieping ? h('p', { class: 'klein', style: { margin: 0, textAlign: 'center' } }, 'Verdieping: per thema een basisvraag en een verdiepingsvraag.') : null);
     P.zetKnoppen(knop('Start de eindtest', poging), tweede('Eerst de thema’s herhalen', herhaling));
-    const zinnen = [T.intro, verdieping ? T.verdieping : null, zwak ? T.herhalingTip : null].filter(Boolean);
+    const introOuder = { tekst: 'Dit is de eindtest. Je krijgt 20 vragen over tien thema’s uit alle levels. Heb je er minstens 16 juist, dan gaat het bonuslevel open. Lukt het niet, dan mag je opnieuw, zo vaak je wil.' };
+    const zinnen = [profiel.ouder ? introOuder : T.intro, verdieping ? T.verdieping : null, zwak ? T.herhalingTip : null].filter(Boolean);
     let i = 0;
     const volgende = (r) => { if (r === 'gestopt' || !P.blok.isConnected || i >= zinnen.length) return; P.blok.zeg(zinnen[i++], volgende); };
     volgende();
@@ -156,6 +157,12 @@ export async function speelEindtest({ profiel, gebruiker, levels, naarHuis, naar
       h('div', { class: 'chips' }, v.thema.levels.map((n) => h('button', { class: 'chip', onclick: () => naarLevel(n) }, `Herhaal level ${n}`)))));
     const zin = { ids: [T[geslaagd ? 'geslaagdVoor' : 'nietVoor'].id, getalId(score), T[geslaagd ? 'geslaagdNa' : 'nietNa'].id],
       tekst: `${T[geslaagd ? 'geslaagdVoor' : 'nietVoor'].tekst} **${score}** ${T[geslaagd ? 'geslaagdNa' : 'nietNa'].tekst}` };
+    if (geslaagd && profiel.ouder) {
+      P.zetSlot(themaKaart);
+      P.zetKnoppen(knop('Naar het leerpad', naarHuis));
+      P.blok.zeg({ tekst: `Gelukt! Je had er **${score}** van de 20 juist. Het bonuslevel is open: daar verdeel je je eigen € 1.000.` });
+      return;
+    }
     if (geslaagd) {
       P.zetSlot(themaKaart);
       P.zetKnoppen(knop('Open de kluis', kluisOpen));

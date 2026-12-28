@@ -1,5 +1,5 @@
 // Kraak de kluis – de app: inloggen, kennismaking, leerpad, kluis, ik en beheer.
-import { h, toon, toast, kop, navBalk, begeleiderBlok, svg, sterren, avatarSrc, laadBeeldenVoor, toonIcoon } from './ui.js';
+import { h, toon, toast, kop, navBalk, begeleiderBlok, svg, sterren, avatarSrc, laadBeeldenVoor, toonIcoon, zetKluisTab } from './ui.js';
 import { speler } from './audio.js';
 import { maakWiel } from './wiel.js';
 import { speelLevel } from './level.js';
@@ -25,6 +25,9 @@ async function laadAlles() {
   st.profiel = await data.laadProfiel(st.gebruiker.id);
   const md = st.gebruiker.user_metadata || {};
   st.profiel.voornaam = md.voornaam || ''; st.profiel.geboortejaar = Number(md.geboortejaar) || null;
+  // Een ouder die via de gezinslink meespeelt: dezelfde levels en vragen, maar zonder score, badges en kluis.
+  st.profiel.ouder = md.rol === 'ouder';
+  zetKluisTab(!st.profiel.ouder);
   zetThema(st.profiel.thema);
   speler.stem = st.profiel.begeleider === 'man' ? 'man' : 'vrouw';
   laadBeeldenVoor(st.profiel);
@@ -188,7 +191,9 @@ function leerpad() {
   const nu = volgendLevel();
   const p = st.profiel;
   const etV = st.voortgang.find((x) => x.level === 17);
-  const tekst = !nu ? (etV?.afgewerkt ? 'De kluis is open! Je hebt de code gekraakt en de sleutel verdiend.' : 'Alle levels zijn afgewerkt. Nu wacht de eindtest: de sleutel van de kluis.')
+  const ouder = !!p.ouder;
+  const tekst = !nu ? (etV?.afgewerkt ? (ouder ? 'Je hebt de eindtest gehaald. Nu kan je je eigen € 1.000 verdelen in het bonuslevel.' : 'De kluis is open! Je hebt de code gekraakt en de sleutel verdiend.')
+    : (ouder ? 'Alle levels zijn afgewerkt. Nu wacht de eindtest.' : 'Alle levels zijn afgewerkt. Nu wacht de eindtest: de sleutel van de kluis.'))
     : nu.beschikbaar ? (st.voortgang.length ? `${p.voornaam ? `Hoi ${p.voornaam}! ` : ''}Klaar voor level ${nu.level}? Vandaag: ${nu.titel.toLowerCase()}` : `${p.voornaam ? `Hoi ${p.voornaam}! ` : ''}Klaar voor je eerste level? We beginnen bij prijzen en je spaargeld.`)
       : `Level ${nu.level} is nog in de maak. Je hoort het als het klaar is.`;
   const coach = h('div', { class: 'paneel', style: { display: 'flex', gap: '12px', alignItems: 'flex-end' } },
@@ -210,19 +215,19 @@ function leerpad() {
     const beheerder = st.profiel?.rol === 'beheerder';
     // De beheerder kan elk level dat klaar is openen, om te testen; spelers volgen de volgorde.
     const open = l.afgewerkt || (isNu && l.beschikbaar) || (beheerder && l.klaar);
-    const sub = (l.afgewerkt ? (l.badge ? `Badge behaald: ${l.badge}` : 'Afgewerkt') : isNu ? (l.beschikbaar ? 'Nu aan de beurt' : 'Binnenkort') : open ? 'Open om te testen' : 'Nog op slot')
+    const sub = (l.afgewerkt ? (l.badge && !ouder ? `Badge behaald: ${l.badge}` : 'Afgewerkt') : isNu ? (l.beschikbaar ? 'Nu aan de beurt' : 'Binnenkort') : open ? 'Open om te testen' : 'Nog op slot')
       + (beheerder && l.test ? ' · nog niet vrijgegeven, zonder stem' : '');
     return h('button', { class: `levelrij${isNu ? ' nu' : ''}${l.afgewerkt && !isNu ? ' af' : ''}${!open ? ' dicht' : ''}`, disabled: !open || undefined, onclick: () => openLevel(l.level) },
       h('span', { class: 'nr' }, open ? l.level : svg('slot', 16)),
       h('span', { style: { display: 'flex', flexDirection: 'column' } }, h('span', { class: 'naam' }, l.titel), h('span', { class: 'sub' }, sub)),
-      l.afgewerkt ? h('span', { class: 'rechts' }, h('span', { class: 'rij-badge', title: l.badge || '', 'aria-hidden': 'true' }, toonIcoon(l.badgeIcoon || '🏅'))) : null);
+      l.afgewerkt && !ouder ? h('span', { class: 'rechts' }, h('span', { class: 'rij-badge', title: l.badge || '', 'aria-hidden': 'true' }, toonIcoon(l.badgeIcoon || '🏅'))) : null);
   });
   // De eindtest: open als alle 16 levels afgewerkt zijn (de beheerder kan hem altijd testen).
   const et = eindtestStand();
   // Pas 'aan de beurt' (gele rand) na level 16; daarvoor ziet de beheerder hem als 'open om te testen'.
   const eindtestRij = h('button', { class: `levelrij${et.open && et.alleLevels && !et.geslaagd ? ' nu' : ''}${!et.open ? ' dicht' : ''}`, disabled: !et.open || undefined, onclick: openEindtest },
     h('span', { class: 'nr' }, et.open ? '🔑' : svg('slot', 16)),
-    h('span', { style: { display: 'flex', flexDirection: 'column' } }, h('span', { class: 'naam' }, 'Eindtest: de sleutel van de kluis'),
+    h('span', { style: { display: 'flex', flexDirection: 'column' } }, h('span', { class: 'naam' }, ouder ? 'Eindtest' : 'Eindtest: de sleutel van de kluis'),
       h('span', { class: 'sub' }, et.geslaagd ? `Geslaagd · beste score ${et.beste} van 20` : et.pogingen ? `${et.pogingen} ${et.pogingen === 1 ? 'poging' : 'pogingen'} · beste score ${et.beste} van 20`
         : et.open ? (et.alleLevels ? 'Klaar om te starten' : 'Open om te testen · zonder stem') : 'Na level 16')));
   // Bonus: na de eindtest de € 1.000 zelf beleggen en een jaar opvolgen (de beheerder kan het altijd testen).
@@ -231,10 +236,10 @@ function leerpad() {
     h('span', { class: 'nr' }, bonusOpen ? '💶' : svg('slot', 16)),
     h('span', { style: { display: 'flex', flexDirection: 'column' } }, h('span', { class: 'naam' }, 'Bonus: beleg je € 1.000'),
       h('span', { class: 'sub' }, et.geslaagd ? 'Verdeel je geld en volg het een jaar' : bonusOpen ? 'Open om te testen' : 'Na de eindtest')));
-  toon(h('main', { class: 'scherm met-nav' }, kop(), coach, kluisKaart, h('h3', {}, 'Leerpad'),
+  toon(h('main', { class: 'scherm met-nav' }, kop(), coach, ouder ? null : kluisKaart, h('h3', {}, 'Leerpad'),
     h('div', { style: { display: 'flex', flexDirection: 'column', gap: '10px' } }, rijen, eindtestRij, bonusRij),
     ENQUETE_URL && et.geslaagd ? h('a', { class: 'kaart', href: ENQUETE_URL, target: '_blank', rel: 'noopener', style: { display: 'flex', flexDirection: 'column', gap: '4px', textDecoration: 'none', color: 'inherit' } },
-      h('b', {}, 'Help de app beter maken'), h('span', { class: 'zacht' }, 'Vul samen met je ouder de korte enquête in.')) : null), navBalk('leerpad', ga));
+      h('b', {}, 'Help de app beter maken'), h('span', { class: 'zacht' }, ouder ? 'Vul de korte enquête in.' : 'Vul samen met je ouder de korte enquête in.')) : null), navBalk('leerpad', ga));
 }
 
 let bezigMetOpenen = false;

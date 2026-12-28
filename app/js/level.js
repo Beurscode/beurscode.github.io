@@ -268,7 +268,7 @@ export async function speelLevel({ inhoud, profiel, gebruiker, levels, naarHuis,
         b.classList.remove('gekozen');
       });
       P.blok.vervang(`**${juist ? 'Juist!' : 'Niet helemaal.'}** ${metBegrippen(v.uitleg)}`, { stemming: juist ? 'blij' : 'bezorgd', label });
-      if (soort === 'basis' && juist) punt.classList.remove('verborgen');
+      if (soort === 'basis' && juist && !profiel.ouder) punt.classList.remove('verborgen');
       P.zetKnoppen(knop('Verder', () => klaar(juist)));
     }
     if (bewaard.gekozen !== null) { gekozen = bewaard.gekozen; antwoord(true); }
@@ -401,6 +401,7 @@ export async function speelLevel({ inhoud, profiel, gebruiker, levels, naarHuis,
     let bewaard = true;
     try { await data.bewaarVoortgang(rij); } catch { bewaard = false; }
 
+    if (profiel.ouder) return afsluitingOuder(bewaard, rij);
     const P = pagina({ stemming: 'blij' });
     const extraLaag = st.extraTotaal && st.extraJuist < st.extraTotaal / 2;
     const gedaan = levels.filter((l) => l.afgewerkt || l.level === L.level).length;
@@ -426,6 +427,25 @@ export async function speelLevel({ inhoud, profiel, gebruiker, levels, naarHuis,
       if (extraLaag) lesPagina([L.algemeen.extraLaag], kraken); else kraken();
     }));
     P.blok.zeg(L.afsluiting.coach);
+  }
+
+  // Ouders: geen badge en geen getal, enkel een rustig einde van het level.
+  function afsluitingOuder(bewaard, rij) {
+    st.fase = fasen;
+    const P = pagina({ stemming: 'blij' });
+    const volgende = levels.find((l) => l.level === L.level + 1);
+    const foutTekst = h('p', { class: 'fout-tekst' }, 'Je voortgang kon nog niet bewaard worden. Zorg voor internet en tik op Verder.');
+    P.zetSlot(h('div', { class: 'kaart', style: { textAlign: 'center', display: 'flex', flexDirection: 'column', gap: '6px', alignItems: 'center' } },
+      h('span', { class: 'label' }, `Level ${L.level} afgewerkt`), h('h2', { style: { margin: 0 } }, L.titel),
+      h('p', { class: 'zacht', style: { margin: 0 } }, volgende ? `Volgende keer: ${volgende.titel.toLowerCase()}.` : 'Alle levels zijn afgewerkt. Nu wacht de eindtest.'),
+      bewaard ? null : foutTekst));
+    P.zetKnoppen(knop('Naar het leerpad', async () => {
+      if (!bewaard) { try { await data.bewaarVoortgang(rij); bewaard = true; } catch { toast('Nog geen verbinding. Probeer zo meteen opnieuw.'); return; } }
+      naarHuis();
+    }));
+    // De slotzin van het level, zonder de zinnen over het getal of de kluis.
+    const zinnen = (L.afsluiting.coach.tekst.match(/[^.!?]+[.!?]+/g) || []).map((z) => z.trim()).filter((z) => !/getal|kluis|code/i.test(z));
+    P.blok.zeg({ tekst: zinnen.join(' ') || `Level ${L.level} is klaar.` });
   }
 
   async function kraken() {
@@ -568,7 +588,7 @@ export async function speelLevel({ inhoud, profiel, gebruiker, levels, naarHuis,
     simulatie(() => vragenRonde(L.blokjes.map((_, b) => b), naVragen));
   }
   function naVragen() {
-    if (!st.herhaling && !geslaagd(st.basisJuist, st.basisTotaal)) {
+    if (!st.herhaling && !profiel.ouder && !geslaagd(st.basisJuist, st.basisTotaal)) {
       st.herhaling = true; st.herhalingen = 1;
       const fout = [...st.foutBlokjes].sort((a, b) => a - b);
       return lesPagina([L.algemeen.herhaling], () => alleBlokjes(() => vragenRonde(fout, afsluiting), fout));
