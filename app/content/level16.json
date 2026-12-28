@@ -134,7 +134,7 @@
         "Obligaties",
         "2/7",
         "± 2%",
-        "−14%",
+        "−15%",
         "+8%"
        ],
        [
@@ -154,9 +154,9 @@
        [
         "Nasdaq-100",
         "5/7",
-        "± 15%",
+        "± 16%",
         "−38%",
-        "+49%"
+        "+50%"
        ],
        [
         "Bitcoin*",
@@ -195,7 +195,7 @@
        {
         "icoon": "📄",
         "label": "obligaties",
-        "x": 21,
+        "x": 23,
         "y": 2
        },
        {
@@ -218,7 +218,7 @@
         "icoon": "💻",
         "label": "Nasdaq-100",
         "x": 88,
-        "y": 15,
+        "y": 16,
         "dx": -18
        }
       ],
@@ -236,7 +236,7 @@
       },
       {
        "id": "l16-b2-3",
-       "tekst": "Let op met deze cijfers. Tien jaar is kort, en een volgende periode kan er helemaal anders uitzien. Je zag al hoe snel goud en bitcoin na een sterke stijging ook weer kunnen dalen. Bij bitcoin verschilden de jaren sterk: van meer dan 70 procent verlies tot jaren waarin de prijs verdubbelde."
+       "tekst": "Let op met deze cijfers. Twintig jaar lijkt lang, maar een volgende periode kan er helemaal anders uitzien. Je zag al hoe snel goud en bitcoin na een sterke stijging ook weer kunnen dalen. Bij bitcoin verschilden de jaren sterk: van meer dan 70 procent verlies tot jaren waarin de prijs verdubbelde."
       },
       {
        "id": "l16-b2-4",

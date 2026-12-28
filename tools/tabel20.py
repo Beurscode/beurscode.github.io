@@ -2,11 +2,14 @@
 
 Bronnen per rij (zie ook de tab 'Bronnen en berekeningen'):
 - Wereldaandelen: MSCI World in euro, netto, eindstanden per jaar uit tools/data/msci_world_eur_netr_maand.json.
-- Wereldobligaties: iShares Core Global Aggregate Bond EUR Hedged (EUNA), met teruggerekende historiek,
-  waarde op het einde van elk jaar volgens lazyportfolioetf.com (dividenden herbelegd).
+- Wereldobligaties: 2016–2025 de jaarcijfers van de Bloomberg Global Aggregate in euro afgedekt zoals Vanguard ze
+  publiceert (dezelfde reeks als KOERSEN.mixJaren); 2006–2015 de teruggerekende historiek van iShares Core Global
+  Aggregate Bond EUR Hedged (EUNA) volgens lazyportfolioetf.com (dividenden herbelegd), nog na te kijken.
 - Goud: LBMA-goudprijs in euro (Icaria Capital), zoals in de goudsimulatie.
-- Nasdaq-100: totaalrendement in dollar per jaar (upmyinterest.com, gecontroleerd met iShares en Nasdaq),
-  omgerekend naar euro met de ECB-koers euro-dollar op het einde van elk jaar.
+- Nasdaq-100: totaalrendement in dollar per jaar. 2015–2024: Nasdaq-100 Index (XNDX) volgens de factsheet van Invesco QQQ.
+  2025: Invesco QQQ +20,77% plus de kost van het fonds (0,18%). 2006–2014: koersverandering van de index plus het
+  dividendrendement op het einde van het jaar, beide uit het prospectus van Invesco QQQ bij de SEC (bron: Nasdaq):
+  totaal ≈ koers + dividendrendement × (1 + koers). Omgerekend naar euro met de ECB-koers euro-dollar eind elk jaar.
 - Spaarrekening: gemiddelde Belgische spaarrente per jaar (ECB, MIR); vóór juli 2016 alleen de basisrente.
 - Bitcoin: bestaat niet lang genoeg; enkel 2016–2025 (10 jaar).
 """
@@ -38,9 +41,14 @@ OBLIGATIES_WAARDE = {2005: 9671.59, 2006: 9793.34, 2007: 10174.31, 2008: 10788.8
                      2023: 14056.51, 2024: 14281.12, 2025: 14657.65}
 
 
+# Vanguard, Bloomberg Global Aggregate in euro afgedekt, 2016–2025 (zie KOERSEN.mixJaren in app/js/koersen.js).
+OBLIGATIES_VANGUARD = {2016: 2.45, 2017: 1.16, 2018: -1.14, 2019: 5.47, 2020: 4.92, 2021: -2.61, 2022: -14.95, 2023: 4.76,
+                       2024: 0.92, 2025: 3.04}
+
+
 def obligaties():
     w = OBLIGATIES_WAARDE
-    return {j: (w[j] / w[j - 1] - 1) * 100 for j in JAREN}
+    return {j: OBLIGATIES_VANGUARD.get(j, (w[j] / w[j - 1] - 1) * 100) for j in JAREN}
 
 
 GOUD = {2006: 10.4, 2007: 18.0, 2008: 10.3, 2009: 20.8, 2010: 39.3, 2011: 12.5, 2012: 6.2, 2013: -30.5, 2014: 13.7, 2015: -2.0,
@@ -51,9 +59,13 @@ def goud():
     return dict(GOUD)
 
 
-NASDAQ_USD = {2006: 7.14, 2007: 19.02, 2008: -41.73, 2009: 54.68, 2010: 20.14, 2011: 3.47, 2012: 18.12, 2013: 36.63,
-              2014: 19.18, 2015: 9.45, 2016: 7.1, 2017: 32.66, 2018: -0.12, 2019: 38.96, 2020: 48.4, 2021: 27.42,
-              2022: -32.54, 2023: 53.81, 2024: 25.88, 2025: 21.0}
+# Prospectus Invesco QQQ (SEC, 2024), bron Nasdaq: koersverandering en dividendrendement eind van het jaar, in %.
+NASDAQ_KOERS = {2006: (6.79, 0.51), 2007: (18.67, 0.44), 2008: (-41.89, 0.93), 2009: (53.54, 0.65), 2010: (19.22, 0.81),
+                2011: (2.70, 1.04), 2012: (16.82, 1.48), 2013: (34.99, 1.25), 2014: (17.94, 1.99)}
+# Factsheet Invesco QQQ: Nasdaq-100 Index (XNDX), totaalrendement in dollar.
+NASDAQ_XNDX = {2015: 9.75, 2016: 7.27, 2017: 32.99, 2018: 0.04, 2019: 39.46, 2020: 48.88, 2021: 27.51, 2022: -32.38,
+               2023: 55.13, 2024: 25.88, 2025: 20.77 + 0.18}
+NASDAQ_USD = {**{j: k + d * (1 + k / 100) for j, (k, d) in NASDAQ_KOERS.items()}, **NASDAQ_XNDX}
 
 
 def nasdaq():
