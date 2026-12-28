@@ -690,13 +690,12 @@ function samHanne(spec) {
     stapels.textContent = `Over 10 jaar ging bij Sam ${eRond(br)} naar de broker en ${eRond(ov)} naar de overheid.`;
   };
   const uitleg = (t) => h('small', { class: 'klein', style: { display: 'block', marginTop: '2px' } }, t);
-  // Opdracht (de tweede keer dat het beeld komt, de vraag staat in de tekst): zodra de schuif op het gevraagde
-  // aantal staat, licht de kostenregel even op en gaat de les verder.
+  // Opdracht (de tweede keer dat het beeld komt, de vraag staat in de tekst): vrij schuiven. Zodra de schuif
+  // één keer verzet is, mag de les verder; de speler kan blijven proberen.
   const doel = spec?.opdracht; let gelukt = false;
   const controleer = () => {
-    if (!doel || gelukt || keer !== doel) return;
+    if (!doel || gelukt || keer === 10) return;
     gelukt = true;
-    kosten.classList.add('opgelicht');
     el.dispatchEvent(new Event('gekozen'));
   };
   const el = h('div', { class: 'kaart visual' },

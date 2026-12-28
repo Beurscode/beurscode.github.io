@@ -162,12 +162,12 @@
     {
      "visual": {
       "type": "samHanne",
-      "opdracht": 2
+      "opdracht": "vrij"
      },
      "coach": [
       {
        "id": "l15-b4-4",
-       "tekst": "Nu jij. Sam wil minder kosten betalen. Zet de schuif op 2 keer per jaar en kijk wat er gebeurt met zijn kosten per jaar."
+       "tekst": "Nu jij. Verschuif de schuif en kijk wat er gebeurt met de kosten van Sam als hij minder of meer koopt en verkoopt."
       },
       {
        "id": "l15-b4-5",
