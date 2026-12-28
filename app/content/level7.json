@@ -179,10 +179,45 @@
       {
        "id": "l7-b2-2",
        "tekst": "Waarom zoveel naar de VS? Elk bedrijf weegt mee volgens zijn beurswaarde: wat al zijn aandelen samen waard zijn. Veel van de grootste bedrijven ter wereld staan op de Amerikaanse beurs. Dus krijgen ze een groter stuk van het mandje."
-      },
+      }
+     ]
+    },
+    {
+     "visual": {
+      "type": "honderd",
+      "titel": "Waar gaat je € 100 naartoe?",
+      "tempo": 3600,
+      "lagen": [
+       {
+        "knop": "per land",
+        "aan": 63,
+        "aanTekst": "VS: ± € 63",
+        "restTekst": "46 andere landen",
+        "tekst": "Ongeveer € 63 gaat naar bedrijven uit de VS. De rest verdeelt zich over 46 andere landen."
+       },
+       {
+        "knop": "per bedrijf",
+        "aan": 24,
+        "kleur": "navy",
+        "aanTekst": "de 10 grootste: ± € 24",
+        "restTekst": "duizenden andere",
+        "tekst": "Ongeveer € 24 gaat naar de 10 grootste bedrijven. De rest verdeelt zich over duizenden andere."
+       },
+       {
+        "knop": "per munt",
+        "aan": 63,
+        "kleur": "juist",
+        "aanTekst": "dollar: ± € 63",
+        "restTekst": "euro, yen, pond en andere",
+        "tekst": "Ongeveer € 63 zit in bedrijven die in dollar rekenen. Schommelt de dollar tegenover de euro, dan schommelt dat deel mee."
+       }
+      ],
+      "voetnoot": "Ook met duizenden aandelen neem je een paar keuzes mee. Landen en munt: MSCI ACWI IMI (30 juni 2026). De 10 grootste: MSCI ACWI (31 juli 2026). Afgerond; de weging verandert elke dag."
+     },
+     "coach": [
       {
        "id": "l7-b2-3",
-       "tekst": "Dat gewicht ligt niet vast. Worden Amerikaanse bedrijven samen meer waard, dan weegt de VS zwaarder. Worden bedrijven uit Azië of Europa meer waard, dan wegen die zwaarder. De ETF volgt de markt zoals ze is. En waarom zoveel landen? De beurs van één land kan jaren tegenvallen. Met een wereldaandelen-ETF hang je niet af van één land."
+       "tekst": "Dat gewicht ligt niet vast. Worden Amerikaanse bedrijven samen meer waard, dan weegt de VS zwaarder. Worden bedrijven uit Azië of Europa meer waard, dan wegen die zwaarder. De ETF volgt de markt zoals ze is. En waarom zoveel landen? De beurs van één land kan jaren tegenvallen. Met een wereldaandelen-ETF hang je niet af van één land. Maar ook met duizenden aandelen neem je een paar keuzes mee: veel VS, veel gewicht bij de grootste bedrijven, en veel dollar. Schommelt de dollar tegenover de euro, dan schommelt een wereldaandelen-ETF in euro mee."
       }
      ]
     },

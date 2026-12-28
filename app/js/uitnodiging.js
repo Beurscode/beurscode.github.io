@@ -202,7 +202,7 @@ export function privacyInhoud() {
       'We houden ook bij hoe de app gebruikt wordt, bijvoorbeeld welke levels gestart en afgewerkt worden, hoe lang dat duurt en op welk soort toestel. Dat gebruiken we enkel om de app te verbeteren. Na 12 maanden, of als het account gewist wordt, maken we die gegevens anoniem: ze zijn dan niet meer aan een persoon gekoppeld. We gebruiken geen externe trackers.',
       'We gebruiken de gegevens niet voor reclame, maken er geen profiel van en verkopen of delen ze met niemand.'),
     blok('Waar staan ze?',
-      'De app staat bij GitHub Pages. De gegevens staan in een beveiligde databank bij Supabase. E-mails worden verstuurd via een gewone e-maildienst. Die diensten verwerken de gegevens enkel om de app te laten werken.'),
+      'De app staat bij GitHub Pages. De gegevens staan in een beveiligde databank bij Supabase, in een datacenter in Zürich (Zwitserland). Volgens de Europese Commissie beschermt Zwitserland persoonsgegevens even goed als de Europese Unie. E-mails worden verstuurd via een gewone e-maildienst. Die diensten verwerken de gegevens enkel om de app te laten werken.'),
     blok('Hoe lang?',
       'Zolang het account bestaat. Na de testfase, of als je dat vraagt, wissen we het account met de naam, het e-mailadres en het geboortejaar. Wat overblijft (welke vragen juist of fout beantwoord werden, welke levels afgewerkt werden en hoe de app gebruikt werd) is dan anoniem: het hoort bij niemand meer en dient enkel om de app te verbeteren.'),
     blok('Je rechten',

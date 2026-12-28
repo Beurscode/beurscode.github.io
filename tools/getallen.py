@@ -878,6 +878,11 @@ GETALLEN = [
     dict(level='eindtest', tekst='De meerwaardebelasting is 10% op winst boven de vrijstelling van €10.000 per jaar', soort='bron', bron='fod-meerwaardebelasting', status='ok'),
     dict(level='eindtest', tekst='deed in de VS ongeveer 9 op de 10 het slechter. In Europa is het beeld gelijkaardig', soort='bron', bron=['spiva-us-2025', 'spiva-europe-2025'], status='ok',
          berekening='VS, 15 jaar: 89,93% minder goed dan de index → ongeveer 9 op de 10.'),
+    dict(level=7, tekst='VS: ± € 63', soort='berekening', bron='msci-acwi-imi-landen', status='ok', berekening='VS 62,7% van de MSCI ACWI IMI → ± € 63 van € 100.', reken=lambda: 62.7, verwacht=63, afronding=1),
+    dict(level=7, tekst='de 10 grootste: ± € 24', soort='berekening', bron='msci-top10-acwi', status='ok', berekening='De 10 grootste bedrijven: 24,2% van de MSCI ACWI → ± € 24 van € 100.', reken=lambda: 24.2, verwacht=24, afronding=1),
+    dict(level=7, tekst='dollar: ± € 63', soort='berekening', bron='msci-acwi-imi-landen', status='ok',
+         berekening='Benadering: de Amerikaanse bedrijven (62,7%) noteren en rekenen in dollar → ± € 63. Andere munten: euro, yen, pond en andere.', reken=lambda: 62.7, verwacht=63, afronding=1),
+    dict(level=7, tekst='46 andere landen', soort='berekening', bron='msci-acwi-imi-landen', status='ok', berekening='47 landen in de MSCI ACWI IMI min de VS = 46.', reken=lambda: 47 - 1, verwacht=46, afronding=1),
     # Bonuslevels (101: beursnieuws, 102: zelf aandelen kiezen, 103: bekende beleggers)
     dict(level=101, tekst='De Dow Jones is de oudste van Amerika: een lijst van 30 grote Amerikaanse bedrijven', soort='bron', bron='djia-30', status='ok'),
     dict(level=101, tekst='bij een index die op 50.000 staat, is dat amper 1,2 procent', soort='berekening', bron='rekenvoorbeeld', status='ok',

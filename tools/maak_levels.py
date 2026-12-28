@@ -177,6 +177,11 @@ C[7] = dict(
              2: {0: staven('Waar gaat € 100 in de wereldaandelen-ETF naartoe?', [{'label': 'VS', 'waarde': 63, 'accent': True}, {'label': 'Europa', 'waarde': 14},
                                                                                 {'label': 'Japan', 'waarde': 6}, {'label': 'Canada', 'waarde': 3}, {'label': 'Taiwan', 'waarde': 3}, {'label': 'rest', 'waarde': 11}],
                            eenheid='€', voetnoot='Afgerond. Europa: de landen van de Europese Unie, samen met het Verenigd Koninkrijk, Zwitserland en Noorwegen.'),
+                 2: {'type': 'honderd', 'titel': 'Waar gaat je € 100 naartoe?', 'tempo': 3600, 'lagen': [
+                     {'knop': 'per land', 'aan': 63, 'aanTekst': 'VS: ± € 63', 'restTekst': '46 andere landen', 'tekst': 'Ongeveer € 63 gaat naar bedrijven uit de VS. De rest verdeelt zich over 46 andere landen.'},
+                     {'knop': 'per bedrijf', 'aan': 24, 'kleur': 'navy', 'aanTekst': 'de 10 grootste: ± € 24', 'restTekst': 'duizenden andere', 'tekst': 'Ongeveer € 24 gaat naar de 10 grootste bedrijven. De rest verdeelt zich over duizenden andere.'},
+                     {'knop': 'per munt', 'aan': 63, 'kleur': 'juist', 'aanTekst': 'dollar: ± € 63', 'restTekst': 'euro, yen, pond en andere', 'tekst': 'Ongeveer € 63 zit in bedrijven die in dollar rekenen. Schommelt de dollar tegenover de euro, dan schommelt dat deel mee.'}],
+                     'voetnoot': 'Ook met duizenden aandelen neem je een paar keuzes mee. Landen en munt: MSCI ACWI IMI (30 juni 2026). De 10 grootste: MSCI ACWI (31 juli 2026). Afgerond; de weging verandert elke dag.'},
                  3: {'type': 'lijnen', 'titel': 'De Japanse beurs, 1989–2024', 'duur': 3500, 'vanNul': True, 'series': [
                          {'naam': 'Japanse beurs', 'punten': NIKKEI},
                          {'naam': 'de top van 1989', 'punten': [NIKKEI[0]] * len(NIKKEI), 'kleur': 'grijs', 'stippel': True, 'dik': 1.4}],

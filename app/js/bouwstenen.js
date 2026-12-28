@@ -271,6 +271,31 @@ function raster(spec) {
   return bewegend(el, () => { bol.forEach((b) => { b.style.background = ''; }); bol.forEach((b, i) => setTimeout(() => { if (b.isConnected) b.style.background = i === spec.jij ? 'var(--navy)' : i < spec.aan ? kleurVan(spec.kleur || 'accent') : ''; }, 300 + i * (1200 / spec.totaal))); });
 }
 
+// Honderd muntjes van € 1 die per laag (land, bedrijf, munt) anders kleuren. De lagen lopen vanzelf na elkaar,
+// daarna kan je zelf tikken op een laag.
+function honderd(spec) {
+  const bol = Array.from({ length: 100 }, () => h('i', {}));
+  const tekst = h('p', { class: 'klein', style: { margin: 0, minHeight: '3.2em' } });
+  const legende = h('div', { class: 'legende' });
+  let huidig = -1, timers = [];
+  const knoppen = spec.lagen.map((l, k) => h('button', { class: 'chip', 'aria-pressed': 'false', onclick: () => { timers.forEach(clearTimeout); toon(k); } }, l.knop));
+  const toon = (k) => {
+    huidig = k; const l = spec.lagen[k];
+    knoppen.forEach((b, j) => { b.classList.toggle('gekozen', j === k); b.setAttribute('aria-pressed', String(j === k)); });
+    bol.forEach((b) => { b.style.background = ''; });
+    bol.forEach((b, i) => setTimeout(() => { if (b.isConnected && huidig === k) b.style.background = i < l.aan ? kleurVan(l.kleur || 'accent') : 'var(--rand)'; }, 120 + i * 9));
+    legende.replaceChildren(h('span', {}, h('i', { style: { background: kleurVan(l.kleur || 'accent') } }), l.aanTekst), h('span', {}, h('i', { style: { background: 'var(--rand)' } }), l.restTekst));
+    tekst.textContent = l.tekst;
+  };
+  const el = h('div', { class: 'kaart visual' }, kop(spec), h('div', { class: 'chips', style: { display: 'flex', gap: '6px', flexWrap: 'wrap' } }, knoppen),
+    h('div', { class: 'bolletjes', style: { gridTemplateColumns: 'repeat(10, 1fr)', width: '100%', maxWidth: '230px', margin: '0 auto' } }, bol), legende, tekst, voet(spec));
+  toon(0);
+  return bewegend(el, () => {
+    timers.forEach(clearTimeout); timers = [];
+    spec.lagen.forEach((_, k) => timers.push(setTimeout(() => { if (el.isConnected) toon(k); }, k * (spec.tempo || 3200))));
+  });
+}
+
 // Een kassabon of overzicht: regels met bedragen, die één voor één verschijnen.
 function lijst(spec) {
   const regels = spec.regels.map((r) => h('div', { class: `bonregel${r.accent ? ' accent' : ''}` }, h('span', {}, r.label), h('b', {}, r.waarde)));
@@ -822,7 +847,7 @@ function records(spec) {
   });
 }
 
-const BOUWSTENEN = { fomo, records, jaarrekening, periodes, ranglijst, plusmin, manden, wereld, emoji, kaarten, staven, lijnen, teller, raster, lijst, vergelijk, keuze, stroom, bereik, puntenwolk, verloop, pizza };
+const BOUWSTENEN = { honderd, fomo, records, jaarrekening, periodes, ranglijst, plusmin, manden, wereld, emoji, kaarten, staven, lijnen, teller, raster, lijst, vergelijk, keuze, stroom, bereik, puntenwolk, verloop, pizza };
 
 // Extra beelden die een eigen tekening nodig hebben, worden door visuals.js en simulaties.js aangevuld.
 export function bouwBeeld(spec, ctx = {}, extra = {}) {
