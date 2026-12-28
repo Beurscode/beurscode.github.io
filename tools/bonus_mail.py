@@ -133,7 +133,7 @@ GESPREKSIDEEEN = [
     'Bekijk samen een reclame of bericht over snel rijk worden. Welke signalen van oplichting herkent {kind}?',
     'Welke bedrijven gebruikt {kind} elke dag? Zoek samen op of ze op de beurs staan.',
     'Praat over doelen: waarvoor zou {kind} later willen sparen, en hoeveel tijd is er nog?',
-    'Laat {kind} met de eigen verdeling uitleggen wat spreiden is, en wat het deze maand deed.',
+    'Vergelijk samen jullie portefeuilles in de app. Wie zakte het diepst onderweg, en hoe voelde dat? Laat {kind} uitleggen wat spreiden daarmee te maken heeft.',
     'Kijk samen terug op het jaar. Wat verraste het meest? Wat zou {kind} volgende keer anders doen?',
 ]
 

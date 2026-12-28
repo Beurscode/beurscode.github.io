@@ -357,6 +357,19 @@ function kiesThemaOpnieuw() { kiesThema(); }
 async function beheer() {
   let spelers = [];
   try { spelers = await data.laadSpelers(); } catch (e) { toast('Beheer kon niet geladen worden.'); return; }
+  // Gezinnen: om bestaande accounts aan een gezinslink te koppelen (voor het vergelijken in het bonuslevel).
+  const [gezinnen, leden] = await Promise.all([data.laadUitnodigingen().catch(() => []), data.laadGezinsleden().catch(() => [])]);
+  const gezinKeuze = (s) => {
+    const lid = leden.find((l) => l.speler === s.id);
+    const ouderVak = h('input', { type: 'checkbox', checked: lid?.ouder || undefined });
+    const keuze = h('select', { style: { minHeight: '40px', borderRadius: '10px', border: '1.5px solid var(--rand)', background: 'var(--card)', padding: '0 8px', flex: 1, minWidth: 0 } },
+      h('option', { value: '' }, 'Geen gezin'),
+      gezinnen.map((g) => h('option', { value: g.code, selected: lid?.code === g.code || undefined }, `${g.voornaam_ouder || 'Gezin'} · ${g.email}`)));
+    const bewaar = async () => { try { await data.koppelAanGezin(s.id, keuze.value, ouderVak.checked); toast(keuze.value ? 'Gekoppeld aan het gezin' : 'Ontkoppeld'); } catch (err) { toast(err.message); } };
+    keuze.onchange = bewaar; ouderVak.onchange = () => { if (keuze.value) bewaar(); };
+    return gezinnen.length ? h('div', { style: { display: 'flex', gap: '10px', alignItems: 'center' } }, keuze,
+      h('label', { class: 'klein', style: { display: 'flex', gap: '6px', alignItems: 'center' } }, ouderVak, 'ouder')) : null;
+  };
   const rijen = spelers.map((s) => {
     const af = s.voortgang.filter((v) => v.afgewerkt).sort((a, b) => b.level - a.level);
     const laatste = af[0];
@@ -371,6 +384,7 @@ async function beheer() {
       h('td', {}, `${v.basis_juist}/${v.basis_totaal}`), h('td', {}, v.extra_totaal ? `${v.extra_juist}/${v.extra_totaal}` : '–'), h('td', {}, String(v.herhalingen))));
     return h('div', { class: 'kaart', style: { display: 'flex', flexDirection: 'column', gap: '10px' } },
       h('div', { style: { display: 'flex', gap: '10px', alignItems: 'center' } }, naamInp, niveau),
+      gezinKeuze(s),
       h('span', { class: 'klein' }, `${s.rol === 'beheerder' ? 'Beheerder · ' : ''}${laatste ? `laatst afgewerkt: level ${laatste.level}` : 'nog geen level afgewerkt'}${s.begeleider_naam ? ` · begeleider ${s.begeleider_naam}` : ''}`),
       detail.length ? h('table', { class: 'tabel' }, h('tr', {}, h('th', {}, ''), h('th', {}, 'Sterren'), h('th', {}, 'Basis'), h('th', {}, 'Extra'), h('th', {}, 'Herh.')), detail) : null);
   });
@@ -380,7 +394,7 @@ async function beheer() {
       h('div', {}, h('h2', {}, 'Beheer'), h('span', { class: 'klein' }, 'Alleen voor de beheerder'))),
     await uitnodigingenKaart(),
     h('h3', { style: { margin: '6px 0 0' } }, 'Spelers'),
-    h('p', { class: 'klein', style: { margin: 0 } }, 'Geef elke speler een naam die jij herkent, en kies basis of verdieping. Basis en extra tonen de score bij de eerste poging.'),
+    h('p', { class: 'klein', style: { margin: 0 } }, 'Geef elke speler een naam die jij herkent, en kies basis of verdieping. Koppel bestaande accounts aan een gezin, zodat ze in het bonuslevel kunnen vergelijken. Basis en extra tonen de score bij de eerste poging.'),
     rijen), navBalk('ik', ga));
 }
 

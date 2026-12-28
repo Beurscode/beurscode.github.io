@@ -122,3 +122,44 @@ begin
 end $$;
 create trigger bij_nieuw_account_koppel after insert on auth.users
   for each row execute function public.na_uitnodiging();
+
+-- ---------------------------------------------------------------------------
+-- Vergelijken binnen het gezin: wie met dezelfde gezinslink speelt, ziet elkaars bonusportefeuille en naam.
+-- (Voer eerst supabase/bonus.sql uit, daarna dit bestand.)
+-- ---------------------------------------------------------------------------
+create or replace function public.zelfde_gezin(p_speler uuid)
+returns boolean language sql security definer set search_path = public stable as $$
+  select exists (select 1 from public.gezin_leden a join public.gezin_leden b on a.code = b.code
+                 where a.speler = auth.uid() and b.speler = p_speler);
+$$;
+revoke all on function public.zelfde_gezin(uuid) from public;
+grant execute on function public.zelfde_gezin(uuid) to authenticated;
+
+drop policy if exists gezin_leden_lezen on public.gezin_leden;
+create policy gezin_leden_lezen on public.gezin_leden for select
+  using (speler = auth.uid() or public.is_beheerder() or public.zelfde_gezin(speler));
+
+drop policy if exists bonus_lezen on public.bonus_portefeuille;
+create policy bonus_lezen on public.bonus_portefeuille for select
+  using (speler = auth.uid() or public.is_beheerder() or public.zelfde_gezin(speler));
+
+-- De beheerder kan bestaande accounts (van vóór de gezinslinks) aan een gezin koppelen, of ontkoppelen (p_code leeg).
+create or replace function public.koppel_aan_gezin(p_speler uuid, p_code text, p_ouder boolean default false)
+returns void language plpgsql security definer set search_path = public as $$
+declare
+  u auth.users;
+begin
+  if not public.is_beheerder() then raise exception 'Alleen voor de beheerder'; end if;
+  if p_code is null or p_code = '' then
+    delete from public.gezin_leden where speler = p_speler;
+    return;
+  end if;
+  select * into u from auth.users where id = p_speler;
+  insert into public.gezin_leden (speler, code, voornaam, geboortejaar, login, ouder, toestemming_naam, toestemming_tekst)
+  values (p_speler, p_code,
+          coalesce(nullif(u.raw_user_meta_data ->> 'voornaam', ''), (select weergavenaam from public.profielen where id = p_speler), 'Speler'),
+          nullif(u.raw_user_meta_data ->> 'geboortejaar', '')::int, lower(u.email), p_ouder, 'beheerder', 'Gekoppeld door de beheerder')
+  on conflict (speler) do update set code = excluded.code, ouder = excluded.ouder;
+end $$;
+revoke all on function public.koppel_aan_gezin(uuid, text, boolean) from public;
+grant execute on function public.koppel_aan_gezin(uuid, text, boolean) to authenticated;

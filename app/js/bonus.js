@@ -152,6 +152,55 @@ export function maandeinden(start, laatste) { // laatste dag van elke volledige 
   return uit;
 }
 
+// ---------- Vergelijken binnen het gezin ----------
+const KLEUR = { spaar: '#9AA3AF', obligaties: '#3B82F6', aandelen: '#16A34A', goud: '#D4A017', nasdaq: '#8B5CF6', bitcoin: '#F97316' };
+
+// Stand van één portefeuille: waarde nu, verandering sinds de start en de grootste daling onderweg (van een top tot een dal).
+export function stand(port, koersen) {
+  const A = port.aankoop;
+  const B = koersen.beleggingen;
+  const sleutels = VOLGORDE.filter((k) => A[k]);
+  const laatste = Object.values(B).filter((b) => b.punten).map((b) => b.punten[b.punten.length - 1][0]).sort().pop() || vandaag();
+  const totaalOp = (d) => sleutels.reduce((s, k) => s + waardeOp(k, A[k], B[k], d), 0);
+  const dagenSet = [...new Set(sleutels.flatMap((k) => (B[k]?.punten || []).map((q) => q[0])).filter((d) => d >= port.start))].sort();
+  let top = 0, maxDaling = 0;
+  for (const d of dagenSet) { const w = totaalOp(d); top = Math.max(top, w); if (top) maxDaling = Math.max(maxDaling, 1 - w / top); }
+  const inleg = port.inleg || INLEG;
+  const nu = totaalOp(laatste);
+  return { nu, verandering: (nu / inleg - 1) * 100, maxDaling: maxDaling * 100,
+    verdeling: sleutels.map((k) => ({ k, deel: (port.verdeling?.[k] ?? A[k].bedrag) / inleg })) };
+}
+
+function gezinVak(gebruiker, koersen) {
+  const vak = h('div', { class: 'bonus-lijst' });
+  data.laadGezin(gebruiker.id).then((leden) => {
+    if (!leden.length) return;
+    const B = koersen.beleggingen;
+    const op = [...leden].sort((a, b) => a.voornaam.localeCompare(b.voornaam, 'nl'));
+    const gebruikt = new Set();
+    const kaarten = op.map((l) => {
+      const naam = h('b', {}, `${l.voornaam}${l.speler === gebruiker.id ? ' (jij)' : l.ouder ? ' (ouder)' : ''}`);
+      if (!l.port) return h('div', { class: 'bonus-kaart' }, naam, h('small', { class: 'klein' }, 'Nog niet verdeeld'));
+      const s = stand(l.port, koersen);
+      s.verdeling.forEach((v) => gebruikt.add(v.k));
+      return h('div', { class: 'bonus-kaart', style: { display: 'flex', flexDirection: 'column', gap: '8px' } },
+        h('div', { style: { display: 'flex', justifyContent: 'space-between', alignItems: 'baseline' } }, naam, h('small', { class: 'klein' }, `gestart op ${datumTekst(l.port.start)}`)),
+        h('div', { class: 'gezin-balk', role: 'img', 'aria-label': s.verdeling.map((v) => `${B[v.k]?.naam || v.k} ${Math.round(v.deel * 100)}%`).join(', ') },
+          s.verdeling.map((v) => h('i', { style: { width: `${v.deel * 100}%`, background: KLEUR[v.k] }, title: `${B[v.k]?.naam || v.k}: ${Math.round(v.deel * 100)}%` }))),
+        h('div', { class: 'rij', style: { gap: '8px' } },
+          h('div', { class: 'vakje' }, h('span', {}, 'Sinds de start'), h('b', { class: s.verandering >= 0 ? 'plus' : 'min' }, pct(s.verandering))),
+          h('div', { class: 'vakje' }, h('span', {}, 'Grootste daling onderweg'), h('b', {}, s.maxDaling >= 0.5 ? `−${Math.round(s.maxDaling)}%` : '0%'))));
+    });
+    const legende = h('div', { class: 'gezin-legende' }, VOLGORDE.filter((k) => gebruikt.has(k)).map((k) =>
+      h('span', {}, h('i', { style: { background: KLEUR[k] } }), B[k]?.naam || k)));
+    vak.replaceChildren(h('h3', { style: { margin: 0 } }, 'Je gezin'),
+      h('p', { class: 'klein', style: { margin: 0 } }, 'Iedereen met dezelfde gezinslink, op naam en niet op resultaat.'),
+      ...kaarten, legende,
+      h('p', { class: 'klein', style: { margin: 0 } }, 'Eén jaar zegt weinig over welke verdeling beter is. Kijk ook naar hoe diep elke portefeuille onderweg zakte.'));
+  }).catch(() => {});
+  return vak;
+}
+
 function overzicht({ profiel, gebruiker, naarHuis, koersen, port }) {
   const A = port.aankoop;
   const B = { ...koersen.beleggingen };
@@ -192,6 +241,7 @@ function overzicht({ profiel, gebruiker, naarHuis, koersen, port }) {
     h('div', { class: 'kaart bonus-totaal' }, h('small', { class: 'klein' }, laatste < port.start ? 'Waarde na de aankoop, kosten betaald' : `Waarde op ${datumTekst(laatste)}`), h('b', { class: 'bonus-groot' }, e0(nu)),
       h('span', { class: verschil >= 0 ? 'plus' : 'min' }, `${verschil >= 0 ? '+' : '−'}${e0(Math.abs(verschil))} (${pct((nu / INLEG - 1) * 100)}) sinds de start`), lijn(reeks)),
     h('h3', {}, 'Per belegging'), h('div', { class: 'bonus-lijst' }, kaarten),
+    gezinVak(gebruiker, koersen),
     h('h3', {}, 'Maandrapporten'), rapporten.length ? h('div', { class: 'bonus-lijst' }, rapporten) : h('p', { class: 'klein', style: { margin: 0 } }, 'Je eerste rapport verschijnt na de eerste volledige maand.'),
     h('p', { class: 'klein', style: { margin: 0 } }, 'Elke belegging volgt in de achtergrond een echt product in euro (een ETF, voor goud een ETC en voor bitcoin een ETN): de jaarlijkse kost zit al in de koers. De spaarrekening krijgt de gemiddelde Belgische spaarrente. Het verleden is geen garantie voor de toekomst.'),
     profiel.rol === 'beheerder' ? h('button', { class: 'knop tweede', onclick: async () => {

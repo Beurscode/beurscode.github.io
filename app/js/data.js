@@ -219,3 +219,22 @@ export async function wisUitnodiging(code) {
   const { error } = await sb.from('uitnodigingen').delete().eq('code', code);
   if (error) throw new Error('Wissen lukte niet.');
 }
+
+// Vergelijken binnen het gezin: de leden met dezelfde gezinslink, en hun bonusportefeuilles.
+export async function laadGezin(id) {
+  const { data: leden, error } = await sb.from('gezin_leden').select('speler, code, voornaam, ouder');
+  if (error || !leden) return [];
+  const codes = new Set(leden.filter((l) => l.speler === id).map((l) => l.code));
+  const gezin = leden.filter((l) => codes.has(l.code));
+  if (gezin.length < 2) return [];
+  const { data: porten } = await sb.from('bonus_portefeuille').select('*').in('speler', gezin.map((l) => l.speler));
+  return gezin.map((l) => ({ ...l, port: (porten || []).find((p) => p.speler === l.speler) || null }));
+}
+export async function laadGezinsleden() {
+  const { data } = await sb.from('gezin_leden').select('speler, code, ouder');
+  return data || [];
+}
+export async function koppelAanGezin(speler, code, ouder = false) {
+  const { error } = await sb.rpc('koppel_aan_gezin', { p_speler: speler, p_code: code || '', p_ouder: ouder });
+  if (error) throw new Error('Koppelen lukte niet. ' + (error.message || ''));
+}

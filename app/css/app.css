@@ -593,3 +593,10 @@ svg.grafiek.kaart-wereld { width: 100%; height: auto; max-height: none; }
 .bonus-rapport .tabel { margin-top: 10px; }
 .bonus-let-op { color: #B45309; font-weight: 600; }
 .bonus-kost:empty { display: none; }
+
+/* Bonus: vergelijken binnen het gezin */
+.gezin-balk { display: flex; height: 14px; border-radius: 7px; overflow: hidden; background: var(--spoor); }
+.gezin-balk i { display: block; height: 100%; }
+.gezin-legende { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 13px; color: var(--zacht); }
+.gezin-legende span { display: inline-flex; align-items: center; gap: 6px; }
+.gezin-legende i { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
