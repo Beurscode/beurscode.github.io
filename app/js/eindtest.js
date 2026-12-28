@@ -137,6 +137,7 @@ export async function speelEindtest({ profiel, gebruiker, levels, naarHuis, naar
     const rij = { speler: gebruiker.id, level: 17, sterren: 0, basis_juist: Math.max(beste, score), basis_totaal: E.aantal, extra_juist: 0, extra_totaal: 0,
       herhalingen: pogingen + 1, afgewerkt: geslaagd || !!vroeger?.afgewerkt, ...(geslaagd ? { afgewerkt_op: new Date().toISOString() } : {}) };
     try { await data.bewaarVoortgang(rij); } catch { toast('Je resultaat kon nog niet bewaard worden. Het wordt later doorgestuurd.'); }
+    data.meld('eindtest_poging', { level: 17, waarde: { score, geslaagd } });
 
     const P = pagina({ stemming: geslaagd ? 'blij' : 'bezorgd' });
     // Per thema twee bolletjes: groen juist, rood fout.

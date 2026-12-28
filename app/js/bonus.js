@@ -110,6 +110,7 @@ function verdeel({ profiel, gebruiker, naarHuis, koersen }) {
     }
     try {
       await data.bewaarBonus({ speler: gebruiker.id, start: vandaag(), inleg: INLEG, verdeling: bedrag, aankoop });
+      data.meld('bonus_verdeeld', { waarde: { beleggingen: Object.keys(aankoop).length } });
       overzicht({ profiel, gebruiker, naarHuis, koersen, port: { speler: gebruiker.id, start: vandaag(), inleg: INLEG, verdeling: bedrag, aankoop } });
     } catch (e) { toast(e.message); knop.disabled = false; knop.textContent = 'Bevestig mijn verdeling'; }
   }

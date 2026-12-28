@@ -199,6 +199,7 @@ export function privacyInhoud() {
       'De voortgang in de app: welke levels af zijn, de antwoorden op de vragen en de getallen van de kluis. In het bonuslevel ook de gekozen verdeling van de € 1.000.'),
     blok('Waarvoor?',
       'Om de app te laten werken en de voortgang te bewaren, om het niveau aan te passen en uitleg te verbeteren, en om korte e-mails te sturen over het bonuslevel.',
+      'We houden ook bij hoe de app gebruikt wordt, bijvoorbeeld welke levels gestart en afgewerkt worden, hoe lang dat duurt en op welk soort toestel. Dat gebruiken we enkel om de app te verbeteren, en we wissen het na 12 maanden. We gebruiken geen externe trackers.',
       'We gebruiken de gegevens niet voor reclame, maken er geen profiel van en verkopen of delen ze met niemand.'),
     blok('Waar staan ze?',
       'De app staat bij GitHub Pages. De gegevens staan in een beveiligde databank bij Supabase. E-mails worden verstuurd via een gewone e-maildienst. Die diensten verwerken de gegevens enkel om de app te laten werken.'),

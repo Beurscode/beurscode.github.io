@@ -50,6 +50,8 @@ export function pasIn(slot) {
 
 export async function speelLevel({ inhoud, profiel, gebruiker, levels, naarHuis, naarLevel, naarEindtest }) {
   const L = inhoud;
+  const begin = Date.now();
+  data.meld('level_gestart', { level: L.level });
   const st = {
     fase: 0, opwarmer: null,
     verdiepingVanaf: profiel.niveau === 'verdieping' ? 0 : Infinity,
@@ -109,7 +111,7 @@ export async function speelLevel({ inhoud, profiel, gebruiker, levels, naarHuis,
   function stoppen() {
     const wasGepauzeerd = speler.gepauzeerd;
     speler.pauzeer();
-    if (confirm('Wil je stoppen? Je begint dit level dan later opnieuw.')) { speler.stop(); opruimen?.(); naarHuis(); }
+    if (confirm('Wil je stoppen? Je begint dit level dan later opnieuw.')) { data.meld('level_gestopt', { level: L.level, stap: st.fase }); speler.stop(); opruimen?.(); naarHuis(); }
     else if (!wasGepauzeerd && !speler.hervat() && !speler.gepauzeerd && !speler.speelt) hervat?.();
   }
 
@@ -400,6 +402,7 @@ export async function speelLevel({ inhoud, profiel, gebruiker, levels, naarHuis,
     if (vroeger && vroeger.sterren > rij.sterren) Object.assign(rij, { sterren: vroeger.sterren, basis_juist: vroeger.basis_juist, basis_totaal: vroeger.basis_totaal });
     let bewaard = true;
     try { await data.bewaarVoortgang(rij); } catch { bewaard = false; }
+    data.meld('level_afgewerkt', { level: L.level, waarde: { duur_s: Math.round((Date.now() - begin) / 1000), herhalingen: st.herhalingen } });
 
     if (profiel.ouder) return afsluitingOuder(bewaard, rij);
     const P = pagina({ stemming: 'blij' });

@@ -411,6 +411,7 @@ async function start() {
     return;
   }
   data.wachtrijLegen();
+  data.zetMeldSpeler(st.gebruiker?.id); data.meld('app_geopend');
   if (!st.profiel.onboarding_klaar) welkom();
   else if (!st.profiel.voornaam || !st.profiel.geboortejaar) overJou({ verder: leerpad });
   else leerpad();
@@ -431,9 +432,15 @@ async function opstart() {
       document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') reg.update().catch(() => {}); });
     }).catch(() => {});
   }
+  // Fouten in de app melden (hoogstens 5 per sessie), zodat de beheerder ze ziet voor iemand ze meldt.
+  let fouten = 0;
+  const meldFout = (bericht, bron) => { if (fouten++ < 5) data.meld('fout', { waarde: { bericht: String(bericht || '').slice(0, 300), bron: String(bron || '').slice(0, 120), pagina: location.pathname } }); };
+  window.addEventListener('error', (e) => meldFout(e.message, `${(e.filename || '').split('/').pop()}:${e.lineno}`));
+  window.addEventListener('unhandledrejection', (e) => meldFout(e.reason?.message || e.reason, 'promise'));
   st.gebruiker = await data.huidigeGebruiker();
   const uitnodiging = new URLSearchParams(location.search).get('uitnodiging');
   if (uitnodiging) {
+    data.zetMeldSpeler(st.gebruiker?.id); data.meld('link_geopend', { waarde: { code: uitnodiging.slice(0, 40) } });
     return uitnodigingScherm(uitnodiging, {
       huidige: !!st.gebruiker,
       naarLogin: () => { history.replaceState(null, '', location.pathname); st.gebruiker ? start() : loginScherm(); },

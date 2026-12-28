@@ -238,3 +238,23 @@ export async function koppelAanGezin(speler, code, ouder = false) {
   const { error } = await sb.rpc('koppel_aan_gezin', { p_speler: speler, p_code: code || '', p_ouder: ouder });
   if (error) throw new Error('Koppelen lukte niet. ' + (error.message || ''));
 }
+
+// ---------------------------------------------------------------------------
+// Gebruik meten (zie supabase/statistieken.sql): een korte, vaste lijst momenten, in de eigen databank.
+// Mag nooit iets tegenhouden: fouten worden stil genegeerd.
+// ---------------------------------------------------------------------------
+const SESSIE = (crypto.randomUUID ? crypto.randomUUID() : String(Math.random()).slice(2)).slice(0, 12);
+let meldSpeler = null;
+export function zetMeldSpeler(id) { meldSpeler = id || null; }
+function toestel() {
+  const u = navigator.userAgent || '';
+  if (/iPhone|iPad|iPod/.test(u) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) return 'iphone';
+  return /Android/.test(u) ? 'android' : 'computer';
+}
+const beginscherm = (() => { try { return matchMedia('(display-mode: standalone)').matches || navigator.standalone === true; } catch { return false; } })();
+export function meld(soort, { level = null, stap = null, waarde = null } = {}) {
+  try {
+    sb.from('gebeurtenissen').insert({ speler: meldSpeler, soort, level, stap, waarde, toestel: toestel(), beginscherm, sessie: SESSIE })
+      .then(() => {}, () => {});
+  } catch { /* niets */ }
+}
