@@ -79,44 +79,72 @@ def main():
         print('bonus: nog geen verdelingen'); return
     koersen = json.load(open(os.path.join(HIER, '..', 'app', 'data', 'bonus.json'), encoding='utf-8'))
     try:
-        gebruikers = {u['id']: u.get('email') for u in api('/auth/v1/admin/users?per_page=200').get('users', [])}
+        gebruikers = {u['id']: {'email': u.get('email'), 'kind': (u.get('user_metadata') or {}).get('voornaam') or ''}
+                      for u in api('/auth/v1/admin/users?per_page=200').get('users', [])}
     except Exception as e:
         print(f'bonus: e-mailadressen niet op te halen ({type(e).__name__})'); gebruikers = {}
-    # Kinderen die via een gezinslink meespelen: de mail gaat naar het echte adres van de ouder.
+    # Kinderen die via een gezinslink meespelen: de mail gaat naar het echte adres van de ouder, en spreekt de ouder aan.
     try:
-        ouders = {u['code']: u['email'] for u in (api('/rest/v1/uitnodigingen?select=code,email') or [])}
-        for g in (api('/rest/v1/gezin_leden?select=speler,code') or []):
-            if g['code'] in ouders:
-                gebruikers[g['speler']] = ouders[g['code']]
+        ouders = {u['code']: u for u in (api('/rest/v1/uitnodigingen?select=code,email,voornaam_ouder') or [])}
+        for g in (api('/rest/v1/gezin_leden?select=speler,code,voornaam') or []):
+            o = ouders.get(g['code'])
+            if o:
+                gebruikers[g['speler']] = {'email': o['email'], 'ouder': o.get('voornaam_ouder') or '', 'kind': g['voornaam']}
     except Exception as e:
         print(f'bonus: gezinslinks niet op te halen ({type(e).__name__})')
     gemeld = {(m['speler'], m['soort'], m['sleutel']) for m in (api('/rest/v1/bonus_meldingen?select=speler,soort,sleutel&verstuurd=eq.true') or [])}
     vandaag = datetime.date.today()
     for p in porten:
-        aan = gebruikers.get(p['speler'])
+        g = gebruikers.get(p['speler'])
         start = datetime.date.fromisoformat(p['start'])
-        if not aan or vandaag > start + datetime.timedelta(days=400):
+        if not g or not g.get('email') or vandaag > start + datetime.timedelta(days=400):
             continue
         print(f'speler {p["speler"][:8]}…')
         for k, naam, daling, top_d in dalingen(p, koersen):
             sleutel = f'{k}:{top_d}'
             if (p['speler'], 'daling10', sleutel) in gemeld:
                 continue
-            tekst = (f'Hallo,\n\nJe belegging in {naam} in je bonusportefeuille staat nu {round(daling * 100)}% onder haar hoogste stand '
-                     f'sinds je aankoop.\n\nDalingen van 10% of meer komen geregeld voor. Je verdeling ligt vast voor een jaar, '
-                     f'dus je hoeft niets te doen. In de app zie je hoe je hele portefeuille ervoor staat:\n{APP}\n\nTot in de app!')
-            if stuur(aan, f'Kraak de kluis: {naam[0].upper() + naam[1:]} staat 10% onder de top', tekst):
+            onderwerp, tekst = mail_daling(g, naam, daling)
+            if stuur(g['email'], onderwerp, tekst):
                 api('/rest/v1/bonus_meldingen', 'POST', {'speler': p['speler'], 'soort': 'daling10', 'sleutel': sleutel, 'verstuurd': True,
                                                          'inhoud': {'belegging': k, 'daling': round(daling, 4), 'top': top_d}})
         # Maandrapport: de eerste dagen van een nieuwe maand, over de vorige maand, als de speler toen al belegde.
         vorige = (vandaag.replace(day=1) - datetime.timedelta(days=1))
         sleutel = vorige.strftime('%Y-%m')
         if vandaag.day <= 5 and start <= vorige and (p['speler'], 'maandrapport', sleutel) not in gemeld:
-            tekst = (f'Hallo,\n\nJe rapport van {MAANDEN[vorige.month - 1]} {vorige.year} over je bonusportefeuille staat klaar in de app:\n{APP}\n\n'
-                     f'Je ziet er hoeveel elke belegging waard is, en hoe dat veranderde.\n\nTot in de app!')
-            if stuur(aan, f'Kraak de kluis: je rapport van {MAANDEN[vorige.month - 1]} staat klaar', tekst):
+            onderwerp, tekst = mail_rapport(g, vorige)
+            if stuur(g['email'], onderwerp, tekst):
                 api('/rest/v1/bonus_meldingen', 'POST', {'speler': p['speler'], 'soort': 'maandrapport', 'sleutel': sleutel, 'verstuurd': True})
 
+
+def mail_daling(g, naam, daling):
+    """Mail als een belegging 10% of meer onder haar top staat. Via een gezinslink: aan de ouder; anders: aan de speler."""
+    pct = round(daling * 100)
+    if 'ouder' in g:
+        kind = g['kind']
+        return (f'Kraak de kluis: bij {kind} staat {naam} 10% onder de top',
+                f'Hallo{(" " + g["ouder"]) if g["ouder"] else ""},\n\n'
+                f'De belegging van {kind} in {naam} staat nu {pct}% onder haar hoogste stand sinds de aankoop.\n\n'
+                f'Dalingen van 10% of meer komen geregeld voor. De verdeling ligt vast voor een jaar, dus {kind} hoeft niets te doen. '
+                f'Misschien een goed moment om samen even in de app te kijken:\n{APP}\n\nTot in de app!')
+    return (f'Kraak de kluis: {naam[0].upper() + naam[1:]} staat 10% onder de top',
+            f'Hallo{(" " + g["kind"]) if g.get("kind") else ""},\n\nJe belegging in {naam} in je bonusportefeuille staat nu {pct}% onder haar hoogste stand '
+            f'sinds je aankoop.\n\nDalingen van 10% of meer komen geregeld voor. Je verdeling ligt vast voor een jaar, '
+            f'dus je hoeft niets te doen. In de app zie je hoe je hele portefeuille ervoor staat:\n{APP}\n\nTot in de app!')
+
+
+def mail_rapport(g, maand):
+    """Mail dat het maandrapport klaarstaat."""
+    m = f'{MAANDEN[maand.month - 1]} {maand.year}'
+    if 'ouder' in g:
+        kind = g['kind']
+        return (f'Kraak de kluis: het rapport van {MAANDEN[maand.month - 1]} van {kind} staat klaar',
+                f'Hallo{(" " + g["ouder"]) if g["ouder"] else ""},\n\n'
+                f'Het rapport van {m} over de bonusportefeuille van {kind} staat klaar in de app:\n{APP}\n\n'
+                f'Je ziet er hoeveel elke belegging waard is, en hoe dat veranderde. Misschien leuk om het samen te bekijken.\n\nTot in de app!')
+    return (f'Kraak de kluis: je rapport van {MAANDEN[maand.month - 1]} staat klaar',
+            f'Hallo{(" " + g["kind"]) if g.get("kind") else ""},\n\nJe rapport van {m} over je bonusportefeuille staat klaar in de app:\n{APP}\n\n'
+            f'Je ziet er hoeveel elke belegging waard is, en hoe dat veranderde.\n\nTot in de app!')
 
 if __name__ == '__main__':
     try:
