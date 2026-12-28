@@ -379,20 +379,34 @@ function bereik(spec) {
 
 // Een puntenwolk: elke belegging als bolletje, schommeling tegenover rendement.
 function puntenwolk(spec) {
-  const W = 300, H = 200, ml = 26, mb = 24, mt = 10, mr = 10;
+  const W = 300, H = 222, ml = 44, mb = 38, mt = 10, mr = 12;
   const x = (v) => ml + (v / spec.xMax) * (W - ml - mr), y = (v) => mt + (1 - v / spec.yMax) * (H - mt - mb);
   const svg = s('svg', { viewBox: `0 0 ${W} ${H}`, class: 'grafiek', role: 'img', 'aria-label': spec.titel });
   svg.append(s('line', { x1: ml, x2: W - mr, y1: y(0), y2: y(0), stroke: 'var(--rand)' }), s('line', { x1: ml, x2: ml, y1: mt, y2: y(0), stroke: 'var(--rand)' }));
-  const trend = s('line', { x1: x(0), y1: y(0), x2: x(spec.xMax), y2: y(spec.yMax), stroke: 'var(--accent)', 'stroke-width': 2, 'stroke-dasharray': '5 5', opacity: 0, style: 'transition: opacity .6s' });
+  // Waarden op beide assen, met lichte hulplijnen.
+  const as = (t, o) => { const e = s('text', { 'font-size': 9.5, fill: 'var(--zacht)', ...o }); e.textContent = t; svg.append(e); };
+  for (let v = 0; v <= spec.yMax; v += spec.yStap) {
+    if (v) svg.append(s('line', { x1: ml, x2: W - mr, y1: y(v), y2: y(v), stroke: 'var(--rand)', 'stroke-width': 0.7, opacity: 0.7 }));
+    as(`${v}%`, { x: ml - 5, y: y(v) + 3.5, 'text-anchor': 'end' });
+  }
+  for (let v = 0; v <= spec.xMax; v += spec.xStap) {
+    if (v) svg.append(s('line', { x1: x(v), x2: x(v), y1: y(0), y2: y(0) + 4, stroke: 'var(--rand)' }));
+    as(`${v}%`, { x: x(v), y: y(0) + 14, 'text-anchor': 'middle' });
+  }
+  // De trendlijn is berekend uit de punten zelf (kleinste kwadraten), niet zomaar van hoek tot hoek.
+  const n = spec.punten.length, gx = spec.punten.reduce((a, p) => a + p.x, 0) / n, gy = spec.punten.reduce((a, p) => a + p.y, 0) / n;
+  const helling = spec.punten.reduce((a, p) => a + (p.x - gx) * (p.y - gy), 0) / spec.punten.reduce((a, p) => a + (p.x - gx) ** 2, 0);
+  const lijnY = (v) => gy + helling * (v - gx), x0 = Math.max(0, gx - gy / helling);
+  const trend = s('line', { x1: x(x0), y1: y(lijnY(x0)), x2: x(spec.xMax), y2: y(lijnY(spec.xMax)), stroke: 'var(--accent)', 'stroke-width': 2, 'stroke-dasharray': '5 5', opacity: 0, style: 'transition: opacity .6s' });
   svg.append(trend);
   const ax = s('text', { x: W - mr, y: H - 6, 'font-size': 10, 'text-anchor': 'end', fill: 'var(--zacht)' }); ax.textContent = `${spec.xLabel} →`;
-  const ay = s('text', { x: 4, y: mt + 4, 'font-size': 10, fill: 'var(--zacht)', transform: `rotate(90 4 ${mt + 4})` }); ay.textContent = `${spec.yLabel} →`;
+  const ay = s('text', { x: 10, y: mt, 'font-size': 10, fill: 'var(--zacht)', 'text-anchor': 'end', transform: `rotate(-90 10 ${mt})` }); ay.textContent = `${spec.yLabel} →`;
   svg.append(ax, ay);
   const punten = spec.punten.map((p) => {
     const g = s('g', { style: 'transition: opacity .4s' });
     const ic = s('text', { x: x(p.x), y: y(p.y) + 6, 'font-size': 18, 'text-anchor': 'middle' }); ic.textContent = p.icoon;
     const dx = p.dx ?? (p.x > spec.xMax * 0.75 ? -14 : 14);
-    const lab = s('text', { x: x(p.x) + dx, y: y(p.y) + 4 + (p.dy || 0), 'font-size': 10.5, 'font-weight': 700, fill: 'var(--tekst)', 'text-anchor': dx < 0 ? 'end' : 'start' });
+    const lab = s('text', { x: x(p.x) + dx, y: y(p.y) + 4 + (p.dy || 0), 'font-size': 10.5, 'font-weight': 700, fill: 'var(--tekst)', stroke: 'var(--card)', 'stroke-width': 3, 'paint-order': 'stroke', 'text-anchor': dx < 0 ? 'end' : 'start' });
     lab.textContent = `${p.label} (${p.y}%)`;
     g.append(ic, lab); svg.append(g); return g;
   });

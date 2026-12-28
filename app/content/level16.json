@@ -183,6 +183,8 @@
       "yLabel": "opbrengst per jaar",
       "xMax": 100,
       "yMax": 20,
+      "xStap": 25,
+      "yStap": 5,
       "punten": [
        {
         "icoon": "🏦",
@@ -190,7 +192,7 @@
         "x": 2,
         "y": 1,
         "dx": 4,
-        "dy": -38
+        "dy": -34
        },
        {
         "icoon": "📄",
@@ -226,7 +228,7 @@
        "icoon": "₿",
        "tekst": "bitcoin (2016–2025): ± 69% per jaar, beste jaar +1.102%, ver buiten de grafiek"
       },
-      "voetnoot": "Dezelfde cijfers als in de tabel. Het verleden is geen garantie voor de toekomst."
+      "voetnoot": "Lees zo: bij aandelen was het slechtste jaar −38% en het beste +31%, samen 69% uit elkaar. Zelfde cijfers als in de tabel. Het verleden is geen garantie voor de toekomst."
      },
      "coach": [
       {
