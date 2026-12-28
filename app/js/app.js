@@ -171,7 +171,7 @@ function kennismaking() {
   const tekst = `**Hoi, ik ben ${p.begeleider_naam}!** Ik ga je helpen om de kluis te kraken door je stap voor stap dingen bij te leren over beleggen. Elk level dat je afwerkt, kraakt een getal van de code.`;
   const ballon = begeleiderBlok(p, tekst, { audioIds: ['alg-kennis-1'], groot: true });
   toon(h('main', { class: 'scherm' }, ballon,
-    h('div', { class: 'kaart', style: { background: 'var(--accent-zacht)', border: 0 } }, h('b', {}, '16 getallen'), ' om te kraken: elk level dat je afwerkt, geeft je er één.'),
+    h('div', { class: 'kaart', style: { background: 'var(--accent-zacht)', border: 0 } }, h('b', {}, '16 getallen'), ' in de code. Heb je ze allemaal, dan wacht de eindtest: de sleutel van de kluis.'),
     h('div', { class: 'duw-onder' }, h('button', { class: 'knop', onclick: () => leerpad() }, 'Naar het leerpad'))));
   ballon.spreek();
 }
