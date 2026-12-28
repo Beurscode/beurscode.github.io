@@ -1,5 +1,6 @@
 -- Gebruik meten en een dashboard in Looker Studio.
 -- 1. Tabel 'gebeurtenissen': korte, vaste lijst momenten die de app zelf noteert (geen externe trackers).
+--    Na 12 maanden worden ze geanonimiseerd (niet gewist), zodat de cijfers over langere tijd blijven.
 -- 2. Schema 'dashboard' met kant-en-klare overzichten ZONDER namen of e-mailadressen.
 -- 3. Een aparte leesaccount 'dashboard_lezer' die enkel die overzichten kan lezen (voor Looker Studio).
 -- Uitvoeren in Supabase › SQL Editor (na schema.sql, bonus.sql en uitnodigingen.sql). Veilig om opnieuw te draaien.
@@ -10,7 +11,7 @@
 -- ---------------------------------------------------------------------------
 create table if not exists public.gebeurtenissen (
   id          bigint generated always as identity primary key,
-  speler      uuid references auth.users(id) on delete cascade,   -- leeg bij een gezinslink die nog niemand gebruikte
+  speler      uuid references auth.users(id) on delete set null,  -- leeg bij een gezinslink die nog niemand gebruikte, of na anonimiseren
   soort       text not null check (soort in ('app_geopend', 'level_gestart', 'level_gestopt', 'level_afgewerkt',
                 'eindtest_poging', 'bonus_verdeeld', 'link_geopend', 'fout')),
   level       int,
@@ -34,7 +35,25 @@ drop policy if exists gebeurtenis_beheer on public.gebeurtenissen;
 create policy gebeurtenis_beheer on public.gebeurtenissen for select using (public.is_beheerder());
 grant insert on public.gebeurtenissen to anon, authenticated;
 grant select on public.gebeurtenissen to authenticated;
-grant select, delete on public.gebeurtenissen to service_role;   -- opruimen na 12 maanden (dagelijkse taak)
+-- Wordt een account gewist, dan blijven de gebeurtenissen bestaan, maar zonder koppeling aan die persoon.
+alter table public.gebeurtenissen drop constraint if exists gebeurtenissen_speler_fkey;
+alter table public.gebeurtenissen add constraint gebeurtenissen_speler_fkey
+  foreign key (speler) references auth.users(id) on delete set null;
+
+-- Anonimiseren na 12 maanden: de koppeling met de speler, de sessie en de code van een gezinslink verdwijnen.
+-- Wat overblijft (soort, level, stap, duur, toestel, tijd) zegt niets meer over wie het was, en blijft bewaard.
+create or replace function public.anonimiseer_gebeurtenissen(p_dagen int default 365)
+returns int language plpgsql security definer set search_path = public as $$
+declare n int;
+begin
+  update public.gebeurtenissen
+     set speler = null, sessie = null, waarde = case when waarde ? 'code' then waarde - 'code' else waarde end
+   where tijd < now() - make_interval(days => p_dagen) and (speler is not null or sessie is not null or waarde ? 'code');
+  get diagnostics n = row_count;
+  return n;
+end $$;
+revoke all on function public.anonimiseer_gebeurtenissen(int) from public, anon, authenticated;
+grant execute on function public.anonimiseer_gebeurtenissen(int) to service_role;
 
 -- ---------------------------------------------------------------------------
 -- 2. Overzichten voor het dashboard (zonder namen of e-mailadressen)

@@ -28,4 +28,4 @@
 | dashboard.spelers | per speler (schuilnaam): niveau, soort, leeftijd, levels af, eindtest, bonus, laatst actief | tabel met filters |
 | dashboard.fouten | per dag: foutmelding en aantal | tabel |
 
-Gegevens ouder dan 12 maanden worden elke dag automatisch gewist.
+Gebeurtenissen ouder dan 12 maanden worden elke dag automatisch geanonimiseerd (niet gewist): de koppeling met de speler verdwijnt, de cijfers blijven. Ook als een account gewist wordt, blijven de gebeurtenissen anoniem bestaan.

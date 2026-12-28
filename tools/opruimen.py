@@ -1,20 +1,19 @@
-"""Gebeurtenissen (gebruik van de app) ouder dan 12 maanden wissen. Draait elke dag mee met de koersjob.
-De sleutel komt uit GitHub Secrets en wordt nooit getoond."""
-import datetime, os, urllib.request, urllib.error
+"""Gebeurtenissen (gebruik van de app) ouder dan 12 maanden anonimiseren: de koppeling met de speler verdwijnt,
+de cijfers blijven. Draait elke dag mee met de koersjob. De sleutel komt uit GitHub Secrets en wordt nooit getoond."""
+import json, os, urllib.request, urllib.error
 
 URL = os.environ.get('SUPABASE_URL', '').rstrip('/')
 SLEUTEL = os.environ.get('SUPABASE_SECRET_KEY', '')
 
 if not URL or not SLEUTEL:
-    print('opruimen: geen sleutel, overgeslagen')
+    print('anonimiseren: geen sleutel, overgeslagen')
 else:
-    grens = (datetime.datetime.utcnow() - datetime.timedelta(days=365)).strftime('%Y-%m-%dT%H:%M:%SZ')
-    req = urllib.request.Request(f'{URL}/rest/v1/gebeurtenissen?tijd=lt.{grens}', method='DELETE',
-                                 headers={'apikey': SLEUTEL, 'Authorization': f'Bearer {SLEUTEL}', 'Prefer': 'return=minimal'})
+    req = urllib.request.Request(f'{URL}/rest/v1/rpc/anonimiseer_gebeurtenissen', method='POST', data=json.dumps({'p_dagen': 365}).encode(),
+                                 headers={'apikey': SLEUTEL, 'Authorization': f'Bearer {SLEUTEL}', 'Content-Type': 'application/json'})
     try:
-        urllib.request.urlopen(req, timeout=60)
-        print(f'opruimen: gebeurtenissen van vóór {grens[:10]} gewist')
+        with urllib.request.urlopen(req, timeout=60) as r:
+            print(f'anonimiseren: {r.read().decode()} gebeurtenissen van meer dan 12 maanden geleden geanonimiseerd')
     except urllib.error.HTTPError as e:
-        print(f'opruimen: overgeslagen ({e.code}: tabel nog niet klaar?)')
+        print(f'anonimiseren: overgeslagen ({e.code}: statistieken.sql nog niet uitgevoerd?)')
     except Exception as e:
-        print(f'opruimen: overgeslagen ({type(e).__name__})')
+        print(f'anonimiseren: overgeslagen ({type(e).__name__})')
