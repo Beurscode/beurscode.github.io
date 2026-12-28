@@ -1,4 +1,5 @@
 // Kleine hulpmiddelen om schermen op te bouwen.
+import { NAAM, BASELINE } from './config.js';
 import { speler } from './audio.js';
 
 export function h(tag, attrs = {}, ...kinderen) {
@@ -231,7 +232,7 @@ export function navBalk(actief, ga) {
 export function kop() {
   return h('header', { class: 'kop' },
     h('img', { class: 'logo', src: 'img/logo.webp', alt: '' }),
-    h('div', {}, h('div', { class: 'titel' }, 'Kraak de kluis'), h('div', { class: 'ondertitel' }, 'leren beleggen is de sleutel')));
+    h('div', {}, h('div', { class: 'titel' }, NAAM), h('div', { class: 'ondertitel' }, BASELINE)));
 }
 
 export function schud(lijst) {

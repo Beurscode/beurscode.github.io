@@ -1,4 +1,4 @@
-// Kraak de kluis – de app: inloggen, kennismaking, leerpad, kluis, ik en beheer.
+// Mijn startkapitaal – de app: inloggen, kennismaking, leerpad, kluis, ik en beheer.
 import { h, toon, toast, kop, navBalk, begeleiderBlok, svg, sterren, avatarSrc, laadBeeldenVoor, toonIcoon, zetKluisTab } from './ui.js';
 import { speler } from './audio.js';
 import { maakWiel } from './wiel.js';
@@ -7,7 +7,7 @@ import { speelEindtest } from './eindtest.js';
 import { speelBonus } from './bonus.js';
 import { uitnodigingScherm, uitnodigingenKaart, privacyVenster } from './uitnodiging.js';
 import * as data from './data.js';
-import { VERSIE, ENQUETE_URL } from './config.js';
+import { VERSIE, ENQUETE_URL, NAAM, BASELINE } from './config.js';
 
 const THEMAS = [
   ['goud', 'Goud', '#F2B632'], ['koraal', 'Koraal', '#FF8A5B'], ['violet', 'Violet', '#6C3CF0'],
@@ -62,7 +62,7 @@ function loginScherm(fout = '') {
   } },
   h('div', { style: { display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '10px', paddingTop: '24px' } },
     h('img', { src: 'img/logo.webp', alt: '', style: { width: '96px', height: '96px', borderRadius: '24px' } }),
-    h('h1', {}, 'Kraak de kluis'), h('p', { class: 'zacht', style: { margin: 0 } }, 'leren beleggen is de sleutel')),
+    h('h1', {}, NAAM), h('p', { class: 'zacht', style: { margin: 0, textAlign: 'center' } }, BASELINE)),
   h('div', { class: 'kaart', style: { display: 'flex', flexDirection: 'column', gap: '14px', marginTop: '12px' } },
     h('div', { class: 'veld' }, h('label', { for: 'email' }, 'E-mailadres'), email),
     h('div', { class: 'veld' }, h('label', { for: 'ww' }, 'Wachtwoord'), ww), melding),
@@ -82,8 +82,8 @@ function welkom() {
   toon(h('main', { class: 'scherm' },
     h('div', { class: 'welkom' }, video),
     h('div', { style: { textAlign: 'center', display: 'flex', flexDirection: 'column', gap: '6px' } },
-      h('h1', {}, 'Kraak de kluis'), h('b', { style: { color: 'var(--accent-donker)' } }, 'leren beleggen is de sleutel'),
-      h('p', { class: 'zacht', style: { margin: 0 } }, 'Achter de kluis zit een echte belegging, speciaal voor jou. Leer stap voor stap hoe beleggen werkt, en kraak getal per getal de code.')),
+      h('h1', {}, NAAM), h('b', { style: { color: 'var(--accent-donker)' } }, BASELINE),
+      h('p', { class: 'zacht', style: { margin: 0 } }, 'In de kluis ligt jouw startkapitaal: een virtuele €\u00a01.000 om zelf te verdelen. Leer stap voor stap hoe beleggen werkt, en kraak getal per getal de code.')),
     h('div', { class: 'duw-onder' }, stipjes(0), h('button', { class: 'knop', onclick: () => overJou({ stap: 'Stap 1 van 4', stip: 1, verder: kiesThema }) }, 'Aan de slag'))));
 }
 

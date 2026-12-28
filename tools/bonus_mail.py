@@ -148,13 +148,13 @@ def mail_daling(g, naam, daling):
     pct = round(daling * 100)
     if 'ouder' in g:
         kind = g['kind']
-        return (f'Kraak de kluis: bij {kind} staat {naam} 10% onder de top',
+        return (f'Mijn startkapitaal: bij {kind} staat {naam} 10% onder de top',
                 f'Hallo{(" " + g["ouder"]) if g["ouder"] else ""},\n\n'
                 f'De belegging van {kind} in {naam} staat nu {pct}% onder haar hoogste stand sinds de aankoop.\n\n'
                 f'Dalingen van 10% of meer komen geregeld voor. De verdeling ligt vast voor een jaar, dus {kind} hoeft niets te doen. '
                 f'Misschien een goed moment om samen even in de app te kijken:\n{APP}\n\n'
                 f'Gespreksidee: vraag hoe {kind} zich voelt bij deze daling, en wat {kind} zou doen als het echt geld was. Er is geen goed of fout antwoord.\n\nTot in de app!')
-    return (f'Kraak de kluis: {naam[0].upper() + naam[1:]} staat 10% onder de top',
+    return (f'Mijn startkapitaal: {naam[0].upper() + naam[1:]} staat 10% onder de top',
             f'Hallo{(" " + g["kind"]) if g.get("kind") else ""},\n\nJe belegging in {naam} in je portefeuille van de buit staat nu {pct}% onder haar hoogste stand '
             f'sinds je aankoop.\n\nDalingen van 10% of meer komen geregeld voor. Je verdeling ligt vast voor een jaar, '
             f'dus je hoeft niets te doen. In de app zie je hoe je hele portefeuille ervoor staat:\n{APP}\n\nTot in de app!')
@@ -165,12 +165,12 @@ def mail_rapport(g, maand, nr=1):
     m = f'{MAANDEN[maand.month - 1]} {maand.year}'
     if 'ouder' in g:
         kind = g['kind']
-        return (f'Kraak de kluis: het rapport van {MAANDEN[maand.month - 1]} van {kind} staat klaar',
+        return (f'Mijn startkapitaal: het rapport van {MAANDEN[maand.month - 1]} van {kind} staat klaar',
                 f'Hallo{(" " + g["ouder"]) if g["ouder"] else ""},\n\n'
                 f'Het rapport van {m} over de portefeuille van {kind} bij de buit staat klaar in de app:\n{APP}\n\n'
                 f'Je ziet er hoeveel elke belegging waard is, en hoe dat veranderde. Misschien leuk om het samen te bekijken.\n\n'
-                f'Gespreksidee van de maand: {GESPREKSIDEEEN[nr - 1].format(kind=kind)}\n\nTot in de app!')
-    return (f'Kraak de kluis: je rapport van {MAANDEN[maand.month - 1]} staat klaar',
+                f'Gespreksidee van de maand: {GESPREKSIDEEEN[nr - 1].format(kind=kind)}\n\nPraat er samen over verder.')
+    return (f'Mijn startkapitaal: je rapport van {MAANDEN[maand.month - 1]} staat klaar',
             f'Hallo{(" " + g["kind"]) if g.get("kind") else ""},\n\nJe rapport van {m} over je portefeuille van de buit staat klaar in de app:\n{APP}\n\n'
             f'Je ziet er hoeveel elke belegging waard is, en hoe dat veranderde.\n\nTot in de app!')
 

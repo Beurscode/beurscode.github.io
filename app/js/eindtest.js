@@ -233,7 +233,7 @@ export async function speelEindtest({ profiel, gebruiker, levels, naarHuis, naar
     let getoond = false;
     function toonBedrag() {
       if (getoond) return; getoond = true;
-      bedrag.replaceChildren(h('b', {}, `€ ${KLUIS_BEDRAG.toLocaleString('nl-BE')}`), h('span', {}, 'zit in de kluis'));
+      bedrag.replaceChildren(h('b', {}, `€ ${KLUIS_BEDRAG.toLocaleString('nl-BE')}`), h('span', {}, 'is jouw startkapitaal'));
       bedrag.classList.add('zichtbaar');
       geluid.vast();
       sprankelOver(vak);

@@ -1,7 +1,7 @@
 {
-  "name": "Kraak de kluis",
-  "short_name": "Kraak de kluis",
-  "description": "Leren beleggen is de sleutel",
+  "name": "Mijn startkapitaal",
+  "short_name": "Startkapitaal",
+  "description": "Leer beleggen en speel je eerste € 1.000 vrij. Ontdek spelend de basis, verdeel je virtuele € 1.000 en volg die een jaar op, samen met je ouders.",
   "lang": "nl",
   "start_url": "./",
   "scope": "./",

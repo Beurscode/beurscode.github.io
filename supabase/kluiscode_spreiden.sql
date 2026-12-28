@@ -1,4 +1,4 @@
--- Kraak de kluis: de 16 getallen van de kluis verder uit elkaar.
+-- Mijn startkapitaal: de 16 getallen van de kluis verder uit elkaar.
 -- Regel: elk getal ligt op het wiel (0 tot 99, rond) minstens 25 stappen van het vorige getal
 -- (level 1: van 0), en geen getal komt twee keer voor. Al gekraakte getallen blijven zoals ze zijn.
 -- Eén keer uitvoeren in Supabase: SQL Editor › New query › plakken › Run.
