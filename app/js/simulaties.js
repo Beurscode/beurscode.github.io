@@ -710,8 +710,8 @@ function samHanne(spec) {
 // ---------- Level 16: de risicoladder, de tabel en wat past bij jou ----------
 function ladder(spec) {
   const treden = spec.treden.map((t) => h('div', { class: 'trede verborgen-zacht' }, h('span', { class: 'trede-icoon', 'aria-hidden': 'true' }, t.icoon),
-    h('div', {}, h('b', {}, t.naam), h('small', {}, t.level)),
-    h('div', { class: 'streepjes', 'aria-label': t.score ? `risicoscore ${t.score} op 7` : 'geen score' }, t.score ? Array.from({ length: 7 }, (_, i) => h('i', { class: i < t.score ? 'aan' : '' })) : h('small', {}, 'geen score'))));
+    h('div', {}, h('b', {}, t.naam), t.uitleg ? h('small', {}, t.uitleg) : null),
+    h('div', { class: 'streepjes', 'aria-label': t.score ? (t.tot ? `geschat ${t.score} tot ${t.tot} op 7` : `risicoscore ${t.score} op 7`) : 'geen score' }, t.score ? Array.from({ length: 7 }, (_, i) => h('i', { class: i < t.score ? 'aan' : i < (t.tot || 0) ? 'half' : '' })) : h('small', {}, 'geen score'))));
   const el = h('div', { class: 'kaart visual' }, h('h3', {}, spec.titel), h('div', { class: 'ladder' }, [...treden].reverse()),
     h('p', { class: 'klein', style: { margin: 0 } }, spec.voetnoot));
   el.classList.add('tikbaar');

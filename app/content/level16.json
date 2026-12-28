@@ -38,41 +38,42 @@
        {
         "icoon": "🏦",
         "naam": "Spaarrekening",
-        "level": "level 1",
         "score": 0
        },
        {
         "icoon": "📄",
         "naam": "Wereldobligaties",
-        "level": "level 10",
         "score": 2
        },
        {
         "icoon": "🌍",
         "naam": "Wereldaandelen",
-        "level": "level 6 en 7",
         "score": 4
        },
        {
         "icoon": "🪙",
         "naam": "Goud",
-        "level": "level 11",
         "score": 4
        },
        {
         "icoon": "💻",
         "naam": "Nasdaq-100",
-        "level": "level 7",
         "score": 5
+       },
+       {
+        "icoon": "🏢",
+        "naam": "Eén aandeel",
+        "score": 5,
+        "tot": 6,
+        "uitleg": "meestal 5 à 6"
        },
        {
         "icoon": "₿",
         "naam": "Bitcoin",
-        "level": "level 12",
         "score": 6
        }
       ],
-      "voetnoot": "Bron: het essentiële-informatiedocument (EID) van elke belegging."
+      "voetnoot": "Bron: het essentiële-informatiedocument (EID) van elke belegging. Eén aandeel heeft geen EID: dat is een eigen schatting op basis van de schommeling."
      },
      "coach": [
       {
@@ -89,7 +90,7 @@
       },
       {
        "id": "l16-b1-4",
-       "tekst": "Bitcoin krijgt 6 op 7, de hoogste score op de ladder. Daar zijn de stijgingen en de dalingen het grootst. Hoe hoger de score, hoe meer je geld op en neer kan gaan."
+       "tekst": "Eén los aandeel krijgt geen officiële score. Kijk je naar hoe sterk de prijs schommelt, dan zou het meestal op 5 of 6 uitkomen. Gaat het slecht met dat ene bedrijf, dan is er geen ander bedrijf om dat op te vangen. Je kan zelfs alles verliezen. Bitcoin krijgt 6 op 7, de hoogste score op de ladder. Daar zijn de stijgingen en de dalingen het grootst. Hoe hoger de score, hoe meer je geld op en neer kan gaan."
       },
       {
        "id": "l16-b1-5",
@@ -178,7 +179,7 @@
     {
      "visual": {
       "type": "puntenwolk",
-      "titel": "Meer op en neer, meer opbrengst",
+      "titel": "Wie meer opbracht, schommelde ook meer",
       "xLabel": "verschil tussen beste en slechtste jaar",
       "yLabel": "opbrengst per jaar",
       "xMax": 100,
@@ -233,7 +234,7 @@
      "coach": [
       {
        "id": "l16-b2-2",
-       "tekst": "Zet je de beleggingen op een grafiek, dan zie je het meteen. Hoe meer een belegging schommelde, hoe meer ze gemiddeld opbracht. Rendement krijg je niet gratis: je betaalt ervoor met schommeling.",
+       "tekst": "Zet je de beleggingen op een grafiek, dan zie je het meteen. Hoe meer een belegging schommelde, hoe meer ze gemiddeld opbracht. Rendement krijg je niet gratis: je betaalt ervoor met schommeling. Omgekeerd klopt het niet altijd: meer schommeling geeft niet vanzelf meer opbrengst. Eén los aandeel kan hard schommelen en toch verlies geven.",
        "wachtVoor": true
       },
       {
