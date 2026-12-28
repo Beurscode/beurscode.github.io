@@ -309,8 +309,8 @@ C[16] = dict(
                      {'icoon': '🏦', 'naam': 'Spaarrekening', 'score': 0}, {'icoon': '📄', 'naam': 'Wereldobligaties', 'score': 2},
                      {'icoon': '🌍', 'naam': 'Wereldaandelen', 'score': 4}, {'icoon': '🪙', 'naam': 'Goud', 'score': 4},
                      {'icoon': '💻', 'naam': 'Nasdaq-100', 'score': 5},
-                     {'icoon': '🏢', 'naam': 'Eén aandeel', 'score': 5, 'tot': 6, 'uitleg': 'meestal 5 à 6'}, {'icoon': '₿', 'naam': 'Bitcoin', 'score': 6}],
-                     'voetnoot': 'Bron: het essentiële-informatiedocument (EID) van elke belegging. Eén aandeel heeft geen EID: dat is een eigen schatting op basis van de schommeling.'}},
+                     {'icoon': '🏢', 'naam': 'Eén aandeel', 'score': 0, 'uitleg': '± 3 keer zo veel schommeling als een brede index'}, {'icoon': '₿', 'naam': 'Bitcoin', 'score': 6}],
+                     'voetnoot': 'Bron: het essentiële-informatiedocument (EID) van elke belegging. Eén aandeel heeft geen EID. Bron daarvoor: Northern Trust, Amerikaanse aandelen 1999–2018.'}},
              2: {0: {'type': 'tabel', 'titel': 'Wat het verleden toont (20 jaar)', 'kolommen': ['', 'Score', 'Opbrengst per jaar', 'Slecht\u00adste jaar', 'Beste jaar'],
                      'rijen': [[a, b, c.replace(' ', '\u00a0'), d.replace(' ', '\u00a0'), e.replace(' ', '\u00a0')] for a, b, c, d, e in [
                          ['Spaar\u00adrekening', 'geen', '± 1%', '+0%', '+2%'], ['Obligaties', '2/7', '± 2%', '−15%', '+8%'], ['Aandelen', '4/7', '± 9%', '−38%', '+31%'],

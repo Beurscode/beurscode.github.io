@@ -242,10 +242,9 @@ input[type=range] { width: 100%; height: 32px; accent-color: var(--accent); }
 .trede > div:nth-child(2) { flex: 1; display: flex; flex-direction: column; }
 .trede small { color: var(--zacht); font-size: 12px; }
 .trede-icoon { font-size: 22px; width: 28px; text-align: center; }
-.streepjes { display: flex; gap: 3px; }
+.streepjes { flex: none; display: flex; gap: 3px; }
 .streepjes i { width: 7px; height: 16px; border-radius: 2px; background: var(--rand); }
 .streepjes i.aan { background: var(--accent); }
-.streepjes i.half { background: repeating-linear-gradient(135deg, var(--accent) 0 2px, transparent 2px 4px); outline: 1px solid var(--accent); outline-offset: -1px; } /* geschat: soms wel, soms niet */
 .klein-tabel { font-size: 11.5px; }
 .klein-tabel th, .klein-tabel td { padding: 6px 2px; }
 .klein-tabel { width: 100%; hyphens: manual; }
