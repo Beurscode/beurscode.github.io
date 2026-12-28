@@ -592,3 +592,4 @@ svg.grafiek.kaart-wereld { width: 100%; height: auto; max-height: none; }
 .bonus-rapport summary { font-weight: 600; cursor: pointer; }
 .bonus-rapport .tabel { margin-top: 10px; }
 .bonus-let-op { color: #B45309; font-weight: 600; }
+.bonus-kost:empty { display: none; }

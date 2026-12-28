@@ -11,6 +11,7 @@ const e0 = (x) => `€ ${Math.round(x).toLocaleString('nl-BE')}`;
 const e2 = (x) => `€ ${x.toLocaleString('nl-BE', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 // Percentages heel, behalve onder 1% (anders zou een kleine beweging als 0% verschijnen).
 const pct = (x) => `${x >= 0 ? '+' : '−'}${Math.abs(x).toLocaleString('nl-BE', { maximumFractionDigits: Math.abs(x) < 1 ? 1 : 0 })}%`;
+const pctKaal = (x) => `${x.toLocaleString('nl-BE', { maximumFractionDigits: x < 1 ? 1 : 0 })}%`;
 const datumTekst = (d) => { const [j, m, dag] = d.split('-').map(Number); return `${dag} ${MAANDEN[m - 1]} ${j}`; };
 const vandaag = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
 const dagenTussen = (a, b) => Math.round((new Date(b) - new Date(a)) / 86400000);
@@ -78,24 +79,26 @@ function verdeel({ profiel, gebruiker, naarHuis, koersen }) {
   const knop = h('button', { class: 'knop', disabled: true, onclick: bevestig }, 'Bevestig mijn verdeling');
   const rijen = sleutels.map((k) => {
     const b = B[k]; const toonBedrag = h('b', { class: 'bonus-bedrag' }, e0(0));
+    const kostRij = h('small', { class: 'klein bonus-kost' }, '');
+    const toonKost = (v) => { kostRij.textContent = !v ? '' : k === 'spaar' ? 'Geen kosten' : `Kosten bij aankoop: ${e2(kostenVan(b, v))} (${pctKaal(kostenVan(b, v) / v * 100)})`; };
     const schuif = h('input', { type: 'range', min: 0, max: INLEG, step: 10, value: 0, 'aria-label': b.naam,
       oninput: (e) => {
         const rest = INLEG - Object.entries(bedrag).reduce((s, [kk, v]) => s + (kk === k ? 0 : v), 0);
-        const v = Math.min(Number(e.target.value), rest); e.target.value = v; bedrag[k] = v; toonBedrag.textContent = e0(v); werkBij();
+        const v = Math.min(Number(e.target.value), rest); e.target.value = v; bedrag[k] = v; toonBedrag.textContent = e0(v); toonKost(v); werkBij();
       } });
     return h('div', { class: 'bonus-rij' },
       h('div', { class: 'bonus-rij-kop' }, h('span', { 'aria-hidden': 'true' }, b.icoon), h('span', { class: 'bonus-naam' }, b.naam, h('small', { class: 'klein' }, b.uitleg)), toonBedrag),
-      schuif);
+      schuif, kostRij);
   });
   function werkBij() {
     const som = Object.values(bedrag).reduce((s, v) => s + v, 0);
     const kost = sleutels.reduce((s, k) => s + kostenVan(B[k], bedrag[k]), 0);
     somEl.textContent = som === INLEG ? `Alles verdeeld: ${e0(som)}` : `Verdeeld: ${e0(som)} van ${e0(INLEG)} · nog ${e0(INLEG - som)}`;
-    kostEl.textContent = kost ? `Kosten bij de aankoop: ${e2(kost)}` : '';
+    kostEl.textContent = kost ? `Kosten bij de aankoop samen: ${e2(kost)} (${pctKaal(kost / INLEG * 100)} van je € 1.000)` : '';
     knop.disabled = som !== INLEG;
   }
   async function bevestig() {
-    if (!window.confirm('Je verdeelt één keer. Daarna kan je niets meer veranderen en volgen we je portefeuille een jaar lang. Bevestigen?')) return;
+    if (!window.confirm(`Je verdeelt één keer. Daarna kan je niets meer veranderen en volgen we je portefeuille een jaar lang.\n\nKosten bij de aankoop samen: ${e2(sleutels.reduce((s, k) => s + kostenVan(B[k], bedrag[k]), 0))}.\n\nBevestigen?`)) return;
     knop.disabled = true; knop.textContent = 'Even geduld…';
     const aankoop = {};
     for (const k of sleutels) {
