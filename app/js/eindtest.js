@@ -67,7 +67,7 @@ export async function speelEindtest({ profiel, gebruiker, levels, naarHuis, naar
       pogingen ? h('p', { class: 'zacht', style: { margin: 0, textAlign: 'center' } }, `Poging ${pogingen + 1} · je beste score tot nu toe: ${beste} van 20`) : null,
       verdieping ? h('p', { class: 'klein', style: { margin: 0, textAlign: 'center' } }, 'Verdieping: per thema een basisvraag en een verdiepingsvraag.') : null);
     P.zetKnoppen(knop('Start de eindtest', poging), tweede('Eerst de thema’s herhalen', herhaling));
-    const introOuder = { tekst: 'Dit is de eindtest. Je krijgt 20 vragen over tien thema’s uit alle levels. Heb je er minstens 16 juist, dan gaat het bonuslevel open. Lukt het niet, dan mag je opnieuw, zo vaak je wil.' };
+    const introOuder = { tekst: 'Dit is de eindtest. Je krijgt 20 vragen over tien thema’s uit alle levels. Heb je er minstens 16 juist, dan gaat de buit open. Lukt het niet, dan mag je opnieuw, zo vaak je wil.' };
     const zinnen = [profiel.ouder ? introOuder : T.intro, verdieping ? T.verdieping : null, zwak ? T.herhalingTip : null].filter(Boolean);
     let i = 0;
     const volgende = (r) => { if (r === 'gestopt' || !P.blok.isConnected || i >= zinnen.length) return; P.blok.zeg(zinnen[i++], volgende); };
@@ -161,7 +161,7 @@ export async function speelEindtest({ profiel, gebruiker, levels, naarHuis, naar
     if (geslaagd && profiel.ouder) {
       P.zetSlot(themaKaart);
       P.zetKnoppen(knop('Naar het leerpad', naarHuis));
-      P.blok.zeg({ tekst: `Gelukt! Je had er **${score}** van de 20 juist. Het bonuslevel is open: daar verdeel je je eigen € 1.000.` });
+      P.blok.zeg({ tekst: `Gelukt! Je had er **${score}** van de 20 juist. De buit is open: daar verdeel je je eigen € 1.000.` });
       return;
     }
     if (geslaagd) {

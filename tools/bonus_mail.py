@@ -1,4 +1,4 @@
-"""Bonuslevel 'Beleg je € 1.000': dagelijkse controle, gestart door de koersjob.
+"""De buit 'Beleg je € 1.000': dagelijkse controle, gestart door de koersjob.
 
 - Staat een belegging 10% of meer onder haar hoogste stand sinds de aankoop, dan krijgt de speler één korte e-mail
   (per top één keer). De details staan in de app.
@@ -155,7 +155,7 @@ def mail_daling(g, naam, daling):
                 f'Misschien een goed moment om samen even in de app te kijken:\n{APP}\n\n'
                 f'Gespreksidee: vraag hoe {kind} zich voelt bij deze daling, en wat {kind} zou doen als het echt geld was. Er is geen goed of fout antwoord.\n\nTot in de app!')
     return (f'Kraak de kluis: {naam[0].upper() + naam[1:]} staat 10% onder de top',
-            f'Hallo{(" " + g["kind"]) if g.get("kind") else ""},\n\nJe belegging in {naam} in je bonusportefeuille staat nu {pct}% onder haar hoogste stand '
+            f'Hallo{(" " + g["kind"]) if g.get("kind") else ""},\n\nJe belegging in {naam} in je portefeuille van de buit staat nu {pct}% onder haar hoogste stand '
             f'sinds je aankoop.\n\nDalingen van 10% of meer komen geregeld voor. Je verdeling ligt vast voor een jaar, '
             f'dus je hoeft niets te doen. In de app zie je hoe je hele portefeuille ervoor staat:\n{APP}\n\nTot in de app!')
 
@@ -167,11 +167,11 @@ def mail_rapport(g, maand, nr=1):
         kind = g['kind']
         return (f'Kraak de kluis: het rapport van {MAANDEN[maand.month - 1]} van {kind} staat klaar',
                 f'Hallo{(" " + g["ouder"]) if g["ouder"] else ""},\n\n'
-                f'Het rapport van {m} over de bonusportefeuille van {kind} staat klaar in de app:\n{APP}\n\n'
+                f'Het rapport van {m} over de portefeuille van {kind} bij de buit staat klaar in de app:\n{APP}\n\n'
                 f'Je ziet er hoeveel elke belegging waard is, en hoe dat veranderde. Misschien leuk om het samen te bekijken.\n\n'
                 f'Gespreksidee van de maand: {GESPREKSIDEEEN[nr - 1].format(kind=kind)}\n\nTot in de app!')
     return (f'Kraak de kluis: je rapport van {MAANDEN[maand.month - 1]} staat klaar',
-            f'Hallo{(" " + g["kind"]) if g.get("kind") else ""},\n\nJe rapport van {m} over je bonusportefeuille staat klaar in de app:\n{APP}\n\n'
+            f'Hallo{(" " + g["kind"]) if g.get("kind") else ""},\n\nJe rapport van {m} over je portefeuille van de buit staat klaar in de app:\n{APP}\n\n'
             f'Je ziet er hoeveel elke belegging waard is, en hoe dat veranderde.\n\nTot in de app!')
 
 if __name__ == '__main__':

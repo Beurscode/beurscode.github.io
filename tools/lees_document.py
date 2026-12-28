@@ -29,7 +29,7 @@ def _codes(t):
 
 def lees_lesteksten(md):
     start = md.index('\n# Lesteksten')
-    eind = md.index('\n## Bonus', start)
+    eind = re.search(r'\n## (Bonus|Buit)', md[start:]).start() + start
     levels = {}
     for titel, inhoud in _blokken(md[start:eind], '## '):
         m = re.match(r'Level (\d+) · (.+)', titel)
@@ -43,7 +43,7 @@ def lees_bonus_lessen(md):
     eind = md.find('\n# ', start + 5); eind = len(md) if eind < 0 else eind
     uit = {}
     for titel, inhoud in _blokken(md[start:eind], '## '):
-        m = re.match(r'Bonus · (.+)', titel)
+        m = re.match(r'Bonus(?: \d+)? · (.+)', titel)
         if not m or '1.000' in titel: continue
         uit[m.group(1).strip()] = _les(0, m.group(1).strip(), inhoud)
     return uit
@@ -53,7 +53,7 @@ def lees_bonus_vragen(md):
     eind = md.find('\n# ', start + 5); eind = len(md) if eind < 0 else eind
     uit = {}
     for titel, inhoud in _blokken(md[start:eind], '## '):
-        m = re.match(r'Bonus: (.+?)\s*\(', titel)
+        m = re.match(r'Bonus(?: \d+)?: (.+?)\s*\(', titel)
         if m: uit[m.group(1).strip()] = _vragen(inhoud)
     return uit
 

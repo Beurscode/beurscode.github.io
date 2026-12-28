@@ -106,7 +106,7 @@ export async function speelLevel({ inhoud, profiel, gebruiker, levels, naarHuis,
       h('div', { class: 'balkjes', 'aria-hidden': 'true' }, Array.from({ length: fasen }, (_, i) => h('i', { class: i <= st.fase ? 'aan' : '' }))),
       h('span', { class: 'levelnaam' }, `${Math.min(st.fase + 1, fasen)}/${fasen}`),
       stemKnop()),
-    h('span', { class: 'levelnaam' }, `${L.bonus ? 'Bonus' : `Level ${L.level}`} · ${L.titel}`));
+    h('span', { class: 'levelnaam' }, `${L.bonus ? `Bonus ${L.level - 100}` : `Level ${L.level}`} · ${L.titel}`));
 
   let afgesloten = false; // na de afsluiting is het level bewaard: dan gewoon terug, zonder vraag
   async function stoppen() {
@@ -518,7 +518,7 @@ export async function speelLevel({ inhoud, profiel, gebruiker, levels, naarHuis,
   function tekenStart(verder) {
     const P = pagina();
     P.zetSlot(h('div', { style: { display: 'flex', flexDirection: 'column', gap: '12px' } },
-      h('div', {}, h('h1', {}, L.bonus ? 'Bonuslevel' : `Level ${L.level}`), h('p', { class: 'zacht', style: { margin: 0 } }, L.titel)),
+      h('div', {}, h('h1', {}, L.bonus ? `Bonus ${L.level - 100}` : `Level ${L.level}`), h('p', { class: 'zacht', style: { margin: 0 } }, L.titel)),
       maakBeeld(L.start.visual),
       h('p', { class: 'klein', style: { margin: 0 } }, `Ongeveer ${L.duur[profiel.niveau === 'verdieping' ? 'verdieping' : 'basis']} minuten`)));
     // Eén tik is genoeg: de knop toont meteen dat hij gehoord heeft, en een tweede tik doet niets meer.

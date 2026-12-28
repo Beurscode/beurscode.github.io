@@ -193,7 +193,7 @@ function leerpad() {
   const p = st.profiel;
   const etV = st.voortgang.find((x) => x.level === 17);
   const ouder = !!p.ouder;
-  const tekst = !nu ? (etV?.afgewerkt ? (ouder ? 'Je hebt de eindtest gehaald. Nu kan je je eigen € 1.000 verdelen in het bonuslevel.' : 'De kluis is open! Je hebt de code gekraakt en de sleutel verdiend.')
+  const tekst = !nu ? (etV?.afgewerkt ? (ouder ? 'Je hebt de eindtest gehaald. Nu kan je je eigen € 1.000 verdelen: dat is de buit.' : 'De kluis is open! Je hebt de code gekraakt en de sleutel verdiend.')
     : (ouder ? 'Alle levels zijn afgewerkt. Nu wacht de eindtest.' : 'Alle levels zijn afgewerkt. Nu wacht de eindtest: de sleutel van de kluis.'))
     : nu.beschikbaar ? (st.voortgang.length ? `${p.voornaam ? `Hoi ${p.voornaam}! ` : ''}Klaar voor level ${nu.level}? Vandaag: ${nu.titel.toLowerCase()}` : `${p.voornaam ? `Hoi ${p.voornaam}! ` : ''}Klaar voor je eerste level? We beginnen bij prijzen en je spaargeld.`)
       : `Level ${nu.level} is nog in de maak. Je hoort het als het klaar is.`;
@@ -231,11 +231,11 @@ function leerpad() {
     h('span', { style: { display: 'flex', flexDirection: 'column' } }, h('span', { class: 'naam' }, ouder ? 'Eindtest' : 'Eindtest: de sleutel van de kluis'),
       h('span', { class: 'sub' }, et.geslaagd ? `Geslaagd · beste score ${et.beste} van 20` : et.pogingen ? `${et.pogingen} ${et.pogingen === 1 ? 'poging' : 'pogingen'} · beste score ${et.beste} van 20`
         : et.open ? (et.alleLevels ? 'Klaar om te starten' : 'Open om te testen · zonder stem') : 'Na level 16')));
-  // Bonus: na de eindtest de € 1.000 zelf beleggen en een jaar opvolgen (de beheerder kan het altijd testen).
+  // De buit: na de eindtest de € 1.000 zelf beleggen en een jaar opvolgen (de beheerder kan het altijd testen).
   const bonusOpen = et.geslaagd || st.profiel?.rol === 'beheerder';
   const bonusRij = h('button', { class: `levelrij${et.geslaagd ? ' nu' : ''}${!bonusOpen ? ' dicht' : ''}`, disabled: !bonusOpen || undefined, onclick: openBonus },
     h('span', { class: 'nr' }, bonusOpen ? '💶' : svg('slot', 16)),
-    h('span', { style: { display: 'flex', flexDirection: 'column' } }, h('span', { class: 'naam' }, 'Bonus: beleg je € 1.000'),
+    h('span', { style: { display: 'flex', flexDirection: 'column' } }, h('span', { class: 'naam' }, 'Buit: beleg je € 1.000'),
       h('span', { class: 'sub' }, et.geslaagd ? 'Verdeel je geld en volg het een jaar' : bonusOpen ? 'Open om te testen' : 'Na de eindtest')));
   // De andere bonuslevels: wie de basis kent, krijgt er extra achtergrond bij (na de eindtest, de beheerder altijd).
   const bonusAf = data.bonusAf(st.gebruiker.id, st.voortgang);
@@ -243,7 +243,7 @@ function leerpad() {
     const af = bonusAf.has(b.level);
     return h('button', { class: `levelrij${af ? ' af' : ''}${!bonusOpen ? ' dicht' : ''}`, disabled: !bonusOpen || undefined, onclick: () => openLevel(b.level) },
       h('span', { class: 'nr' }, bonusOpen ? toonIcoon(b.badgeIcoon) : svg('slot', 16)),
-      h('span', { style: { display: 'flex', flexDirection: 'column' } }, h('span', { class: 'naam' }, `Bonus: ${b.titel}`),
+      h('span', { style: { display: 'flex', flexDirection: 'column' } }, h('span', { class: 'naam' }, `Bonus ${b.level - 100}: ${b.titel}`),
         h('span', { class: 'sub' }, af ? (ouder ? 'Afgewerkt' : `Badge behaald: ${b.badge}`) : et.geslaagd ? `Extra achtergrond · ${b.duur.basis} à ${b.duur.verdieping} min` : bonusOpen ? 'Open om te testen' : 'Na de eindtest')));
   });
   toon(h('main', { class: 'scherm met-nav' }, kop(), coach, ouder ? null : kluisKaart, h('h3', {}, 'Leerpad'),
@@ -367,7 +367,7 @@ function kiesThemaOpnieuw() { kiesThema(); }
 async function beheer() {
   let spelers = [];
   try { spelers = await data.laadSpelers(); } catch (e) { toast('Beheer kon niet geladen worden.'); return; }
-  // Gezinnen: om bestaande accounts aan een gezinslink te koppelen (voor het vergelijken in het bonuslevel).
+  // Gezinnen: om bestaande accounts aan een gezinslink te koppelen (voor het vergelijken bij de buit).
   const [gezinnen, leden] = await Promise.all([data.laadUitnodigingen().catch(() => []), data.laadGezinsleden().catch(() => [])]);
   const gezinKeuze = (s) => {
     const lid = leden.find((l) => l.speler === s.id);
@@ -404,7 +404,7 @@ async function beheer() {
       h('div', {}, h('h2', {}, 'Beheer'), h('span', { class: 'klein' }, 'Alleen voor de beheerder'))),
     await uitnodigingenKaart(),
     h('h3', { style: { margin: '6px 0 0' } }, 'Spelers'),
-    h('p', { class: 'klein', style: { margin: 0 } }, 'Geef elke speler een naam die jij herkent, en kies basis of verdieping. Koppel bestaande accounts aan een gezin, zodat ze in het bonuslevel kunnen vergelijken. Basis en extra tonen de score bij de eerste poging.'),
+    h('p', { class: 'klein', style: { margin: 0 } }, 'Geef elke speler een naam die jij herkent, en kies basis of verdieping. Koppel bestaande accounts aan een gezin, zodat ze bij de buit kunnen vergelijken. Basis en extra tonen de score bij de eerste poging.'),
     rijen), navBalk('ik', ga));
 }
 
