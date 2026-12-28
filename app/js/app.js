@@ -5,8 +5,9 @@ import { maakWiel } from './wiel.js';
 import { speelLevel } from './level.js';
 import { speelEindtest } from './eindtest.js';
 import { speelBonus } from './bonus.js';
+import { uitnodigingScherm, uitnodigingenKaart, privacyVenster } from './uitnodiging.js';
 import * as data from './data.js';
-import { VERSIE } from './config.js';
+import { VERSIE, ENQUETE_URL } from './config.js';
 
 const THEMAS = [
   ['goud', 'Goud', '#F2B632'], ['koraal', 'Koraal', '#FF8A5B'], ['violet', 'Violet', '#6C3CF0'],
@@ -62,7 +63,8 @@ function loginScherm(fout = '') {
     h('div', { class: 'veld' }, h('label', { for: 'email' }, 'E-mailadres'), email),
     h('div', { class: 'veld' }, h('label', { for: 'ww' }, 'Wachtwoord'), ww), melding),
   h('div', { class: 'duw-onder' }, knop,
-    h('p', { class: 'klein', style: { textAlign: 'center', margin: 0 } }, 'Je krijgt je account van de beheerder. Je logt maar één keer in op dit toestel.')));
+    h('p', { class: 'klein', style: { textAlign: 'center', margin: 0 } }, 'Nieuw? Je krijgt een persoonlijke uitnodiging van de beheerder. Je logt maar één keer in op dit toestel.'),
+    h('button', { class: 'linkknop', type: 'button', onclick: privacyVenster }, 'Privacy')));
   toon(form);
 }
 
@@ -230,7 +232,9 @@ function leerpad() {
     h('span', { style: { display: 'flex', flexDirection: 'column' } }, h('span', { class: 'naam' }, 'Bonus: beleg je € 1.000'),
       h('span', { class: 'sub' }, et.geslaagd ? 'Verdeel je geld en volg het een jaar' : bonusOpen ? 'Open om te testen' : 'Na de eindtest')));
   toon(h('main', { class: 'scherm met-nav' }, kop(), coach, kluisKaart, h('h3', {}, 'Leerpad'),
-    h('div', { style: { display: 'flex', flexDirection: 'column', gap: '10px' } }, rijen, eindtestRij, bonusRij)), navBalk('leerpad', ga));
+    h('div', { style: { display: 'flex', flexDirection: 'column', gap: '10px' } }, rijen, eindtestRij, bonusRij),
+    ENQUETE_URL && et.geslaagd ? h('a', { class: 'kaart', href: ENQUETE_URL, target: '_blank', rel: 'noopener', style: { display: 'flex', flexDirection: 'column', gap: '4px', textDecoration: 'none', color: 'inherit' } },
+      h('b', {}, 'Help de app beter maken'), h('span', { class: 'zacht' }, 'Vul samen met je ouder de korte enquête in.')) : null), navBalk('leerpad', ga));
 }
 
 let bezigMetOpenen = false;
@@ -336,6 +340,7 @@ function ik() {
         : 'Tik in Chrome rechtsboven op de drie puntjes en kies ‘App installeren’ of ‘Toevoegen aan startscherm’.')) : null,
     p.rol === 'beheerder' ? h('button', { class: 'knop tweede', onclick: beheer }, 'Beheer') : null,
     h('button', { class: 'knop tweede', onclick: async () => { await data.uitloggen(); st.gebruiker = null; loginScherm(); } }, 'Uitloggen'),
+    h('button', { class: 'linkknop', onclick: privacyVenster }, 'Privacy'),
     h('p', { class: 'klein', style: { textAlign: 'center' } }, `Versie ${VERSIE}`)), navBalk('ik', ga));
 }
 
@@ -368,6 +373,8 @@ async function beheer() {
     h('div', { style: { display: 'flex', alignItems: 'center', gap: '10px' } },
       h('button', { class: 'sluit', 'aria-label': 'Terug', onclick: ik }, svg('terug', 18)),
       h('div', {}, h('h2', {}, 'Beheer'), h('span', { class: 'klein' }, 'Alleen voor de beheerder'))),
+    await uitnodigingenKaart(),
+    h('h3', { style: { margin: '6px 0 0' } }, 'Spelers'),
     h('p', { class: 'klein', style: { margin: 0 } }, 'Geef elke speler een naam die jij herkent, en kies basis of verdieping. Basis en extra tonen de score bij de eerste poging.'),
     rijen), navBalk('ik', ga));
 }
@@ -406,6 +413,14 @@ async function opstart() {
     }).catch(() => {});
   }
   st.gebruiker = await data.huidigeGebruiker();
+  const uitnodiging = new URLSearchParams(location.search).get('uitnodiging');
+  if (uitnodiging) {
+    return uitnodigingScherm(uitnodiging, {
+      huidige: !!st.gebruiker,
+      naarLogin: () => { history.replaceState(null, '', location.pathname); st.gebruiker ? start() : loginScherm(); },
+      naAccount: (u) => { st.gebruiker = u; start(); },
+    });
+  }
   if (!st.gebruiker) loginScherm(); else start();
 }
 

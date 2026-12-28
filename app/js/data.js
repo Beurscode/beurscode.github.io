@@ -158,3 +158,45 @@ export async function wisBonus(id) {
   const { error } = await sb.from('bonus_portefeuille').delete().eq('speler', id);
   if (error) throw new Error('Wissen lukte niet. ' + (error.message || ''));
 }
+
+// ---------------------------------------------------------------------------
+// Uitnodigingen (zie supabase/uitnodigingen.sql)
+// ---------------------------------------------------------------------------
+export async function uitnodigingInfo(code) {
+  const { data, error } = await sb.rpc('uitnodiging_info', { p_code: code });
+  if (error) throw new Error('niet-klaar');
+  return data?.[0] || null;
+}
+export async function maakAccount({ code, email, wachtwoord, naamOuder, toestemmingTekst, voornaamKind }) {
+  const { data, error } = await sb.auth.signUp({ email, password: wachtwoord, options: { data: {
+    uitnodiging: code, toestemming: 'ja', toestemming_naam: naamOuder, toestemming_tekst: toestemmingTekst,
+    ...(voornaamKind ? { voornaam: voornaamKind } : {}) } } });
+  if (error) {
+    const m = error.message || '';
+    if (/already registered|already exists/i.test(m)) throw new Error('Er bestaat al een account met dit e-mailadres. Log gewoon in.');
+    if (/password/i.test(m)) throw new Error('Kies een wachtwoord van minstens 8 tekens.');
+    if (/database error|niet \(meer\) geldig/i.test(m)) throw new Error('Deze uitnodiging is niet (meer) geldig. Vraag een nieuwe aan de beheerder.');
+    throw new Error('Het account maken lukte niet. ' + m);
+  }
+  if (!data.session) throw new Error('Je account is gemaakt, maar je moet nog bevestigen via e-mail. Vraag de beheerder om hulp.');
+  return data.user;
+}
+export async function laadUitnodigingen() {
+  const { data, error } = await sb.from('uitnodigingen').select('*').order('aangemaakt', { ascending: false });
+  if (error) throw new Error(/does not exist|schema cache|relation/i.test(error.message || '') ? 'niet-klaar' : error.message);
+  return data || [];
+}
+export async function maakUitnodiging(rij) {
+  const tekens = 'abcdefghjkmnpqrstuvwxyz23456789';
+  const code = Array.from(crypto.getRandomValues(new Uint8Array(12)), (b) => tekens[b % tekens.length]).join('');
+  const { data, error } = await sb.from('uitnodigingen').insert({ code, ...rij }).select().single();
+  if (error) throw new Error('De uitnodiging maken lukte niet. ' + (error.message || ''));
+  return data;
+}
+export async function markeerVerstuurd(code) {
+  await sb.from('uitnodigingen').update({ verstuurd_op: new Date().toISOString() }).eq('code', code);
+}
+export async function wisUitnodiging(code) {
+  const { error } = await sb.from('uitnodigingen').delete().eq('code', code);
+  if (error) throw new Error('Wissen lukte niet.');
+}
