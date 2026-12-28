@@ -2,7 +2,7 @@
 // Herkansen mag onbeperkt: eerst komen vragen die de speler nog niet kreeg. Pas na de poging zie je
 // welke vragen fout waren, met het juiste antwoord en de uitleg, en per thema welk level je kan herhalen.
 // Resultaat: voortgang level 17 (afgewerkt = geslaagd, basis_juist = beste score, herhalingen = aantal pogingen).
-import { h, toon, begeleiderBlok, stemKnop, svg, schud, toast } from './ui.js';
+import { h, toon, begeleiderBlok, stemKnop, svg, schud, toast, metBegrippen } from './ui.js';
 import { speler, getalId, geluid } from './audio.js';
 import { pasIn } from './level.js';
 import * as data from './data.js';
@@ -152,7 +152,7 @@ export async function speelEindtest({ profiel, gebruiker, levels, naarHuis, naar
     const foutKaarten = fouten.map(({ v, a }) => h('div', { class: 'kaart fout-uitleg' },
       h('span', { class: 'label' }, v.thema.naam), h('b', {}, v.vraag),
       h('div', { class: 'klein' }, `Jij koos: ${a.gekozen}`), h('div', { class: 'melding goed', style: { textAlign: 'left' } }, `Juist: ${v.opties[v.juist]}`),
-      h('p', { style: { margin: 0, fontSize: '14px' } }, v.uitleg),
+      h('p', { style: { margin: 0, fontSize: '14px' } }, metBegrippen(v.uitleg)),
       h('div', { class: 'chips' }, v.thema.levels.map((n) => h('button', { class: 'chip', onclick: () => naarLevel(n) }, `Herhaal level ${n}`)))));
     const zin = { ids: [T[geslaagd ? 'geslaagdVoor' : 'nietVoor'].id, getalId(score), T[geslaagd ? 'geslaagdNa' : 'nietNa'].id],
       tekst: `${T[geslaagd ? 'geslaagdVoor' : 'nietVoor'].tekst} **${score}** ${T[geslaagd ? 'geslaagdNa' : 'nietNa'].tekst}` };

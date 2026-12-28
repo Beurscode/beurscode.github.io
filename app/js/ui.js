@@ -224,3 +224,21 @@ export const euro = (x, dec = 2) => '€ ' + Number(x).toLocaleString('nl-BE', {
 export function toonIcoon(waarde) {
   return typeof waarde === 'string' && waarde.startsWith('img/') ? h('img', { class: 'icoon-img', src: waarde, alt: '' }) : waarde;
 }
+
+// Afkortingen kort herhalen in de uitleg bij een antwoord, tenzij de uitleg ze zelf al uitlegt.
+const BEGRIPPEN = [
+  ['ETF', /\bETF/, /mandje|op de beurs koopt|via de beurs te koop/, 'een ETF is een fonds dat je op de beurs koopt en dat meestal een index volgt'],
+  ['ETC', /\bETC/, /grondstof|op de beurs koopt/, 'een ETC is een belegging in een grondstof, zoals goud, die je op de beurs koopt'],
+  ['TER', /\bTER\b/, /jaarlijkse kost/, 'de TER is de jaarlijkse kost van een fonds'],
+  ['FOMO', /\bFOMO\b/, /angst om iets te missen/, 'FOMO is de angst om iets te missen'],
+  ['S&P 500', /S&P 500/, /bedrijven uit de VS|Amerikaanse bedrijven/, 'de S&P 500 is een lijst van 500 grote bedrijven uit de VS'],
+  ['MSCI', /\bMSCI\b/, /MSCI stelt|indexbedrijf/, 'MSCI is het bedrijf dat indexen zoals de MSCI World samenstelt'],
+  ['EID', /\bEID\b/, /essentiële-informatiedocument/, 'het EID is het essentiële-informatiedocument met de kosten en risico’s'],
+];
+export function metBegrippen(tekst) {
+  if (!tekst) return tekst;
+  const extra = BEGRIPPEN.filter(([, komtVoor, uitgelegd]) => komtVoor.test(tekst) && !uitgelegd.test(tekst)).map(([, , , zin]) => zin);
+  if (!extra.length) return tekst;
+  const z = extra.join('; ');
+  return `${tekst} (${z[0].toUpperCase()}${z.slice(1)}.)`;
+}

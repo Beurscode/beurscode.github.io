@@ -2,7 +2,7 @@
 // Elk scherm heeft dezelfde opbouw, zodat niets verspringt: bovenaan de voortgang, dan de begeleider met een
 // tekstballon van vaste grootte, dan een vak voor het beeld of de vraag (dat krimpt mee tot alles op één scherm past),
 // en onderaan de knop.
-import { h, toon, begeleiderBlok, stemKnop, svg, sterren, schud, toast, toonIcoon } from './ui.js';
+import { h, toon, begeleiderBlok, stemKnop, svg, sterren, schud, toast, toonIcoon, metBegrippen } from './ui.js';
 import { beeld, simulatieGsm } from './visuals.js';
 import { bouwBeeld } from './bouwstenen.js';
 import { SIMULATIES, EXTRA_BEELDEN } from './simulaties.js';
@@ -267,7 +267,7 @@ export async function speelLevel({ inhoud, profiel, gebruiker, levels, naarHuis,
         else if (j === gekozen) b.classList.add('fout');
         b.classList.remove('gekozen');
       });
-      P.blok.vervang(`**${juist ? 'Juist!' : 'Niet helemaal.'}** ${v.uitleg}`, { stemming: juist ? 'blij' : 'bezorgd', label });
+      P.blok.vervang(`**${juist ? 'Juist!' : 'Niet helemaal.'}** ${metBegrippen(v.uitleg)}`, { stemming: juist ? 'blij' : 'bezorgd', label });
       if (soort === 'basis' && juist) punt.classList.remove('verborgen');
       P.zetKnoppen(knop('Verder', () => klaar(juist)));
     }
