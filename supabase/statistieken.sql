@@ -1,5 +1,6 @@
 -- Gebruik meten en een dashboard in Looker Studio.
 -- 1. Tabel 'gebeurtenissen': korte, vaste lijst momenten die de app zelf noteert (geen externe trackers).
+--    Antwoorden en voortgang van gewiste accounts blijven anoniem bewaard (1b).
 --    Na 12 maanden worden ze geanonimiseerd (niet gewist), zodat de cijfers over langere tijd blijven.
 -- 2. Schema 'dashboard' met kant-en-klare overzichten ZONDER namen of e-mailadressen.
 -- 3. Een aparte leesaccount 'dashboard_lezer' die enkel die overzichten kan lezen (voor Looker Studio).
@@ -56,6 +57,45 @@ revoke all on function public.anonimiseer_gebeurtenissen(int) from public, anon,
 grant execute on function public.anonimiseer_gebeurtenissen(int) to service_role;
 
 -- ---------------------------------------------------------------------------
+-- 1b. Antwoorden en voortgang blijven anoniem bewaard als een account gewist wordt.
+-- ---------------------------------------------------------------------------
+-- Antwoorden: de koppeling met de speler verdwijnt, het antwoord blijft (voor 'welke vragen zijn moeilijk').
+alter table public.antwoorden alter column speler drop not null;
+alter table public.antwoorden drop constraint if exists antwoorden_speler_fkey;
+alter table public.antwoorden add constraint antwoorden_speler_fkey
+  foreign key (speler) references public.profielen(id) on delete set null;
+
+-- Voortgang: per level een anonieme kopie vlak voor het wissen (de tabel zelf heeft de speler nodig als sleutel).
+create table if not exists public.voortgang_anoniem (
+  id            bigint generated always as identity primary key,
+  level         int not null,
+  sterren       int,
+  basis_juist   int,
+  basis_totaal  int,
+  extra_juist   int,
+  extra_totaal  int,
+  herhalingen   int,
+  afgewerkt     boolean,
+  afgewerkt_op  date,
+  gewist_op     date not null default current_date
+);
+alter table public.voortgang_anoniem enable row level security;
+drop policy if exists voortgang_anoniem_beheer on public.voortgang_anoniem;
+create policy voortgang_anoniem_beheer on public.voortgang_anoniem for select using (public.is_beheerder());
+grant select on public.voortgang_anoniem to authenticated;
+
+create or replace function public.bewaar_voortgang_anoniem()
+returns trigger language plpgsql security definer set search_path = public as $$
+begin
+  insert into public.voortgang_anoniem (level, sterren, basis_juist, basis_totaal, extra_juist, extra_totaal, herhalingen, afgewerkt, afgewerkt_op)
+  values (old.level, old.sterren, old.basis_juist, old.basis_totaal, old.extra_juist, old.extra_totaal, old.herhalingen, old.afgewerkt, old.afgewerkt_op::date);
+  return old;
+end $$;
+drop trigger if exists voortgang_anoniem_bewaren on public.voortgang;
+create trigger voortgang_anoniem_bewaren before delete on public.voortgang
+  for each row execute function public.bewaar_voortgang_anoniem();
+
+-- ---------------------------------------------------------------------------
 -- 2. Overzichten voor het dashboard (zonder namen of e-mailadressen)
 -- ---------------------------------------------------------------------------
 create schema if not exists dashboard;
@@ -93,12 +133,16 @@ group by 1;
 create or replace view dashboard.levels as
 select l.level,
        (select count(distinct e.speler) from public.gebeurtenissen e where e.soort = 'level_gestart' and e.level = l.level) as spelers_gestart,
-       (select count(*) from public.voortgang v where v.level = l.level and v.afgewerkt) as spelers_afgewerkt,
+       (select count(*) from public.voortgang v where v.level = l.level and v.afgewerkt)
+         + (select count(*) from public.voortgang_anoniem a where a.level = l.level and a.afgewerkt) as spelers_afgewerkt,
        (select count(*) from public.gebeurtenissen e where e.soort = 'level_gestopt' and e.level = l.level) as keer_gestopt,
        (select round((percentile_cont(0.5) within group (order by (e.waarde ->> 'duur_s')::numeric) / 60)::numeric, 1)
           from public.gebeurtenissen e where e.soort = 'level_afgewerkt' and e.level = l.level) as mediane_duur_min,
-       (select round(100.0 * sum(v.basis_juist) / nullif(sum(v.basis_totaal), 0), 0) from public.voortgang v where v.level = l.level and v.afgewerkt) as pct_basis_juist,
-       (select count(*) from public.voortgang v where v.level = l.level and v.herhalingen > 0) as spelers_met_herhaling
+       (select round(100.0 * sum(x.basis_juist) / nullif(sum(x.basis_totaal), 0), 0) from (
+          select basis_juist, basis_totaal from public.voortgang v where v.level = l.level and v.afgewerkt
+          union all select basis_juist, basis_totaal from public.voortgang_anoniem a where a.level = l.level and a.afgewerkt) x) as pct_basis_juist,
+       (select count(*) from public.voortgang v where v.level = l.level and v.herhalingen > 0)
+         + (select count(*) from public.voortgang_anoniem a where a.level = l.level and a.herhalingen > 0) as spelers_met_herhaling
 from generate_series(1, 16) as l(level);
 
 create or replace view dashboard.stopplaatsen as

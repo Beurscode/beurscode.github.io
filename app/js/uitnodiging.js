@@ -204,7 +204,7 @@ export function privacyInhoud() {
     blok('Waar staan ze?',
       'De app staat bij GitHub Pages. De gegevens staan in een beveiligde databank bij Supabase. E-mails worden verstuurd via een gewone e-maildienst. Die diensten verwerken de gegevens enkel om de app te laten werken.'),
     blok('Hoe lang?',
-      'Zolang het account bestaat. Na de testfase, of als je dat vraagt, wissen we het account en alle gegevens die erbij horen.'),
+      'Zolang het account bestaat. Na de testfase, of als je dat vraagt, wissen we het account met de naam, het e-mailadres en het geboortejaar. Wat overblijft (welke vragen juist of fout beantwoord werden, welke levels afgewerkt werden en hoe de app gebruikt werd) is dan anoniem: het hoort bij niemand meer en dient enkel om de app te verbeteren.'),
     blok('Je rechten',
       'Je kan altijd vragen om de gegevens in te kijken, te verbeteren of te wissen, en je kan je toestemming intrekken. Stuur daarvoor een bericht naar het contactadres hierboven.',
       'Ben je niet tevreden, dan kan je een klacht indienen bij de Gegevensbeschermingsautoriteit (gegevensbeschermingsautoriteit.be).'),
