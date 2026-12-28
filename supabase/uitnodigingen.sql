@@ -1,5 +1,6 @@
 -- Gezinslinks: de beheerder stuurt een ouder één persoonlijke link. Daarmee kan de ouder tot 3 kinderen laten
 -- meespelen. Elk kind krijgt een eigen account (eigen voortgang en kluis), gekoppeld aan het adres van de ouder.
+-- De ouder kan met dezelfde link ook zelf een account maken; dat telt niet mee bij de 3 kinderen.
 -- Uitvoeren in Supabase › SQL Editor (één keer). Veilig om opnieuw te draaien.
 --
 -- Daarna in Supabase › Authentication:
@@ -28,7 +29,8 @@ create table if not exists public.gezin_leden (
   code              text not null references public.uitnodigingen(code) on delete cascade,
   voornaam          text not null,
   geboortejaar      int,
-  login             text not null,        -- het (technische) e-mailadres waarmee dit kind inlogt
+  login             text not null,        -- het e-mailadres waarmee dit lid inlogt (bij een kind afgeleid van dat van de ouder)
+  ouder             boolean not null default false,
   toestemming_op    timestamptz not null default now(),
   toestemming_naam  text,
   toestemming_tekst text
@@ -41,6 +43,7 @@ create policy uitnodigingen_beheer on public.uitnodigingen for all
   using (public.is_beheerder()) with check (public.is_beheerder());
 drop policy if exists gezin_leden_lezen on public.gezin_leden;
 create policy gezin_leden_lezen on public.gezin_leden for select using (speler = auth.uid() or public.is_beheerder());
+alter table public.gezin_leden add column if not exists ouder boolean not null default false;
 grant select, insert, update, delete on public.uitnodigingen to authenticated;
 grant select on public.gezin_leden to authenticated;
 grant select on public.uitnodigingen, public.gezin_leden to service_role;  -- voor de e-mails van het bonuslevel
@@ -51,7 +54,7 @@ create or replace function public.uitnodiging_info(p_code text)
 returns table (email text, voornaam_ouder text, geldig boolean, max_kinderen int, kinderen jsonb)
 language sql security definer set search_path = public stable as $$
   select u.email, u.voornaam_ouder, u.geldig_tot > now(), u.max_kinderen,
-         coalesce((select jsonb_agg(jsonb_build_object('voornaam', g.voornaam, 'login', g.login) order by g.toestemming_op)
+         coalesce((select jsonb_agg(jsonb_build_object('voornaam', g.voornaam, 'login', g.login, 'ouder', g.ouder) order by g.ouder desc, g.toestemming_op)
                    from public.gezin_leden g where g.code = u.code), '[]'::jsonb)
   from public.uitnodigingen u where u.code = p_code;
 $$;
@@ -74,11 +77,21 @@ begin
   if not found or u.geldig_tot <= now() then
     raise exception 'Deze gezinslink is niet (meer) geldig.';
   end if;
-  if (select count(*) from public.gezin_leden where code = c) >= u.max_kinderen then
-    raise exception 'Met deze gezinslink kunnen geen kinderen meer bijkomen.';
-  end if;
-  if lower(new.email) not like lower(split_part(u.email, '@', 1)) || '+kdk-%@' || lower(split_part(u.email, '@', 2)) then
-    raise exception 'Deze login hoort niet bij de gezinslink.';
+  if new.raw_user_meta_data ->> 'rol' = 'ouder' then
+    -- De ouder zelf: met het eigen adres van de uitnodiging, en maar één keer.
+    if lower(new.email) <> lower(u.email) then
+      raise exception 'Deze login hoort niet bij de gezinslink.';
+    end if;
+    if exists (select 1 from public.gezin_leden where code = c and ouder) then
+      raise exception 'Met deze gezinslink speelt de ouder al mee.';
+    end if;
+  else
+    if (select count(*) from public.gezin_leden where code = c and not ouder) >= u.max_kinderen then
+      raise exception 'Met deze gezinslink kunnen geen kinderen meer bijkomen.';
+    end if;
+    if lower(new.email) not like lower(split_part(u.email, '@', 1)) || '+kdk-%@' || lower(split_part(u.email, '@', 2)) then
+      raise exception 'Deze login hoort niet bij de gezinslink.';
+    end if;
   end if;
   if coalesce(new.raw_user_meta_data ->> 'toestemming', '') <> 'ja' or coalesce(new.raw_user_meta_data ->> 'voornaam', '') = '' then
     raise exception 'Zonder toestemming van een ouder of voogd kan je geen account maken.';
@@ -98,8 +111,9 @@ declare
   naam text := new.raw_user_meta_data ->> 'voornaam';
 begin
   if c is null then return new; end if;
-  insert into public.gezin_leden (speler, code, voornaam, geboortejaar, login, toestemming_naam, toestemming_tekst)
-  values (new.id, c, naam, jaar, lower(new.email), new.raw_user_meta_data ->> 'toestemming_naam', new.raw_user_meta_data ->> 'toestemming_tekst');
+  insert into public.gezin_leden (speler, code, voornaam, geboortejaar, login, ouder, toestemming_naam, toestemming_tekst)
+  values (new.id, c, naam, jaar, lower(new.email), coalesce(new.raw_user_meta_data ->> 'rol', '') = 'ouder',
+          new.raw_user_meta_data ->> 'toestemming_naam', new.raw_user_meta_data ->> 'toestemming_tekst');
   insert into public.profielen (id, niveau, weergavenaam)
   values (new.id, case when jaar is not null and extract(year from now())::int - jaar >= 15 then 'verdieping' else 'basis' end, naam)
   on conflict (id) do update set niveau = excluded.niveau,

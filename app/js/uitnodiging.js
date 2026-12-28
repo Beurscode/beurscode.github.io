@@ -27,13 +27,16 @@ export async function uitnodigingScherm(code, opties) {
       h('div', { class: 'duw-onder' }, h('button', { class: 'knop', onclick: opties.naarLogin }, 'Naar inloggen'))));
   }
   if (!kinderen.length) return kindToevoegen(code, info, opties, true);
-  const plaats = info.geldig && kinderen.length < info.max_kinderen;
+  const aantalKinderen = kinderen.filter((k) => !k.ouder).length;
+  const plaats = info.geldig && aantalKinderen < info.max_kinderen;
+  const ouderSpeelt = kinderen.some((k) => k.ouder);
   toon(h('main', { class: 'scherm' }, logo(),
     h('h1', {}, 'Wie speelt op deze telefoon?'),
     h('div', { style: { display: 'flex', flexDirection: 'column', gap: '10px' } },
-      kinderen.map((k) => h('button', { class: 'knop tweede', onclick: () => kindInloggen(k, opties) }, k.voornaam))),
-    plaats ? h('button', { class: 'linkknop', onclick: () => kindToevoegen(code, info, opties, false) }, `Nog een kind toevoegen (nog ${info.max_kinderen - kinderen.length})`)
+      kinderen.map((k) => h('button', { class: 'knop tweede', onclick: () => kindInloggen(k, opties) }, `${k.voornaam}${k.ouder ? ' (ouder)' : ''}`))),
+    plaats ? h('button', { class: 'linkknop', onclick: () => kindToevoegen(code, info, opties, false) }, `Nog een kind toevoegen (nog ${info.max_kinderen - aantalKinderen})`)
       : h('p', { class: 'klein', style: { margin: 0 } }, info.geldig ? `Met deze link spelen al ${info.max_kinderen} kinderen mee.` : 'Nieuwe kinderen toevoegen kan niet meer: deze link is verlopen. Inloggen blijft wel werken.'),
+    info.geldig && !ouderSpeelt ? h('button', { class: 'linkknop', onclick: () => ouderToevoegen(code, info, opties) }, 'Zelf ook meespelen als ouder') : null,
     h('div', { class: 'duw-onder' }, h('button', { class: 'linkknop', type: 'button', onclick: () => privacyVenster() }, 'Privacy'))));
 }
 
@@ -51,7 +54,7 @@ function kindInloggen(kind, { naAccount, huidige }) {
     } catch (err) { fout.textContent = /klopt niet/.test(err.message) ? 'Dat wachtwoord klopt niet.' : err.message; knop.disabled = false; }
   } }, logo(),
   h('h1', {}, kind.voornaam),
-  p(`Vul het wachtwoord in dat bij ${kind.voornaam} hoort. Op deze telefoon hoeft dat daarna niet meer.`),
+  p(kind.ouder ? 'Vul je wachtwoord in. Op deze telefoon hoeft dat daarna niet meer.' : `Vul het wachtwoord in dat bij ${kind.voornaam} hoort. Op deze telefoon hoeft dat daarna niet meer.`),
   h('div', { class: 'veld' }, h('label', { for: 'ww-kind' }, 'Wachtwoord'), ww), fout,
   h('div', { class: 'duw-onder' }, knop)));
 }
@@ -92,7 +95,9 @@ function kindToevoegen(code, info, opties, eerste) {
     p('Een leer-app die jongeren stap voor stap uitlegt hoe sparen en beleggen werkt: rente, spreiden, kosten, risico en hoe je zelf rustig blijft als de beurs daalt.'),
     p(`Er zijn ${AANTAL_LEVELS} korte levels van 10 à 20 minuten, met uitleg, kleine animaties en vragen. Na elk level kraakt je kind een getal van de kluis; na een eindtest gaat de kluis open.`),
     p('Er gebeurt niets met echt geld, er is geen reclame, en de app geeft geen beleggingsadvies.')) : null,
-  eerste ? kaart('De testfase', p('Meespelen is gratis. Op het einde vragen we je om een korte online enquête in te vullen, zodat we de app kunnen verbeteren.')) : null,
+  eerste ? kaart('De testfase', p('Meespelen is gratis. Op het einde vragen we je om een korte online enquête in te vullen, zodat we de app kunnen verbeteren.'),
+    p('Wil je zelf ook bijleren? Met dezelfde link kan je ook een account voor jezelf maken. Dat telt niet mee bij de kinderen.'),
+    h('button', { class: 'linkknop', type: 'button', style: { alignSelf: 'flex-start', padding: '4px 0' }, onclick: () => ouderToevoegen(code, info, opties) }, 'Eerst zelf een account maken')) : null,
   kaart('Privacy',
     p('We bewaren enkel wat nodig is om de app te laten werken: je e-mailadres, de voornaam en het geboortejaar van je kind, en de voortgang en antwoorden in de app. We verkopen of delen niets, en je kan alles laten wissen.'),
     h('button', { class: 'linkknop', type: 'button', onclick: () => privacyVenster() }, 'Lees de volledige privacytekst')),
@@ -112,6 +117,53 @@ function kindToevoegen(code, info, opties, eerste) {
     !eerste ? h('button', { class: 'linkknop', type: 'button', onclick: () => uitnodigingScherm(code, opties) }, 'Terug') : null,
     h('p', { class: 'klein', style: { textAlign: 'center', margin: 0 } }, `Vragen? Neem contact op via ${VERANTWOORDELIJKE.email || 'een antwoord op de uitnodigingsmail'}.`)));
   toon(form);
+}
+
+function ouderToevoegen(code, info, opties) {
+  const nu = new Date().getFullYear();
+  const naam = h('input', { id: 'naam-ouder', type: 'text', autocomplete: 'given-name', value: info.voornaam_ouder || '', maxlength: 20 });
+  const jaar = h('select', { id: 'jaar-ouder', style: { minHeight: '48px', borderRadius: '12px', border: '1.5px solid var(--rand)', background: 'var(--card)', padding: '0 10px', fontSize: '17px' } },
+    h('option', { value: '' }, 'Kies je geboortejaar'), Array.from({ length: nu - 18 - 1930 + 1 }, (_, k) => nu - 18 - k).map((j) => h('option', { value: j }, String(j))));
+  const ww1 = h('input', { id: 'ww1', type: 'password', autocomplete: 'new-password', minlength: 8 });
+  const ww2 = h('input', { id: 'ww2', type: 'password', autocomplete: 'new-password', minlength: 8 });
+  const akkoord = h('input', { id: 'akkoord', type: 'checkbox', style: { width: '22px', height: '22px', flex: 'none', marginTop: '2px' } });
+  const fout = h('p', { class: 'fout-tekst', role: 'alert' });
+  const knop = h('button', { class: 'knop', type: 'submit' }, 'Mijn account maken');
+  toon(h('form', { class: 'scherm', onsubmit: async (e) => {
+    e.preventDefault(); fout.textContent = '';
+    const v = naam.value.trim().replace(/\s+/g, ' ');
+    if (!v) { fout.textContent = 'Vul je voornaam in.'; return; }
+    if (!jaar.value) { fout.textContent = 'Kies je geboortejaar.'; return; }
+    if (ww1.value.length < 8) { fout.textContent = 'Kies een wachtwoord van minstens 8 tekens.'; return; }
+    if (ww1.value !== ww2.value) { fout.textContent = 'De twee wachtwoorden zijn niet gelijk.'; return; }
+    if (!akkoord.checked) { fout.textContent = 'Lees eerst de privacytekst en vink het vakje aan.'; return; }
+    knop.disabled = true; knop.textContent = 'Even geduld…';
+    try {
+      if (opties.huidige) await data.uitloggen();
+      const u = await data.maakOuder({ code, email: info.email, voornaam: v, geboortejaar: Number(jaar.value), wachtwoord: ww1.value });
+      history.replaceState(null, '', location.pathname);
+      toon(h('main', { class: 'scherm' }, logo(),
+        kaart('Je account is klaar',
+          p('Je speelt dezelfde levels als je kinderen, met je eigen voortgang en je eigen kluis. Zo kan je meepraten over wat ze leren.'),
+          p('Opnieuw inloggen, bijvoorbeeld op een andere telefoon: open de gezinslink, kies je naam en vul je wachtwoord in. Of log gewoon in met je e-mailadres.'),
+          p('Je kinderen voeg je toe door de gezinslink op hun telefoon te openen.')),
+        h('div', { class: 'duw-onder' }, h('button', { class: 'knop', onclick: () => opties.naAccount(u) }, 'Start'))));
+    } catch (err) { fout.textContent = err.message; knop.disabled = false; knop.textContent = 'Mijn account maken'; }
+  } }, logo(),
+  h('h1', {}, 'Zelf meespelen'),
+  p('Leer zelf mee wat je kinderen leren. Je account telt niet mee bij de kinderen van deze gezinslink.'),
+  h('div', { class: 'kaart', style: { display: 'flex', flexDirection: 'column', gap: '14px' } },
+    h('div', { class: 'veld' }, h('label', {}, 'Je e-mailadres (om in te loggen)'), h('input', { type: 'email', value: info.email, readonly: true, autocomplete: 'username', style: { opacity: 0.75 } })),
+    h('div', { class: 'veld' }, h('label', { for: 'naam-ouder' }, 'Je voornaam'), naam),
+    h('div', { class: 'veld' }, h('label', { for: 'jaar-ouder' }, 'Je geboortejaar'), jaar),
+    h('div', { class: 'veld' }, h('label', { for: 'ww1' }, 'Kies een wachtwoord (minstens 8 tekens)'), ww1),
+    h('div', { class: 'veld' }, h('label', { for: 'ww2' }, 'Herhaal het wachtwoord'), ww2),
+    h('label', { for: 'akkoord', style: { display: 'flex', gap: '10px', alignItems: 'flex-start', fontSize: '15px' } }, akkoord,
+      'Ik heb de privacytekst gelezen en ga akkoord dat mijn gegevens zo bewaard worden.'),
+    h('button', { class: 'linkknop', type: 'button', style: { alignSelf: 'flex-start', padding: '4px 0' }, onclick: () => privacyVenster() }, 'Lees de privacytekst'),
+    opties.huidige ? h('p', { class: 'klein', style: { margin: 0 } }, 'Op deze telefoon is nu iemand anders ingelogd. Die wordt eerst uitgelogd.') : null,
+    fout),
+  h('div', { class: 'duw-onder' }, knop, h('button', { class: 'linkknop', type: 'button', onclick: () => uitnodigingScherm(code, opties) }, 'Terug'))));
 }
 
 function logo() {
@@ -191,7 +243,8 @@ export function mailVoor(u) {
     '2. Geef toestemming als ouder en vul de voornaam en het geboortejaar van je kind in.',
     '3. Geef de telefoon aan je kind. Nog een kind? Open dezelfde link op zijn of haar telefoon.', '',
     `De link blijft ${tot ? `tot ${tot}` : '30 dagen'} geldig om kinderen toe te voegen. Op het einde vraag ik je om een korte online enquête in te vullen, zodat ik de app kan verbeteren.`, '',
-    'Een mooi extraatje: het is meteen een aanleiding om thuis eens over geld te praten.', '',
+    'Wil je zelf ook bijleren? Met dezelfde link kan je ook een account voor jezelf maken.', '',
+    'Na de laatste test mag je kind € 1.000 (geen echt geld) verdelen over verschillende beleggingen en volgt het die een jaar lang met echte koersen. Jij krijgt dan elke maand een korte mail met een idee om er samen over te praten. Zo blijft het gesprek over geld thuis levendig.', '',
     'Vragen? Antwoord gewoon op deze mail.', '',
     'Vriendelijke groeten,',
   ].join('\n');
@@ -224,7 +277,8 @@ export async function uitnodigingenKaart() {
     const datum = (d) => new Date(d).toLocaleDateString('nl-BE', { day: 'numeric', month: 'long', year: 'numeric' });
     return h('div', { class: 'bonus-kaart', style: { display: 'flex', flexDirection: 'column', gap: '8px' } },
       h('b', {}, `${u.voornaam_ouder || 'Gezin'} · ${u.email}`),
-      h('span', { class: 'klein' }, leden.length ? `Kinderen (${leden.length} van ${u.max_kinderen}): ${leden.map((k) => `${k.voornaam}${k.geboortejaar ? ` (${k.geboortejaar})` : ''}`).join(', ')}` : 'Nog geen kinderen toegevoegd'),
+      h('span', { class: 'klein' }, leden.some((k) => !k.ouder) ? `Kinderen (${leden.filter((k) => !k.ouder).length} van ${u.max_kinderen}): ${leden.filter((k) => !k.ouder).map((k) => `${k.voornaam}${k.geboortejaar ? ` (${k.geboortejaar})` : ''}`).join(', ')}` : 'Nog geen kinderen toegevoegd'),
+      leden.some((k) => k.ouder) ? h('span', { class: 'klein' }, 'De ouder speelt zelf ook mee.') : null,
       h('span', { class: 'klein' }, `${u.verstuurd_op ? `Verstuurd op ${datum(u.verstuurd_op)} · ` : 'Nog niet verstuurd · '}${geldig ? `geldig tot ${datum(u.geldig_tot)}` : 'verlopen'}`),
       h('div', { style: { display: 'flex', gap: '8px', flexWrap: 'wrap' } },
         geldig ? h('a', { class: 'knop klein-knop', href: m.href, onclick: () => { data.markeerVerstuurd(u.code).then(vul); } }, 'Mail versturen') : null,

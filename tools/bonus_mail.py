@@ -86,9 +86,13 @@ def main():
     # Kinderen die via een gezinslink meespelen: de mail gaat naar het echte adres van de ouder, en spreekt de ouder aan.
     try:
         ouders = {u['code']: u for u in (api('/rest/v1/uitnodigingen?select=code,email,voornaam_ouder') or [])}
-        for g in (api('/rest/v1/gezin_leden?select=speler,code,voornaam') or []):
+        for g in (api('/rest/v1/gezin_leden?select=speler,code,voornaam,ouder') or []):
             o = ouders.get(g['code'])
-            if o:
+            if not o:
+                continue
+            if g.get('ouder'):  # de ouder speelt zelf: mail over de eigen portefeuille
+                gebruikers[g['speler']] = {'email': o['email'], 'kind': g['voornaam']}
+            else:
                 gebruikers[g['speler']] = {'email': o['email'], 'ouder': o.get('voornaam_ouder') or '', 'kind': g['voornaam']}
     except Exception as e:
         print(f'bonus: gezinslinks niet op te halen ({type(e).__name__})')
@@ -112,9 +116,31 @@ def main():
         vorige = (vandaag.replace(day=1) - datetime.timedelta(days=1))
         sleutel = vorige.strftime('%Y-%m')
         if vandaag.day <= 5 and start <= vorige and (p['speler'], 'maandrapport', sleutel) not in gemeld:
-            onderwerp, tekst = mail_rapport(g, vorige)
+            onderwerp, tekst = mail_rapport(g, vorige, maand_nr(start, vorige))
             if stuur(g['email'], onderwerp, tekst):
                 api('/rest/v1/bonus_meldingen', 'POST', {'speler': p['speler'], 'soort': 'maandrapport', 'sleutel': sleutel, 'verstuurd': True})
+
+
+# Gespreksideeën voor de ouder, één per maand van het bonusjaar. Neutraal: vragen stellen, geen advies.
+GESPREKSIDEEEN = [
+    'Vraag waarom {kind} de € 1.000 zo verdeelde. Zou {kind} na een maand nog hetzelfde kiezen?',
+    'Welke belegging steeg of daalde deze maand het meest? Vraag of {kind} dat had verwacht, en waarom wel of niet.',
+    'Laat {kind} uitleggen hoe de rentesneeuwbal werkt, en reken samen uit wat een bedrag na veertig jaar kan worden.',
+    'Vertel eens over je eigen eerste ervaringen met geld of beleggen. Wat zou je nu anders doen?',
+    'Kijk samen wat je vandaag kan kopen met € 100, en wat dat een paar jaar geleden was. Hoe komt het verschil?',
+    'Vraag hoe het voelt als een belegging daalt. Wat zou {kind} doen als het echt geld was?',
+    'Zoek samen de kosten op van een rekening of product dat jullie zelf hebben. Wat kost het per jaar?',
+    'Bekijk samen een reclame of bericht over snel rijk worden. Welke signalen van oplichting herkent {kind}?',
+    'Welke bedrijven gebruikt {kind} elke dag? Zoek samen op of ze op de beurs staan.',
+    'Praat over doelen: waarvoor zou {kind} later willen sparen, en hoeveel tijd is er nog?',
+    'Laat {kind} met de eigen verdeling uitleggen wat spreiden is, en wat het deze maand deed.',
+    'Kijk samen terug op het jaar. Wat verraste het meest? Wat zou {kind} volgende keer anders doen?',
+]
+
+
+def maand_nr(start, maand):
+    """Hoeveelste maand van het bonusjaar (1 tot 12) het rapport over 'maand' is."""
+    return max(1, min(12, (maand.year - start.year) * 12 + maand.month - start.month + 1))
 
 
 def mail_daling(g, naam, daling):
@@ -126,14 +152,15 @@ def mail_daling(g, naam, daling):
                 f'Hallo{(" " + g["ouder"]) if g["ouder"] else ""},\n\n'
                 f'De belegging van {kind} in {naam} staat nu {pct}% onder haar hoogste stand sinds de aankoop.\n\n'
                 f'Dalingen van 10% of meer komen geregeld voor. De verdeling ligt vast voor een jaar, dus {kind} hoeft niets te doen. '
-                f'Misschien een goed moment om samen even in de app te kijken:\n{APP}\n\nTot in de app!')
+                f'Misschien een goed moment om samen even in de app te kijken:\n{APP}\n\n'
+                f'Gespreksidee: vraag hoe {kind} zich voelt bij deze daling, en wat {kind} zou doen als het echt geld was. Er is geen goed of fout antwoord.\n\nTot in de app!')
     return (f'Kraak de kluis: {naam[0].upper() + naam[1:]} staat 10% onder de top',
             f'Hallo{(" " + g["kind"]) if g.get("kind") else ""},\n\nJe belegging in {naam} in je bonusportefeuille staat nu {pct}% onder haar hoogste stand '
             f'sinds je aankoop.\n\nDalingen van 10% of meer komen geregeld voor. Je verdeling ligt vast voor een jaar, '
             f'dus je hoeft niets te doen. In de app zie je hoe je hele portefeuille ervoor staat:\n{APP}\n\nTot in de app!')
 
 
-def mail_rapport(g, maand):
+def mail_rapport(g, maand, nr=1):
     """Mail dat het maandrapport klaarstaat."""
     m = f'{MAANDEN[maand.month - 1]} {maand.year}'
     if 'ouder' in g:
@@ -141,7 +168,8 @@ def mail_rapport(g, maand):
         return (f'Kraak de kluis: het rapport van {MAANDEN[maand.month - 1]} van {kind} staat klaar',
                 f'Hallo{(" " + g["ouder"]) if g["ouder"] else ""},\n\n'
                 f'Het rapport van {m} over de bonusportefeuille van {kind} staat klaar in de app:\n{APP}\n\n'
-                f'Je ziet er hoeveel elke belegging waard is, en hoe dat veranderde. Misschien leuk om het samen te bekijken.\n\nTot in de app!')
+                f'Je ziet er hoeveel elke belegging waard is, en hoe dat veranderde. Misschien leuk om het samen te bekijken.\n\n'
+                f'Gespreksidee van de maand: {GESPREKSIDEEEN[nr - 1].format(kind=kind)}\n\nTot in de app!')
     return (f'Kraak de kluis: je rapport van {MAANDEN[maand.month - 1]} staat klaar',
             f'Hallo{(" " + g["kind"]) if g.get("kind") else ""},\n\nJe rapport van {m} over je bonusportefeuille staat klaar in de app:\n{APP}\n\n'
             f'Je ziet er hoeveel elke belegging waard is, en hoe dat veranderde.\n\nTot in de app!')
