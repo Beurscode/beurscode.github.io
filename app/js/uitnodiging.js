@@ -171,21 +171,27 @@ export function privacyVenster() {
 // Beheer: gezinnen uitnodigen
 // ---------------------------------------------------------------------------
 export function mailVoor(u) {
-  const onderwerp = 'Uitnodiging: Kraak de kluis, een leer-app over beleggen voor je kinderen';
+  const onderwerp = 'Je kind leren beleggen? Probeer gratis Kraak de kluis';
+  const tot = u.geldig_tot ? new Date(u.geldig_tot).toLocaleDateString('nl-BE', { day: 'numeric', month: 'long' }) : null;
   const tekst = [
     `Hallo${u.voornaam_ouder ? ` ${u.voornaam_ouder}` : ''},`, '',
-    'Ik werk aan een leer-app die jongeren stap voor stap uitlegt hoe sparen en beleggen werkt: Kraak de kluis – leren beleggen is de sleutel. Ik zou het fijn vinden als je kinderen willen meetesten. Meespelen is gratis.', '',
+    'Als ouder wil je je kinderen meegeven wat ze later echt nodig hebben. Leren omgaan met geld hoort daar voor mij zeker bij. Op school leren jongeren wel iets over budget en sparen, maar hoe beleggen werkt, blijft voor veel tieners een ver-van-mijn-bedshow. Terwijl net zij de tijd aan hun kant hebben.', '',
+    'Daarom maakte ik Kraak de kluis – leren beleggen is de sleutel: een leer-app die tieners stap voor stap uitlegt hoe sparen en beleggen werkt. Eerlijk en rustig, zonder hype. Ik zou het fijn vinden als jouw kinderen willen meetesten. Meespelen is gratis.', '',
+    'Wat leren ze?',
+    '• Waarom geld op een spaarrekening minder waard kan worden, en hoe de rentesneeuwbal werkt.',
+    '• Wat aandelen, obligaties en ETF’s zijn, en waarom spreiden belangrijk is.',
+    '• Hoe kosten en belastingen de opbrengst verkleinen.',
+    '• Hoe je rustig blijft als de beurs daalt, en hoe je oplichting herkent.', '',
     'Hoe werkt het?',
-    `• ${AANTAL_LEVELS} korte levels van 10 à 20 minuten, met uitleg, kleine animaties en vragen.`,
-    '• Na elk level kraakt je kind een getal van de kluis. Na een eindtest gaat de kluis open.',
-    '• Er gebeurt niets met echt geld, er is geen reclame, en de app geeft geen beleggingsadvies.',
-    '• De app werkt op elke smartphone, gewoon in de browser. Je hoeft niets te installeren.', '',
+    `• ${AANTAL_LEVELS} korte levels van 10 à 20 minuten, met uitleg, animaties en vragen. Na elk level kraakt je kind een getal van de kluis.`,
+    '• Er gebeurt niets met echt geld, er is geen reclame, en de app geeft geen beleggingsadvies. Je kind leert begrijpen hoe het werkt; wat het daar later mee doet, blijft een eigen keuze.',
+    '• De app werkt op elke smartphone, gewoon in de browser.', '',
     `Zo begin je (tot ${u.max_kinderen || 3} kinderen, elk met een eigen account):`,
     `1. Open deze persoonlijke link op de telefoon van je kind: ${link(u.code)}`,
-    '2. Lees de korte uitleg en de privacytekst, geef toestemming als ouder, en vul de voornaam en het geboortejaar van je kind in.',
-    '3. Geef de telefoon aan je kind. Speelt er nog een kind mee? Open dezelfde link op zijn of haar telefoon.', '',
-    `De link is persoonlijk en blijft ${u.geldig_tot ? `tot ${new Date(u.geldig_tot).toLocaleDateString('nl-BE', { day: 'numeric', month: 'long' })}` : '30 dagen'} geldig om kinderen toe te voegen.`,
-    'Op het einde vraag ik je om een korte online enquête in te vullen. Zo kan ik de app verbeteren.', '',
+    '2. Geef toestemming als ouder en vul de voornaam en het geboortejaar van je kind in.',
+    '3. Geef de telefoon aan je kind. Nog een kind? Open dezelfde link op zijn of haar telefoon.', '',
+    `De link blijft ${tot ? `tot ${tot}` : '30 dagen'} geldig om kinderen toe te voegen. Op het einde vraag ik je om een korte online enquête in te vullen, zodat ik de app kan verbeteren.`, '',
+    'Een mooi extraatje: het is meteen een aanleiding om thuis eens over geld te praten.', '',
     'Vragen? Antwoord gewoon op deze mail.', '',
     'Vriendelijke groeten,',
   ].join('\n');
@@ -225,6 +231,9 @@ export async function uitnodigingenKaart() {
         h('button', { class: 'knop tweede klein-knop', type: 'button', onclick: async () => {
           try { await navigator.clipboard.writeText(link(u.code)); toast('Link gekopieerd'); } catch { window.prompt('Kopieer de link:', link(u.code)); }
         } }, 'Link kopiëren'),
+        geldig ? h('button', { class: 'knop tweede klein-knop', type: 'button', onclick: async () => {
+          try { await navigator.clipboard.writeText(`${m.onderwerp}\n\n${m.tekst}`); toast('Onderwerp en tekst gekopieerd'); } catch { window.prompt('Kopieer de tekst:', m.tekst); }
+        } }, 'Tekst kopiëren') : null,
         leden.length ? null : h('button', { class: 'linkknop', type: 'button', onclick: async () => {
           if (!window.confirm(`De uitnodiging voor ${u.email} intrekken? De link werkt daarna niet meer.`)) return;
           try { await data.wisUitnodiging(u.code); vul(); } catch (err) { toast(err.message); }
