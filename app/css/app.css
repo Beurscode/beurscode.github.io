@@ -600,3 +600,12 @@ svg.grafiek.kaart-wereld { width: 100%; height: auto; max-height: none; }
 .gezin-legende { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 13px; color: var(--zacht); }
 .gezin-legende span { display: inline-flex; align-items: center; gap: 6px; }
 .gezin-legende i { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+
+/* Eigen vraagvenster (in plaats van confirm van de browser) */
+.dialoog-achter { position: fixed; inset: 0; z-index: 1000; background: rgba(10, 8, 30, .55); display: grid; place-items: center; padding: 20px; animation: dialoog-in .15s ease-out; }
+.dialoog { width: 100%; max-width: 420px; background: var(--card); color: var(--tekst); border: 1px solid var(--rand); border-radius: 24px;
+  padding: 22px 20px 18px; display: flex; flex-direction: column; gap: 10px; box-shadow: 0 18px 50px rgba(0, 0, 0, .35); }
+.dialoog p { margin: 0; font-size: 18px; line-height: 1.45; }
+.dialoog-knoppen { display: flex; gap: 10px; margin-top: 8px; }
+.dialoog-knoppen .knop { flex: 1 1 0; min-height: 50px; padding: 0 10px; white-space: nowrap; }
+@keyframes dialoog-in { from { opacity: 0; } to { opacity: 1; } }

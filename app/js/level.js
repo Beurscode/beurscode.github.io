@@ -2,7 +2,7 @@
 // Elk scherm heeft dezelfde opbouw, zodat niets verspringt: bovenaan de voortgang, dan de begeleider met een
 // tekstballon van vaste grootte, dan een vak voor het beeld of de vraag (dat krimpt mee tot alles op één scherm past),
 // en onderaan de knop.
-import { h, toon, begeleiderBlok, stemKnop, svg, sterren, schud, toast, toonIcoon, metBegrippen } from './ui.js';
+import { h, toon, begeleiderBlok, stemKnop, svg, sterren, schud, toast, vraag as bevestigVraag, toonIcoon, metBegrippen } from './ui.js';
 import { beeld, simulatieGsm } from './visuals.js';
 import { bouwBeeld } from './bouwstenen.js';
 import { SIMULATIES, EXTRA_BEELDEN } from './simulaties.js';
@@ -108,10 +108,12 @@ export async function speelLevel({ inhoud, profiel, gebruiker, levels, naarHuis,
       stemKnop()),
     h('span', { class: 'levelnaam' }, `Level ${L.level} · ${L.titel}`));
 
-  function stoppen() {
+  let afgesloten = false; // na de afsluiting is het level bewaard: dan gewoon terug, zonder vraag
+  async function stoppen() {
+    if (afgesloten) { speler.stop(); opruimen?.(); naarHuis(); return; }
     const wasGepauzeerd = speler.gepauzeerd;
     speler.pauzeer();
-    if (confirm('Wil je stoppen? Je begint dit level dan later opnieuw.')) { data.meld('level_gestopt', { level: L.level, stap: st.fase }); speler.stop(); opruimen?.(); naarHuis(); }
+    if (await bevestigVraag('Wil je stoppen? Je begint dit level dan later opnieuw.', { ja: 'Stoppen', nee: 'Doorgaan' })) { data.meld('level_gestopt', { level: L.level, stap: st.fase }); speler.stop(); opruimen?.(); naarHuis(); }
     else if (!wasGepauzeerd && !speler.hervat() && !speler.gepauzeerd && !speler.speelt) hervat?.();
   }
 
@@ -402,6 +404,7 @@ export async function speelLevel({ inhoud, profiel, gebruiker, levels, naarHuis,
     if (vroeger && vroeger.sterren > rij.sterren) Object.assign(rij, { sterren: vroeger.sterren, basis_juist: vroeger.basis_juist, basis_totaal: vroeger.basis_totaal });
     let bewaard = true;
     try { await data.bewaarVoortgang(rij); } catch { bewaard = false; }
+    afgesloten = bewaard;
     data.meld('level_afgewerkt', { level: L.level, waarde: { duur_s: Math.round((Date.now() - begin) / 1000), herhalingen: st.herhalingen } });
 
     if (profiel.ouder) return afsluitingOuder(bewaard, rij);

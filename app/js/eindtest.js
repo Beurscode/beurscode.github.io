@@ -2,7 +2,7 @@
 // Herkansen mag onbeperkt: eerst komen vragen die de speler nog niet kreeg. Pas na de poging zie je
 // welke vragen fout waren, met het juiste antwoord en de uitleg, en per thema welk level je kan herhalen.
 // Resultaat: voortgang level 17 (afgewerkt = geslaagd, basis_juist = beste score, herhalingen = aantal pogingen).
-import { h, toon, begeleiderBlok, stemKnop, svg, schud, toast, metBegrippen } from './ui.js';
+import { h, toon, begeleiderBlok, stemKnop, svg, schud, toast, vraag, metBegrippen } from './ui.js';
 import { speler, getalId, geluid } from './audio.js';
 import { pasIn } from './level.js';
 import * as data from './data.js';
@@ -39,10 +39,10 @@ export async function speelEindtest({ profiel, gebruiker, levels, naarHuis, naar
   const knop = (tekst, onclick, extra = {}) => h('button', { class: 'knop', onclick, ...extra }, tekst);
   const tweede = (tekst, onclick) => h('button', { class: 'knop tweede', onclick }, tekst);
   let bezig = false;
-  function stoppen() {
+  async function stoppen() {
     if (!bezig) { speler.stop(); naarHuis(); return; }
     speler.pauzeer();
-    if (confirm('Wil je stoppen? Deze poging telt dan niet. Je kan later opnieuw beginnen.')) { speler.stop(); naarHuis(); } else speler.hervat();
+    if (await vraag('Wil je stoppen? Deze poging telt dan niet. Je kan later opnieuw beginnen.', { ja: 'Stoppen', nee: 'Doorgaan' })) { speler.stop(); naarHuis(); } else speler.hervat();
   }
 
   // Eerdere pogingen

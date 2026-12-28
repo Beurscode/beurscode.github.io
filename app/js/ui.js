@@ -38,6 +38,25 @@ export function toast(tekst) {
   toastTimer = setTimeout(() => t.remove(), 3200);
 }
 
+// Een vraag in de stijl van de app, in plaats van het grijze venster van de browser.
+// Geeft true (ja) of false (nee, tik naast het venster of Escape).
+export function vraag(tekst, { ja = 'OK', nee = 'Annuleren' } = {}) {
+  return new Promise((klaar) => {
+    document.querySelector('.dialoog-achter')?.remove();
+    const vorige = document.activeElement;
+    const sluit = (antwoord) => { document.removeEventListener('keydown', toets); achter.remove(); vorige?.focus?.(); klaar(antwoord); };
+    const toets = (e) => { if (e.key === 'Escape') sluit(false); };
+    const jaKnop = h('button', { class: 'knop', onclick: () => sluit(true) }, ja);
+    const venster = h('div', { class: 'dialoog', role: 'alertdialog', 'aria-modal': 'true' },
+      ...String(tekst).replace(/€ /g, '€\u00a0').split('\n\n').map((d) => h('p', {}, d)),
+      h('div', { class: 'dialoog-knoppen' }, h('button', { class: 'knop tweede', onclick: () => sluit(false) }, nee), jaKnop));
+    const achter = h('div', { class: 'dialoog-achter', onclick: (e) => { if (e.target === achter) sluit(false); } }, venster);
+    document.body.append(achter);
+    document.addEventListener('keydown', toets);
+    jaKnop.focus();
+  });
+}
+
 // Tekst met **vet** omzetten naar elementen (geen HTML uit de inhoud)
 export function rijkeTekst(tekst) {
   const delen = String(tekst).split(/(\*\*[^*]+\*\*)/g);

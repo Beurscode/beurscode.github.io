@@ -1,7 +1,7 @@
 // Uitnodigingen: de beheerder maakt per gezin een persoonlijke link; de ouder opent een welkomstpagina,
 // leest de uitleg en de privacytekst, geeft toestemming en kiest een wachtwoord. Daarna speelt het kind.
 // Later kan hier een betaalstap tussen komen (na de toestemming, vóór het account).
-import { h, toon, toast } from './ui.js';
+import { h, toon, toast, vraag } from './ui.js';
 import * as data from './data.js';
 import { APP_URL, VERANTWOORDELIJKE } from './config.js';
 
@@ -292,7 +292,7 @@ export async function uitnodigingenKaart() {
           try { await navigator.clipboard.writeText(`${m.onderwerp}\n\n${m.tekst}`); toast('Onderwerp en tekst gekopieerd'); } catch { window.prompt('Kopieer de tekst:', m.tekst); }
         } }, 'Tekst kopiëren') : null,
         leden.length ? null : h('button', { class: 'linkknop', type: 'button', onclick: async () => {
-          if (!window.confirm(`De uitnodiging voor ${u.email} intrekken? De link werkt daarna niet meer.`)) return;
+          if (!await vraag(`De uitnodiging voor ${u.email} intrekken? De link werkt daarna niet meer.`, { ja: 'Intrekken' })) return;
           try { await data.wisUitnodiging(u.code); vul(); } catch (err) { toast(err.message); }
         } }, 'Intrekken')));
   }

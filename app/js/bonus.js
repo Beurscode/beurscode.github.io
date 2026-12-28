@@ -1,7 +1,7 @@
 // Bonuslevel 'Beleg je € 1.000': na de eindtest verdeelt de speler de € 1.000 één keer over de beleggingen uit de
 // lessen. Daarna volgen we de portefeuille een jaar lang met echte koersen (app/data/bonus.json, elke dag bijgewerkt).
 // In de achtergrond een echte ETF of ETP in euro (de jaarlijkse kost zit in de koers); de speler ziet enkel de index.
-import { h, toon, toast, kop, avatarSrc } from './ui.js';
+import { h, toon, toast, vraag, kop, avatarSrc } from './ui.js';
 import * as data from './data.js';
 
 const INLEG = 1000;
@@ -98,7 +98,7 @@ function verdeel({ profiel, gebruiker, naarHuis, koersen }) {
     knop.disabled = som !== INLEG;
   }
   async function bevestig() {
-    if (!window.confirm(`Je verdeelt één keer. Daarna kan je niets meer veranderen en volgen we je portefeuille een jaar lang.\n\nKosten bij de aankoop samen: ${e2(sleutels.reduce((s, k) => s + kostenVan(B[k], bedrag[k]), 0))}.\n\nBevestigen?`)) return;
+    if (!await vraag(`Je verdeelt één keer. Daarna kan je niets meer veranderen en volgen we je portefeuille een jaar lang.\n\nKosten bij de aankoop samen: ${e2(sleutels.reduce((s, k) => s + kostenVan(B[k], bedrag[k]), 0))}.`, { ja: 'Bevestigen', nee: 'Nog aanpassen' })) return;
     knop.disabled = true; knop.textContent = 'Even geduld…';
     const aankoop = {};
     for (const k of sleutels) {
@@ -246,7 +246,7 @@ function overzicht({ profiel, gebruiker, naarHuis, koersen, port }) {
     h('h3', {}, 'Maandrapporten'), rapporten.length ? h('div', { class: 'bonus-lijst' }, rapporten) : h('p', { class: 'klein', style: { margin: 0 } }, 'Je eerste rapport verschijnt na de eerste volledige maand.'),
     h('p', { class: 'klein', style: { margin: 0 } }, 'Elke belegging volgt in de achtergrond een echt product in euro (een ETF, voor goud een ETC en voor bitcoin een ETN): de jaarlijkse kost zit al in de koers. De spaarrekening krijgt de gemiddelde Belgische spaarrente. Het verleden is geen garantie voor de toekomst.'),
     profiel.rol === 'beheerder' ? h('button', { class: 'knop tweede', onclick: async () => {
-      if (!window.confirm('Je eigen verdeling wissen om opnieuw te testen?')) return;
+      if (!await vraag('Je eigen verdeling wissen om opnieuw te testen?', { ja: 'Wissen' })) return;
       try { await data.wisBonus(gebruiker.id); speelBonus({ profiel, gebruiker, naarHuis }); } catch (e) { toast(e.message); }
     } }, 'Beheerder: mijn verdeling wissen') : null,
     h('button', { class: 'knop', onclick: naarHuis }, 'Terug naar het leerpad')));
