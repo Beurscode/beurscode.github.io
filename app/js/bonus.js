@@ -118,7 +118,7 @@ function verdeel({ profiel, gebruiker, naarHuis, koersen }) {
     h('div', {}, h('h2', {}, 'Bonus · Beleg je € 1.000'), h('span', { class: 'klein' }, 'Verdeel je geld over de beleggingen die je leerde')),
     coach(profiel, `${profiel.voornaam ? `${profiel.voornaam}, je` : 'Je'} hebt de kluis gekraakt. Verdeel nu de € 1.000 zoals jij wil. Je kiest één keer; daarna volgen we een jaar lang wat je beleggingen echt doen. Er is geen goed of fout antwoord.`),
     h('div', { class: 'kaart bonus-verdeel' }, rijen, h('div', { class: 'bonus-som' }, somEl, kostEl)),
-    h('p', { class: 'klein', style: { margin: 0 } }, 'Per belegging betaal je bij de aankoop € 2 aan de broker en beurstaks: 0,12% voor de ETF’s en voor bitcoin, 0,35% voor goud. De spaarrekening kost niets en krijgt de gemiddelde Belgische spaarrente.'),
+    h('p', { class: 'klein', style: { margin: 0 } }, 'Achter elke keuze zit één product dat de index volgt: een ETF, voor goud een ETC en voor bitcoin een ETN. Dat product heeft een kleine jaarlijkse kost, die al in de koers zit. Per belegging betaal je bij de aankoop € 2 aan de broker en beurstaks: 0,12% voor de ETF’s en voor bitcoin, 0,35% voor goud. De spaarrekening kost niets en krijgt de gemiddelde Belgische spaarrente.'),
     knop, h('button', { class: 'knop tweede', onclick: naarHuis }, 'Later')));
 }
 
@@ -193,7 +193,7 @@ function overzicht({ profiel, gebruiker, naarHuis, koersen, port }) {
       h('span', { class: verschil >= 0 ? 'plus' : 'min' }, `${verschil >= 0 ? '+' : '−'}${e0(Math.abs(verschil))} (${pct((nu / INLEG - 1) * 100)}) sinds de start`), lijn(reeks)),
     h('h3', {}, 'Per belegging'), h('div', { class: 'bonus-lijst' }, kaarten),
     h('h3', {}, 'Maandrapporten'), rapporten.length ? h('div', { class: 'bonus-lijst' }, rapporten) : h('p', { class: 'klein', style: { margin: 0 } }, 'Je eerste rapport verschijnt na de eerste volledige maand.'),
-    h('p', { class: 'klein', style: { margin: 0 } }, 'Elke belegging volgt in de achtergrond een echte ETF (voor goud en bitcoin een ETC of ETP) in euro: de jaarlijkse kost zit al in de koers. De spaarrekening krijgt de gemiddelde Belgische spaarrente. Het verleden is geen garantie voor de toekomst.'),
+    h('p', { class: 'klein', style: { margin: 0 } }, 'Elke belegging volgt in de achtergrond een echt product in euro (een ETF, voor goud een ETC en voor bitcoin een ETN): de jaarlijkse kost zit al in de koers. De spaarrekening krijgt de gemiddelde Belgische spaarrente. Het verleden is geen garantie voor de toekomst.'),
     profiel.rol === 'beheerder' ? h('button', { class: 'knop tweede', onclick: async () => {
       if (!window.confirm('Je eigen verdeling wissen om opnieuw te testen?')) return;
       try { await data.wisBonus(gebruiker.id); speelBonus({ profiel, gebruiker, naarHuis }); } catch (e) { toast(e.message); }
