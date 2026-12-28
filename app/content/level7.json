@@ -486,7 +486,7 @@
     "Nee, IWDA bevat enkel ontwikkelde landen"
    ],
    "juist": 2,
-   "uitleg": "Een naam zegt niet alles. De wereldaandelen-ETF IWDA volgt 23 ontwikkelde landen; opkomende landen zoals China, India en Brazilië zitten er niet in."
+   "uitleg": "Een naam zegt niet alles. De wereldaandelen-ETF IWDA volgt 23 ontwikkelde landen; groeilanden zoals China, India en Brazilië zitten er niet in."
   },
   "B2": {
    "vraag": "Welk land weegt het zwaarst in een wereldaandelen-ETF?",
@@ -513,10 +513,10 @@
    "opties": [
     "IWDA bevat meer landen dan IMIE",
     "Ze bevatten dezelfde bedrijven, enkel de kost verschilt",
-    "IMIE bevat ook opkomende landen en kleinere bedrijven"
+    "IMIE bevat ook groeilanden en kleinere bedrijven"
    ],
    "juist": 2,
-   "uitleg": "De wereldaandelen-ETF IMIE volgt bijna 50 landen, ontwikkelde en opkomende, met grote, middelgrote en kleine bedrijven."
+   "uitleg": "De wereldaandelen-ETF IMIE volgt bijna 50 landen, ontwikkelde landen en groeilanden, met grote, middelgrote en kleine bedrijven."
   },
   "B5": {
    "vraag": "Welke index volgt de wereldaandelen-ETF IMIE?",
