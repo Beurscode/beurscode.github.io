@@ -34,7 +34,7 @@ TEKSTEN = {
 
 def maak(md):
     themas = ld.lees_eindtoets(md)
-    uit = {'stem': False, 'drempel': 16, 'aantal': 20,
+    uit = {'drempel': 16, 'aantal': 20,
            'teksten': {k: {'id': f'et-{k}', 'tekst': v} for k, v in TEKSTEN.items()},
            'themas': [{'nr': t['nr'], 'naam': t['naam'], 'kern': KERN[t['nr']][0], 'levels': KERN[t['nr']][1],
                        'basis': t['basis'], 'verdieping': t['verdieping']} for t in themas]}

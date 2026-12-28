@@ -448,7 +448,7 @@ def maak(md):
                 if oud in t:
                     t = t.replace(oud, nieuw); wijzigingen.append({'level': n, 'waar': waar, 'oud': oud, 'nieuw': nieuw})
             return t
-        uit = {'level': n, 'titel': L['titel'], 'badge': L.get('badge', ''), 'badgeIcoon': cfg['badge'], 'duur': L['duur'], 'stem': False,
+        uit = {'level': n, 'titel': L['titel'], 'badge': L.get('badge', ''), 'badgeIcoon': cfg['badge'], 'duur': L['duur'],
                'start': {'visual': cfg['start'], 'coach': [{'id': f'l{n}-start-1', 'tekst': fix(L['start']['coach'], 'les')}]},
                'terugblik': {'id': f'l{n}-terug-1', 'tekst': L.get('terugblik', 'Eerst twee vragen van de vorige levels.')}, 'blokjes': []}
         for b, B in enumerate(L['blokjes'], 1):
