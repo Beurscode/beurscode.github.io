@@ -167,22 +167,28 @@ export async function uitnodigingInfo(code) {
   if (error) throw new Error('niet-klaar');
   return data?.[0] || null;
 }
-export async function maakAccount({ code, email, wachtwoord, naamOuder, toestemmingTekst, voornaamKind }) {
+// Elk kind krijgt een eigen login op basis van het adres van de ouder: ouder+kdk-naam-xxxx@domein.
+export function loginVoorKind(ouderEmail, voornaam) {
+  const [lokaal, domein] = ouderEmail.toLowerCase().split('@');
+  const slug = voornaam.toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g, '').slice(0, 12) || 'kind';
+  const r = Array.from(crypto.getRandomValues(new Uint8Array(3)), (b) => b.toString(16).padStart(2, '0')).join('');
+  return `${lokaal}+kdk-${slug}-${r}@${domein}`;
+}
+export async function maakKind({ code, ouderEmail, voornaam, geboortejaar, wachtwoord, naamOuder, toestemmingTekst }) {
+  const email = loginVoorKind(ouderEmail, voornaam);
   const { data, error } = await sb.auth.signUp({ email, password: wachtwoord, options: { data: {
-    uitnodiging: code, toestemming: 'ja', toestemming_naam: naamOuder, toestemming_tekst: toestemmingTekst,
-    ...(voornaamKind ? { voornaam: voornaamKind } : {}) } } });
+    uitnodiging: code, toestemming: 'ja', toestemming_naam: naamOuder, toestemming_tekst: toestemmingTekst, voornaam, geboortejaar } } });
   if (error) {
     const m = error.message || '';
-    if (/already registered|already exists/i.test(m)) throw new Error('Er bestaat al een account met dit e-mailadres. Log gewoon in.');
     if (/password/i.test(m)) throw new Error('Kies een wachtwoord van minstens 8 tekens.');
-    if (/database error|niet \(meer\) geldig/i.test(m)) throw new Error('Deze uitnodiging is niet (meer) geldig. Vraag een nieuwe aan de beheerder.');
+    if (/database error|geldig|geen kinderen meer/i.test(m)) throw new Error('Dit kind kon niet toegevoegd worden: de gezinslink is verlopen of al voor 3 kinderen gebruikt. Vraag een nieuwe link aan de beheerder.');
     throw new Error('Het account maken lukte niet. ' + m);
   }
-  if (!data.session) throw new Error('Je account is gemaakt, maar je moet nog bevestigen via e-mail. Vraag de beheerder om hulp.');
+  if (!data.session) throw new Error('Het account is gemaakt, maar moet nog bevestigd worden. Vraag de beheerder om hulp.');
   return data.user;
 }
 export async function laadUitnodigingen() {
-  const { data, error } = await sb.from('uitnodigingen').select('*').order('aangemaakt', { ascending: false });
+  const { data, error } = await sb.from('uitnodigingen').select('*, gezin_leden(voornaam, geboortejaar)').order('aangemaakt', { ascending: false });
   if (error) throw new Error(/does not exist|schema cache|relation/i.test(error.message || '') ? 'niet-klaar' : error.message);
   return data || [];
 }

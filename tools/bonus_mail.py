@@ -82,6 +82,14 @@ def main():
         gebruikers = {u['id']: u.get('email') for u in api('/auth/v1/admin/users?per_page=200').get('users', [])}
     except Exception as e:
         print(f'bonus: e-mailadressen niet op te halen ({type(e).__name__})'); gebruikers = {}
+    # Kinderen die via een gezinslink meespelen: de mail gaat naar het echte adres van de ouder.
+    try:
+        ouders = {u['code']: u['email'] for u in (api('/rest/v1/uitnodigingen?select=code,email') or [])}
+        for g in (api('/rest/v1/gezin_leden?select=speler,code') or []):
+            if g['code'] in ouders:
+                gebruikers[g['speler']] = ouders[g['code']]
+    except Exception as e:
+        print(f'bonus: gezinslinks niet op te halen ({type(e).__name__})')
     gemeld = {(m['speler'], m['soort'], m['sleutel']) for m in (api('/rest/v1/bonus_meldingen?select=speler,soort,sleutel&verstuurd=eq.true') or [])}
     vandaag = datetime.date.today()
     for p in porten:

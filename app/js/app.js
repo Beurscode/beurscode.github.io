@@ -63,7 +63,7 @@ function loginScherm(fout = '') {
     h('div', { class: 'veld' }, h('label', { for: 'email' }, 'E-mailadres'), email),
     h('div', { class: 'veld' }, h('label', { for: 'ww' }, 'Wachtwoord'), ww), melding),
   h('div', { class: 'duw-onder' }, knop,
-    h('p', { class: 'klein', style: { textAlign: 'center', margin: 0 } }, 'Nieuw? Je krijgt een persoonlijke uitnodiging van de beheerder. Je logt maar één keer in op dit toestel.'),
+    h('p', { class: 'klein', style: { textAlign: 'center', margin: 0 } }, 'Kreeg je een gezinslink? Open die link en kies je naam. Je logt maar één keer in op dit toestel.'),
     h('button', { class: 'linkknop', type: 'button', onclick: privacyVenster }, 'Privacy')));
   toon(form);
 }
