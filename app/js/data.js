@@ -119,6 +119,18 @@ export function onthoudGesteld(codes, level = 17) {
   const oud = JSON.parse(localStorage.getItem(`kdk-gesteld-${level}`) || '[]');
   localStorage.setItem(`kdk-gesteld-${level}`, JSON.stringify([...new Set([...oud, ...codes])]));
 }
+// Bonuslevels: afgewerkt bewaren op het toestel, en (als de databank het al toelaat) ook in de voortgang.
+export function bewaarBonusAf(id, level, rij) {
+  const sleutel = `kdk-bonus-af-${id}`;
+  const af = new Set(JSON.parse(localStorage.getItem(sleutel) || '[]')); af.add(level);
+  localStorage.setItem(sleutel, JSON.stringify([...af]));
+  voerUit({ soort: 'voortgang', rij: { ...rij, bijgewerkt: new Date().toISOString() } }).catch(() => {});
+}
+export function bonusAf(id, voortgang = []) {
+  const af = new Set(JSON.parse(localStorage.getItem(`kdk-bonus-af-${id}`) || '[]'));
+  voortgang.forEach((v) => { if (v.level > 100 && v.afgewerkt) af.add(v.level); });
+  return af;
+}
 export async function bewaarVoortgang(rij) {
   await voerUit({ soort: 'voortgang', rij: { ...rij, bijgewerkt: new Date().toISOString() } });
 }

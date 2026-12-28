@@ -609,3 +609,17 @@ svg.grafiek.kaart-wereld { width: 100%; height: auto; max-height: none; }
 .dialoog-knoppen { display: flex; gap: 10px; margin-top: 8px; }
 .dialoog-knoppen .knop { flex: 1 1 0; min-height: 50px; padding: 0 10px; white-space: nowrap; }
 @keyframes dialoog-in { from { opacity: 0; } to { opacity: 1; } }
+
+/* Bonus: kies je eigen vijf en wie zei het */
+.kies-raster { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+.kies-knop { border: 1px solid var(--rand); background: var(--card); color: var(--tekst); border-radius: 12px; padding: 7px 8px; font: inherit; font-size: 13px; font-weight: 700; text-align: left; display: flex; justify-content: space-between; gap: 6px; }
+.kies-knop.gekozen { border-color: var(--accent); box-shadow: inset 0 0 0 2px var(--accent); }
+.kies-knop.uitkomst small { font-weight: 800; }
+.kies-knop.ster { background: var(--accent-zacht); }
+.kies-knop.failliet { opacity: .55; }
+.kies-lessen { display: flex; flex-direction: column; gap: 6px; }
+.kies-les { border: 1px solid var(--rand); background: var(--card); color: var(--tekst); border-radius: 12px; padding: 10px 12px; font: inherit; font-size: 15px; font-weight: 600; text-align: left; }
+.kies-les.gekozen { border-color: var(--accent); box-shadow: inset 0 0 0 2px var(--accent); }
+.kies-les.juist { background: var(--juist-zacht); border-color: var(--juist); }
+.kies-les.schud { animation: schud .35s; }
+@keyframes schud { 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }

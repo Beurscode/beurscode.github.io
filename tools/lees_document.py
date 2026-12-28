@@ -34,8 +34,31 @@ def lees_lesteksten(md):
     for titel, inhoud in _blokken(md[start:eind], '## '):
         m = re.match(r'Level (\d+) · (.+)', titel)
         if not m: continue
-        n = int(m.group(1))
-        L = {'level': n, 'titel': m.group(2).strip(), 'blokjes': [], 'sim': None}
+        levels[int(m.group(1))] = _les(int(m.group(1)), m.group(2).strip(), inhoud)
+    return levels
+
+def lees_bonus_lessen(md):
+    """De bonuslevels in de lesteksten ('## Bonus · Titel'), behalve het bonuslevel met de € 1.000 (eigen scherm)."""
+    start = md.index('\n# Lesteksten')
+    eind = md.find('\n# ', start + 5); eind = len(md) if eind < 0 else eind
+    uit = {}
+    for titel, inhoud in _blokken(md[start:eind], '## '):
+        m = re.match(r'Bonus · (.+)', titel)
+        if not m or '1.000' in titel: continue
+        uit[m.group(1).strip()] = _les(0, m.group(1).strip(), inhoud)
+    return uit
+
+def lees_bonus_vragen(md):
+    start = md.index('\n# Vragenbank')
+    eind = md.find('\n# ', start + 5); eind = len(md) if eind < 0 else eind
+    uit = {}
+    for titel, inhoud in _blokken(md[start:eind], '## '):
+        m = re.match(r'Bonus: (.+?)\s*\(', titel)
+        if m: uit[m.group(1).strip()] = _vragen(inhoud)
+    return uit
+
+def _les(n, titel, inhoud):
+        L = {'level': n, 'titel': titel, 'blokjes': [], 'sim': None}
         kopstuk = inhoud.split('\n### ')[0]
         dm = re.search(r'ongeveer (\d+) minuten \(basis\), (\d+) minuten', kopstuk)
         L['duur'] = {'basis': int(dm.group(1)), 'verdieping': int(dm.group(2))} if dm else {'basis': 14, 'verdieping': 17}
@@ -96,8 +119,7 @@ def lees_lesteksten(md):
                         L['badge'] = bm.group(1) if bm else ''
                         L['afsluitingScherm'] = _ontmd(lm.group(2))
                     if lm.group(1) == 'Coach': L['afsluiting'] = _ontmd(lm.group(2))
-        levels[n] = L
-    return levels
+        return L
 
 def lees_vragen(md):
     start = md.index('\n# Vragenbank')
@@ -106,7 +128,11 @@ def lees_vragen(md):
     for titel, inhoud in _blokken(md[start:eind], '## '):
         m = re.match(r'Level (\d+):', titel)
         if not m: continue
-        n = int(m.group(1)); V = {}
+        uit[int(m.group(1))] = _vragen(inhoud)
+    return uit
+
+def _vragen(inhoud):
+        V = {}
         stukken = re.split(r'\n(?=\*\*[BV]\d+\.\*\*)', inhoud)
         for s in stukken:
             vm = re.match(r'\*\*([BV]\d+)\.\*\*\s*(.+?)\n', s.strip() + '\n')
@@ -122,8 +148,7 @@ def lees_vragen(md):
             uitleg = _ontmd(um.group(1)) if um else ''
             uitleg = uitleg[:1].upper() + uitleg[1:]
             V[code] = {'vraag': vraag, 'opties': opties, 'juist': juist, 'uitleg': uitleg}
-        uit[n] = V
-    return uit
+        return V
 
 def lees_kraken(md):
     start = md.index('## Teksten bij het kraken')

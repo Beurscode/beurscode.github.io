@@ -324,6 +324,115 @@ C[16] = dict(
     sim=dict(type='daling', sleutels={'Coach bij de start': 'start', 'Coach na een paar keer': 'naPaarKeer'}), fixes=[])
 
 
+# ---------- Bonuslevels (openen na de eindtest, geen getal van de code) ----------
+def _maandpos(j, m, start=(2001, 1), eind=(2026, 11)):
+    n = (eind[0] - start[0]) * 12 + eind[1] - start[1]
+    return round(((j - start[0]) * 12 + m - start[1]) / n, 3)
+CB = {
+ 'Het beursnieuws ontcijferd': dict(level=101, sleutel='nieuws', badge='📰',
+    start=emoji('📰', 'Het beursnieuws ontcijferd', 'ECB verhoogt de rente · Dow Jones −600 punten'),
+    beelden={1: {0: kaarten([('🇧🇪', 'BEL20', 'België'), ('🇳🇱', 'AEX', 'Nederland'), ('🇩🇪', 'DAX', 'Duitsland'), ('🇺🇸', 'S&P 500 · Dow Jones · Nasdaq', 'de VS'), ('🇯🇵', 'Nikkei', 'Japan')],
+                             'Indexen in het nieuws', kolommen=2, opeenvolgend=True),
+                 2: vergelijk(('📉', 'Dow Jones', ['−600 punten', 'van 50.000: −1,2%']), ('📉', 'BEL20', ['−60 punten', 'van 5.000: −1,2%']), 'Punten of procent?', 'Allebei even veel gezakt. Kijk altijd naar het procent.'),
+                 3: kaarten([('🏆', 'Record', 'de hoogste stand ooit'), ('↘️', 'Correctie', '10 tot 20% onder de top'), ('🐻', 'Berenmarkt', 'meer dan 20% onder de top')], 'Drie woorden uit het nieuws', opeenvolgend=True)},
+             2: {0: kaarten([('🇪🇺', 'ECB', 'waakt over de euro'), ('🇺🇸', 'Fed', 'waakt over de dollar'), ('🎯', 'Het doel', 'inflatie rond 2% per jaar')], 'De centrale banken'),
+                 1: stroom('Als de rente stijgt', [('⬆️', 'Rente hoger', 'de centrale bank beslist'), ('🏦', 'Lenen duurder', 'sparen brengt meer op'), ('🛒', 'Minder uitgeven', 'mensen en bedrijven'), ('🏷️', 'Prijzen stijgen trager', 'de inflatie remt af', 1)]),
+                 3: vergelijk(('✅', 'Zoals verwacht', ['zat al in de koers', 'de koersen bewegen weinig']), ('❗', 'Een verrassing', ['zat nog niet in de koers', 'de koersen bewegen meer']), 'Waarom reageert de beurs vooraf?')},
+             3: {0: stroom('Bedrijfsresultaten, vier keer per jaar', [('💶', 'Omzet', 'alles wat verkocht is'), ('➖', 'Kosten', 'loon, grondstoffen, huur'), ('⭐', 'Winst', 'wat overblijft'), ('🔭', 'Vooruitzicht', 'wat het bedrijf verwacht', 1)]),
+                 1: vergelijk(('📈', 'Winst dit jaar', ['hoger dan vorig jaar']), ('🔭', 'Wat beleggers verwachtten', ['nog hoger'], 1), 'Meer winst, toch een lagere koers', 'Het verschil met de verwachting doet de koers bewegen.'),
+                 2: emoji('⚠️', 'Winstwaarschuwing', 'het bedrijf verwacht minder winst dan het eerder zei')},
+             4: {0: kaarten([('📱', 'Apple', 'iPhone'), ('💻', 'Microsoft', 'Windows, Office'), ('🧠', 'Nvidia', 'chips voor AI'), ('🔎', 'Alphabet', 'Google, YouTube'),
+                             ('📦', 'Amazon', 'webwinkel, cloud'), ('💬', 'Meta', 'Facebook, Instagram'), ('🚗', 'Tesla', 'elektrische auto’s')], 'De Magnificent 7', opeenvolgend=True),
+                 1: emoji('🧮', 'Beurswaarde', 'de koers van één aandeel × het aantal aandelen'),
+                 2: lijst('Hoe zwaar de grootste wegen', [('De Magnificent 7 in de S&P 500', '± een derde'), ('De 10 grootste bedrijven in de wereldlijst MSCI ACWI', '± een kwart')],
+                          voetnoot='S&P 500: december 2026 (32,6%). MSCI ACWI: 31 juli 2026 (24,2%). De weging verandert elke dag.'),
+                 4: kaarten([('🇯🇵', '1989', 'Japan: bijna de helft van de wereldwijde beurswaarde'), ('📉', 'Daarna', 'zakte dat sterk'), ('⚖️', 'Een index', 'past zich vanzelf aan')], 'De grootste blijven niet altijd de grootste', opeenvolgend=True)},
+             5: {0: kaarten([('🛢️', 'Energie', 'duurdere olie en gas'), ('🚧', 'Invoertarieven', 'extra belasting op spullen uit het buitenland'), ('📰', 'Oorlog', 'onzekerheid'), ('🏭', 'Recessie', 'de economie krimpt')],
+                             'Nieuws dat de beurs beweegt', kolommen=2, opeenvolgend=True),
+                 2: {'type': 'lijnen', 'titel': 'Wereldaandelen sinds 2001: € 100', 'yAs': '€', 'series': [{'naam': 'wereldaandelen', 'bron': 'wereldMaand', 'start': 100}],
+                     'xLabels': ['2001', '2013', '2026'], 'duur': 3000, 'markers': [
+                         {'reeks': 0, 'positie': _maandpos(2003, 3), 'label': '2003', 'tekst': 'Na de internetbubbel: het dieptepunt kwam pas in maart 2003.'},
+                         {'reeks': 0, 'positie': _maandpos(2009, 2), 'label': '2009', 'tekst': 'De financiële crisis van 2008: begin 2009 het dieptepunt.'},
+                         {'reeks': 0, 'positie': _maandpos(2020, 3), 'label': 'corona', 'tekst': 'Maart 2020: corona. Begin 2021 stond de koers terug op het niveau van februari 2020.'},
+                         {'reeks': 0, 'positie': _maandpos(2022, 9), 'label': '2022', 'tekst': '2022: hoge inflatie en stijgende rente.'}],
+                     'voetnoot': MAANDSTANDEN}},
+             6: {0: stroom('Zo groeit een bubbel', [('📈', 'De prijs stijgt', 'mensen merken het'), ('👥', 'Meer mensen kopen', 'omdat de prijs stijgt'), ('🚀', 'Nog hoger', 'nieuwe kopers duwen'), ('💥', 'Geen nieuwe kopers', 'de bel knapt', 1)]),
+                 1: staven('De Nasdaq rond de internetbubbel', [{'label': 'maart 2000', 'waarde': 5049, 'tekst': '5.049'}, {'label': 'okt. 2002', 'waarde': 1114, 'tekst': '1.114 (−78%)'},
+                                                                 {'label': 'april 2015', 'waarde': 5056, 'tekst': '5.056'}], opeenvolgend=True, tempo=700, voetnoot='Nasdaq Composite, slotstand in punten.'),
+                 3: vergelijk(('🫧', 'Wie aan een bubbel denkt', ['hoge prijzen', 'enorme investeringen in AI']), ('🏭', 'Wie dat niet doet', ['echte, grote winsten', 'anders dan veel bedrijven in 2000']), 'En AI?', 'Niemand weet het vooraf.')}},
+    sim=dict(type='rentehendel', sleutels={'Coach bij de start': 'start', 'Coach na de opdracht': 'na'})),
+ 'Zelf aandelen kiezen?': dict(level=102, sleutel='aandelen', badge='🔍',
+    start=emoji('🔍', 'Zelf aandelen kiezen?', 'twintig bedrijfjes, jij kiest er vijf'),
+    beelden={1: {0: vergelijk(('⚖️', 'De balans', ['wat het bedrijf bezit', 'betaald met eigen geld of schulden']), ('🧾', 'De resultatenrekening', ['omzet min kosten', 'is de winst']), 'Het jaarverslag'),
+                 1: lijst('Koers-winstverhouding (K/W)', [('Koers van één aandeel', '€ 20'), ('Winst per aandeel', '€ 1')], ('K/W: 20 ÷ 1', '20'), 'De hele wereldbeurs: rond 20 (eind 2026).'),
+                 2: lijst('Dividendrendement', [('Dividend per jaar', '€ 0,60'), ('Koers van één aandeel', '€ 20')], ('0,60 ÷ 20', '3%'))},
+             2: {0: stroom('Wat is een aandeel waard?', [('🪙', 'Winst volgend jaar', 'telt het meest'), ('🪙', 'Over 10 jaar', 'telt minder'), ('🌫️', 'Over 30 jaar', 'onzeker'), ('🏺', 'Alles samen', 'wat het aandeel waard is', 1)]),
+                 1: vergelijk(('🅰️', 'Bedrijf A', ['30 keer de winst']), ('🅱️', 'Bedrijf B', ['15 keer de winst']), 'Vergelijken', 'Groeit A sneller? Heeft het minder schulden?'),
+                 2: emoji('⚖️', 'Jouw schatting tegenover de koers', 'De koers is de schatting van alle kopers en verkopers samen.')},
+             3: {0: kaarten([('🌱', 'Groei', 'snel groeiende bedrijven, hoge K/W'), ('🔍', 'Waarde', 'te goedkoop volgens de belegger, lage K/W'), ('🚰', 'Dividend', 'stabiele bedrijven, elk jaar dividend')],
+                            'Drie stijlen', opeenvolgend=True, voetnoot='Geen enkele stijl wint altijd.'),
+                 1: vergelijk(('📈', 'Voor het dividend', ['aandeel € 20', 'op je rekening € 0']), ('💶', 'Na het dividend', ['aandeel ± € 19,40', 'op je rekening € 0,60, min 30% roerende voorheffing']),
+                              'Een dividend is geen extra geld', 'Rekenvoorbeeld.')},
+             4: {0: kaarten([('📰', 'Wat iedereen weet', 'zit al in de koers'), ('⭐', 'Weinig steraandelen', '± 4 op 100 maakten alle meerwinst'), ('🧑‍💼', 'Ook profs', '± 9 op 10 deden het minder goed dan hun index')],
+                            'Waarom is het moeilijk?', opeenvolgend=True),
+                 2: lijst('Beurstaks op een aankoop van € 300', [('Los aandeel (0,35%)', '€ 1,05'), ('De meeste ETF’s (0,12%)', '€ 0,36')])},
+             5: {0: emoji('🚀', 'GameStop, januari 2021', 'op een bepaald moment ± 1.600% hoger, begin februari weer diep gezakt')}},
+    sim=dict(type='kiesVijf', sleutels={'Coach bij de start': 'start', 'Coach na een paar keer': 'naPaarKeer'})),
+ 'Bekende beleggers': dict(level=103, sleutel='beleggers', badge='📚',
+    start=emoji('📚', 'Bekende beleggers', 'Graham · Buffett · Bogle · Lynch · Burry'),
+    beelden={1: {0: emoji('📘', 'Benjamin Graham', 'De intelligente belegger, 1949'),
+                 1: vergelijk(('😄', 'Mister Market is vrolijk', ['hij roept een hoge prijs']), ('😟', 'Mister Market is bang', ['hij roept een lage prijs']), 'Mister Market belt aan', 'Jij kiest zelf: kopen, verkopen of niets doen.')},
+             2: {0: emoji('🏢', 'Warren Buffett', 'leerling van Graham, houdt bedrijven heel lang'),
+                 1: vergelijk(('📊', 'Een goedkoop indexfonds', ['volgt de S&P 500', '± 7% per jaar'], 1), ('🎩', 'Vijf dure fondsen van fondsen', ['gekozen door een prof', '± 2% per jaar']),
+                              'De weddenschap, 2008 tot 2017', 'Na alle kosten. Het verleden is geen garantie voor de toekomst.')},
+             3: {0: kaarten([('📅', '1976', 'het eerste indexfonds voor gewone beleggers'), ('🎯', 'Het doel', '150 miljoen dollar'), ('💧', 'Opgehaald', '11 miljoen dollar'), ('😂', 'De bijnaam', 'Bogle’s Folly')],
+                            'John Bogle', kolommen=2, opeenvolgend=True)},
+             4: {0: emoji('🛒', 'Peter Lynch', '1977 tot 1990: gemiddeld ± 29% per jaar'),
+                 1: emoji('🏠', 'Michael Burry', 'zag de crisis van 2008 vroeg aankomen'),
+                 2: kaarten([('🔍', 'Lynch', 'begrijp waarin je belegt'), ('⏳', 'Burry', 'gelijk hebben vraagt geduld')], 'Wat leren ze ons?')}},
+    sim=dict(type='wieZeiHet', sleutels={'Coach bij de start': 'start', 'Coach na het spel': 'na'})),
+}
+
+def maak_bonus(md):
+    lessen, vragen = ld.lees_bonus_lessen(md), ld.lees_bonus_vragen(md)
+    for titel, cfg in CB.items():
+        L, V, n = lessen[titel], vragen[titel], cfg['level']
+        uit = {'level': n, 'bonus': True, 'sleutel': cfg['sleutel'], 'titel': titel, 'badge': L.get('badge', ''), 'badgeIcoon': cfg['badge'], 'duur': L['duur'], 'stem': False,
+               'start': {'visual': cfg['start'], 'coach': [{'id': f'l{n}-start-1', 'tekst': L['start']['coach']}]},
+               'terugblik': {'id': f'l{n}-terug-1', 'tekst': L.get('terugblik', 'Eerst een paar vragen van de vorige levels.')}, 'blokjes': []}
+        for b, B in enumerate(L['blokjes'], 1):
+            zinnen = [z for K in B['kaarten'] for z in K['coach']]
+            beelden = cfg['beelden'].get(b, {})
+            kaarten_uit, huidige = [], None
+            for i, z in enumerate(zinnen):
+                if i in beelden or huidige is None:
+                    huidige = {'visual': beelden.get(i), 'coach': []}; kaarten_uit.append(huidige)
+                regel = {'id': f'l{n}-b{b}-{i + 1}', 'tekst': z['tekst']}
+                if z['verdieping']: regel['verdieping'] = True
+                huidige['coach'].append(regel)
+            blok = {'titel': B['titel'], 'kaarten': kaarten_uit, 'vragen': B['vragen'], 'extra': B['extra']}
+            if B['enkelVerdieping']: blok['enkelVerdieping'] = True
+            uit['blokjes'].append(blok)
+        S, sc = L['sim'], cfg['sim']
+        coach = {}
+        for k, r in enumerate(S['regels'], 1):
+            if sc['sleutels'].get(r['label']): coach[sc['sleutels'][r['label']]] = {'id': f'l{n}-sim-{k}', 'tekst': r['tekst']}
+        uit['simulatie'] = {'titel': S['titel'], 'type': sc['type'], 'coach': coach}
+        uit['afsluiting'] = {'coach': {'id': f'l{n}-einde-1', 'tekst': L['afsluiting']}}
+        uit['vragen'] = V
+        uit['algemeen'] = {'vragenIntro': {'id': 'alg-vragen-1', 'tekst': 'Eens kijken of je alles goed onthouden hebt.'}, 'extraIntro': {'id': 'alg-extra-1', 'tekst': 'Nu volgen extra vragen voor wie verder wil. Ze tellen niet mee voor je badge, dus probeer gerust.'},
+                           'extraLaag': {'id': 'alg-extra-2', 'tekst': 'De extra vragen waren moeilijker. Kijk gerust nog eens terug.'},
+                           'herhaling': {'id': 'alg-herh-1', 'tekst': 'Nog niet genoeg juist voor dit level. We doen de blokjes met fouten nog eens, met dezelfde vragen in een andere volgorde.'},
+                           'herkansing': {'id': 'alg-herk-1', 'tekst': 'Deze vraag kwam al eens. Probeer opnieuw.'}}
+        for b in uit['blokjes']:
+            for c in b['vragen'] + b['extra']: assert c in V, f'{titel}: vraag {c} ontbreekt in de vragenbank'
+        with open(os.path.join(UIT, f'level{n}.json'), 'w', encoding='utf-8') as f:
+            json.dump(uit, f, ensure_ascii=False, indent=1); f.write('\n')
+    with open(os.path.join(UIT, 'bonuslevels.json'), 'w', encoding='utf-8') as f:
+        json.dump([{'level': c['level'], 'sleutel': c['sleutel'], 'titel': t, 'badge': lessen[t].get('badge', ''), 'badgeIcoon': c['badge'], 'duur': lessen[t]['duur']} for t, c in CB.items()], f, ensure_ascii=False, indent=1); f.write('\n')
+    print(f'{len(CB)} bonuslevels gemaakt.')
+
+
 def maak(md):
     lessen, vragen, kraken = ld.lees_lesteksten(md), ld.lees_vragen(md), ld.lees_kraken(md)
     wijzigingen = []
@@ -387,4 +496,5 @@ def maak(md):
     print(f'{len(range(2, 17))} levels gemaakt, {len(uniek)} tekstwijzigingen.')
 
 if __name__ == '__main__':
-    maak(open(sys.argv[1] if len(sys.argv) > 1 else '/home/claude/doc.md', encoding='utf-8').read())
+    _md = open(sys.argv[1] if len(sys.argv) > 1 else '/home/claude/doc.md', encoding='utf-8').read()
+    maak(_md); maak_bonus(_md)

@@ -786,5 +786,80 @@ function daling(sim, ctx) {
     h('p', { class: 'klein', style: { margin: 0 } }, 'In euro, zonder kosten. De schaal past zich aan. Eén periode van 10 jaar: het verleden is geen garantie voor de toekomst.'));
 }
 
-export const SIMULATIES = { sneeuwbal, frituur, broker, blijven, spreiding, wereldkaart, kostenschuif, beheerders, rentewip, goudcrisis, instap, fraude, daling };
+// ---------- Bonus: de rentehendel van de centrale bank ----------
+function rentehendel(sim, ctx) {
+  const START = 2; let rente = START, bewogen = false;
+  const leen = h('b', { class: 'groot-getal', style: { fontSize: '24px' } }); const leenSub = h('div', { class: 'klein' });
+  const spaar = h('b', {}); const oblig = h('b', {});
+  const pijl = (v) => (v > START ? '▲ hoger' : v < START ? '▼ lager' : '= gelijk');
+  const reken = () => {
+    const r = (rente + 3) / 100 / 12, n = 60;
+    const maand = 10000 * r / (1 - (1 + r) ** -n);
+    leen.textContent = euro(maand, 0); leenSub.textContent = `per maand, aan ${pct(rente + 3, 2)} (rekenvoorbeeld: ECB-rente + 3 procentpunt)`;
+    spaar.textContent = rente === START ? 'vertrekpunt' : `${pijl(rente)}, meestal trager en minder`;
+    oblig.textContent = rente === START ? 'vertrekpunt' : `${pijl(rente)} dan bij ${pct(START)}`;
+  };
+  const el = h('div', { class: 'kaart visual sim' },
+    h('div', { class: 'klein', style: { textAlign: 'center' } }, 'Rekenvoorbeeld, geen voorspelling'),
+    schuif({ label: 'Rente van de ECB', min: 0, max: 5, stap: 0.25, waarde: rente, toon: (v) => pct(v, 2), opWijzig: (v) => { rente = v; reken(); if (!bewogen && v !== START) { bewogen = true; setTimeout(() => ctx.zeg('na'), 900); } } }),
+    vak('Lening van € 10.000 over 5 jaar', leen, leenSub),
+    h('div', { class: 'rij' }, vak('Spaarrente bij de bank', spaar), vak('Rente op een nieuwe obligatie', oblig)),
+    h('div', { class: 'melding', style: { background: 'var(--spoor)' } }, 'En de beurs? Die reageert vooral op wat beleggers niet verwachtten.'));
+  reken();
+  return el;
+}
+
+// ---------- Bonus: kies je eigen vijf ----------
+const BEDRIJFJES = ['🍕 Pizzaplaneet', '🚲 Fietsfabriek', '🎮 Spelstudio', '🧃 Sapjesbar', '🛰️ Ruimtevaart', '🧸 Speelgoedhuis', '🌱 Groene stroom', '👟 Sneakerwerk', '📚 Boekenbus', '🧁 Taartjeszaak',
+  '🚚 Pakjesdienst', '🎧 Muziekapp', '🤖 Zorgrobot', '🍫 Chocoladehuis', '🔋 Batterijfabriek', '🏕️ Kampeerwinkel', '🐶 Dierenvoer', '🧪 Medicijnlab', '☕ Koffiebar', '🛠️ Gereedschap'];
+// Wat € 1 na 20 jaar waard is: een paar groeien heel sterk, veel weinig, sommige gaan failliet.
+const UITKOMSTEN = [25, 4, 3, 2, 1.8, 1.6, 1.4, 1.2, 1.1, 1, 0.9, 0.8, 0.6, 0.5, 0.3, 0.2, 0, 0, 0, 0];
+function kiesVijf(sim, ctx) {
+  let gekozen = new Set(), rondes = 0;
+  const raster = h('div', { class: 'kies-raster' }); const uitslag = h('div', {}); const telling = h('div', { class: 'klein', style: { textAlign: 'center' } });
+  const knopSpeel = h('button', { class: 'knop klein-knop', disabled: true, onclick: () => speel() }, 'Speel 20 jaar af');
+  const teken = () => {
+    raster.replaceChildren(...BEDRIJFJES.map((b, i) => h('button', { class: `kies-knop${gekozen.has(i) ? ' gekozen' : ''}`, 'aria-pressed': String(gekozen.has(i)),
+      onclick: () => { if (gekozen.has(i)) gekozen.delete(i); else if (gekozen.size < 5) gekozen.add(i); teken(); } }, b)));
+    telling.textContent = `${gekozen.size} van 5 gekozen`; knopSpeel.disabled = gekozen.size !== 5;
+  };
+  const speel = () => {
+    const mix = [...UITKOMSTEN].sort(() => Math.random() - 0.5);
+    const jouw = [...gekozen].reduce((t, i) => t + 100 * mix[i], 0);
+    const alle = mix.reduce((t, m) => t + 25 * m, 0);
+    rondes++;
+    raster.replaceChildren(...BEDRIJFJES.map((b, i) => h('div', { class: `kies-knop uitkomst${gekozen.has(i) ? ' gekozen' : ''}${mix[i] >= 10 ? ' ster' : ''}${mix[i] === 0 ? ' failliet' : ''}` },
+      b, h('small', {}, mix[i] === 0 ? 'failliet' : `× ${String(mix[i]).replace('.', ',')}`))));
+    const wint = jouw > alle;
+    uitslag.replaceChildren(h('div', { class: 'rij' }, vak('Jouw vijf (5 × € 100)', h('b', { class: 'groot-getal', style: { fontSize: '22px' } }, e0(jouw))),
+      vak('Alle twintig (20 × € 25)', h('b', { class: 'groot-getal', style: { fontSize: '22px' } }, e0(alle)))),
+      h('div', { class: `melding ${wint ? 'goed' : ''}`, style: wint ? {} : { background: 'var(--spoor)' } }, wint ? 'Deze keer won jij: je had het steraandeel gekozen.' : 'Deze keer won "alle twintig samen".'),
+      h('button', { class: 'knop tweede klein-knop', onclick: () => { gekozen = new Set(); uitslag.replaceChildren(); teken(); knopSpeel.hidden = false; } }, 'Opnieuw kiezen'));
+    knopSpeel.hidden = true; telling.textContent = '';
+    if (rondes >= 2) setTimeout(() => ctx.zeg('naPaarKeer'), 800);
+  };
+  teken();
+  return h('div', { class: 'kaart visual sim' }, h('div', { class: 'klein', style: { textAlign: 'center' } }, 'Rekenvoorbeeld: je belegt € 500 voor 20 jaar. Een paar bedrijfjes groeien heel sterk, veel weinig, sommige gaan failliet.'),
+    telling, raster, knopSpeel, uitslag);
+}
+
+// ---------- Bonus: wie zei het? ----------
+const LESSEN = [['De beurs heeft een humeur. Jij hoeft het niet te volgen.', 'Graham'], ['Lage kosten winnen het vaak van slimme keuzes.', 'Buffett'],
+  ['Koop gewoon de hele markt.', 'Bogle'], ['Beleg in wat je begrijpt.', 'Lynch'], ['Gelijk hebben vraagt geduld.', 'Burry']];
+function wieZeiHet(sim, ctx) {
+  let actief = null; const goed = new Set();
+  const melding = h('div', { class: 'klein', style: { textAlign: 'center', minHeight: '1.4em' } }, 'Tik eerst op een les, dan op de belegger.');
+  const kaarten = LESSEN.map(([les, wie], i) => h('button', { class: 'kies-les', onclick: () => { if (goed.has(i)) return; actief = i; kaarten.forEach((k, j) => k.classList.toggle('gekozen', j === i)); melding.textContent = 'Wie leert ons dit?'; } }, les));
+  const namen = ['Graham', 'Buffett', 'Bogle', 'Lynch', 'Burry'].map((n) => h('button', { class: 'knop tweede klein-knop', onclick: () => {
+    if (actief === null) { melding.textContent = 'Tik eerst op een les.'; return; }
+    if (LESSEN[actief][1] === n) {
+      goed.add(actief); kaarten[actief].classList.remove('gekozen'); kaarten[actief].classList.add('juist'); kaarten[actief].append(h('b', {}, ` · ${n}`));
+      actief = null; melding.textContent = goed.size === LESSEN.length ? 'Alles juist!' : 'Juist! Volgende les.';
+      if (goed.size === LESSEN.length) ctx.zeg('na');
+    } else { melding.textContent = `Niet ${n}. Probeer een andere naam.`; kaarten[actief].classList.add('schud'); setTimeout(() => kaarten[actief]?.classList.remove('schud'), 400); }
+  } }, n));
+  return h('div', { class: 'kaart visual sim' }, h('div', { class: 'kies-lessen' }, kaarten), melding, h('div', { class: 'keuzeknoppen', style: { flexWrap: 'wrap' } }, namen));
+}
+
+export const SIMULATIES = { sneeuwbal, frituur, broker, blijven, spreiding, wereldkaart, kostenschuif, beheerders, rentewip, goudcrisis, instap, fraude, daling, rentehendel, kiesVijf, wieZeiHet };
 export const EXTRA_BEELDEN = { strategieen, samHanne, ladder, tabel, watPast };

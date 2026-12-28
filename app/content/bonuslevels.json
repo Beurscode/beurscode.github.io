@@ -1,0 +1,35 @@
+[
+ {
+  "level": 101,
+  "sleutel": "nieuws",
+  "titel": "Het beursnieuws ontcijferd",
+  "badge": "Nieuwslezer",
+  "badgeIcoon": "📰",
+  "duur": {
+   "basis": 16,
+   "verdieping": 21
+  }
+ },
+ {
+  "level": 102,
+  "sleutel": "aandelen",
+  "titel": "Zelf aandelen kiezen?",
+  "badge": "Aandelenspeurder",
+  "badgeIcoon": "🔍",
+  "duur": {
+   "basis": 15,
+   "verdieping": 17
+  }
+ },
+ {
+  "level": 103,
+  "sleutel": "beleggers",
+  "titel": "Bekende beleggers",
+  "badge": "Beleggerskenner",
+  "badgeIcoon": "📚",
+  "duur": {
+   "basis": 14,
+   "verdieping": 16
+  }
+ }
+]

@@ -37,6 +37,7 @@ async function laadAlles() {
   const beheerder = st.profiel?.rol === 'beheerder';
   st.levels = lijst.map((l) => ({ ...l, beschikbaar: l.klaar && (l.vrijgegeven !== false || beheerder), test: l.klaar && l.vrijgegeven === false,
     ...(st.voortgang.find((v) => v.level === l.level) || {}) }));
+  st.bonuslevels = await fetch('content/bonuslevels.json').then((r) => r.json()).catch(() => []);
 }
 
 const gekraakt = () => st.code.filter((c) => c.gekraakt).length;
@@ -236,8 +237,17 @@ function leerpad() {
     h('span', { class: 'nr' }, bonusOpen ? '💶' : svg('slot', 16)),
     h('span', { style: { display: 'flex', flexDirection: 'column' } }, h('span', { class: 'naam' }, 'Bonus: beleg je € 1.000'),
       h('span', { class: 'sub' }, et.geslaagd ? 'Verdeel je geld en volg het een jaar' : bonusOpen ? 'Open om te testen' : 'Na de eindtest')));
+  // De andere bonuslevels: wie de basis kent, krijgt er extra achtergrond bij (na de eindtest, de beheerder altijd).
+  const bonusAf = data.bonusAf(st.gebruiker.id, st.voortgang);
+  const bonusLevels = (st.bonuslevels || []).map((b) => {
+    const af = bonusAf.has(b.level);
+    return h('button', { class: `levelrij${af ? ' af' : ''}${!bonusOpen ? ' dicht' : ''}`, disabled: !bonusOpen || undefined, onclick: () => openLevel(b.level) },
+      h('span', { class: 'nr' }, bonusOpen ? toonIcoon(b.badgeIcoon) : svg('slot', 16)),
+      h('span', { style: { display: 'flex', flexDirection: 'column' } }, h('span', { class: 'naam' }, `Bonus: ${b.titel}`),
+        h('span', { class: 'sub' }, af ? (ouder ? 'Afgewerkt' : `Badge behaald: ${b.badge}`) : et.geslaagd ? `Extra achtergrond · ${b.duur.basis} à ${b.duur.verdieping} min` : bonusOpen ? 'Open om te testen' : 'Na de eindtest')));
+  });
   toon(h('main', { class: 'scherm met-nav' }, kop(), coach, ouder ? null : kluisKaart, h('h3', {}, 'Leerpad'),
-    h('div', { style: { display: 'flex', flexDirection: 'column', gap: '10px' } }, rijen, eindtestRij, bonusRij),
+    h('div', { style: { display: 'flex', flexDirection: 'column', gap: '10px' } }, rijen, eindtestRij, bonusRij, bonusLevels),
     ENQUETE_URL && et.geslaagd ? h('a', { class: 'kaart', href: ENQUETE_URL, target: '_blank', rel: 'noopener', style: { display: 'flex', flexDirection: 'column', gap: '4px', textDecoration: 'none', color: 'inherit' } },
       h('b', {}, 'Help de app beter maken'), h('span', { class: 'zacht' }, ouder ? 'Vul de korte enquête in.' : 'Vul samen met je ouder de korte enquête in.')) : null), navBalk('leerpad', ga));
 }
