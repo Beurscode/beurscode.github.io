@@ -61,18 +61,12 @@
         "score": 5
        },
        {
-        "icoon": "🏢",
-        "naam": "Eén aandeel",
-        "score": 0,
-        "uitleg": "± 3 keer zo veel schommeling als een brede index"
-       },
-       {
         "icoon": "₿",
         "naam": "Bitcoin",
         "score": 6
        }
       ],
-      "voetnoot": "Bron: het essentiële-informatiedocument (EID) van elke belegging. Eén aandeel heeft geen EID. Bron daarvoor: Northern Trust, Amerikaanse aandelen 1999–2018."
+      "voetnoot": "Bron: het essentiële-informatiedocument (EID) van elke belegging."
      },
      "coach": [
       {
@@ -89,7 +83,7 @@
       },
       {
        "id": "l16-b1-4",
-       "tekst": "Eén los aandeel heeft meer risico dan wereldaandelen. Een officiële score krijgt het niet, maar onderzoek bij 6.000 Amerikaanse aandelen toont het verschil: het middelste aandeel schommelde ongeveer drie keer zo veel als een index met 3.000 bedrijven. Gaat het slecht met dat ene bedrijf, dan is er geen ander bedrijf om dat op te vangen. Je kan zelfs alles verliezen. Bitcoin krijgt 6 op 7, de hoogste score op de ladder. Daar zijn de stijgingen en de dalingen het grootst. Hoe hoger de score, hoe meer je geld op en neer kan gaan."
+       "tekst": "Eén los aandeel heeft meer risico dan wereldaandelen. Een officiële score krijgt het niet, dus het staat niet op de ladder. Onderzoek bij 6.000 Amerikaanse aandelen toont wel het verschil: het middelste aandeel schommelde ongeveer drie keer zo veel als een index met 3.000 bedrijven. Gaat het slecht met dat ene bedrijf, dan is er geen ander bedrijf om dat op te vangen. Je kan zelfs alles verliezen. Bitcoin krijgt 6 op 7, de hoogste score op de ladder. Daar zijn de stijgingen en de dalingen het grootst. Hoe hoger de score, hoe meer je geld op en neer kan gaan."
       },
       {
        "id": "l16-b1-5",
