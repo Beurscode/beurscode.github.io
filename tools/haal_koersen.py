@@ -84,8 +84,8 @@ except Exception as e:
     print(f'eurusd: ophalen mislukt ({type(e).__name__}: {e})'); fout = True
 # Bonuslevel: dagkoersen van echte ETF's in euro (de jaarlijkse kost zit al in de koers). Aan de gebruiker tonen we
 # enkel de index. Eerst Yahoo Finance, anders Stooq.
-BONUS = {'aandelen': ['IWDA.AS', 'EUNL.DE'], 'obligaties': ['EUNA.DE', 'AGGH.AS'], 'goud': ['4GLD.DE', 'IGLN.AS'],
-         'nasdaq': ['SXRV.DE', 'CNDX.AS'], 'bitcoin': ['VBTC.DE', 'IB1T.DE', 'BTCW.DE', 'BTCE.DE']}
+BONUS = {'aandelen': ['IMIE.PA'], 'obligaties': ['AEGE.DE'], 'goud': ['SGLD.AS', 'SGLD.L'],
+         'nasdaq': ['CNDX.AS', 'CNDX.L'], 'bitcoin': ['BITC.PA', 'BITC.AS', 'BITC.DE', 'BITC.SW']}
 def yahoo(t):
     url = f'https://query1.finance.yahoo.com/v8/finance/chart/{t}?range=2y&interval=1d'
     req = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0'})
@@ -125,7 +125,7 @@ for naam, tickers in BONUS.items():
             except Exception as e:
                 print(f'bonus {naam}: {t} via {bron} mislukt ({type(e).__name__}: {e})')
         if naam in bonus: break
-    if naam not in bonus and oud.get('munt') in ('EUR', None) and oud.get('punten'):
+    if naam not in bonus and oud.get('ticker') in BONUS[naam] and oud.get('munt') in ('EUR', None) and oud.get('punten'):
         bonus[naam] = oud
         print(f'bonus {naam}: vorige reeks behouden ({oud.get("ticker")})')
 if bonus:

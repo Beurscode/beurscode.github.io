@@ -9,12 +9,13 @@ HIER = os.path.dirname(__file__)
 DATA = os.path.join(HIER, 'data')
 UIT = os.path.join(HIER, '..', 'app', 'data', 'bonus.json')
 
+# Producten (beslist door de beheerder): IMIE, AEGE, SGLD (ETC), CNDX en BITC (CoinShares Physical Bitcoin, een ETN).
 # Wat de gebruiker ziet, en welke beurstaks er geldt bij aankoop (Belgische TOB): 0,12% voor Ierse kapitalisatie-ETF's
 # en ETN's (de bitcoin-ETP's zijn ETN's), 0,35% voor een goud-ETC. Bron: Wikifin en Test Aankoop (zie getallen.py).
 INFO = {
     'spaar':      {'zin': 'je spaarrekening', 'naam': 'Spaarrekening', 'icoon': '🏦', 'uitleg': 'gemiddelde Belgische spaarrente', 'taks': 0.0, 'broker': 0},
-    'obligaties': {'zin': 'wereldobligaties', 'naam': 'Wereldobligaties', 'icoon': '📄', 'uitleg': 'volgt de Bloomberg Global Aggregate (in euro afgedekt)', 'taks': 0.0012, 'broker': 2},
-    'aandelen':   {'zin': 'wereldaandelen', 'naam': 'Wereldaandelen', 'icoon': '🌍', 'uitleg': 'volgt de MSCI World', 'taks': 0.0012, 'broker': 2},
+    'obligaties': {'zin': 'wereldobligaties', 'naam': 'Wereldobligaties', 'icoon': '📄', 'uitleg': 'obligaties van landen en bedrijven uit de hele wereld', 'taks': 0.0012, 'broker': 2},
+    'aandelen':   {'zin': 'wereldaandelen', 'naam': 'Wereldaandelen', 'icoon': '🌍', 'uitleg': 'volgt de MSCI ACWI IMI: duizenden bedrijven uit de hele wereld', 'taks': 0.0012, 'broker': 2},
     'goud':       {'zin': 'goud', 'naam': 'Goud', 'icoon': '🪙', 'uitleg': 'volgt de goudprijs', 'taks': 0.0035, 'broker': 2},
     'nasdaq':     {'zin': 'de Nasdaq-100', 'naam': 'Nasdaq-100', 'icoon': '💻', 'uitleg': 'volgt de Nasdaq-100', 'taks': 0.0012, 'broker': 2},
     'bitcoin':    {'zin': 'bitcoin', 'naam': 'Bitcoin', 'icoon': '₿', 'uitleg': 'volgt de bitcoinprijs', 'taks': 0.0012, 'broker': 2},

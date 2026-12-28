@@ -414,7 +414,7 @@ GETALLEN = [
     dict(level='eindtest', bestand='js/bonus.js', tekst='Per belegging betaal je bij de aankoop € 2 aan de broker', toon='Bonus: € 2 per aankoop aan de broker', soort='bron', bron='rekenvoorbeeld',
          berekening='Zelfde rekenvoorbeeld als Sam in level 15: € 2 per order bij een goedkope Belgische broker.', status='ok'),
     dict(level='eindtest', bestand='js/bonus.js', tekst='0,12% voor de ETF’s en voor bitcoin, 0,35% voor goud', toon='Bonus: beurstaks 0,12% (ETF’s, bitcoin-ETN) en 0,35% (goud-ETC)', soort='bron', bron=['wikifin-tob', 'testaankoop-tob-etc'],
-         berekening='Wereldaandelen, wereldobligaties en Nasdaq-100 volgen we met Ierse kapitalisatie-ETF’s: 0,12%. Goud met een ETC: 0,35%. Bitcoin met de VanEck Bitcoin ETN (DE000A28M8D0, ticker VBTC), volgens Test Aankoop een ETN: 0,12%.',
+         berekening='Wereldaandelen (IMIE), wereldobligaties (AEGE) en Nasdaq-100 (CNDX) zijn Ierse kapitalisatie-ETF’s: 0,12%. Goud (SGLD) is een ETC: 0,35%. Bitcoin (BITC, CoinShares Physical Bitcoin, GB00BLD4ZL17) is volgens Test Aankoop een ETN: 0,12%.',
          status='ok'),
     dict(level=4, tekst='Beurstaks 0,12%', soort='bron', bron='wikifin-tob',
          berekening='Een wereldaandelen-ETF zoals IMIE is een Ierse kapitalisatie-ETF: beurstaks 0,12%.', status='ok'),

@@ -129,7 +129,7 @@ C[4] = dict(
                            eenheid='€', tempo=1100)},
              3: {0: kaarten([('🧑', 'Jij', 'geeft een opdracht'), ('🚪', 'De broker', 'brengt ze naar de beurs'), ('🏛️', 'De beurs', 'koper en verkoper vinden elkaar')], 'Zo koop je', opeenvolgend=True),
                  1: lijst('Kassabon van een aankoop (voorbeeld)', [('Aankoop', '€ 300,00'), ('Transactiekost broker', '€ 1,00'), ('Beurstaks 0,12%', '€ 0,36')], ('Samen', '€ 301,36'))}},
-    sim=dict(type='broker', start='Nu koop je zelf een ETF in een broker-app. Volg telkens het knipperende knopje.',
+    sim=dict(type='broker', start='Nu koop je zelf een wereldaandelen-ETF in een broker-app: IMIE. Dat is zijn ticker, zijn korte beursnaam. Met één aankoop krijg je een stukje van duizenden bedrijven. Volg telkens het knipperende knopje.',
              sleutels={'Coach bij stap 2': 'beurs', 'Coach bij stap 3': 'biedLaat', 'Coach bij de marktorder': 'markt', 'Coach bij de limiet van €10,95': 'limietLaag', 'Coach bij de limiet van €11,05': 'limietHoog',
                        'Coach bij stap 6': 'overzicht', 'Coach na stap 6': 'na'}),
     fixes=[])

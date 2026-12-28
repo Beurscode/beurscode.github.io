@@ -139,7 +139,8 @@ function broker(sim, ctx) {
   const zet = (nr, ...inhoud) => { stappen.textContent = `Stap ${nr} van 6`; scherm.replaceChildren(...inhoud); };
   const wijs = (knop) => { knop.classList.add('wenkt'); return knop; };
   const stap1 = () => zet(1, h('div', { class: 'zoekveld' }, '🔍 IMIE'),
-    wijs(h('button', { class: 'knop klein-knop', onclick: stap2 }, 'IMIE · wereldaandelen-ETF')));
+    wijs(h('button', { class: 'knop klein-knop', onclick: stap2 }, 'IMIE · wereldaandelen-ETF')),
+    h('p', { class: 'klein', style: { margin: 0, textAlign: 'center' } }, 'Korte beursnaam (ticker) van een wereldaandelen-ETF met duizenden bedrijven.'));
   const stap2 = () => zet(2, h('b', {}, 'Op welke beurs koop je?'),
     wijs(h('button', { class: 'knop tweede klein-knop', onclick: () => { ctx.zeg('beurs'); stap3(); } }, 'Tradegate · € 1 per aankoop')),
     h('button', { class: 'knop tweede klein-knop', onclick: () => { ctx.zeg('beurs'); stap3(); } }, 'Euronext Parijs · € 4 per aankoop'));
