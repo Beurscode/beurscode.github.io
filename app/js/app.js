@@ -8,6 +8,7 @@ import { speelBonus } from './bonus.js';
 import { uitnodigingScherm, uitnodigingenKaart, privacyVenster } from './uitnodiging.js';
 import { toonKaartje, kaartjeGezien, kaartjeBeheer, stopOpname } from './kaartje.js';
 import { meldingVak } from './melding.js';
+import { moetInstalleren, installeerScherm, opBeginscherm, isIos, stappen, gezinscode, codeUit } from './installeren.js';
 import * as data from './data.js';
 import { VERSIE, ENQUETE_URL, NAAM, BASELINE } from './config.js';
 
@@ -70,9 +71,28 @@ function loginScherm(fout = '') {
     h('div', { class: 'veld' }, h('label', { for: 'email' }, 'E-mailadres'), email),
     h('div', { class: 'veld' }, h('label', { for: 'ww' }, 'Wachtwoord'), ww), melding),
   h('div', { class: 'duw-onder' }, knop,
-    h('p', { class: 'klein', style: { textAlign: 'center', margin: 0 } }, 'Kreeg je een gezinslink? Open die link en kies je naam. Je logt maar één keer in op dit toestel.'),
+    h('button', { class: 'linkknop', type: 'button', onclick: () => gezinscode() ? openGezinslink(gezinscode()) : vraagGezinslink() }, gezinscode() ? 'Kies je naam' : 'Ik heb een gezinslink'),
+    h('p', { class: 'klein', style: { textAlign: 'center', margin: 0 } }, 'Je logt maar één keer in op dit toestel.'),
     h('button', { class: 'linkknop', type: 'button', onclick: privacyVenster }, 'Privacy')));
   toon(form);
+}
+
+// Inloggen met de gezinslink: naam kiezen en wachtwoord invullen.
+function openGezinslink(code) {
+  return uitnodigingScherm(code, {
+    huidige: !!st.gebruiker,
+    naarLogin: () => { history.replaceState(null, '', location.pathname); st.gebruiker ? start() : loginScherm(); },
+    naAccount: (u) => { st.gebruiker = u; start(); },
+  });
+}
+// Bv. in de app op het beginscherm van een iPhone, als het icoon de link niet meekreeg.
+function vraagGezinslink() {
+  const veld = h('input', { id: 'gezinslink', type: 'text', autocomplete: 'off', autocapitalize: 'none' });
+  const fout = h('p', { class: 'fout-tekst', role: 'alert' });
+  toon(h('form', { class: 'scherm', onsubmit: (e) => { e.preventDefault(); const c = codeUit(veld.value); if (!c) { fout.textContent = 'Dat is geen gezinslink. Kopieer de hele link uit het bericht.'; return; } openGezinslink(c); } },
+    h('h1', {}, 'Je gezinslink'), h('p', { class: 'zacht', style: { margin: 0 } }, 'Kopieer de link uit het bericht van je ouder en plak ze hier.'),
+    h('div', { class: 'veld' }, h('label', { for: 'gezinslink' }, 'Gezinslink'), veld), fout,
+    h('div', { class: 'duw-onder' }, h('button', { class: 'knop', type: 'submit' }, 'Verder'), h('button', { class: 'linkknop', type: 'button', onclick: () => loginScherm() }, 'Terug'))));
 }
 
 // ---------------------------------------------------------------------------
@@ -341,8 +361,6 @@ function spelletjes() {
 function ik() {
   const p = st.profiel;
   const stil = h('input', { type: 'checkbox', checked: speler.uit || undefined, onchange: (e) => { speler.uit = e.target.checked; } });
-  const isIos = /iphone|ipad|ipod/i.test(navigator.userAgent);
-  const geinstalleerd = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone;
   toon(h('main', { class: 'scherm met-nav' }, h('h2', {}, 'Ik'),
     h('div', { class: 'kaart', style: { display: 'flex', gap: '12px', alignItems: 'center' } },
       h('img', { class: 'avatar klein', src: avatarSrc(p), alt: '' }),
@@ -352,10 +370,9 @@ function ik() {
       h('button', { class: 'knop tweede', onclick: () => overJou({ verder: ik }) }, 'Je naam of geboortejaar wijzigen'),
       h('button', { class: 'knop tweede', onclick: () => { kiesThemaOpnieuw(); } }, 'Kleur, begeleider of naam wijzigen'),
       h('label', { style: { display: 'flex', alignItems: 'center', gap: '10px', fontWeight: 700 } }, stil, 'Stem uitzetten')),
-    !geinstalleerd ? h('div', { class: 'kaart', style: { display: 'flex', flexDirection: 'column', gap: '6px' } },
+    !opBeginscherm() ? h('div', { class: 'kaart', style: { display: 'flex', flexDirection: 'column', gap: '6px' } },
       h('b', {}, 'Zet de app op je beginscherm'),
-      h('span', { class: 'zacht' }, isIos ? 'Tik in Safari onderaan op Deel (vierkantje met pijl) en kies ‘Zet op beginscherm’.'
-        : 'Tik in Chrome rechtsboven op de drie puntjes en kies ‘App installeren’ of ‘Toevoegen aan startscherm’.')) : null,
+      h('ol', { class: 'zacht', style: { margin: 0, paddingLeft: '22px' } }, stappen().map((t) => h('li', {}, t)))) : null,
     eindtestStand().geslaagd ? meldingVak(st.gebruiker.id) : null,
     p.kaartje?.kaart ? h('button', { class: 'knop tweede', onclick: () => toonKaartje(p.kaartje, st.gebruiker.id, ik, 'Terug') }, 'Je kaartje opnieuw lezen') : null,
     p.rol === 'beheerder' ? h('button', { class: 'knop tweede', onclick: beheer }, 'Beheer') : null,
@@ -434,7 +451,13 @@ async function start() {
     else if (!st.profiel.voornaam || !st.profiel.geboortejaar) overJou({ verder: leerpad });
     else leerpad();
   };
-  // Een persoonlijk kaartje van de ouders komt één keer, voor al de rest. Daarna staat het bij 'Ik'.
+  // Wie nog niet begonnen is, zet de app eerst op het beginscherm. Zo opent het kaartje meteen op de juiste plaats.
+  if (!st.profiel.onboarding_klaar && moetInstalleren()) return installeerScherm({ naam: st.profiel.voornaam, verder: () => kaartjeOf(verder) });
+  kaartjeOf(verder);
+}
+
+// Een persoonlijk kaartje van de ouders komt één keer, voor al de rest. Daarna staat het bij 'Ik'.
+function kaartjeOf(verder) {
   if (st.profiel.kaartje?.kaart && !kaartjeGezien(st.gebruiker.id)) toonKaartje(st.profiel.kaartje, st.gebruiker.id, verder);
   else verder();
 }
@@ -463,11 +486,9 @@ async function opstart() {
   const uitnodiging = new URLSearchParams(location.search).get('uitnodiging');
   if (uitnodiging) {
     data.zetMeldSpeler(st.gebruiker?.id); data.meld('link_geopend', { waarde: { code: uitnodiging.slice(0, 40) } });
-    return uitnodigingScherm(uitnodiging, {
-      huidige: !!st.gebruiker,
-      naarLogin: () => { history.replaceState(null, '', location.pathname); st.gebruiker ? start() : loginScherm(); },
-      naAccount: (u) => { st.gebruiker = u; start(); },
-    });
+    // Op een iPhone zit de gezinslink achter het icoon op het beginscherm: wie al ingelogd is, gaat meteen verder.
+    if (st.gebruiker && isIos && opBeginscherm()) return start();
+    return openGezinslink(uitnodiging);
   }
   if (!st.gebruiker) loginScherm(); else start();
 }

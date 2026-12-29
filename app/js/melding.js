@@ -1,10 +1,9 @@
 // Pushmelding op de gsm als het maandrapport klaarstaat. Enkel als de speler dat zelf aanzet (zie supabase/pushmeldingen.sql).
 import { h, toast } from './ui.js';
+import { isIos, opBeginscherm } from './installeren.js';
 import * as data from './data.js';
 
 const KAN = 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
-const isIos = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-const opBeginscherm = () => window.matchMedia('(display-mode: standalone)').matches || navigator.standalone;
 const NEE = 'kdk-melding-nee', VOOR = 'kdk-melding-speler';
 let sleutel = null;
 

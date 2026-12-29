@@ -2,6 +2,7 @@
 // leest de uitleg en de privacytekst, geeft toestemming en kiest een wachtwoord. Daarna speelt het kind.
 // Later kan hier een betaalstap tussen komen (na de toestemming, vóór het account).
 import { h, toon, toast, vraag } from './ui.js';
+import { bewaarCode, isIos, moetInstalleren, installeerScherm } from './installeren.js';
 import * as data from './data.js';
 import { APP_URL, VERANTWOORDELIJKE, NAAM, BASELINE } from './config.js';
 
@@ -26,6 +27,7 @@ export async function uitnodigingScherm(code, opties) {
       kaart('Deze link werkt niet (meer)', p(info ? 'Deze gezinslink is verlopen. Vraag een nieuwe link aan de beheerder.' : 'Deze gezinslink bestaat niet of is ingetrokken. Vraag een nieuwe link aan de beheerder.')),
       h('div', { class: 'duw-onder' }, h('button', { class: 'knop', onclick: opties.naarLogin }, 'Naar inloggen'))));
   }
+  bewaarCode(code);
   if (!kinderen.length) return kindToevoegen(code, info, opties, true);
   const aantalKinderen = kinderen.filter((k) => !k.ouder).length;
   const plaats = info.geldig && aantalKinderen < info.max_kinderen;
@@ -40,7 +42,10 @@ export async function uitnodigingScherm(code, opties) {
     h('div', { class: 'duw-onder' }, h('button', { class: 'linkknop', type: 'button', onclick: () => privacyVenster() }, 'Privacy'))));
 }
 
-function kindInloggen(kind, { naAccount, huidige }) {
+function kindInloggen(kind, opties) {
+  // iPhone: eerst op het beginscherm, anders moet het wachtwoord daarna nog eens ingevuld worden.
+  if (isIos && moetInstalleren()) return installeerScherm({ naam: kind.voornaam, verder: () => kindInloggen(kind, opties) });
+  const { naAccount, huidige } = opties;
   const ww = h('input', { id: 'ww-kind', type: 'password', autocomplete: 'current-password' });
   const fout = h('p', { class: 'fout-tekst', role: 'alert' });
   const knop = h('button', { class: 'knop', type: 'submit' }, `Start voor ${kind.voornaam}`);
@@ -187,7 +192,7 @@ function klaar(gebruiker, kind, nogPlaats, verder) {
       p(`Geef de telefoon nu aan ${kind}. Daarna stelt ${kind} zelf alles in: kleur en begeleider.`),
       nogPlaats > 0 ? p(`Speelt er nog een kind mee? Open dezelfde link op zijn of haar telefoon en kies ‘Nog een kind toevoegen’. Dat kan nog voor ${nogPlaats} ${nogPlaats === 1 ? 'kind' : 'kinderen'}.`) : null,
       p('Opnieuw inloggen, bijvoorbeeld op een nieuwe telefoon: open dezelfde link, kies de naam en vul het wachtwoord in.'),
-      p('Tip: zet de app op het beginscherm. Op een iPhone: in Safari op Deel tikken en dan op ‘Zet op beginscherm’. Op Android: in Chrome het menu met de drie puntjes en dan ‘Toevoegen aan startscherm’.')),
+      p(`Is dit de gsm van ${kind}? Tik dan op Start. De app helpt eerst om ze op het beginscherm te zetten.`)),
     h('div', { class: 'duw-onder' }, h('button', { class: 'knop', onclick: () => verder(gebruiker) }, `Start voor ${kind}`))));
 }
 
@@ -252,7 +257,8 @@ export function mailVoor(u) {
     `Zo begin je (tot ${u.max_kinderen || 3} kinderen, elk met een eigen account):`,
     `1. Open deze persoonlijke link op de telefoon van je kind: ${link(u.code)}`,
     '2. Geef toestemming als ouder en vul de voornaam en het geboortejaar van je kind in.',
-    '3. Geef de telefoon aan je kind. Nog een kind? Open dezelfde link op zijn of haar telefoon.', '',
+    '3. Zet de app op het beginscherm van die telefoon, nog voor je kind begint. De app toont hoe het moet. Op een iPhone kies je daarna in de app op het beginscherm nog één keer de naam en vul je het wachtwoord in.',
+    '4. Geef de telefoon aan je kind. Nog een kind? Open dezelfde link op zijn of haar telefoon.', '',
     `De link blijft ${tot ? `tot ${tot}` : '30 dagen'} geldig om kinderen toe te voegen. Op het einde vraag ik je om een korte online enquête in te vullen, zodat ik de app kan verbeteren.`, '',
     'Wil je zelf ook bijleren? Met dezelfde link kan je ook een account voor jezelf maken.', '',
     'Na de laatste test mag je kind een startkapitaal (geen echt geld) verdelen over verschillende beleggingen en volgt het die een jaar lang met echte koersen. Jij krijgt dan elke maand een korte mail met een idee om er samen over te praten. Zo blijft het gesprek over geld thuis levendig.', '',
