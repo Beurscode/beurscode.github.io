@@ -23,9 +23,9 @@ export function codeUit(tekst) { const m = String(tekst).trim().match(/(?:[?&]ui
 export const moetInstalleren = () => (isIos || isAndroid) && !opBeginscherm() && !localStorage.getItem(LATER);
 
 export function stappen() {
-  if (isIos) return ['Tik op Deel: het vierkantje met een pijl omhoog. Zie je dat niet, tik dan eerst op de drie puntjes.', 'Scrol naar beneden en kies ‘Zet op beginscherm’.', 'Tik op ‘Voeg toe’.'];
+  if (isIos) return ['Open deze pagina in Safari en tik op Deel: het vierkantje met een pijl omhoog. Zie je dat niet, tik dan eerst op de drie puntjes.', 'Scrol naar beneden en kies ‘Zet op beginscherm’.', 'Tik op ‘Voeg toe’.'];
   if (isSamsung) return ['Tik onderaan op het menu met de drie streepjes.', 'Kies ‘Toevoegen aan’ en dan ‘Startscherm’ of ‘Apps-scherm’.', 'Bevestig met ‘Toevoegen’ of ‘Installeren’.'];
-  return ['Tik rechtsboven op de drie puntjes.', 'Kies ‘Toevoegen aan startscherm’ of ‘App installeren’.', 'Bevestig met ‘Installeren’.'];
+  return ['Tik rechtsboven op de drie puntjes.', 'Kies ‘App installeren’. Soms heet het ‘Installeren en snelkoppeling maken’ of ‘Toevoegen aan startscherm’.', 'Kies de app, niet ‘Snelkoppeling maken’, en bevestig met ‘Installeren’.'];
 }
 
 export function installeerScherm({ naam = '', verder }) {
