@@ -407,7 +407,7 @@ async function beheer() {
     h('div', { style: { display: 'flex', alignItems: 'center', gap: '10px' } },
       h('button', { class: 'sluit', 'aria-label': 'Terug', onclick: ik }, svg('terug', 18)),
       h('div', {}, h('h2', {}, 'Beheer'), h('span', { class: 'klein' }, 'Alleen voor de beheerder'))),
-    await uitnodigingenKaart(),
+    await uitnodigingenKaart(beheer),
     h('h3', { style: { margin: '6px 0 0' } }, 'Spelers'),
     h('p', { class: 'klein', style: { margin: 0 } }, 'Geef elke speler een naam die jij herkent, en kies basis of verdieping. Koppel bestaande accounts aan een gezin, zodat ze bij de buit kunnen vergelijken. Basis en extra tonen de score bij de eerste poging.'),
     rijen), navBalk('ik', ga));

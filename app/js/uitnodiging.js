@@ -254,7 +254,8 @@ export function mailVoor(u) {
   return { onderwerp, tekst, href: `mailto:${encodeURIComponent(u.email)}?subject=${encodeURIComponent(onderwerp)}&body=${encodeURIComponent(tekst)}` };
 }
 
-export async function uitnodigingenKaart() {
+// naWissen: het hele beheerscherm opnieuw laden, zodat het gezin ook uit de keuzelijsten bij de spelers verdwijnt.
+export async function uitnodigingenKaart(naWissen) {
   const lijst = h('div', { style: { display: 'flex', flexDirection: 'column', gap: '10px' } });
   const veld = (id, label, extra = {}) => { const i = h('input', { id, ...extra }); return [i, h('div', { class: 'veld' }, h('label', { for: id }, label), i)]; };
   const [email, emailVeld] = veld('ui-email', 'E-mailadres van de ouder', { type: 'email', autocomplete: 'off' });
@@ -291,10 +292,13 @@ export async function uitnodigingenKaart() {
         geldig ? h('button', { class: 'knop tweede klein-knop', type: 'button', onclick: async () => {
           try { await navigator.clipboard.writeText(`${m.onderwerp}\n\n${m.tekst}`); toast('Onderwerp en tekst gekopieerd'); } catch { window.prompt('Kopieer de tekst:', m.tekst); }
         } }, 'Tekst kopiëren') : null,
-        leden.length ? null : h('button', { class: 'linkknop', type: 'button', onclick: async () => {
-          if (!await vraag(`De uitnodiging voor ${u.email} intrekken? De link werkt daarna niet meer.`, { ja: 'Intrekken' })) return;
-          try { await data.wisUitnodiging(u.code); vul(); } catch (err) { toast(err.message); }
-        } }, 'Intrekken')));
+        h('button', { class: 'linkknop', type: 'button', onclick: async () => {
+          const wat = leden.length
+            ? `Het gezin ${u.voornaam_ouder || u.email} verwijderen? De gezinslink werkt daarna niet meer en ${leden.map((k) => k.voornaam).join(', ')} ${leden.length > 1 ? 'zijn' : 'is'} niet meer aan dit gezin gekoppeld. Accounts en voortgang blijven bestaan.`
+            : `De uitnodiging voor ${u.email} intrekken? De link werkt daarna niet meer.`;
+          if (!await vraag(wat, { ja: leden.length ? 'Verwijderen' : 'Intrekken' })) return;
+          try { await data.wisUitnodiging(u.code); toast(leden.length ? 'Gezin verwijderd' : 'Uitnodiging ingetrokken'); if (naWissen) naWissen(); else vul(); } catch (err) { toast(err.message); }
+        } }, leden.length ? 'Gezin verwijderen' : 'Intrekken')));
   }
   async function vul() {
     try {
