@@ -194,7 +194,7 @@ function kiesNaam() {
 
 function kennismaking() {
   const p = st.profiel;
-  const tekst = `**Hoi, ik ben ${p.begeleider_naam}!** Ik help je stap voor stap om te leren beleggen. Elk level dat je afwerkt, geeft je een getal van de code. Zo speel je je startkapitaal vrij.`;
+  const tekst = `**Hoi, ik ben ${p.begeleider_naam}!** Ik help je stap voor stap om te leren beleggen. Elk level dat je afwerkt, geeft je een getal van de code. Op die manier speel je je startkapitaal vrij.`;
   const ballon = begeleiderBlok(p, tekst, { audioIds: ['alg-kennis-1'], groot: true });
   toon(h('main', { class: 'scherm' }, ballon,
     h('div', { class: 'kaart', style: { background: 'var(--accent-zacht)', border: 0, display: 'flex', flexDirection: 'column', gap: '8px' } },
