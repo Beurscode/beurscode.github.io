@@ -102,7 +102,7 @@
       },
       {
        "id": "l6-b2-3",
-       "tekst": "Een ETF is een mandje dat je in één keer koopt via je broker. Een aandelen-ETF volgt zo’n lijst: hij koopt alle bedrijven van de index, in verhouding tot hun grootte. Een groot bedrijf neemt dus een groter stukje van het mandje in dan een klein. De meeste ETF’s zijn passief: ze volgen gewoon een index. Er bestaan ook actieve ETF’s, waarbij een beheerder kiest, en ETF’s op één thema, zoals robots of klimaat, met soms maar enkele tientallen bedrijven. Kijk dus altijd wat erin zit."
+       "tekst": "Een ETF is een mandje dat je in één keer koopt via je broker. De meeste aandelen-ETF’s volgen zo’n lijst: ze kopen alle bedrijven van de index, in verhouding tot hun grootte. Een groot bedrijf neemt dus een groter stukje van het mandje in dan een klein. Dat heet passief. Er bestaan ook actieve ETF’s, waarbij een beheerder kiest welke aandelen erin zitten, en ETF’s op één thema, zoals robots of klimaat, met soms maar enkele tientallen bedrijven. Kijk dus altijd wat erin zit."
       },
       {
        "id": "l6-b2-4",
@@ -223,7 +223,7 @@
  "afsluiting": {
   "coach": {
    "id": "l6-einde-1",
-   "tekst": "Level 6 is klaar. Spreiden maakt je minder afhankelijk van één bedrijf, een ETF volgt een index, en wat je niet begrijpt, koop je niet. Tijd voor het zesde getal."
+   "tekst": "Level 6 is klaar. Spreiden maakt je minder afhankelijk van één bedrijf, de meeste ETF’s volgen een index, en wat je niet begrijpt, koop je niet. Tijd voor het zesde getal."
   }
  },
  "kraken": {
@@ -290,7 +290,7 @@
     "Een ETF die de Belgische staat zelf uitgeeft"
    ],
    "juist": 0,
-   "uitleg": "Een index is een lijst van bedrijven. De BEL20 bevat 20 grote Belgische beursbedrijven, de Euro Stoxx 50 telt 50 grote bedrijven uit de eurozone, en de S&P 500 bevat 500 grote Amerikaanse bedrijven. Een aandelen-ETF volgt zo’n lijst."
+   "uitleg": "Een index is een lijst van bedrijven. De BEL20 bevat 20 grote Belgische beursbedrijven, de Euro Stoxx 50 telt 50 grote bedrijven uit de eurozone, en de S&P 500 bevat 500 grote Amerikaanse bedrijven. De meeste aandelen-ETF’s volgen zo’n lijst."
   },
   "B6": {
    "vraag": "Een ETF volgt de S&P 500. Waarin beleg je dan?",

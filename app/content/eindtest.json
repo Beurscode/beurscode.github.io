@@ -517,11 +517,11 @@
      "vraag": "Welke uitspraak over ETF’s klopt?",
      "opties": [
       "De meeste volgen een index, maar er zijn ook actieve ETF’s",
-      "Elke ETF is altijd gespreid over duizenden bedrijven",
-      "Een ETF koop je enkel bij je bank, niet op de beurs"
+      "Een ETF is altijd gespreid over duizenden bedrijven",
+      "Een ETF koop je bij je bank, niet op de beurs"
      ],
      "juist": 0,
-     "uitleg": "De meeste ETF’s zijn passief: ze volgen een index. Er zijn ook actieve ETF’s, waarbij een beheerder kiest, en ETF’s op één thema met soms maar enkele tientallen bedrijven. ‘ETF’ zegt hoe je iets koopt, namelijk op de beurs, niet wat erin zit."
+     "uitleg": "De meeste ETF’s zijn passief: ze volgen een index. Er zijn ook actieve ETF’s, waarbij een beheerder kiest welke aandelen erin zitten, en ETF’s op één thema met soms maar enkele tientallen bedrijven. ‘ETF’ zegt dat het een fonds is dat je op de beurs koopt, niet wat erin zit."
     },
     {
      "code": "T4-B3",
@@ -701,7 +701,7 @@
       "Spaargeld, aandelen, obligaties, bitcoin"
      ],
      "juist": 0,
-     "uitleg": "Dat is de risicoladder. Het is een ruwe volgorde, geen vaste wet."
+     "uitleg": "Dat is de risicoladder. Spaargeld schommelt bijna niet. Gemiddeld schommelden obligaties ongeveer 5% per jaar, aandelen ongeveer 13% en bitcoin ongeveer 57%. Het verleden is geen garantie voor de toekomst."
     },
     {
      "code": "T5-B6",
@@ -918,7 +918,7 @@
     },
     {
      "code": "T6-V4",
-     "vraag": "Waarom is een actief beheerd fonds meestal duurder dan een ETF?",
+     "vraag": "Waarom is een actief beheerd fonds meestal duurder dan een index-ETF?",
      "opties": [
       "Omdat het meer beurstaks betaalt",
       "Omdat het beheerders en onderzoek betaalt om aandelen te kiezen",
@@ -972,7 +972,7 @@
    "basis": [
     {
      "code": "T7-B1",
-     "vraag": "Wat doet een indexfonds of ETF?",
+     "vraag": "Wat doet een indexfonds of index-ETF?",
      "opties": [
       "Het volgt de markt, zonder te kiezen",
       "Het kiest de beste aandelen uit de markt",

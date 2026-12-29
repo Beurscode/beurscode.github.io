@@ -16,7 +16,7 @@
   "coach": [
    {
     "id": "l7-start-1",
-    "tekst": "Level 7. Je weet nu dat een ETF een index volgt. Vandaag kijken we in een wereldaandelen-ETF: welke landen en bedrijven zitten erin, en hoeveel van elk?"
+    "tekst": "Level 7. Je weet nu dat de meeste ETF’s een index volgen. Vandaag kijken we in een wereldaandelen-ETF: welke landen en bedrijven zitten erin, en hoeveel van elk?"
    }
   ]
  },
@@ -426,7 +426,7 @@
      "coach": [
       {
        "id": "l7-b3-1",
-       "tekst": "Elke ETF volgt een index: een lijst met wat erin zit en hoeveel van elk. Dat geldt ook voor de obligatie-ETF, die een lijst van obligaties volgt. Daarover later meer."
+       "tekst": "Deze ETF’s volgen elk een index: een lijst met wat erin zit en hoeveel van elk. Dat geldt ook voor de obligatie-ETF, die een lijst van obligaties volgt. Daarover later meer."
       },
       {
        "id": "l7-b3-2",
@@ -560,7 +560,7 @@
     "MSCI World: enkel grote bedrijven uit ontwikkelde landen"
    ],
    "juist": 1,
-   "uitleg": "Elke ETF volgt een index, een lijst van bedrijven of obligaties met hun gewicht. IMIE volgt de MSCI ACWI IMI, met ongeveer 8.000 bedrijven. IWDA volgt de MSCI World, zonder groeilanden en zonder kleine bedrijven."
+   "uitleg": "De meeste ETF’s volgen een index, een lijst van bedrijven of obligaties met hun gewicht. IMIE volgt de MSCI ACWI IMI, met ongeveer 8.000 bedrijven. IWDA volgt de MSCI World, zonder groeilanden en zonder kleine bedrijven."
   },
   "B6": {
    "vraag": "Volgt een belegging in goud een index?",
