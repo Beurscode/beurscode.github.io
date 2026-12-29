@@ -117,7 +117,7 @@ function buffer() {
 }
 
 function spaardoel() {
-  const maanden = ['jan', 'feb', 'maa', 'apr', 'mei', 'jun'];
+  const maanden = ['Januari', 'Februari', 'Maart', 'April', 'Mei', 'Juni'];
   const balk = h('i', { style: { width: '0%' } });
   const stand = h('b', {}, '€ 0 van € 300');
   let timer;
