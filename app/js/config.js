@@ -4,7 +4,8 @@ export const SUPABASE_URL = 'https://hijzhdwcoybapwswkvws.supabase.co';
 export const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_MS90vllrEn3B7QB3tkAIiw_uNNSxe6B';
 // Naam en baseline van de app, op één plaats (de korte naam onder het icoon staat in manifest.webmanifest).
 export const NAAM = 'Mijn startkapitaal';
-export const BASELINE = 'Leer beleggen en speel je eerste €\u00a01.000\u00a0vrij.';
+// Het bedrag blijft geheim tot de kluis opengaat: noem het nergens in wat een speler daarvoor te zien krijgt.
+export const BASELINE = 'Leer beleggen en speel je startkapitaal vrij.';
 export const VERSIE = '0.1.0';
 // Het bedrag in de kluis, voor iedereen hetzelfde. Verschijnt pas als de kluis opengaat.
 export const KLUIS_BEDRAG = 1000;

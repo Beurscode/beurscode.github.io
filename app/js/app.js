@@ -83,7 +83,7 @@ function welkom() {
     h('div', { class: 'welkom' }, video),
     h('div', { style: { textAlign: 'center', display: 'flex', flexDirection: 'column', gap: '6px' } },
       h('h1', {}, NAAM), h('b', { style: { color: 'var(--accent-donker)' } }, BASELINE),
-      h('p', { class: 'zacht', style: { margin: 0 } }, 'In de kluis ligt jouw startkapitaal: een virtuele €\u00a01.000 om zelf te verdelen. Leer stap voor stap hoe beleggen werkt, en kraak getal per getal de code.')),
+      h('p', { class: 'zacht', style: { margin: 0 } }, 'In de kluis ligt jouw startkapitaal. Hoeveel dat is, zie je pas als ze opengaat. Leer stap voor stap hoe beleggen werkt, en kraak getal per getal de code.')),
     h('div', { class: 'duw-onder' }, stipjes(0), h('button', { class: 'knop', onclick: () => overJou({ stap: 'Stap 1 van 4', stip: 1, verder: kiesThema }) }, 'Aan de slag'))));
 }
 
@@ -235,7 +235,7 @@ function leerpad() {
   const bonusOpen = et.geslaagd || st.profiel?.rol === 'beheerder';
   const bonusRij = h('button', { class: `levelrij${et.geslaagd ? ' nu' : ''}${!bonusOpen ? ' dicht' : ''}`, disabled: !bonusOpen || undefined, onclick: openBonus },
     h('span', { class: 'nr' }, bonusOpen ? '💶' : svg('slot', 16)),
-    h('span', { style: { display: 'flex', flexDirection: 'column' } }, h('span', { class: 'naam' }, 'Buit: beleg je € 1.000'),
+    h('span', { style: { display: 'flex', flexDirection: 'column' } }, h('span', { class: 'naam' }, et.geslaagd ? 'Buit: beleg je € 1.000' : 'Buit: beleg je startkapitaal'),
       h('span', { class: 'sub' }, et.geslaagd ? 'Verdeel je geld en volg het een jaar' : bonusOpen ? 'Open om te testen' : 'Na de eindtest')));
   // De andere bonuslevels: wie de basis kent, krijgt er extra achtergrond bij (na de eindtest, de beheerder altijd).
   const bonusAf = data.bonusAf(st.gebruiker.id, st.voortgang);
