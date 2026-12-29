@@ -13,7 +13,7 @@ from email.message import EmailMessage
 
 URL = os.environ.get('SUPABASE_URL', '').rstrip('/')
 SLEUTEL = os.environ.get('SUPABASE_SECRET_KEY', '')
-APP = 'https://vangoolpieter.github.io/beleggingsapp/'
+APP = 'https://beurscode.github.io/'
 HIER = os.path.dirname(__file__)
 MAANDEN = ['januari', 'februari', 'maart', 'april', 'mei', 'juni', 'juli', 'augustus', 'september', 'oktober', 'november', 'december']
 

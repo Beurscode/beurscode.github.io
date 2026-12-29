@@ -6,7 +6,7 @@ from urllib.parse import urlparse
 
 # Enkel de meldingsdiensten van de browsers zelf: het adres komt van het toestel van de speler.
 DIENSTEN = ('fcm.googleapis.com', '.push.apple.com', '.push.services.mozilla.com', '.notify.windows.com')
-AFZENDER = 'https://vangoolpieter.github.io'  # wie de meldingen stuurt (verplicht veld; geen mailadres in de openbare code)
+AFZENDER = 'https://beurscode.github.io'  # wie de meldingen stuurt (verplicht veld; geen mailadres in de openbare code)
 
 
 def toegelaten(endpoint):

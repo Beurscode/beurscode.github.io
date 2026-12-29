@@ -1,2 +1,2 @@
-# beleggingsapp
+# Beurscode
 Leerapp beleggen voor het gezin

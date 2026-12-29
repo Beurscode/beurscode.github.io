@@ -36,10 +36,10 @@ In de app vind je daarna onder **Ik** de knop **Beheer**. Daar geef je elke spel
 
 ## 5. De app online zetten (GitHub Pages)
 
-1. Op GitHub: open de repository **beleggingsapp** › **Settings** › **Pages**.
+1. Op GitHub: open de repository **beurscode.github.io** (organisatie Beurscode) › **Settings** › **Pages**.
 2. Bij **Build and deployment** › **Source**: kies **Deploy from a branch**.
 3. Bij **Branch**: kies **gh-pages** en **/ (root)**, en klik op **Save**.
-4. Na een paar minuten staat de app op: **https://vangoolpieter.github.io/beleggingsapp/**
+4. Na een paar minuten staat de app op: **https://beurscode.github.io/**
 
 ## 6. Op de telefoon zetten
 

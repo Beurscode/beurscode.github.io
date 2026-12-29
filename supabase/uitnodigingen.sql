@@ -6,7 +6,7 @@
 -- Daarna in Supabase › Authentication:
 --   • Sign In / Providers › Email: 'Allow new users to sign up' AAN en 'Confirm email' UIT.
 --     (Zonder geldige gezinslink kan toch niemand een account maken: dat houdt de controle hieronder tegen.)
---   • URL Configuration › Site URL: https://vangoolpieter.github.io/beleggingsapp/
+--   • URL Configuration › Site URL: https://beurscode.github.io/
 
 create table if not exists public.uitnodigingen (
   code            text primary key,
