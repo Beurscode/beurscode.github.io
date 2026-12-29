@@ -1,6 +1,6 @@
 """Spreekt alle zinnen van de begeleider in met Azure (één keer), voor de vrouwelijke en de mannelijke stem.
 
-Leest de zinnen uit app/content/level*.json en de vaste zinnen hieronder.
+Leest de zinnen uit app/content/level*.json, app/content/eindtest.json en de vaste zinnen hieronder.
 Een bestand wordt enkel (opnieuw) gemaakt als het nog niet bestaat of als de tekst veranderde.
 Drukt nooit een sleutel af.
 """
@@ -33,7 +33,7 @@ def zinnen():
             for v in x:
                 zoek(v)
 
-    for pad in sorted(glob.glob(os.path.join(ROOT, "app", "content", "level*.json"))):
+    for pad in sorted(glob.glob(os.path.join(ROOT, "app", "content", "level*.json"))) + [os.path.join(ROOT, "app", "content", "eindtest.json")]:
         with open(pad, encoding="utf-8") as f:
             inhoud = json.load(f)
         # Levels met "stem": false krijgen (nog) geen opnames: die maken we pas als het level helemaal af is.
