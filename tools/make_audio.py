@@ -4,7 +4,7 @@ Leest de zinnen uit app/content/level*.json en de vaste zinnen hieronder.
 Een bestand wordt enkel (opnieuw) gemaakt als het nog niet bestaat of als de tekst veranderde.
 Drukt nooit een sleutel af.
 """
-import glob, hashlib, json, os, sys, time, urllib.request, urllib.error
+import glob, hashlib, json, os, re, sys, time, urllib.request, urllib.error
 from xml.sax.saxutils import escape
 
 STEMMEN = {"vrouw": "nl-BE-DenaNeural", "man": "nl-BE-ArnaudNeural"}
@@ -43,9 +43,19 @@ def zinnen():
     return alles
 
 
-def spreek(key, regio, stem, tekst):
+# Jaartallen als jaartal laten uitspreken ('tweeduizend eenentwintig'), ook als er een ander getal op volgt
+# ('begin 2021 30 euro' werd anders cijfer per cijfer gelezen). Bedragen (€, punt of komma erbij) blijven gewone getallen.
+JAAR = re.compile(r"(?<![\d.,€])((?:1[6-9]|20)\d\d)(?![\d.,]\d)")
+
+
+def voorlezen(tekst):
+    return JAAR.sub(r"<say-as interpret-as='date' format='y'>\1</say-as>", escape(tekst))
+
+
+def spreek(key, regio, stem, tekst, metJaar=True):
+    inhoud = voorlezen(tekst) if metJaar else escape(tekst)
     ssml = (f"<speak version='1.0' xml:lang='nl-BE'><voice name='{stem}'>"
-            f"<prosody rate='-4%'>{escape(tekst)}</prosody></voice></speak>").encode("utf-8")
+            f"<prosody rate='-4%'>{inhoud}</prosody></voice></speak>").encode("utf-8")
     req = urllib.request.Request(
         f"https://{regio}.tts.speech.microsoft.com/cognitiveservices/v1", data=ssml, method="POST",
         headers={"Ocp-Apim-Subscription-Key": key, "Content-Type": "application/ssml+xml",
@@ -55,6 +65,9 @@ def spreek(key, regio, stem, tekst):
             with urllib.request.urlopen(req, timeout=60) as r:
                 return r.read()
         except urllib.error.HTTPError as e:
+            if e.code == 400 and metJaar and "<say-as" in inhoud:
+                print("Let op: Azure weigerde een jaartal-aanduiding; zin ingesproken zonder.")
+                return spreek(key, regio, stem, tekst, metJaar=False)
             if e.code in (429, 500, 503) and poging < 3:
                 time.sleep(2 + poging * 3)
                 continue
@@ -74,7 +87,8 @@ def main():
     for wie, stem in STEMMEN.items():
         os.makedirs(os.path.join(UIT, wie), exist_ok=True)
         for zid, tekst in alles.items():
-            h = hashlib.sha1(f"{stem}|{tekst}".encode()).hexdigest()[:12]
+            spraak = voorlezen(tekst)  # zinnen met een jaartal krijgen zo een nieuwe opname
+            h = hashlib.sha1(f"{stem}|{tekst if spraak == escape(tekst) else spraak}".encode()).hexdigest()[:12]
             pad = os.path.join(UIT, wie, f"{zid}.mp3")
             nieuw[f"{wie}/{zid}"] = h
             if os.path.exists(pad) and oud.get(f"{wie}/{zid}") == h:
