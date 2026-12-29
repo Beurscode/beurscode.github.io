@@ -409,7 +409,7 @@ async function beheer() {
       h('div', {}, h('h2', {}, 'Beheer'), h('span', { class: 'klein' }, 'Alleen voor de beheerder'))),
     await uitnodigingenKaart(beheer),
     h('h3', { style: { margin: '6px 0 0' } }, 'Spelers'),
-    h('p', { class: 'klein', style: { margin: 0 } }, 'Geef elke speler een naam die jij herkent, en kies basis of verdieping. Koppel bestaande accounts aan een gezin, zodat ze bij de buit kunnen vergelijken. Basis en extra tonen de score bij de eerste poging.'),
+    h('p', { class: 'klein', style: { margin: 0 } }, 'Geef elke speler een naam die jij herkent, en kies basis of verdieping. Koppel bestaande accounts aan een gezin, zodat ze bij de buit kunnen vergelijken. Wie je als ouder koppelt, krijgt ook de rapporten van de kinderen per e-mail. Basis en extra tonen de score bij de eerste poging.'),
     rijen), navBalk('ik', ga));
 }
 

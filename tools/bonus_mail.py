@@ -51,6 +51,34 @@ def stuur(aan, onderwerp, tekst):
     return True
 
 
+def zoek_ouders(uitnodigingen, leden, gebruikers):
+    """Per kind de ouders die de mails krijgen: die van de gezinslink, en elke speler die als ouder aan het gezin gekoppeld is.
+    Wie zelf als ouder speelt, staat hier niet in: die krijgt de mails over de eigen portefeuille op het eigen adres."""
+    uit = {}
+    for u in uitnodigingen:
+        van_gezin = [g for g in leden if g['code'] == u['code']]
+        adressen = {u['email'].lower(): u.get('voornaam_ouder') or ''}
+        for g in van_gezin:
+            adres = (gebruikers.get(g['speler']) or {}).get('email')
+            if g.get('ouder') and adres:
+                adressen.setdefault(adres.lower(), g['voornaam'])
+        for g in van_gezin:
+            if not g.get('ouder'):
+                uit[g['speler']] = [{'email': a, 'ouder': naam, 'kind': g['voornaam']} for a, naam in adressen.items()]
+    return uit
+
+
+def stuur_allen(lezers, maak):
+    """Elke lezer een eigen mail. Lukt er één niet, dan gaan de andere toch door."""
+    gelukt = False
+    for l in lezers:
+        try:
+            gelukt = stuur(l['email'], *maak(l)) or gelukt
+        except Exception as e:
+            print(f'  niet verstuurd ({type(e).__name__})')
+    return gelukt
+
+
 def dalingen(port, koersen):
     """Per belegging: (sleutel, naam, daling t.o.v. de top sinds aankoop, datum van de top) als die daling >= 10%."""
     uit = []
@@ -83,41 +111,33 @@ def main():
                       for u in api('/auth/v1/admin/users?per_page=200').get('users', [])}
     except Exception as e:
         print(f'bonus: e-mailadressen niet op te halen ({type(e).__name__})'); gebruikers = {}
-    # Kinderen die via een gezinslink meespelen: de mail gaat naar het echte adres van de ouder, en spreekt de ouder aan.
+    ouders_van = {}
     try:
-        ouders = {u['code']: u for u in (api('/rest/v1/uitnodigingen?select=code,email,voornaam_ouder') or [])}
-        for g in (api('/rest/v1/gezin_leden?select=speler,code,voornaam,ouder') or []):
-            o = ouders.get(g['code'])
-            if not o:
-                continue
-            if g.get('ouder'):  # de ouder speelt zelf: mail over de eigen portefeuille
-                gebruikers[g['speler']] = {'email': o['email'], 'kind': g['voornaam']}
-            else:
-                gebruikers[g['speler']] = {'email': o['email'], 'ouder': o.get('voornaam_ouder') or '', 'kind': g['voornaam']}
+        ouders_van = zoek_ouders(api('/rest/v1/uitnodigingen?select=code,email,voornaam_ouder') or [],
+                                 api('/rest/v1/gezin_leden?select=speler,code,voornaam,ouder') or [], gebruikers)
     except Exception as e:
         print(f'bonus: gezinslinks niet op te halen ({type(e).__name__})')
     gemeld = {(m['speler'], m['soort'], m['sleutel']) for m in (api('/rest/v1/bonus_meldingen?select=speler,soort,sleutel&verstuurd=eq.true') or [])}
     vandaag = datetime.date.today()
     for p in porten:
         g = gebruikers.get(p['speler'])
+        lezers = ouders_van.get(p['speler']) or ([g] if g and g.get('email') else [])
         start = datetime.date.fromisoformat(p['start'])
-        if not g or not g.get('email') or vandaag > start + datetime.timedelta(days=400):
+        if not lezers or vandaag > start + datetime.timedelta(days=400):
             continue
         print(f'speler {p["speler"][:8]}…')
         for k, naam, daling, top_d in dalingen(p, koersen):
             sleutel = f'{k}:{top_d}'
             if (p['speler'], 'daling10', sleutel) in gemeld:
                 continue
-            onderwerp, tekst = mail_daling(g, naam, daling)
-            if stuur(g['email'], onderwerp, tekst):
+            if stuur_allen(lezers, lambda l: mail_daling(l, naam, daling)):
                 api('/rest/v1/bonus_meldingen', 'POST', {'speler': p['speler'], 'soort': 'daling10', 'sleutel': sleutel, 'verstuurd': True,
                                                          'inhoud': {'belegging': k, 'daling': round(daling, 4), 'top': top_d}})
         # Maandrapport: de eerste dagen van een nieuwe maand, over de vorige maand, als de speler toen al belegde.
         vorige = (vandaag.replace(day=1) - datetime.timedelta(days=1))
         sleutel = vorige.strftime('%Y-%m')
         if vandaag.day <= 5 and start <= vorige and (p['speler'], 'maandrapport', sleutel) not in gemeld:
-            onderwerp, tekst = mail_rapport(g, vorige, maand_nr(start, vorige))
-            if stuur(g['email'], onderwerp, tekst):
+            if stuur_allen(lezers, lambda l: mail_rapport(l, vorige, maand_nr(start, vorige))):
                 api('/rest/v1/bonus_meldingen', 'POST', {'speler': p['speler'], 'soort': 'maandrapport', 'sleutel': sleutel, 'verstuurd': True})
 
 
