@@ -51,8 +51,21 @@ def zinnen():
 JAAR = re.compile(r"(?<![\d.,€])((?:1[6-9]|20)\d\d)(?![\d.,]\d)")
 
 
+# Woorden die de stem anders verkeerd uitspreekt: hoe ze moeten klinken. Het hele woord wordt vervangen, ook in samenstellingen
+# (obligatiehouders, staatsobligatie). Een nieuwe uitspraak geeft vanzelf een nieuwe opname.
+UITSPRAAK = [
+    (re.compile(r"\b(\w*)([Oo])bligati(\w*)"), lambda m: f"{m[1]}{m[2]}bligaatsi{m[3]}"),  # lange a: obli-gaa-tsie
+]
+
+
+def uitspraak(tekst):
+    for patroon, hoe in UITSPRAAK:
+        tekst = patroon.sub(lambda m: f"<sub alias='{hoe(m)}'>{m[0]}</sub>", tekst)
+    return tekst
+
+
 def voorlezen(tekst):
-    return JAAR.sub(r"<say-as interpret-as='date' format='y'>\1</say-as>", escape(tekst))
+    return uitspraak(JAAR.sub(r"<say-as interpret-as='date' format='y'>\1</say-as>", escape(tekst)))
 
 
 def spreek(key, regio, stem, tekst, metJaar=True):
