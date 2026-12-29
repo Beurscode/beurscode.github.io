@@ -133,17 +133,22 @@ export function begeleiderBlok(profiel, tekst, { audioIds = [], stemming = 'neut
   ballon.addEventListener('wheel', zelfGescrold, { passive: true });
 
   // De mond volgt het geluid, en de ballon schuift mee met wat er voorgelezen wordt.
-  let raf = null; let beeldNu = stem; let wisselNa = 0; let luid = 0; let mondNu = 0;
+  let raf = null; let beeldNu = stem; let wisselNa = 0; let luid = 0; let mondNu = 0; let mondPos = 0; let mondDoel = 0; let vorige = 0;
   const zetBeeld = (b) => { if (b !== beeldNu) { img.src = avatarSrc(profiel, b); beeldNu = b; } };
   const lus = () => {
     if (!blok.isConnected || !speler.speelt) { raf = null; return; }
     const nu = performance.now();
-    if (MOND_BEWEEGT && stem === 'neutraal' && nu >= wisselNa) {
+    if (MOND_BEWEEGT && stem === 'neutraal') {
+      // Kleine schommelingen in het volume negeren (anders trillen de lippen): de mond verandert pas van stand als
+      // het verschil groot genoeg is, en gaat dan vlot maar beeld per beeld open of dicht. Zo volgt hij de lettergrepen.
+      const dt = Math.min(0.05, (nu - (vorige || nu)) / 1000); vorige = nu;
       const ruw = Math.min(1, speler.niveau() || 0);
-      luid += (ruw - luid) * (ruw > luid ? 0.6 : 0.3); // snel open, iets trager dicht
+      luid += (ruw - luid) * (1 - Math.exp(-dt / (ruw > luid ? 0.02 : 0.05)));
       const max = MONDBEELDEN[wie] - 1;
-      const doel = luid < 0.12 ? 0 : Math.min(max, Math.round(luid * max * 1.15));
-      if (doel !== mondNu) { mondNu += Math.sign(doel - mondNu); zetBeeld(`mond${mondNu}`); wisselNa = nu + 40; }
+      const doel = luid < 0.15 ? 0 : Math.min(max, (luid - 0.15) / 0.75 * max);
+      mondPos += Math.max(-60 * dt, Math.min(60 * dt, doel - mondPos));
+      if (Math.abs(mondPos - mondDoel) >= 1.5 || mondPos < 0.3) mondDoel = Math.round(mondPos);
+      if (mondNu !== mondDoel) { mondNu += Math.sign(mondDoel - mondNu); zetBeeld(mondNu ? `mond${mondNu}` : 'neutraal'); }
     }
     if (!MOND_BEWEEGT) { luid += (Math.min(1, speler.niveau() || 0) - luid) * 0.25; img.style.setProperty('--luid', luid.toFixed(2)); }
     const v = speler.voortgang();
@@ -153,7 +158,7 @@ export function begeleiderBlok(profiel, tekst, { audioIds = [], stemming = 'neut
     }
     raf = requestAnimationFrame(lus);
   };
-  const stopMond = () => { if (raf) cancelAnimationFrame(raf); raf = null; zetBeeld(stem); luid = 0; mondNu = 0; img.style.removeProperty('--luid'); };
+  const stopMond = () => { if (raf) cancelAnimationFrame(raf); raf = null; zetBeeld(stem); luid = 0; mondNu = 0; mondPos = 0; mondDoel = 0; vorige = 0; img.style.removeProperty('--luid'); };
 
   function spreek(nieuweIds = ids, nieuwNa = na) {
     ids = nieuweIds; na = nieuwNa;
