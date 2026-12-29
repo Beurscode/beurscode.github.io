@@ -2,6 +2,7 @@
 // lessen. Daarna volgen we de portefeuille een jaar lang met echte koersen (app/data/bonus.json, elke dag bijgewerkt).
 // In de achtergrond een echte ETF of ETP in euro (de jaarlijkse kost zit in de koers); de speler ziet enkel de index.
 import { h, toon, toast, vraag, kop, avatarSrc } from './ui.js';
+import { meldingVak } from './melding.js';
 import * as data from './data.js';
 
 const INLEG = 1000;
@@ -234,7 +235,7 @@ function overzicht({ profiel, gebruiker, naarHuis, koersen, port }) {
   const verschil = nu - INLEG;
   const ballonTekst = dalingen.length
     ? `${(() => { const z = dalingen.map((x) => B[x.k].zin || B[x.k].naam); const t = z.length > 1 ? `${z.slice(0, -1).join(', ')} en ${z[z.length - 1]}` : z[0]; return t[0].toUpperCase() + t.slice(1); })()} ${dalingen.length > 1 ? 'staan' : 'staat'} 10% of meer onder de hoogste stand sinds je aankoop. Zulke dalingen komen geregeld voor. Je verdeling ligt vast, dus je hoeft niets te doen: kijk gewoon hoe het verder loopt.`
-    : dagen > 0 ? `Je portefeuille is ${e0(nu)} waard. Elke maand komt hier een rapport bij, en je krijgt een e-mail als een belegging 10% onder haar top staat.`
+    : dagen > 0 ? `Je portefeuille is ${e0(nu)} waard. Elke maand komt hier een rapport bij. Staat een belegging 10% of meer onder haar top, dan zie je dat hier.`
       : `Het jaar is om. Je € 1.000 is nu ${e0(nu)} waard. Bekijk de maandrapporten om te zien hoe het liep.`;
   toon(h('main', { class: 'scherm' }, kop(),
     h('div', {}, h('h2', {}, 'Jouw buit'), h('span', { class: 'klein' }, `Gestart op ${datumTekst(port.start)} · ${dagen > 0 ? `nog ${dagen} dagen` : 'het jaar is om'}`)),
@@ -243,6 +244,7 @@ function overzicht({ profiel, gebruiker, naarHuis, koersen, port }) {
       h('span', { class: verschil >= 0 ? 'plus' : 'min' }, `${verschil >= 0 ? '+' : '−'}${e0(Math.abs(verschil))} (${pct((nu / INLEG - 1) * 100)}) sinds de start`), lijn(reeks)),
     h('h3', {}, 'Per belegging'), h('div', { class: 'bonus-lijst' }, kaarten),
     gezinVak(gebruiker, koersen),
+    dagen > 0 ? meldingVak(gebruiker.id, { vragen: true }) : null,
     h('h3', {}, 'Maandrapporten'), rapporten.length ? h('div', { class: 'bonus-lijst' }, rapporten) : h('p', { class: 'klein', style: { margin: 0 } }, 'Je eerste rapport verschijnt na de eerste volledige maand.'),
     h('p', { class: 'klein', style: { margin: 0 } }, 'Elke belegging volgt in de achtergrond een echt product in euro (een ETF, voor goud een ETC en voor bitcoin een ETN): de jaarlijkse kost zit al in de koers. De spaarrekening krijgt de gemiddelde Belgische spaarrente. Het verleden is geen garantie voor de toekomst.'),
     profiel.rol === 'beheerder' ? h('button', { class: 'knop tweede', onclick: async () => {

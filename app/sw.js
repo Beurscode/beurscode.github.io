@@ -4,7 +4,7 @@ const CACHE = 'kdk-BOUW';
 const KERN = [
   './', 'index.html', 'manifest.webmanifest', 'css/app.css', 'vendor/supabase.js',
   'js/app.js', 'js/config.js', 'js/data.js', 'js/audio.js', 'js/ui.js', 'js/level.js', 'js/visuals.js', 'js/wiel.js',
-  'js/bouwstenen.js', 'js/simulaties.js', 'js/koersen.js', 'js/wereldkaart.js', 'js/eindtest.js', 'js/bonus.js', 'js/uitnodiging.js', 'js/kaartje.js',
+  'js/bouwstenen.js', 'js/simulaties.js', 'js/koersen.js', 'js/wereldkaart.js', 'js/eindtest.js', 'js/bonus.js', 'js/uitnodiging.js', 'js/kaartje.js', 'js/melding.js',
   'content/level1.json', 'content/levels.json',
   'img/logo.webp', 'img/icon-192.png', 'img/vrouw-neutraal.webp', 'img/vrouw-praat.webp', 'img/vrouw-denkt.webp',
   'img/vrouw-blij.webp', 'img/vrouw-bezorgd.webp', 'img/welkom.webp',
@@ -23,6 +23,20 @@ self.addEventListener('activate', (e) => {
       .then((keys) => Promise.all(keys.filter((k) => k.startsWith('kdk-') && k !== CACHE).map((k) => caches.delete(k))))
       .then(() => self.clients.claim()),
   );
+});
+
+// Pushmelding: tonen, en bij een tik de app openen (of naar voren halen).
+self.addEventListener('push', (e) => {
+  let m = {};
+  try { m = e.data.json(); } catch { /* lege melding: standaardtekst */ }
+  e.waitUntil(self.registration.showNotification(m.titel || 'Mijn startkapitaal', { body: m.tekst || 'Er staat iets nieuws klaar.', icon: 'img/icon-192.png', tag: 'rapport', lang: 'nl' }));
+});
+self.addEventListener('notificationclick', (e) => {
+  e.notification.close();
+  e.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((v) => {
+    const open = v.find((c) => c.url.startsWith(self.registration.scope));
+    return open ? open.focus() : self.clients.openWindow(self.registration.scope);
+  }));
 });
 
 self.addEventListener('fetch', (e) => {

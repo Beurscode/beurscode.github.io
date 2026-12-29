@@ -7,6 +7,7 @@
 Sleutels komen uit GitHub Secrets en worden nooit getoond. Zonder mailinstellingen (MAIL_SMTP_*) wordt er niets
 verstuurd en ook niets als verstuurd genoteerd, zodat het later alsnog kan.
 """
+import push
 import datetime, json, os, smtplib, ssl, sys, urllib.request, urllib.error
 from email.message import EmailMessage
 
@@ -111,6 +112,7 @@ def main():
     except urllib.error.HTTPError as e:
         print(f'bonus: tabel nog niet klaar of geen toegang ({e.code}), overgeslagen'); return
     if not porten:
+        push.laad(api)  # het sleutelpaar al klaarzetten
         print('bonus: nog geen verdelingen'); return
     koersen = json.load(open(os.path.join(HIER, '..', 'app', 'data', 'bonus.json'), encoding='utf-8'))
     try:
@@ -125,14 +127,25 @@ def main():
     except Exception as e:
         print(f'bonus: gezinslinks niet op te halen ({type(e).__name__})')
     gemeld = {(m['speler'], m['soort'], m['sleutel']) for m in (api('/rest/v1/bonus_meldingen?select=speler,soort,sleutel&verstuurd=eq.true') or [])}
+    push_sleutel, toestellen = push.laad(api)
     vandaag = datetime.date.today()
     for p in porten:
         g = gebruikers.get(p['speler'])
         lezers = ouders_van.get(p['speler']) or ([g] if g and g.get('email') else [])
         start = datetime.date.fromisoformat(p['start'])
-        if not lezers or vandaag > start + datetime.timedelta(days=400):
+        if vandaag > start + datetime.timedelta(days=400):
             continue
         print(f'speler {p["speler"][:8]}…')
+        # Maandrapport: de eerste dagen van een nieuwe maand, over de vorige maand, als de speler toen al belegde.
+        vorige = (vandaag.replace(day=1) - datetime.timedelta(days=1))
+        maand = vorige.strftime('%Y-%m')
+        rapport = vandaag.day <= 5 and start <= vorige
+        # Pushmelding naar de speler zelf, enkel als die dat aanzette. Geen bedragen: ze is zichtbaar op een vergrendeld scherm.
+        if rapport and push_sleutel and toestellen.get(p['speler']) and (p['speler'], 'push_rapport', maand) not in gemeld:
+            if push.stuur_push(api, push_sleutel, toestellen[p['speler']], 'Mijn startkapitaal', f'Je rapport van {MAANDEN[vorige.month - 1]} staat klaar.'):
+                api('/rest/v1/bonus_meldingen', 'POST', {'speler': p['speler'], 'soort': 'push_rapport', 'sleutel': maand, 'verstuurd': True})
+        if not lezers:
+            continue
         for k, naam, daling, top_d in dalingen(p, koersen):
             sleutel = f'{k}:{top_d}'
             if (p['speler'], 'daling10', sleutel) in gemeld:
@@ -140,12 +153,9 @@ def main():
             if stuur_allen(lezers, lambda l: mail_daling(l, naam, daling)):
                 api('/rest/v1/bonus_meldingen', 'POST', {'speler': p['speler'], 'soort': 'daling10', 'sleutel': sleutel, 'verstuurd': True,
                                                          'inhoud': {'belegging': k, 'daling': round(daling, 4), 'top': top_d}})
-        # Maandrapport: de eerste dagen van een nieuwe maand, over de vorige maand, als de speler toen al belegde.
-        vorige = (vandaag.replace(day=1) - datetime.timedelta(days=1))
-        sleutel = vorige.strftime('%Y-%m')
-        if vandaag.day <= 5 and start <= vorige and (p['speler'], 'maandrapport', sleutel) not in gemeld:
+        if rapport and (p['speler'], 'maandrapport', maand) not in gemeld:
             if stuur_allen(lezers, lambda l: mail_rapport(l, vorige, maand_nr(start, vorige))):
-                api('/rest/v1/bonus_meldingen', 'POST', {'speler': p['speler'], 'soort': 'maandrapport', 'sleutel': sleutel, 'verstuurd': True})
+                api('/rest/v1/bonus_meldingen', 'POST', {'speler': p['speler'], 'soort': 'maandrapport', 'sleutel': maand, 'verstuurd': True})
 
 
 # Gespreksideeën voor de ouder, één per maand van het bonusjaar. Neutraal: vragen stellen, geen advies.

@@ -7,6 +7,7 @@ import { speelEindtest } from './eindtest.js';
 import { speelBonus } from './bonus.js';
 import { uitnodigingScherm, uitnodigingenKaart, privacyVenster } from './uitnodiging.js';
 import { toonKaartje, kaartjeGezien, kaartjeBeheer, stopOpname } from './kaartje.js';
+import { meldingVak } from './melding.js';
 import * as data from './data.js';
 import { VERSIE, ENQUETE_URL, NAAM, BASELINE } from './config.js';
 
@@ -355,6 +356,7 @@ function ik() {
       h('b', {}, 'Zet de app op je beginscherm'),
       h('span', { class: 'zacht' }, isIos ? 'Tik in Safari onderaan op Deel (vierkantje met pijl) en kies ‘Zet op beginscherm’.'
         : 'Tik in Chrome rechtsboven op de drie puntjes en kies ‘App installeren’ of ‘Toevoegen aan startscherm’.')) : null,
+    eindtestStand().geslaagd ? meldingVak(st.gebruiker.id) : null,
     p.kaartje?.kaart ? h('button', { class: 'knop tweede', onclick: () => toonKaartje(p.kaartje, st.gebruiker.id, ik, 'Terug') }, 'Je kaartje opnieuw lezen') : null,
     p.rol === 'beheerder' ? h('button', { class: 'knop tweede', onclick: beheer }, 'Beheer') : null,
     h('button', { class: 'knop tweede', onclick: async () => { await data.uitloggen(); st.gebruiker = null; loginScherm(); } }, 'Uitloggen'),

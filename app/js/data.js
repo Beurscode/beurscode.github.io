@@ -31,7 +31,10 @@ export async function bewaarOverJou({ voornaam, geboortejaar }) {
   return data?.user || null;
 }
 
+let voorUitloggen = null;
+export function bijUitloggen(doe) { voorUitloggen = doe; }
 export async function uitloggen() {
+  try { await voorUitloggen?.(); } catch { /* uitloggen gaat altijd door */ }
   await sb.auth.signOut();
   localStorage.removeItem('kdk-profiel');
 }
@@ -170,6 +173,11 @@ export async function bewaarKaartje(id, velden) {
   const { error } = await sb.from('kaartjes').upsert({ speler: id, ...velden }, { onConflict: 'speler' });
   if (error) throw new Error('Bewaren lukte niet. ' + (error.message || ''));
 }
+
+// Pushmeldingen (zie supabase/pushmeldingen.sql). Zonder die tabellen is er geen sleutel en verschijnt de vraag niet.
+export async function pushSleutel() { const { data, error } = await sb.rpc('push_publiek'); return error || typeof data !== 'string' ? null : data; }
+export async function pushAan(endpoint, p256dh, auth) { const { error } = await sb.rpc('push_aan', { p_endpoint: endpoint, p_p256dh: p256dh, p_auth: auth }); if (error) throw new Error(error.message); }
+export async function pushUit(endpoint) { await sb.rpc('push_uit', { p_endpoint: endpoint }); }
 
 // Bonuslevel 'Beleg je € 1.000': één verdeling per speler (tabel bonus_portefeuille, zie supabase/bonus.sql).
 // Geeft null als er nog geen verdeling is; gooit 'niet-klaar' als de tabel nog niet bestaat.

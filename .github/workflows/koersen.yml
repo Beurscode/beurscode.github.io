@@ -2,7 +2,7 @@ name: Koersen ophalen
 on:
   push:
     branches: [check-accounts]
-    paths: ['tools/haal_koersen.py', 'tools/maak_bonus.py', 'tools/bonus_mail.py', 'tools/opruimen.py', '.github/workflows/koersen.yml']
+    paths: ['tools/haal_koersen.py', 'tools/maak_bonus.py', 'tools/bonus_mail.py', 'tools/push.py', 'tools/opruimen.py', '.github/workflows/koersen.yml']
   schedule:
     - cron: '17 6 * * *'
   workflow_dispatch:
@@ -42,7 +42,9 @@ jobs:
           MAIL_SMTP_USER: ${{ secrets.MAIL_SMTP_USER }}
           MAIL_SMTP_PASS: ${{ secrets.MAIL_SMTP_PASS }}
           MAIL_VAN: ${{ secrets.MAIL_VAN }}
-        run: python tools/bonus_mail.py
+        run: |
+          pip install -q pywebpush==2.5.0
+          python tools/bonus_mail.py
       - name: Gebruiksgegevens ouder dan 12 maanden anonimiseren
         env:
           SUPABASE_URL: https://hijzhdwcoybapwswkvws.supabase.co

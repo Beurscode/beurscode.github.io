@@ -152,7 +152,7 @@ function ouderToevoegen(code, info, opties) {
       history.replaceState(null, '', location.pathname);
       toon(h('main', { class: 'scherm' }, logo(),
         kaart('Je account is klaar',
-          p('Je speelt dezelfde levels als je kinderen, met je eigen voortgang en je eigen kluis. Zo kan je meepraten over wat ze leren.'),
+          p('Je speelt dezelfde levels als je kinderen, met je eigen voortgang. Na de eindtest verdeel je ook zelf een startkapitaal. Zo kan je meepraten over wat ze leren.'),
           p('Opnieuw inloggen, bijvoorbeeld op een andere telefoon: open de gezinslink, kies je naam en vul je wachtwoord in. Of log gewoon in met je e-mailadres.'),
           p('Je kinderen voeg je toe door de gezinslink op hun telefoon te openen.')),
         h('div', { class: 'duw-onder' }, h('button', { class: 'knop', onclick: () => opties.naAccount(u) }, 'Start'))));
@@ -204,6 +204,7 @@ export function privacyInhoud() {
       'Een wachtwoord, versleuteld opgeslagen: niemand kan het lezen, ook de beheerder niet.',
       'De voornaam en het geboortejaar van het kind, en de keuzes in de app (kleur, begeleider).',
       'De voortgang in de app: welke levels af zijn, de antwoorden op de vragen en de getallen van de kluis. Bij de buit ook de gekozen verdeling.'),
+    blok('Meldingen op de gsm', 'Zet je kind zelf een seintje voor het maandrapport aan, dan bewaren we het technische adres van dat toestel. De melding loopt via de dienst van de browser of telefoon (bijvoorbeeld Google of Apple), versleuteld. Uitzetten kan altijd bij ‘Ik’; dan wissen we dat adres.'),
     blok('Waarvoor?',
       'Om de app te laten werken en de voortgang te bewaren, om het niveau aan te passen en uitleg te verbeteren, en om korte e-mails te sturen over de buit.',
       'We houden ook bij hoe de app gebruikt wordt, bijvoorbeeld welke levels gestart en afgewerkt worden, hoe lang dat duurt en op welk soort toestel. Dat gebruiken we enkel om de app te verbeteren. Na 12 maanden, of als het account gewist wordt, maken we die gegevens anoniem: ze zijn dan niet meer aan een persoon gekoppeld. We gebruiken geen externe trackers.',
