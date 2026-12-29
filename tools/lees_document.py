@@ -151,7 +151,7 @@ def _vragen(inhoud):
         return V
 
 def lees_kraken(md):
-    start = md.index('## Teksten bij het kraken')
+    start = md.index('## Teksten bij het ontcijferen') if '## Teksten bij het ontcijferen' in md else md.index('## Teksten bij het kraken')
     uit = {}
     for regel in md[start:].split('\n'):
         m = re.match(r'\|\s*(\d+)\s*\|(.+)\|(.+)\|(.+)\|\s*$', regel)

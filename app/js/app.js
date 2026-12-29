@@ -106,7 +106,7 @@ function welkom() {
     h('div', { class: 'welkom' }, video),
     h('div', { style: { textAlign: 'center', display: 'flex', flexDirection: 'column', gap: '6px' } },
       h('h1', {}, NAAM), h('b', { style: { color: 'var(--accent-donker)' } }, BASELINE),
-      h('p', { class: 'zacht', style: { margin: 0 } }, 'In de kluis ligt jouw startkapitaal. Hoeveel dat is, zie je pas als ze opengaat. Leer stap voor stap hoe beleggen werkt, en kraak getal per getal de code.')),
+      h('p', { class: 'zacht', style: { margin: 0 } }, 'In de kluis ligt jouw startkapitaal. Hoeveel dat is, zie je pas als ze opengaat. Leer stap voor stap hoe beleggen werkt, en ontcijfer getal per getal de code.')),
     h('div', { class: 'duw-onder' }, stipjes(0), h('button', { class: 'knop', onclick: () => overJou({ stap: 'Stap 1 van 4', stip: 1, verder: kiesThema }) }, 'Aan de slag'))));
 }
 
@@ -216,7 +216,7 @@ function leerpad() {
   const p = st.profiel;
   const etV = st.voortgang.find((x) => x.level === 17);
   const ouder = !!p.ouder;
-  const tekst = !nu ? (etV?.afgewerkt ? (ouder ? 'Je hebt de eindtest gehaald. Nu kan je je startkapitaal beleggen.' : 'Je startkapitaal is vrij! Je hebt de code gekraakt en de sleutel verdiend.')
+  const tekst = !nu ? (etV?.afgewerkt ? (ouder ? 'Je hebt de eindtest gehaald. Nu kan je je startkapitaal beleggen.' : 'Je startkapitaal is vrij! Je hebt de code ontcijferd en de sleutel verdiend.')
     : (ouder ? 'Alle levels zijn afgewerkt. Nu wacht de eindtest.' : 'Alle levels zijn afgewerkt. Nu wacht de eindtest: de sleutel naar je startkapitaal.'))
     : nu.beschikbaar ? (st.voortgang.length ? `${p.voornaam ? `Hoi ${p.voornaam}! ` : ''}Klaar voor level ${nu.level}? Vandaag: ${nu.titel.toLowerCase()}` : `${p.voornaam ? `Hoi ${p.voornaam}! ` : ''}Klaar voor je eerste level? We beginnen bij prijzen en je spaargeld.`)
       : `Level ${nu.level} is nog in de maak. Je hoort het als het klaar is.`;
@@ -228,7 +228,7 @@ function leerpad() {
         : !nu && !etV?.afgewerkt ? h('button', { class: 'knop klein-knop', style: { alignSelf: 'flex-start' }, onclick: () => openEindtest() }, 'Start de eindtest') : null));
   const aantal = gekraakt();
   const kluisKaart = h('button', { class: 'kaart', style: { display: 'flex', flexDirection: 'column', gap: '10px', textAlign: 'left', width: '100%' }, onclick: kluis },
-    h('div', { style: { display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', width: '100%' } }, h('b', {}, 'Jouw kluis'), h('span', { class: 'klein' }, `${aantal} van 16 getallen gekraakt`)),
+    h('div', { style: { display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', width: '100%' } }, h('b', {}, 'Jouw code'), h('span', { class: 'klein' }, `${aantal} van 16 getallen ontcijferd`)),
     // De code: elk gekraakt getal in kleur, de rest nog een vraagteken
     h('div', { class: 'code-strip', style: { width: '100%' } }, Array.from({ length: 16 }, (_, i) => {
       const c = st.code.find((x) => x.level === i + 1 && x.gekraakt);
@@ -336,9 +336,9 @@ function kluis() {
     return h('span', { class: c ? 'aan' : '' }, c ? c.getal : '?');
   });
   toon(h('main', { class: 'scherm met-nav' },
-    h('div', {}, h('h2', {}, 'Jouw kluis'), h('span', { class: 'klein' }, `${aantal} van de 16 schijven op hun plaats`)),
+    h('div', {}, h('h2', {}, 'Jouw code'), h('span', { class: 'klein' }, `${aantal} van de 16 schijven op hun plaats`)),
     h('div', { class: 'kaart', style: { background: 'var(--vlak)', border: 0, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '12px', padding: '20px' } },
-      wiel, h('b', { style: { color: 'var(--op-vlak)' } }, aantal >= 16 ? 'De kluis is gekraakt!' : `Nog ${16 - aantal} schijven tot de sleutel`)),
+      wiel, h('b', { style: { color: 'var(--op-vlak)' } }, aantal >= 16 ? 'De code is ontcijferd!' : `Nog ${16 - aantal} schijven tot de sleutel`)),
     h('h3', {}, 'Jouw code'), h('div', { class: 'code-raster' }, vakjes),
     h('h3', {}, `Jouw badges · ${st.levels.filter((l) => l.afgewerkt).length} van 16`),
     h('div', { class: 'badges groot' }, st.levels.map((l) => h('div', { class: `badge-tegel${l.afgewerkt ? ' heb' : ''}` },
