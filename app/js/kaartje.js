@@ -6,7 +6,12 @@ import * as data from './data.js';
 let klank = null;
 export function stopOpname() { if (klank) { klank.pause(); klank = null; } }
 // De app gaat naar de achtergrond: de opname pauzeren (verder luisteren kan met dezelfde knop).
-export function pauzeerOpname() { try { klank?.pause(); } catch { /* niets */ } }
+export function pauzeerOpname() {
+  const k = klank;
+  if (!k || !k.getAttribute('src')) return;
+  try { k._tijd = k.currentTime; k.pause(); k.onpause?.(); k.removeAttribute('src'); k.load(); } catch { /* niets */ } // load() slikt het pause-signaal in: zelf doorgeven
+  try { if (navigator.mediaSession) { navigator.mediaSession.metadata = null; navigator.mediaSession.playbackState = 'none'; } } catch { /* niets */ }
+}
 
 // Knop om de opname te beluisteren; nog eens tikken stopt ze.
 export function luisterKnop(spelerId, soort) {
@@ -91,13 +96,17 @@ function aftitelKnop(spelerId, soort, tekst, alineas, klaar) {
     speler.stop();
     if (!a) {
       a = new Audio(bron); klank = a;
-      a.onpause = () => { if (!a.ended && a.currentTime > 0) { knop.zetRust(); zet('▶', 'Verder luisteren'); } };
+      a.onpause = () => { if (!a.ended && (a._tijd || a.currentTime) > 0) { knop.zetRust(); zet('▶', 'Verder luisteren'); } };
       a.onended = () => {
         cancelAnimationFrame(lus); knop.classList.remove('speelt'); zet('↺', 'Nog eens luisteren');
         alineas.forEach((x) => x.classList.remove('nu')); tekst.classList.add('gedaan');
         tekst.scrollTo({ top: tekst.scrollHeight, behavior: 'smooth' });
         a = null; klank = null; klaar();
       };
+    }
+    if (!a.getAttribute('src')) { // na de achtergrond: de opname terugzetten op de plaats waar ze was
+      const t = a._tijd || 0; a._tijd = 0; a.src = bron;
+      a.addEventListener('loadedmetadata', () => { try { a.currentTime = t; } catch { /* niets */ } }, { once: true });
     }
     klank = a; handmatig = false; huidig = -1; tekst.classList.remove('gedaan');
     knop.scrollIntoView({ behavior: 'smooth', block: 'start' });

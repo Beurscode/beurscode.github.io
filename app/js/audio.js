@@ -91,9 +91,23 @@ export const speler = {
     huidige.pauze?.();
     return true;
   },
+  // De app gaat naar de achtergrond: pauzeren en het geluid loslaten, zodat er geen mediaspeler op het vergrendelscherm blijft staan.
+  // Bij hervat() komt dezelfde zin terug, op dezelfde plaats.
+  loslaten() {
+    this.pauzeer();
+    if (!el.getAttribute('src')) return;
+    if (huidige) huidige.bewaard = { src: el.src, tijd: el.currentTime, fout: el.onerror };
+    try { el.onerror = null; el.removeAttribute('src'); el.load(); } catch { /* niets */ }
+    try { if (navigator.mediaSession) { navigator.mediaSession.metadata = null; navigator.mediaSession.playbackState = 'none'; } } catch { /* niets */ }
+  },
   hervat() {
     const s = huidige;
     if (!s || !s.gepauzeerd || this.uit) return false;
+    if (s.bewaard && !el.getAttribute('src')) {
+      const { src, tijd, fout } = s.bewaard; s.bewaard = null;
+      el.src = src; el.onerror = fout;
+      el.addEventListener('loadedmetadata', () => { try { el.currentTime = tijd; } catch { /* niets */ } }, { once: true });
+    }
     s.gepauzeerd = false;
     el.play().then(() => { if (huidige === s && !s.gepauzeerd) s.start?.(); })
       .catch(() => { if (huidige === s) { huidige = null; s.einde?.('fout'); } });

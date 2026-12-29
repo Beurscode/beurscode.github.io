@@ -491,7 +491,7 @@ async function opstart() {
   // Weg uit de app (ander scherm, gsm vergrendeld): de stem, de opname van het kaartje en video's pauzeren.
   document.addEventListener('visibilitychange', () => {
     if (document.visibilityState !== 'hidden') return;
-    speler.pauzeer(); pauzeerOpname();
+    speler.loslaten(); pauzeerOpname();
     document.querySelectorAll('video').forEach((v) => { try { v.pause(); } catch { /* niets */ } });
   });
   meldingBijStart = new URLSearchParams(location.search).get('melding');
