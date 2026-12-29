@@ -77,9 +77,12 @@ export function avatarSrc(profiel, stemming = 'neutraal') {
 // Alle beelden van de begeleider alvast laden, zodat er niets knippert.
 export function laadBeeldenVoor(profiel) {
   const wie = wieVan(profiel);
-  for (const s of Object.keys(BEELDEN[wie])) { const i = new Image(); i.src = avatarSrc(profiel, s); }
+  for (const s of Object.keys(BEELDEN[wie]).filter((s) => MOND_BEWEEGT || !s.startsWith('praat'))) { const i = new Image(); i.src = avatarSrc(profiel, s); }
 }
 
+// De mond bewoog vroeger mee door foto's te wisselen. Dat voelde houterig aan; nu blijft de foto stil en
+// gloeit er een zachte rand rond die meegaat met de stem. Op true zetten brengt de bewegende mond terug.
+const MOND_BEWEEGT = false;
 // Welk mondbeeld past bij hoe luid de stem nu klinkt (0 = stil, 1 = luid).
 function mondVoor(wie, niveau) {
   if (wie === 'man') return niveau > 0.75 ? 'praat3' : niveau > 0.45 ? 'praat2' : niveau > 0.2 ? 'praat' : 'neutraal';
@@ -126,15 +129,16 @@ export function begeleiderBlok(profiel, tekst, { audioIds = [], stemming = 'neut
   ballon.addEventListener('wheel', zelfGescrold, { passive: true });
 
   // De mond volgt het geluid, en de ballon schuift mee met wat er voorgelezen wordt.
-  let raf = null; let beeldNu = stem; let wisselNa = 0;
+  let raf = null; let beeldNu = stem; let wisselNa = 0; let luid = 0;
   const zetBeeld = (b) => { if (b !== beeldNu) { img.src = avatarSrc(profiel, b); beeldNu = b; } };
   const lus = () => {
     if (!blok.isConnected || !speler.speelt) { raf = null; return; }
     const nu = performance.now();
-    if (stem === 'neutraal' && nu >= wisselNa) {
+    if (MOND_BEWEEGT && stem === 'neutraal' && nu >= wisselNa) {
       const b = mondVoor(wie, speler.niveau());
       if (b !== beeldNu) { zetBeeld(b); wisselNa = nu + 70; }
     }
+    if (!MOND_BEWEEGT) { luid += (Math.min(1, speler.niveau() || 0) - luid) * 0.25; img.style.setProperty('--luid', luid.toFixed(2)); }
     const v = speler.voortgang();
     if (vast && huidigePara && !handmatig && v !== null) {
       const teVeel = huidigePara.offsetHeight - ballon.clientHeight + 24;
@@ -142,7 +146,7 @@ export function begeleiderBlok(profiel, tekst, { audioIds = [], stemming = 'neut
     }
     raf = requestAnimationFrame(lus);
   };
-  const stopMond = () => { if (raf) cancelAnimationFrame(raf); raf = null; zetBeeld(stem); };
+  const stopMond = () => { if (raf) cancelAnimationFrame(raf); raf = null; zetBeeld(stem); luid = 0; img.style.removeProperty('--luid'); };
 
   function spreek(nieuweIds = ids, nieuwNa = na) {
     ids = nieuweIds; na = nieuwNa;

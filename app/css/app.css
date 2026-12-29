@@ -91,6 +91,9 @@ h3 { font-size: 16px; font-weight: 800; }
 .spreekknop { width: 36px; height: 36px; border-radius: 999px; border: 0; background: var(--navy); color: var(--bg);
   display: flex; align-items: center; justify-content: center; flex: none; }
 .spreekknop[hidden] { display: none; }
+/* Terwijl de begeleider praat: een zachte rand rond de foto die meegaat met de stem (de foto zelf blijft stil). */
+.begeleider.praat .avatar { box-shadow: 0 0 0 calc(2px + var(--luid, 0) * 7px) color-mix(in srgb, var(--accent) 55%, transparent); transition: box-shadow 90ms linear; }
+@media (prefers-reduced-motion: reduce) { .begeleider.praat .avatar { box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 55%, transparent); } }
 .begeleider.praat .spreekknop { background: var(--accent); color: var(--op-accent); }
 
 /* Een lesscherm past altijd op één scherm: kop, begeleider, het vak voor het beeld, knoppen. */
