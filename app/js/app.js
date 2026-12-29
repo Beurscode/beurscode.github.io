@@ -489,11 +489,16 @@ function toonMelding(tekst) {
 
 async function opstart() {
   // Weg uit de app (ander scherm, gsm vergrendeld): de stem, de opname van het kaartje en video's pauzeren.
-  document.addEventListener('visibilitychange', () => {
-    if (document.visibilityState !== 'hidden') return;
+  // De iPhone toont anders een mediaspeler op het vergrendelscherm: daarom ook de geluidsrol van de app even op 'ambient' zetten,
+  // en terug op 'auto' als de app weer in beeld komt.
+  const zetGeluidsrol = (type) => { try { if (navigator.audioSession && navigator.audioSession.type !== type) navigator.audioSession.type = type; } catch { /* niets */ } };
+  const weg = () => {
     speler.loslaten(); pauzeerOpname();
     document.querySelectorAll('video').forEach((v) => { try { v.pause(); } catch { /* niets */ } });
-  });
+    zetGeluidsrol('ambient');
+  };
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') weg(); else zetGeluidsrol('auto'); });
+  window.addEventListener('pagehide', weg);
   meldingBijStart = new URLSearchParams(location.search).get('melding');
   if (meldingBijStart) history.replaceState(null, '', location.pathname);
   if ('serviceWorker' in navigator && location.protocol === 'https:') {

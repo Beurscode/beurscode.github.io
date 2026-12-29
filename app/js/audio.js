@@ -41,6 +41,13 @@ function enveloppe(url) {
   return belofte;
 }
 
+// Het geluid loslaten: een iPhone zet elk audio-element dat nog een opname vasthoudt als mediaspeler op het vergrendelscherm,
+// ook als het al lang stil is. Daarom laten we de opname los zodra de zinnen uit zijn.
+function leeg() {
+  try { el.onended = null; el.onerror = null; el.removeAttribute('src'); el.load(); } catch { /* niets */ }
+  try { if (navigator.mediaSession) { navigator.mediaSession.metadata = null; navigator.mediaSession.playbackState = 'none'; } } catch { /* niets */ }
+}
+
 const luisteraars = new Set();
 
 export const speler = {
@@ -67,7 +74,7 @@ export const speler = {
       if (huidige !== sessie) return;
       const id = sessie.ids.shift();
       // Geen enkele opname gevonden (bv. een level zonder stem): dan geldt de leestijd, zoals met de stem uit.
-      if (!id) { huidige = null; einde?.(sessie.gespeeld ? 'klaar' : 'fout'); return; }
+      if (!id) { huidige = null; leeg(); einde?.(sessie.gespeeld ? 'klaar' : 'fout'); return; }
       const url = bestand(this.stem, id);
       sessie.env = null;
       enveloppe(url).then((e) => { if (huidige === sessie && el.src.endsWith(url)) sessie.env = e; });

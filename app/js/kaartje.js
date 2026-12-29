@@ -4,7 +4,9 @@ import { speler } from './audio.js';
 import * as data from './data.js';
 
 let klank = null;
-export function stopOpname() { if (klank) { klank.pause(); klank = null; } }
+// Een opname die uit is, loslaten: anders blijft er op de iPhone een mediaspeler op het vergrendelscherm staan.
+const laatLos = (a) => { try { a.onpause = null; a.removeAttribute('src'); a.load(); } catch { /* niets */ } };
+export function stopOpname() { if (klank) { klank.pause(); laatLos(klank); klank = null; } }
 // De app gaat naar de achtergrond: de opname pauzeren (verder luisteren kan met dezelfde knop).
 export function pauzeerOpname() {
   const k = klank;
@@ -24,7 +26,7 @@ export function luisterKnop(spelerId, soort) {
     if (!bron) { knop.textContent = rust; toast('De opname kon niet geladen worden.'); return; }
     speler.stop();
     const a = new Audio(bron); klank = a; knop.textContent = 'Stop';
-    a.onended = () => { if (klank === a) klank = null; knop.textContent = rust; };
+    a.onended = () => { if (klank === a) klank = null; laatLos(a); knop.textContent = rust; };
     a.play().catch(() => { if (klank === a) klank = null; knop.textContent = rust; toast('Tik nog eens om te luisteren.'); });
   } }, rust);
   return knop;
@@ -101,7 +103,7 @@ function aftitelKnop(spelerId, soort, tekst, alineas, klaar) {
         cancelAnimationFrame(lus); knop.classList.remove('speelt'); zet('↺', 'Nog eens luisteren');
         alineas.forEach((x) => x.classList.remove('nu')); tekst.classList.add('gedaan');
         tekst.scrollTo({ top: tekst.scrollHeight, behavior: 'smooth' });
-        a = null; klank = null; klaar();
+        const oud = a; a = null; klank = null; laatLos(oud); klaar();
       };
     }
     if (!a.getAttribute('src')) { // na de achtergrond: de opname terugzetten op de plaats waar ze was
