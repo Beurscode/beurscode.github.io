@@ -150,6 +150,12 @@ export async function zetNiveau(speler, niveau) {
   const { error } = await sb.rpc('zet_niveau', { p_speler: speler, p_niveau: niveau });
   if (error) throw error;
 }
+export async function verwijderGebruiker(speler) {
+  const { error } = await sb.rpc('verwijder_gebruiker', { p_speler: speler });
+  if (!error) return;
+  if (/could not find|does not exist|PGRST202/i.test(`${error.code} ${error.message}`)) throw new Error('Voer eerst supabase/gebruiker_verwijderen.sql uit in Supabase.');
+  throw new Error(error.message || 'Verwijderen lukte niet.');
+}
 export async function zetWeergavenaam(speler, naam) {
   const { error } = await sb.rpc('zet_weergavenaam', { p_speler: speler, p_naam: naam });
   if (error) throw error;

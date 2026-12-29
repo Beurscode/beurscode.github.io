@@ -427,12 +427,20 @@ async function beheer() {
     const detail = s.voortgang.sort((a, b) => a.level - b.level).map((v) => h('tr', {},
       h('td', {}, `Level ${v.level}`), h('td', {}, sterren(v.sterren)),
       h('td', {}, `${v.basis_juist}/${v.basis_totaal}`), h('td', {}, v.extra_totaal ? `${v.extra_juist}/${v.extra_totaal}` : '–'), h('td', {}, String(v.herhalingen))));
+    const naamVan = s.weergavenaam || s.voornaam || 'deze speler';
+    const verwijder = s.rol === 'beheerder' || s.id === st.gebruiker?.id ? null
+      : h('button', { class: 'linkknop klein', type: 'button', style: { color: 'var(--fout)', alignSelf: 'flex-start' },
+        onclick: () => bevestig(`Account van ${naamVan} verwijderen?`,
+          'Alles verdwijnt: voortgang, code, kaartje, portefeuille en gezinskoppeling. Dit kan je niet ongedaan maken.', 'Verwijderen',
+          async () => { try { await data.verwijderGebruiker(s.id); toast('Account verwijderd'); beheer(); } catch (err) { toast(err.message); } }) },
+        'Account verwijderen');
     return h('div', { class: 'kaart', style: { display: 'flex', flexDirection: 'column', gap: '10px' } },
       h('div', { style: { display: 'flex', gap: '10px', alignItems: 'center' } }, naamInp, niveau),
       gezinKeuze(s),
       kaartjes ? kaartjeBeheer(s, kaartjes.find((k) => k.speler === s.id)) : null,
       h('span', { class: 'klein' }, `${s.rol === 'beheerder' ? 'Beheerder · ' : ''}${laatste ? `laatst afgewerkt: level ${laatste.level}` : 'nog geen level afgewerkt'}${s.begeleider_naam ? ` · begeleider ${s.begeleider_naam}` : ''}`),
-      detail.length ? h('table', { class: 'tabel' }, h('tr', {}, h('th', {}, ''), h('th', {}, 'Sterren'), h('th', {}, 'Basis'), h('th', {}, 'Extra'), h('th', {}, 'Herh.')), detail) : null);
+      detail.length ? h('table', { class: 'tabel' }, h('tr', {}, h('th', {}, ''), h('th', {}, 'Sterren'), h('th', {}, 'Basis'), h('th', {}, 'Extra'), h('th', {}, 'Herh.')), detail) : null,
+      verwijder);
   });
   toon(h('main', { class: 'scherm met-nav' },
     h('div', { style: { display: 'flex', alignItems: 'center', gap: '10px' } },
@@ -473,6 +481,17 @@ async function start() {
 function kaartjeOf(verder) {
   if (st.profiel.kaartje?.kaart && !kaartjeGezien(st.gebruiker.id)) toonKaartje(st.profiel.kaartje, st.gebruiker.id, verder);
   else verder();
+}
+
+// Een vraag die bevestigd moet worden (bv. een account verwijderen). Annuleren is de veilige keuze.
+function bevestig(titel, tekst, knopTekst, ja) {
+  const achter = h('div', { class: 'dialoog-achter', onclick: (e) => { if (e.target === achter) achter.remove(); } },
+    h('div', { class: 'dialoog', role: 'alertdialog', 'aria-modal': 'true' },
+      h('b', {}, titel), h('p', {}, tekst),
+      h('div', { class: 'dialoog-knoppen' },
+        h('button', { class: 'knop tweede', onclick: () => achter.remove() }, 'Annuleren'),
+        h('button', { class: 'knop', style: { background: 'var(--fout)', color: 'var(--card)' }, onclick: () => { achter.remove(); ja(); } }, knopTekst))));
+  document.body.append(achter);
 }
 
 // Een pushmelding waarop getikt werd: de tekst nog eens tonen in de app.
