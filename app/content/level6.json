@@ -102,7 +102,7 @@
       },
       {
        "id": "l6-b2-3",
-       "tekst": "Een ETF is een mandje dat je in één keer koopt via je broker. Een aandelen-ETF volgt zo’n lijst: hij koopt alle bedrijven van de index, in verhouding tot hun grootte. Een groot bedrijf neemt dus een groter stukje van het mandje in dan een klein."
+       "tekst": "Een ETF is een mandje dat je in één keer koopt via je broker. Een aandelen-ETF volgt zo’n lijst: hij koopt alle bedrijven van de index, in verhouding tot hun grootte. Een groot bedrijf neemt dus een groter stukje van het mandje in dan een klein. De meeste ETF’s zijn passief: ze volgen gewoon een index. Er bestaan ook actieve ETF’s, waarbij een beheerder kiest, en ETF’s op één thema, zoals robots of klimaat, met soms maar enkele tientallen bedrijven. Kijk dus altijd wat erin zit."
       },
       {
        "id": "l6-b2-4",
@@ -276,11 +276,11 @@
    "vraag": "Wat is een ETF?",
    "opties": [
     "Een spaarrekening met een vaste rente",
-    "Een mandje van veel aandelen of obligaties dat je in één keer koopt",
-    "Een pakket aandelen dat een expert elk jaar uitkiest"
+    "Een fonds dat je op de beurs koopt, zoals een aandeel",
+    "Eén aandeel van het grootste bedrijf ter wereld"
    ],
    "juist": 1,
-   "uitleg": "Een ETF, een mandje met aandelen dat je op de beurs koopt, volgt meestal een index, bijvoorbeeld alle grote bedrijven van de ontwikkelde landen, en is via een broker te koop."
+   "uitleg": "Een ETF is een fonds dat je via je broker op de beurs koopt en verkoopt. De meeste volgen een index, bijvoorbeeld alle grote bedrijven van de ontwikkelde landen. Maar niet allemaal: kijk altijd wat erin zit."
   },
   "B5": {
    "vraag": "Wat is de BEL20?",

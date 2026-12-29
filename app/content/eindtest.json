@@ -514,14 +514,14 @@
     },
     {
      "code": "T4-B2",
-     "vraag": "Wat is een ETF?",
+     "vraag": "Welke uitspraak over ETF’s klopt?",
      "opties": [
-      "Een mandje van veel beleggingen dat je in één keer koopt",
-      "Een fonds waarin een beheerder de beste aandelen kiest",
-      "Een spaarrekening met een rente die aan de beurs hangt"
+      "De meeste volgen een index, maar er zijn ook actieve ETF’s",
+      "Elke ETF is altijd gespreid over duizenden bedrijven",
+      "Een ETF koop je enkel bij je bank, niet op de beurs"
      ],
      "juist": 0,
-     "uitleg": "Een ETF volgt meestal een index en is via de beurs te koop."
+     "uitleg": "De meeste ETF’s zijn passief: ze volgen een index. Er zijn ook actieve ETF’s, waarbij een beheerder kiest, en ETF’s op één thema met soms maar enkele tientallen bedrijven. ‘ETF’ zegt hoe je iets koopt, namelijk op de beurs, niet wat erin zit."
     },
     {
      "code": "T4-B3",

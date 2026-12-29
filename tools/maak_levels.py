@@ -211,7 +211,7 @@ C[8] = dict(
     fixes=[])
 C[9] = dict(
     start=dict(emoji('🚴', 'Beheerder tegen index', 'Wie wint de wedstrijd?'), spiegel=True), badge='🌴',
-    beelden={1: {0: vergelijk(('🧑‍💼', 'Actief beheerd fonds', ['een beheerder kiest', 'meer werk, meer kosten', 'jaarlijks ± 1,5 à 2%']), ('📋', 'Indexfonds of ETF', ['passief: volgt een index', 'niemand kiest, lage kosten', 'jaarlijks ± 0,1 à 0,3%']), 'Actief of passief')},
+    beelden={1: {0: vergelijk(('🧑‍💼', 'Actief beheerd fonds', ['een beheerder kiest', 'meer werk, meer kosten', 'jaarlijks ± 1,5 à 2%']), ('📋', 'Indexfonds of index-ETF', ['passief: volgt een index', 'niemand kiest, lage kosten', 'jaarlijks ± 0,1 à 0,3%']), 'Actief of passief')},
              2: {0: {'type': 'periodes', 'titel': 'Hoeveel fondsen versloegen hun index?',
                      'stappen': [{'label': '1 jaar', 'wint': 21}, {'label': '5 jaar', 'wint': 11}, {'label': '15 jaar', 'wint': 10}, {'label': '20 jaar', 'wint': 7}],
                      'voetnoot': 'Bron: SPIVA, S&P Dow Jones Indices, Amerikaanse fondsen voor grote bedrijven, tot eind 2025.'},

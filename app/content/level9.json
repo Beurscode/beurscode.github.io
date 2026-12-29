@@ -44,7 +44,7 @@
       },
       "rechts": {
        "icoon": "📋",
-       "titel": "Indexfonds of ETF",
+       "titel": "Indexfonds of index-ETF",
        "regels": [
         "passief: volgt een index",
         "niemand kiest, lage kosten",
@@ -60,10 +60,15 @@
       },
       {
        "id": "l9-b1-2",
-       "tekst": "Een indexfonds of ETF kiest niet. Hij volgt een index en koopt alle bedrijven die erin staan. Dat heet passief beheren. Omdat niemand moet kiezen en onderzoeken, zijn de kosten laag. Hij probeert de markt niet te verslaan, maar haalt het rendement van de markt, min een kleine kost."
+       "tekst": "Een indexfonds of index-ETF kiest niet. Hij volgt een index en koopt alle bedrijven die erin staan. Dat heet passief beheren. Omdat niemand moet kiezen en onderzoeken, zijn de kosten laag. Hij probeert de markt niet te verslaan, maar haalt het rendement van de markt, min een kleine kost."
       },
       {
        "id": "l9-b1-3",
+       "tekst": "Ook een ETF kan actief of passief zijn. ‘ETF’ zegt hoe je hem koopt, niet hoe hij belegt. Zo’n actieve ETF is meestal duurder dan een index-ETF.",
+       "verdieping": true
+      },
+      {
+       "id": "l9-b1-4",
        "tekst": "De vraag is dus: brengt het kiezen genoeg extra op om de hogere kost te betalen?"
       }
      ]
@@ -326,7 +331,7 @@
     "Het belegt enkel in de bedrijven met de hoogste winst"
    ],
    "juist": 1,
-   "uitleg": "Een indexfonds of ETF volgt gewoon de markt. Een actief fonds probeert de markt te verslaan door te kiezen, en rekent daar meestal meer kosten voor aan."
+   "uitleg": "Een indexfonds of index-ETF volgt gewoon de markt. Een actief fonds probeert de markt te verslaan door te kiezen, en rekent daar meestal meer kosten voor aan."
   },
   "B2": {
    "vraag": "Hoeveel Amerikaanse actieve aandelenfondsen deden het over 15 jaar beter dan hun index?",
