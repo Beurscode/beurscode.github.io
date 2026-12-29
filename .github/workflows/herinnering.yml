@@ -1,0 +1,25 @@
+name: Herinnering om 17 uur
+on:
+  schedule:
+    - cron: '1 15 * * *'   # 17 uur in de zomer (Brussel = UTC+2)
+    - cron: '1 16 * * *'   # 17 uur in de winter (Brussel = UTC+1)
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  herinnering:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: check-accounts
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Pushmelding na 3 dagen zonder nieuw level
+        env:
+          SUPABASE_URL: https://hijzhdwcoybapwswkvws.supabase.co
+          SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+        run: |
+          pip install -q pywebpush==2.5.0
+          python tools/herinnering.py

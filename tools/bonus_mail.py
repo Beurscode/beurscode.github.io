@@ -3,7 +3,7 @@
 - Staat een belegging 10% of meer onder haar hoogste stand sinds de aankoop, dan krijgt de speler één korte e-mail
   (per top één keer). De details staan in de app.
 - In de eerste dagen van een nieuwe maand: een e-mail dat het maandrapport klaarstaat.
-- Herinnering (pushmelding) als een speler 3 dagen geen nieuw level afwerkte, zolang de eindtest niet gehaald is.
+- Herinnering (pushmelding) na 3 dagen zonder nieuw level: zie tools/herinnering.py (elke dag om 17 uur).
 
 Sleutels komen uit GitHub Secrets en worden nooit getoond. Zonder mailinstellingen (MAIL_SMTP_*) wordt er niets
 verstuurd en ook niets als verstuurd genoteerd, zodat het later alsnog kan.
@@ -139,10 +139,6 @@ def main():
         porten = api('/rest/v1/bonus_portefeuille?select=*')
     except urllib.error.HTTPError as e:
         print(f'bonus: tabel nog niet klaar of geen toegang ({e.code}), overgeslagen'); return
-    try:
-        herinneringen()
-    except Exception as e:
-        print(f'herinnering: overgeslagen ({type(e).__name__})')
     if not porten:
         print('bonus: nog geen verdelingen'); return
     koersen = json.load(open(os.path.join(HIER, '..', 'app', 'data', 'bonus.json'), encoding='utf-8'))
