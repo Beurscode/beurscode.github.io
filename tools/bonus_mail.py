@@ -108,13 +108,14 @@ def dalingen(port, koersen):
 def herinneringen():
     """Pushmelding als een speler 3 dagen geen nieuw level afwerkte en de eindtest nog niet haalde.
     Eén keer per pauze (sleutel: de dag van het laatste level), enkel op toestellen waar de speler meldingen aanzette."""
-    geheim, toestellen = push.laad(api)
-    if not geheim or not toestellen:
-        return
-    gemeld = {(m['speler'], m['sleutel']) for m in (api('/rest/v1/bonus_meldingen?select=speler,sleutel&soort=eq.herinnering') or [])}
     per = {}
     for r in api('/rest/v1/voortgang?select=speler,level,afgewerkt_op&afgewerkt=eq.true') or []:
         per.setdefault(r['speler'], []).append(r)
+    geheim, toestellen = push.laad(api)
+    print(f'herinnering: {len(per)} spelers met voortgang, {len(toestellen)} met meldingen aan')
+    if not geheim or not toestellen:
+        return
+    gemeld = {(m['speler'], m['sleutel']) for m in (api('/rest/v1/bonus_meldingen?select=speler,sleutel&soort=eq.herinnering') or [])}
     vandaag = datetime.date.today()
     for speler, rijen in per.items():
         levels = {r['level'] for r in rijen if 1 <= r['level'] <= 16}
