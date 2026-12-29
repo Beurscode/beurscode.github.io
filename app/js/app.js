@@ -464,13 +464,14 @@ function kaartjeOf(verder) {
 
 async function opstart() {
   if ('serviceWorker' in navigator && location.protocol === 'https:') {
-    // Een nieuwe versie: één keer herladen, zodat alles (code, opmaak, stemmen) meteen nieuw is.
+    // Een nieuwe versie terwijl de app al even openstaat: één keer herladen, zodat alles (code, opmaak, stemmen) nieuw is.
     const hadAl = !!navigator.serviceWorker.controller;
     let herladen = false;
     navigator.serviceWorker.addEventListener('controllerchange', () => {
-      if (!hadAl || herladen) return;
+      // Net geopend? Dan is alles al vers van de server gehaald, en is herladen niet nodig.
+      if (!hadAl || herladen || performance.now() < 30000) return;
       herladen = true;
-      if (!document.querySelector('.scherm.les')) location.reload(); // nooit midden in een level
+      if (!document.querySelector('.scherm.les, form')) location.reload(); // nooit midden in een level of formulier
     });
     navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then((reg) => {
       // Ook kijken naar een nieuwe versie als de app terug geopend wordt.
