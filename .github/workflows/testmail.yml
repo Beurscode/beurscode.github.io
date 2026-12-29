@@ -1,0 +1,21 @@
+name: Testmail
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  testmail:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Eén testmail naar het afzendadres zelf
+        env:
+          MAIL_SMTP_HOST: ${{ secrets.MAIL_SMTP_HOST }}
+          MAIL_SMTP_PORT: ${{ secrets.MAIL_SMTP_PORT }}
+          MAIL_SMTP_USER: ${{ secrets.MAIL_SMTP_USER }}
+          MAIL_SMTP_PASS: ${{ secrets.MAIL_SMTP_PASS }}
+          MAIL_VAN: ${{ secrets.MAIL_VAN }}
+        run: cd tools && python testmail.py
