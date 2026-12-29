@@ -30,13 +30,17 @@ self.addEventListener('activate', (e) => {
 self.addEventListener('push', (e) => {
   let m = {};
   try { m = e.data.json(); } catch { /* lege melding: standaardtekst */ }
-  e.waitUntil(self.registration.showNotification(m.titel || 'Beurscode', { body: m.tekst || 'Er staat iets nieuws klaar.', icon: 'img/icon-192.png', tag: 'rapport', lang: 'nl' }));
+  const tekst = m.tekst || 'Er staat iets nieuws klaar.';
+  e.waitUntil(self.registration.showNotification(m.titel || 'Beurscode', { body: tekst, icon: 'img/icon-192.png', tag: 'rapport', lang: 'nl', data: { tekst } }));
 });
 self.addEventListener('notificationclick', (e) => {
   e.notification.close();
-  e.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((v) => {
+  // De tekst van de melding gaat mee, zodat de app ze na de tik nog eens toont (wie tikt, heeft ze vaak niet gelezen).
+  const tekst = String(e.notification.data?.tekst || e.notification.body || '').slice(0, 300);
+  e.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(async (v) => {
     const open = v.find((c) => c.url.startsWith(self.registration.scope));
-    return open ? open.focus() : self.clients.openWindow(self.registration.scope);
+    if (open) { await open.focus(); open.postMessage({ soort: 'melding', tekst }); return; }
+    return self.clients.openWindow(`${self.registration.scope}?melding=${encodeURIComponent(tekst)}`);
   }));
 });
 

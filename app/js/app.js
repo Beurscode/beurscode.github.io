@@ -466,6 +466,7 @@ async function start() {
   // Wie nog niet begonnen is, zet de app eerst op het beginscherm. Zo opent het kaartje meteen op de juiste plaats.
   if (!st.profiel.onboarding_klaar && moetInstalleren()) return installeerScherm({ naam: st.profiel.voornaam, verder: () => kaartjeOf(verder) });
   kaartjeOf(verder);
+  if (meldingBijStart) { const t = meldingBijStart; meldingBijStart = null; setTimeout(() => toonMelding(t), 400); }
 }
 
 // Een persoonlijk kaartje van de ouders komt één keer, voor al de rest. Daarna staat het bij 'Ik'.
@@ -474,7 +475,21 @@ function kaartjeOf(verder) {
   else verder();
 }
 
+// Een pushmelding waarop getikt werd: de tekst nog eens tonen in de app.
+let meldingBijStart = null;
+function toonMelding(tekst) {
+  if (!tekst) return;
+  document.querySelector('.dialoog-achter.melding-venster')?.remove();
+  const achter = h('div', { class: 'dialoog-achter melding-venster', onclick: (e) => { if (e.target === achter) achter.remove(); } },
+    h('div', { class: 'dialoog', role: 'alertdialog', 'aria-modal': 'true' },
+      h('b', {}, '🔔 Bericht van Beurscode'), h('p', {}, String(tekst).slice(0, 300)),
+      h('div', { class: 'dialoog-knoppen' }, h('button', { class: 'knop', onclick: () => achter.remove() }, 'Oké'))));
+  document.body.append(achter);
+}
+
 async function opstart() {
+  meldingBijStart = new URLSearchParams(location.search).get('melding');
+  if (meldingBijStart) history.replaceState(null, '', location.pathname);
   if ('serviceWorker' in navigator && location.protocol === 'https:') {
     // Een nieuwe versie terwijl de app al even openstaat: één keer herladen, zodat alles (code, opmaak, stemmen) nieuw is.
     const hadAl = !!navigator.serviceWorker.controller;
@@ -485,6 +500,7 @@ async function opstart() {
       herladen = true;
       if (!document.querySelector('.scherm.les, form')) location.reload(); // nooit midden in een level of formulier
     });
+    navigator.serviceWorker.addEventListener('message', (e) => { if (e.data?.soort === 'melding') toonMelding(e.data.tekst); });
     navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then((reg) => {
       // Ook kijken naar een nieuwe versie als de app terug geopend wordt.
       document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') reg.update().catch(() => {}); });
