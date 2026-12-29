@@ -9,6 +9,7 @@ import { SIMULATIES, EXTRA_BEELDEN } from './simulaties.js';
 import { speler, getalId } from './audio.js';
 import { maakWiel } from './wiel.js';
 import * as data from './data.js';
+import * as meting from './meting.js';
 
 // Vaste zinnen van de coach over het dagritme (ingesproken via tools/make_audio.py, VAST).
 const VAST_ZIN = {
@@ -57,7 +58,16 @@ export function pasIn(slot) {
 export async function speelLevel({ inhoud, profiel, gebruiker, levels, naarHuis, naarLevel, naarEindtest }) {
   const L = inhoud;
   const begin = Date.now();
-  data.meld('level_gestart', { level: L.level });
+  // Meting: hervat (na een eerdere stop), actieve tijd per onderdeel, terugbladeren, overslaan, stem
+  const GESTOPT = `kdk-gestopt-${L.level}`;
+  const hervatNaStop = (() => { try { return localStorage.getItem(GESTOPT) === '1'; } catch { return false; } })();
+  data.meld('level_gestart', { level: L.level, waarde: { hervat: hervatNaStop } });
+  meting.zetLevel(L.level);
+  const tel = { terug: 0, vooruit: 0, overslaan: 0, stem: 0 };
+  const pogingen = {}; // per vraag: de hoeveelste keer ze gesteld wordt
+  const simGemeld = new Set();
+  const actiefBegin = meting.actiefMs(); const onderdelen = {}; let ondNaam = null; let ondSinds = actiefBegin;
+  const stemWeg = speler.opWissel(() => { tel.stem++; });
   const st = {
     fase: 0, opwarmer: null,
     verdiepingVanaf: profiel.niveau === 'verdieping' ? 0 : Infinity,
@@ -66,6 +76,24 @@ export async function speelLevel({ inhoud, profiel, gebruiker, levels, naarHuis,
     foutBlokjes: new Set(), herhaling: false, herhalingen: 0, terugblikJuist: 0,
   };
   const fasen = L.blokjes.length + 6; // start, opwarmer, blokjes, simulatie, vragen, afsluiting, getal
+  const n = L.blokjes.length;
+  const onderdeelVan = (f) => (f === 0 ? 'start' : f === 1 ? (L.opwarmer ? 'opwarmer' : 'terugblik') : f <= n + 1 ? `blok${f - 1}`
+    : f === n + 2 ? 'simulatie' : f === n + 3 ? 'vragen' : f === n + 4 ? 'afsluiting' : 'getal');
+  function volgOnderdeel() {
+    const naam = onderdeelVan(st.fase);
+    if (naam === ondNaam) return;
+    const nu = meting.actiefMs();
+    if (ondNaam) onderdelen[ondNaam] = (onderdelen[ondNaam] || 0) + (nu - ondSinds) / 1000;
+    ondNaam = naam; ondSinds = nu;
+    meting.scherm(`L${L.level}-${naam}`);
+  }
+  const meetWaarden = () => {
+    volgOnderdeel();
+    const nu = meting.actiefMs();
+    const ond = { ...onderdelen }; if (ondNaam) ond[ondNaam] = (ond[ondNaam] || 0) + (nu - ondSinds) / 1000;
+    Object.keys(ond).forEach((k) => { ond[k] = Math.round(ond[k]); });
+    return { actief_s: Math.round((nu - actiefBegin) / 1000), onderdelen: ond };
+  };
   const verdiepingAan = (b) => b >= st.verdiepingVanaf;
   const maakBeeld = (v) => (typeof v === 'string' && !EXTRA_BEELDEN[v] ? beeld(v, { opwarmer: st.opwarmer }) : bouwBeeld(v, {}, EXTRA_BEELDEN));
   let hervat = null; // wat er moet gebeuren als iemand toch niet stopt
@@ -90,15 +118,24 @@ export async function speelLevel({ inhoud, profiel, gebruiker, levels, naarHuis,
   }
   function terug() {
     if (positie <= 0) return;
+    tel.terug++;
     speler.stop();
     toonPositie(positie - 1);
   }
   const geenTerug = () => { geschiedenis.length = 0; positie = -1; };
+  function meldAfgewerkt() {
+    const m = meetWaarden();
+    data.meld('level_afgewerkt', { level: L.level, waarde: { duur_s: Math.round((Date.now() - begin) / 1000), herhalingen: st.herhalingen,
+      ...(meting.aan ? { actief_s: m.actief_s, onderdelen: m.onderdelen, stem_aan: !speler.uit, stem_wissels: tel.stem, terug: tel.terug, vooruit: tel.vooruit, overslaan: tel.overslaan } : {}) } });
+    try { localStorage.removeItem(GESTOPT); } catch { /* niets */ }
+    stemWeg();
+  }
   // Voorlopig, om te testen: de beheerder kan ook vooruit, zonder elk scherm volledig te doorlopen.
   const magVooruit = profiel.rol === 'beheerder';
   const kanVooruit = () => magVooruit && positie >= 0 && (positie < geschiedenis.length - 1 || !!geschiedenis[positie]?.verder);
   function vooruit() {
     if (!kanVooruit()) return;
+    tel.vooruit++;
     speler.stop();
     if (positie < geschiedenis.length - 1) return toonPositie(positie + 1);
     geschiedenis[positie].verder();
@@ -124,13 +161,19 @@ export async function speelLevel({ inhoud, profiel, gebruiker, levels, naarHuis,
     speler.pauzeer();
     const stop = await bevestigVraag('Wil je stoppen? Je begint dit level dan later opnieuw.', { ja: 'Stoppen', nee: 'Doorgaan' });
     stopVraagOpen = false;
-    if (stop) { data.meld('level_gestopt', { level: L.level, stap: st.fase }); speler.stop(); opruimen?.(); naarHuis(); }
+    if (stop) {
+      const m = meetWaarden();
+      data.meld('level_gestopt', { level: L.level, stap: st.fase, waarde: { onderdeel: ondNaam, actief_s: m.actief_s } });
+      try { localStorage.setItem(GESTOPT, '1'); } catch { /* niets */ }
+      stemWeg(); speler.stop(); opruimen?.(); naarHuis();
+    }
     else if (!wasGepauzeerd && !speler.hervat() && !speler.gepauzeerd && !speler.speelt) hervat?.();
   }
 
   // Eén scherm met de vaste opbouw.
   function pagina({ stemming = 'neutraal', klasse = '' } = {}) {
     opruimen?.(); opruimen = null; hervat = null;
+    volgOnderdeel();
     const blok = begeleiderBlok(profiel, '', { stemming, vast: true });
     const slot = h('div', { class: 'slot' });
     const knoppen = h('div', { class: 'knoppen' });
@@ -187,10 +230,18 @@ export async function speelLevel({ inhoud, profiel, gebruiker, levels, naarHuis,
     const P = pagina(opties);
     let i = -1; let beeldNaam = null; let teStarten = null; let wacht = null;
     let sindsRust = 0; let beeldSinds = Date.now(); let keuzeOpen = null; // keuzeOpen: een beeld waarin je nog moet kiezen
+    let beeldMeting = null; // welk beeld (animatie) er staat, en sinds wanneer (actieve tijd)
+    const sluitBeeld = () => {
+      if (!beeldMeting) return;
+      const duur = (meting.actiefMs() - beeldMeting.sinds) / 1000;
+      data.meld('animatie', { level: L.level, waarde: { beeld: beeldMeting.naam, volledig: duur * 1000 >= MIN_BEELD_MS, duur_s: Math.round(duur) } });
+      beeldMeting = null;
+    };
     const verderKnop = knop('Verder', () => {
+      if (speler.speelt) tel.overslaan++;
       sindsRust = 0; keuzeOpen = null;
       if (i < lijst.length - 1) volgende();
-      else { stopAlles(); klaar(); }
+      else { stopAlles(); sluitBeeld(); klaar(); }
     });
     P.zetKnoppen(verderKnop);
     const naZin = (reden) => {
@@ -221,6 +272,7 @@ export async function speelLevel({ inhoud, profiel, gebruiker, levels, naarHuis,
       i++;
       const z = lijst[i];
       if (z.visual && z.visual !== beeldNaam) {
+        if (meting.aan) { sluitBeeld(); beeldMeting = { naam: String(typeof z.visual === 'string' ? z.visual : z.visual.type || 'beeld').slice(0, 40), sinds: meting.actiefMs() }; }
         beeldNaam = z.visual;
         teStarten = maakBeeld(z.visual);
         P.zetSlot(teStarten);
@@ -265,6 +317,7 @@ export async function speelLevel({ inhoud, profiel, gebruiker, levels, naarHuis,
     const P = pagina({ stemming: 'denkt', klasse: 'vraag-scherm' });
     P.blok.vervang(v.vraag, { stemming: 'denkt', label });
     let gekozen = null;
+    const getoondOp = meting.actiefMs();
     const opties = volgorde.map((o, i) => h('button', { class: 'optie', 'aria-pressed': 'false', onclick: () => {
       gekozen = i;
       opties.forEach((b, j) => { b.classList.toggle('gekozen', j === i); b.setAttribute('aria-pressed', String(j === i)); });
@@ -279,7 +332,9 @@ export async function speelLevel({ inhoud, profiel, gebruiker, levels, naarHuis,
       const juist = volgorde[gekozen].juist;
       if (alGegeven) return toonAntwoord(juist);
       bewaard.gekozen = gekozen;
-      data.bewaarAntwoord({ speler: gebruiker.id, level: L.level, vraag: code, soort, gekozen: volgorde[gekozen].t, juist });
+      pogingen[code] = (pogingen[code] || 0) + 1;
+      data.bewaarAntwoord({ speler: gebruiker.id, level: L.level, vraag: code, soort, gekozen: volgorde[gekozen].t, juist,
+        duur_ms: Math.round(meting.actiefMs() - getoondOp), poging: pogingen[code] });
       if (soort === 'terugblik') { if (juist) st.terugblikJuist++; }
       if (soort === 'basis') { st.basisTotaal++; if (juist) { st.basisJuist++; st.reeks++; } else st.reeks = 0; }
       if (soort === 'extra') { st.extraTotaal++; if (juist) st.extraJuist++; }
@@ -362,14 +417,18 @@ export async function speelLevel({ inhoud, profiel, gebruiker, levels, naarHuis,
     const C = S.coach;
     const P = pagina({ klasse: 'met-sim' });
     const gezegd = new Set();
+    const keuzes = []; const simBegin = meting.actiefMs(); // meting: welke afloop of reactie de speler kreeg (vaste sleutels)
+    if (!simGemeld.has(S.type)) { simGemeld.add(S.type); data.meld('sim_gestart', { level: L.level, waarde: { sim: S.type } }); }
     const ctx = { verdieping: metVerdieping, geboortejaar: profiel.geboortejaar, zeg: (k, opnieuw = false) => {
       if (!C[k] || !P.blok.isConnected || (!opnieuw && gezegd.has(k))) return;
+      if (k !== 'start' && k !== 'afronden' && keuzes.length < 20) keuzes.push(String(k).slice(0, 30));
       gezegd.add(k); P.blok.zeg(C[k]);
     } };
     P.zetSlot(SIMULATIES[S.type](S, ctx));
     let afgerond = !C.afronden;
     const verder = knop('Verder', () => {
       if (!afgerond) { afgerond = true; P.blok.zeg(C.afronden, (r) => { if (r !== 'gestopt') verder.classList.add('wenkt'); }); return; }
+      data.meld('sim_klaar', { level: L.level, waarde: { sim: S.type, keuzes, duur_s: Math.round((meting.actiefMs() - simBegin) / 1000) } });
       klaar();
     });
     P.zetKnoppen(verder);
@@ -387,6 +446,8 @@ export async function speelLevel({ inhoud, profiel, gebruiker, levels, naarHuis,
     // De coach zegt altijd hetzelfde, los van hoe de speler de schuifbalken zet: eerst de opdracht, daarna de uitleg.
     const sim = simulatieGsm(() => {});
     P.zetSlot(sim);
+    const simBegin = meting.actiefMs();
+    if (!simGemeld.has('gsm')) { simGemeld.add('gsm'); data.meld('sim_gestart', { level: L.level, waarde: { sim: 'gsm' } }); }
     let afgerond = false;
     const verder = knop('Verder', () => {
       clearTimeout(wacht);
@@ -395,6 +456,7 @@ export async function speelLevel({ inhoud, profiel, gebruiker, levels, naarHuis,
         P.blok.zeg(C.afronden, (r) => { if (r !== 'gestopt') verder.classList.add('wenkt'); });
         return;
       }
+      data.meld('sim_klaar', { level: L.level, waarde: { sim: 'gsm', keuzes: [], duur_s: Math.round((meting.actiefMs() - simBegin) / 1000) } });
       klaar();
     });
     P.zetKnoppen(verder);
@@ -417,10 +479,10 @@ export async function speelLevel({ inhoud, profiel, gebruiker, levels, naarHuis,
     // Opnieuw gespeeld: de datum van de eerste keer blijft staan (die telt voor de dagelimiet).
     if (vroeger?.afgewerkt && vroeger.afgewerkt_op) rij.afgewerkt_op = vroeger.afgewerkt_op;
     let bewaard = true;
-    if (L.bonus) { data.bewaarBonusAf(gebruiker.id, L.level, rij); afgesloten = true; data.meld('level_afgewerkt', { level: L.level, waarde: { duur_s: Math.round((Date.now() - begin) / 1000), herhalingen: st.herhalingen } }); return afsluitingBonus(); }
+    if (L.bonus) { data.bewaarBonusAf(gebruiker.id, L.level, rij); afgesloten = true; meldAfgewerkt(); return afsluitingBonus(); }
     try { await data.bewaarVoortgang(rij); } catch { bewaard = false; }
     afgesloten = bewaard;
-    data.meld('level_afgewerkt', { level: L.level, waarde: { duur_s: Math.round((Date.now() - begin) / 1000), herhalingen: st.herhalingen } });
+    meldAfgewerkt();
 
     if (profiel.ouder) return afsluitingOuder(bewaard, rij);
     const P = pagina({ stemming: 'blij' });
@@ -493,9 +555,11 @@ export async function speelLevel({ inhoud, profiel, gebruiker, levels, naarHuis,
     const aantalVoor = code.filter((c) => c.gekraakt && c.level !== L.level).length;
     const vorig = code.find((c) => c.level === L.level - 1 && c.gekraakt)?.getal ?? 0; // het wiel staat nog op het vorige getal
     // Draai het wiel; zodra het op het juiste getal staat, valt de schijf meteen vast.
+    const wielBegin = meting.actiefMs();
     const wiel = maakWiel({ start: vorig, aan: aantalVoor, knoppen: false, doel: rij.getal, onJuist: () => {
       wiel.vergrendel(aantalVoor); // klik, het volgende lampje gaat aan, sprankels
       data.markeerGekraakt(gebruiker.id, L.level);
+      data.meld('getal_ontcijferd', { level: L.level, waarde: { duur_s: Math.round((meting.actiefMs() - wielBegin) / 1000) } });
       setTimeout(() => gekraakt(aantalVoor + 1, rij.getal), 1500);
     } });
     P.zetSlot(wiel);

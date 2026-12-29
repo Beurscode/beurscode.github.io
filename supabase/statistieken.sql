@@ -101,9 +101,14 @@ create trigger voortgang_anoniem_bewaren before delete on public.voortgang
 create schema if not exists dashboard;
 
 -- Een korte, vaste schuilnaam per speler (8 tekens), zodat je spelers kan volgen zonder te weten wie het is.
-create or replace function dashboard.schuilnaam(id uuid) returns text language sql immutable as $$
-  select left(md5(id::text || 'kraak-de-kluis'), 8);
-$$;
+-- Sinds meting.sql gebruikt de schuilnaam een geheime waarde in de databank; die versie blijft dan staan.
+do $do$ begin
+  if to_regclass('meting_intern.geheim') is null then
+    execute $f$ create or replace function dashboard.schuilnaam(id uuid) returns text language sql immutable as $$
+      select left(md5(id::text || 'kraak-de-kluis'), 8);
+    $$ $f$;
+  end if;
+end $do$;
 
 create or replace view dashboard.spelers as
 select dashboard.schuilnaam(p.id) as speler,

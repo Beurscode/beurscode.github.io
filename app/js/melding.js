@@ -26,7 +26,7 @@ async function stand(spelerId) {
 }
 
 async function zetAan(spelerId) {
-  if (await Notification.requestPermission() !== 'granted') return false;
+  if (await Notification.requestPermission() !== 'granted') { data.meld('melding_geweigerd'); return false; }
   const t = await toestel();
   if (t.sub) await t.sub.unsubscribe();
   const ruw = atob(sleutel.replace(/-/g, '+').replace(/_/g, '/'));
@@ -34,13 +34,14 @@ async function zetAan(spelerId) {
   const { endpoint, keys } = sub.toJSON();
   try { await data.pushAan(endpoint, keys.p256dh, keys.auth); } catch (e) { await sub.unsubscribe().catch(() => {}); throw e; }
   localStorage.setItem(VOOR, spelerId); localStorage.removeItem(NEE);
+  data.meld('melding_aangezet');
   return true;
 }
 
 async function zetUit() {
   const t = await toestel();
   localStorage.removeItem(VOOR);
-  if (t?.sub) { const { endpoint } = t.sub; await t.sub.unsubscribe(); await data.pushUit(endpoint); }
+  if (t?.sub) { const { endpoint } = t.sub; await t.sub.unsubscribe(); await data.pushUit(endpoint); data.meld('melding_uitgezet'); }
 }
 // Bij uitloggen: dit toestel krijgt geen meldingen meer van de vorige speler. Hoogstens 3 seconden wachten.
 data.bijUitloggen(() => Promise.race([zetUit(), new Promise((r) => { setTimeout(r, 3000); })]));

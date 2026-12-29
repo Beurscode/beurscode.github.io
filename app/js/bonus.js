@@ -4,6 +4,7 @@
 import { h, toon, toast, vraag, kop, avatarSrc } from './ui.js';
 import { meldingVak } from './melding.js';
 import * as data from './data.js';
+import * as meting from './meting.js';
 
 const INLEG = 1000;
 const VOLGORDE = ['spaar', 'obligaties', 'aandelen', 'goud', 'nasdaq', 'bitcoin'];
@@ -73,6 +74,7 @@ function coach(profiel, tekst) {
 
 // ---------- Verdelen (één keer) ----------
 function verdeel({ profiel, gebruiker, naarHuis, koersen }) {
+  meting.scherm('beleg-verdelen');
   const B = koersen.beleggingen;
   const sleutels = VOLGORDE.filter((k) => B[k]);
   const bedrag = Object.fromEntries(sleutels.map((k) => [k, 0]));
@@ -204,6 +206,7 @@ function gezinVak(gebruiker, koersen) {
 }
 
 function overzicht({ profiel, gebruiker, naarHuis, koersen, port }) {
+  meting.scherm('beleg-rapport'); data.meld('rapport_bekeken');
   const A = port.aankoop;
   const B = { ...koersen.beleggingen };
   for (const k of Object.keys(A)) if (!B[k]) B[k] = { naam: k[0].toUpperCase() + k.slice(1), zin: k, icoon: '•' }; // koers tijdelijk niet beschikbaar

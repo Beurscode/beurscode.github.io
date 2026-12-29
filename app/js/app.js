@@ -10,6 +10,7 @@ import { toonKaartje, kaartjeGezien, kaartjeBeheer, stopOpname, pauzeerOpname } 
 import { meldingVak } from './melding.js';
 import { moetInstalleren, installeerScherm, opBeginscherm, isIos, stappen, gezinscode, codeUit } from './installeren.js';
 import * as data from './data.js';
+import * as meting from './meting.js';
 import { VERSIE, ENQUETE_URL, NAAM, BASELINE } from './config.js';
 
 const THEMAS = [
@@ -56,7 +57,7 @@ const gekraakt = () => st.code.filter((c) => c.gekraakt).length;
 // ---------------------------------------------------------------------------
 // Inloggen
 // ---------------------------------------------------------------------------
-function loginScherm(fout = '') {
+function loginScherm(fout = '') { meting.scherm('login');
   const email = h('input', { id: 'email', type: 'email', autocomplete: 'username', inputmode: 'email', required: true });
   const ww = h('input', { id: 'ww', type: 'password', autocomplete: 'current-password', required: true });
   const melding = h('p', { class: 'fout-tekst', role: 'alert' }, fout);
@@ -85,7 +86,7 @@ function loginScherm(fout = '') {
 }
 
 // Inloggen met de gezinslink: naam kiezen en wachtwoord invullen.
-function openGezinslink(code) {
+function openGezinslink(code) { meting.scherm('uitnodiging');
   return uitnodigingScherm(code, {
     huidige: !!st.gebruiker,
     naarLogin: () => { history.replaceState(null, '', location.pathname); st.gebruiker ? start() : loginScherm(); },
@@ -93,7 +94,7 @@ function openGezinslink(code) {
   });
 }
 // Bv. in de app op het beginscherm van een iPhone, als het icoon de link niet meekreeg.
-function vraagGezinslink() {
+function vraagGezinslink() { meting.scherm('gezinslink');
   const veld = h('input', { id: 'gezinslink', type: 'text', autocomplete: 'off', autocapitalize: 'none' });
   const fout = h('p', { class: 'fout-tekst', role: 'alert' });
   toon(h('form', { class: 'scherm', onsubmit: (e) => { e.preventDefault(); const c = codeUit(veld.value); if (!c) { fout.textContent = 'Dat is geen gezinslink. Kopieer de hele link uit het bericht.'; return; } openGezinslink(c); } },
@@ -107,7 +108,7 @@ function vraagGezinslink() {
 // ---------------------------------------------------------------------------
 function stipjes(n) { return h('div', { class: 'stipjes', 'aria-hidden': 'true' }, [0, 1, 2, 3, 4].map((i) => h('i', { class: i === n ? 'aan' : '' }))); }
 
-function welkom() {
+function welkom() { meting.scherm('onboarding-welkom');
   const video = h('video', { src: 'img/welkom.mp4', poster: 'img/welkom.webp', autoplay: true, muted: true, playsinline: true, loop: true, 'aria-hidden': 'true' });
   toon(h('main', { class: 'scherm' },
     h('div', { class: 'welkom' }, video),
@@ -119,7 +120,7 @@ function welkom() {
 
 // Over jou: voornaam en geboortejaar. De naam komt hier en daar terug in geschreven tekst (nooit in wat de stem zegt),
 // het geboortejaar gebruiken we voor rekenvoorbeelden 'sinds je geboorte'.
-function overJou({ stap = null, stip = null, verder }) {
+function overJou({ stap = null, stip = null, verder }) { meting.scherm('over-jou');
   const p = st.profiel;
   const nu = new Date().getFullYear();
   const naam = h('input', { id: 'voornaam', type: 'text', maxlength: 20, autocomplete: 'given-name', value: p.voornaam || '' });
@@ -146,7 +147,7 @@ function overJou({ stap = null, stip = null, verder }) {
     } }, 'Volgende'))));
 }
 
-function kiesThema() {
+function kiesThema() { meting.scherm('onboarding-kleur');
   let keuze = st.profiel.thema || 'goud';
   const knoppen = THEMAS.map(([id, naam, kleur]) => h('button', { class: `kleur${id === keuze ? ' gekozen' : ''}`, 'aria-pressed': String(id === keuze),
     onclick: () => { keuze = id; zetThema(id); knoppen.forEach((k, i) => { k.classList.toggle('gekozen', THEMAS[i][0] === id); k.setAttribute('aria-pressed', String(THEMAS[i][0] === id)); }); } },
@@ -157,7 +158,7 @@ function kiesThema() {
     h('div', { class: 'duw-onder' }, stipjes(2), h('button', { class: 'knop', onclick: () => { st.profiel.thema = keuze; kiesFiguur(); } }, 'Volgende'))));
 }
 
-function kiesFiguur() {
+function kiesFiguur() { meting.scherm('onboarding-begeleider');
   let keuze = st.profiel.begeleider || 'vrouw';
   const kaart = (id, alt) => h('button', { class: `figuur${id === keuze ? ' gekozen' : ''}`, 'aria-pressed': String(id === keuze), 'aria-label': alt,
     onclick: () => { keuze = id; speler.stem = id; kaarten.forEach((k) => k.classList.toggle('gekozen', k.dataset.id === id)); luister.textContent = id === 'man' ? 'Luister naar zijn stem' : 'Luister naar haar stem'; } },
@@ -173,7 +174,7 @@ function kiesFiguur() {
     h('div', { class: 'duw-onder' }, stipjes(3), h('button', { class: 'knop', onclick: () => { st.profiel.begeleider = keuze; speler.stem = keuze; kiesNaam(); } }, 'Volgende'))));
 }
 
-function kiesNaam() {
+function kiesNaam() { meting.scherm('onboarding-naam');
   const p = st.profiel;
   const inp = h('input', { id: 'naam', type: 'text', maxlength: 20, autocomplete: 'off', value: p.begeleider_naam || '' });
   const fout = h('p', { class: 'fout-tekst', role: 'alert' });
@@ -196,7 +197,7 @@ function kiesNaam() {
     } }, 'Klaar'))));
 }
 
-function kennismaking() {
+function kennismaking() { meting.scherm('kennismaking');
   const p = st.profiel;
   const tekst = `**Hoi, ik ben ${p.begeleider_naam}!** Ik help je stap voor stap om te leren beleggen. Elk level dat je afwerkt, geeft je een getal van de code. Op die manier speel je je startkapitaal vrij.`;
   const ballon = begeleiderBlok(p, tekst, { audioIds: ['alg-kennis-1'], groot: true });
@@ -224,7 +225,7 @@ function volgendLevel() {
   return st.levels.find((l) => !l.afgewerkt) || null;
 }
 
-function leerpad() {
+function leerpad() { meting.scherm('leerpad'); meting.zetLevel(null);
   const nu = volgendLevel();
   const p = st.profiel;
   const etV = st.voortgang.find((x) => x.level === 17);
@@ -344,7 +345,7 @@ async function herlaad() {
   try { await data.wachtrijLegen(); await laadAlles(); } catch { /* offline: bewaarde gegevens blijven */ }
 }
 
-function kluis() {
+function kluis() { meting.scherm('kluis');
   const aantal = gekraakt();
   const wiel = maakWiel({ start: st.code.find((c) => c.gekraakt)?.getal ?? 0, aan: aantal, alleenTonen: true });
   const vakjes = Array.from({ length: 16 }, (_, i) => {
@@ -369,12 +370,12 @@ function kluis() {
     })()), navBalk('kluis', ga));
 }
 
-function spelletjes() {
+function spelletjes() { meting.scherm('spelletjes');
   toon(h('main', { class: 'scherm met-nav' }, h('h2', {}, 'Spelletjes'),
     h('div', { class: 'kaart' }, h('p', { style: { margin: 0 } }, 'Hier komen later kleine spelletjes om te herhalen wat je leerde. Ze worden nog uitgewerkt.'))), navBalk('spelletjes', ga));
 }
 
-function ik() {
+function ik() { meting.scherm('ik');
   const p = st.profiel;
   const stil = h('input', { type: 'checkbox', checked: speler.uit || undefined, onchange: (e) => { speler.uit = e.target.checked; } });
   toon(h('main', { class: 'scherm met-nav' }, h('h2', {}, 'Ik'),
@@ -402,7 +403,7 @@ function kiesThemaOpnieuw() { kiesThema(); }
 // ---------------------------------------------------------------------------
 // Beheer (enkel voor de beheerder)
 // ---------------------------------------------------------------------------
-async function beheer() {
+async function beheer() { meting.scherm('beheer');
   let spelers = [];
   try { spelers = await data.laadSpelers(); } catch (e) { toast('Beheer kon niet geladen worden.'); return; }
   // Gezinnen: om bestaande accounts aan een gezinslink te koppelen (voor het vergelijken bij de buit).
@@ -438,8 +439,13 @@ async function beheer() {
           'Alles verdwijnt: voortgang, code, kaartje, portefeuille en gezinskoppeling. Dit kan je niet ongedaan maken.', 'Verwijderen',
           async () => { try { await data.verwijderGebruiker(s.id); toast('Account verwijderd'); beheer(); } catch (err) { toast(err.message); } }) },
         'Account verwijderen');
+    // Testaccount: telt niet mee in de overzichten van de gebruiksmeting
+    const testVak = meting.aan && s.rol !== 'beheerder' ? h('label', { class: 'klein', style: { display: 'flex', gap: '6px', alignItems: 'center' } },
+      h('input', { type: 'checkbox', checked: s.test || undefined, onchange: async (e) => { try { await data.zetTest(s.id, e.target.checked); toast(e.target.checked ? 'Telt niet mee in de cijfers' : 'Telt weer mee in de cijfers'); } catch (err) { toast(err.message); e.target.checked = !e.target.checked; } } }),
+      'testaccount (telt niet mee in de cijfers)') : null;
     return h('div', { class: 'kaart', style: { display: 'flex', flexDirection: 'column', gap: '10px' } },
       h('div', { style: { display: 'flex', gap: '10px', alignItems: 'center' } }, naamInp, niveau),
+      testVak,
       gezinKeuze(s),
       kaartjes ? kaartjeBeheer(s, kaartjes.find((k) => k.speler === s.id)) : null,
       h('span', { class: 'klein' }, `${s.rol === 'beheerder' ? 'Beheerder · ' : ''}${laatste ? `laatst afgewerkt: level ${laatste.level}` : 'nog geen level afgewerkt'}${s.begeleider_naam ? ` · begeleider ${s.begeleider_naam}` : ''}`),
@@ -463,13 +469,16 @@ async function start() {
   try {
     await laadAlles();
   } catch (err) {
+    meting.scherm('fout-profiel'); meting.fout('db', { bericht: `profiel laden: ${String(err?.message || err).slice(0, 160)}` });
     toon(h('main', { class: 'scherm' }, h('h2', {}, 'Er liep iets mis'), h('p', {}, err.message),
       h('div', { class: 'duw-onder' }, h('button', { class: 'knop', onclick: () => location.reload() }, 'Opnieuw proberen'),
         h('button', { class: 'knop tweede', onclick: async () => { await data.uitloggen(); loginScherm(); } }, 'Uitloggen'))));
     return;
   }
   data.wachtrijLegen();
-  data.zetMeldSpeler(st.gebruiker?.id); data.meld('app_geopend');
+  meting.wisselSpeler();
+  data.zetMeldSpeler(st.gebruiker?.id);
+  data.meld('app_geopend', { waarde: meting.aan ? { laadtijd_ms: Math.round(performance.now()), beginscherm: opBeginscherm() } : null });
   const verder = () => {
     if (!st.profiel.onboarding_klaar) welkom();
     else if (!st.profiel.voornaam || !st.profiel.geboortejaar) overJou({ verder: leerpad });
@@ -478,7 +487,7 @@ async function start() {
   // Wie nog niet begonnen is, zet de app eerst op het beginscherm. Zo opent het kaartje meteen op de juiste plaats.
   if (!st.profiel.onboarding_klaar && moetInstalleren()) return installeerScherm({ naam: st.profiel.voornaam, verder: () => kaartjeOf(verder) });
   kaartjeOf(verder);
-  if (meldingBijStart) { const t = meldingBijStart; meldingBijStart = null; setTimeout(() => toonMelding(t), 400); }
+  if (meldingBijStart) { const t = meldingBijStart; meldingBijStart = null; data.meld('melding_aangetikt'); setTimeout(() => toonMelding(t), 400); }
 }
 
 // Een persoonlijk kaartje van de ouders komt één keer, voor al de rest. Daarna staat het bij 'Ik'.
@@ -538,7 +547,7 @@ async function opstart() {
       const wacht = new MutationObserver(() => { if (!bezig()) { wacht.disconnect(); location.reload(); } });
       wacht.observe(document.getElementById('app'), { childList: true });
     });
-    navigator.serviceWorker.addEventListener('message', (e) => { if (e.data?.soort === 'melding') toonMelding(e.data.tekst); });
+    navigator.serviceWorker.addEventListener('message', (e) => { if (e.data?.soort === 'melding') { data.meld('melding_aangetikt'); toonMelding(e.data.tekst); } });
     navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then((reg) => {
       // Ook kijken naar een nieuwe versie als de app terug geopend wordt.
       document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') reg.update().catch(() => {}); });
@@ -550,6 +559,7 @@ async function opstart() {
   window.addEventListener('error', (e) => meldFout(e.message, `${(e.filename || '').split('/').pop()}:${e.lineno}`));
   window.addEventListener('unhandledrejection', (e) => meldFout(e.reason?.message || e.reason, 'promise'));
   st.gebruiker = await data.huidigeGebruiker();
+  meting.start({ laadtijdMs: performance.now() });
   const uitnodiging = new URLSearchParams(location.search).get('uitnodiging');
   if (uitnodiging) {
     data.zetMeldSpeler(st.gebruiker?.id); data.meld('link_geopend', { waarde: { code: uitnodiging.slice(0, 40) } });

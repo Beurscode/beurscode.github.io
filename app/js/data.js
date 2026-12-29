@@ -1,5 +1,6 @@
 // Alles wat met Supabase te maken heeft: inloggen, profiel, voortgang, code.
 import { SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY } from './config.js';
+import * as meting from './meting.js';
 
 export const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
   auth: { persistSession: true, autoRefreshToken: true, storageKey: 'kdk-sessie' },
@@ -76,7 +77,8 @@ export async function laadCode(id) {
 async function schrijf(actie) {
   try {
     await voerUit(actie);
-  } catch {
+  } catch (e) {
+    meting.fout('db', { bericht: `${actie.soort}: ${String(e?.message || e).slice(0, 160)}` });
     const q = JSON.parse(localStorage.getItem(WACHT) || '[]');
     q.push(actie);
     localStorage.setItem(WACHT, JSON.stringify(q));
@@ -86,7 +88,7 @@ async function schrijf(actie) {
 async function voerUit({ soort, rij }) {
   let res;
   if (soort === 'voortgang') res = await sb.from('voortgang').upsert(rij, { onConflict: 'speler,level' });
-  else if (soort === 'antwoord') res = await sb.from('antwoorden').insert(rij);
+  else if (soort === 'antwoord') res = rij.uid ? await sb.from('antwoorden').upsert(rij, { onConflict: 'uid', ignoreDuplicates: true }) : await sb.from('antwoorden').insert(rij);
   else if (soort === 'gekraakt') res = await sb.from('code').update({ gekraakt: true }).eq('speler', rij.speler).eq('level', rij.level);
   if (res?.error) throw res.error;
 }
@@ -101,7 +103,12 @@ export async function wachtrijLegen() {
   localStorage.setItem(WACHT, JSON.stringify(over));
 }
 
-export const bewaarAntwoord = (rij) => schrijf({ soort: 'antwoord', rij });
+// Met de uitgebreide meting ook de antwoordtijd, de poging en een unieke id (niets dubbel); anders enkel het antwoord.
+export function bewaarAntwoord(rij) {
+  const { duur_ms: duur, poging, ...basis } = rij;
+  const volledig = meting.aan ? { ...basis, duur_ms: duur ?? null, poging: poging ?? null, uid: crypto.randomUUID ? crypto.randomUUID() : `${Date.now()}-${Math.random()}` } : basis;
+  return schrijf({ soort: 'antwoord', rij: volledig });
+}
 
 // Alle antwoorden van een speler, oudste eerst (voor de herhaling bij de start van een level).
 // Antwoorden die nog in de wachtrij staan (offline), tellen ook mee.
@@ -155,6 +162,10 @@ export async function verwijderGebruiker(speler) {
   if (!error) return;
   if (/could not find|does not exist|PGRST202/i.test(`${error.code} ${error.message}`)) throw new Error('Voer eerst supabase/gebruiker_verwijderen.sql uit in Supabase.');
   throw new Error(error.message || 'Verwijderen lukte niet.');
+}
+export async function zetTest(speler, test) {
+  const { error } = await sb.rpc('zet_test', { p_speler: speler, p_test: test });
+  if (error) throw new Error(/could not find|PGRST202/i.test(`${error.code} ${error.message}`) ? 'Voer eerst supabase/meting.sql uit in Supabase.' : 'Bewaren lukte niet.');
 }
 export async function zetWeergavenaam(speler, naam) {
   const { error } = await sb.rpc('zet_weergavenaam', { p_speler: speler, p_naam: naam });
@@ -306,6 +317,11 @@ function toestel() {
 }
 const beginscherm = (() => { try { return matchMedia('(display-mode: standalone)').matches || navigator.standalone === true; } catch { return false; } })();
 export function meld(soort, { level = null, stap = null, waarde = null } = {}) {
+  if (meting.aan) { // de uitgebreide meting neemt het over: met wachtrij, groepjes en unieke id
+    if (soort === 'fout') meting.fout(waarde?.soort || 'js', waarde || {});
+    else meting.meet(soort, { level, stap, waarde });
+    return;
+  }
   try {
     sb.from('gebeurtenissen').insert({ speler: meldSpeler, soort, level, stap, waarde, toestel: toestel(), beginscherm, sessie: SESSIE })
       .then(() => {}, () => {});

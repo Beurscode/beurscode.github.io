@@ -1,31 +1,59 @@
 # Dashboard in Looker Studio
 
 ## 1. Databank klaarzetten (één keer)
-1. Supabase › SQL Editor › New query: plak `supabase/statistieken.sql` en klik Run.
-2. Nieuwe query, met je eigen sterk wachtwoord (bewaar het enkel in je wachtwoordbeheerder):
-   `alter role dashboard_lezer with password 'jouw-sterk-wachtwoord';` → Run.
-3. Supabase › Connect (bovenaan) › Session pooler: noteer host (bv. aws-0-eu-central-1.pooler.supabase.com) en poort (5432).
+1. Ga naar Supabase › SQL Editor › New query. Plak `supabase/statistieken.sql` en klik Run.
+2. Plak in een nieuwe query `supabase/meting.sql` en klik Run. Dat is de uitgebreide meting. Beide bestanden mag je opnieuw uitvoeren, in elke volgorde.
+3. Maak een nieuwe query met je eigen sterk wachtwoord en klik Run. Bewaar het wachtwoord enkel in je wachtwoordbeheerder.
+   `alter role dashboard_lezer with password 'jouw-sterk-wachtwoord';`
+4. Ga naar Supabase › Connect (bovenaan) › Session pooler. Noteer de host (bijvoorbeeld aws-0-eu-central-1.pooler.supabase.com) en de poort (5432).
+5. Zet in `app/js/config.js` `METING_UITGEBREID` op `true`, of vraag het aan Claude, pas als de ouders verwittigd zijn. Tot dan meet de app enkel wat ze al mat.
 
 ## 2. Looker Studio koppelen
-1. lookerstudio.google.com › Maken › Gegevensbron › PostgreSQL.
-2. Host: de host van stap 1.3 · Poort: 5432 · Database: postgres
-   Gebruikersnaam: dashboard_lezer.hijzhdwcoybapwswkvws · Wachtwoord: dat van stap 1.2 · SSL inschakelen: aan.
-3. Verifiëren › kies "Aangepaste query" en plak bv. `select * from dashboard.levels` › Koppelen.
-4. Herhaal voor elk overzicht (één gegevensbron per overzicht).
-5. Bij elke gegevensbron: Gegevensversheid › 1 uur.
+1. Ga naar lookerstudio.google.com › Maken › Gegevensbron › PostgreSQL.
+2. Vul in:
+   - Host: de host uit stap 1.4
+   - Poort: 5432
+   - Database: postgres
+   - Gebruikersnaam: dashboard_lezer.hijzhdwcoybapwswkvws
+   - Wachtwoord: dat uit stap 1.3
+   - SSL inschakelen: aan
+3. Klik Verifiëren, kies "Aangepaste query" en plak bijvoorbeeld `select * from dashboard.week`. Klik Koppelen.
+4. Herhaal dat voor elk overzicht: één gegevensbron per overzicht.
+5. Zet bij elke gegevensbron Gegevensversheid op 1 uur.
 
-## 3. Overzichten (schema dashboard, zonder namen of e-mailadressen)
+De leesaccount ziet enkel het schema `dashboard`, nooit de tabellen zelf. Overal staan schuilnamen, geen namen of e-mailadressen. De nieuwe overzichten laten de beheerder en testaccounts weg. Een testaccount vink je aan bij Ik › Beheer.
+
+## 3. Overzichten
+
+### Starten met deze vijf
 | Overzicht | Wat erin staat | Voorstel grafiek |
 |---|---|---|
-| dashboard.dagelijks | per dag: actieve spelers, sessies, afgewerkte levels, geopende gezinslinks, fouten | tijdreeks + scorekaarten |
-| dashboard.levels | per level: gestart, afgewerkt, keer gestopt, mediane duur (min), % basis juist, spelers met herhaling | staafdiagram gestart/afgewerkt; tabel duur |
-| dashboard.stopplaatsen | per level en stap: hoe vaak iemand stopte | tabel of heatmap |
-| dashboard.vragen | per vraag: aantal antwoorden en % juist | tabel, oplopend op % juist |
-| dashboard.eindtest | per dag: pogingen, geslaagd, gemiddelde score | tijdreeks |
-| dashboard.bonus | per belegging: aantal spelers, gemiddeld en totaal bedrag | taart- of staafdiagram |
-| dashboard.gezinslinks | per link: verstuurd, geopend, kinderen, ouder speelt mee | tabel |
-| dashboard.toestellen | iPhone/Android/computer, al dan niet vanaf beginscherm | staafdiagram |
-| dashboard.spelers | per speler (schuilnaam): niveau, soort, leeftijd, levels af, eindtest, bonus, laatst actief | tabel met filters |
-| dashboard.fouten | per dag: foutmelding en aantal | tabel |
+| `dashboard.week` | Per week: actieve spelers, bezoeken, actieve uren, afgewerkte levels, nieuwe accounts, fouten (laatste 26 weken) | Tijdreeks en scorekaarten |
+| `dashboard.verbeteren` | Wat eerst verbeteren: moeilijkste vragen, waar het vaakst gestopt wordt, meest voorkomende fouten | Tabel |
+| `dashboard.trechter` | Van gezinslink tot rapport: aantal spelers per stap, uitval tegenover de vorige stap, dagen sinds het account | Trechter- of staafdiagram |
+| `dashboard.levelgebruik` | Per level: gestart, hervat, gestopt, afgewerkt, mediane actieve duur, terugbladeren, overslaan, % stem uit | Staafdiagram en tabel |
+| `dashboard.foutgroepen` | Gelijke fouten samen: soort, bericht, bron, aantal, spelers, eerste en laatste keer, versie, besturingssysteem, browser, aantal offline | Tabel, aflopend op aantal |
 
-Gebeurtenissen ouder dan 12 maanden worden elke dag automatisch geanonimiseerd (niet gewist): de koppeling met de speler verdwijnt, de cijfers blijven. Ook als een account gewist wordt, blijven de gebeurtenissen, de antwoorden en de voortgang per level anoniem bestaan (tabel voortgang_anoniem); de overzichten tellen die mee.
+### Per vraag
+| Vraag | Overzichten |
+|---|---|
+| 1. Bezoeken | `dashboard.bezoeken` (per bezoek: dag, uur en weekdag in Belgische tijd, actieve minuten, keer open, vertrokken op), `dashboard.bezoeken_per_uur` (heatmap weekdag × uur) |
+| 2. Schermen | `dashboard.schermen` (keer, mediane tijd, hoe vaak vertrekpunt), `dashboard.schermovergangen` (van → naar: de volgorde) |
+| 3. Levels | `dashboard.levelgebruik`, `dashboard.onderdelen` (mediane tijd per onderdeel), `dashboard.stopplaatsen_detail` (waar precies gestopt) |
+| 4. Vragen | `dashboard.vraagdetail` (% juist bij de eerste poging, mediane antwoordtijd, pogingen, herkansingen), `dashboard.gekozen_antwoorden` (welk fout antwoord het vaakst gekozen wordt) |
+| 5. Animaties, simulaties, spelletjes | `dashboard.animaties`, `dashboard.simulaties`, `dashboard.simulatiekeuzes`, `dashboard.wiel` |
+| 6. Trechter | `dashboard.trechter` |
+| 7. Terugkeer | `dashboard.terugkeer` (% terug na 1, 7 en 30 dagen per startweek), `dashboard.dagen_tussen_bezoeken`, `dashboard.stilgevallen` (minstens 7 dagen niet actief en de eindtest nog niet gehaald) |
+| 8. Meldingen en mails | `dashboard.meldingen` (per maand: aangezet, geweigerd, uitgezet, aangetikt, verstuurde pushmeldingen en mails) |
+| 9. Fouten | `dashboard.foutgroepen` |
+| 10. Techniek | `dashboard.techniek` (versie, toestel, besturingssysteem, browser, schermklasse, mediane laadtijd) |
+
+### De eerste overzichten (blijven werken)
+`dashboard.dagelijks`, `dashboard.levels`, `dashboard.stopplaatsen`, `dashboard.vragen`, `dashboard.eindtest`, `dashboard.bonus`, `dashboard.gezinslinks`, `dashboard.toestellen`, `dashboard.spelers` en `dashboard.fouten`. Ze tellen de beheerder en testaccounts nog mee. Gebruik `dashboard.spelers_echt` voor de spelerslijst zonder die accounts.
+
+## 4. Bewaren
+Na 12 maanden maakt de dagelijkse taak de gebruiksgegevens anoniem. Ze worden niet gewist: de koppeling met de speler verdwijnt, de cijfers blijven. Bij het wissen van een account gebeurt dat meteen. Daarna staan die gegevens nog in de overzichten, zonder schuilnaam.
+
+Let op: sinds `meting.sql` gebruikt de schuilnaam een geheime waarde in de databank. Alle spelers kregen daardoor één keer een nieuwe schuilnaam.
+
+Meer uitleg over elke gebeurtenis: `docs/meting-woordenlijst.md`.

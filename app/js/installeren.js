@@ -2,6 +2,7 @@
 // Android: de app op het beginscherm deelt de login met de browser. iPhone en iPad: daar begint ze leeg, dus moet de speler
 // er nog één keer inloggen. Daarom krijgt het icoon daar de gezinslink mee (manifest-ios zonder start_url: iOS neemt het adres van de pagina).
 import { h, toon, toast } from './ui.js';
+import * as meting from './meting.js';
 
 export const isIos = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 const isAndroid = /android/i.test(navigator.userAgent);
@@ -29,6 +30,7 @@ export function stappen() {
 }
 
 export function installeerScherm({ naam = '', verder }) {
+  meting.scherm('installeren');
   const code = gezinscode();
   if (isIos && code) history.replaceState(null, '', `${location.pathname}?uitnodiging=${encodeURIComponent(code)}`); // dit adres komt achter het icoon
   const daarna = isIos

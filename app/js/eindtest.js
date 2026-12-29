@@ -6,6 +6,7 @@ import { h, toon, begeleiderBlok, stemKnop, svg, schud, toast, vraag, metBegripp
 import { speler, getalId, geluid } from './audio.js';
 import { pasIn } from './level.js';
 import * as data from './data.js';
+import * as meting from './meting.js';
 import { KLUIS_BEDRAG } from './config.js';
 import { toonKaartje } from './kaartje.js';
 
@@ -69,6 +70,7 @@ export async function speelEindtest({ profiel, gebruiker, levels, naarHuis, naar
   const zwak = extraT >= 4 && extraJ / extraT < 0.5;
 
   function intro() {
+    meting.scherm('eindtest-intro');
     bezig = false;
     const P = pagina();
     P.zetSlot(
@@ -114,8 +116,9 @@ export async function speelEindtest({ profiel, gebruiker, levels, naarHuis, naar
     return schud(gekozen);
   }
 
+  let pogingBegin = 0;
   async function poging() {
-    bezig = true;
+    bezig = true; pogingBegin = meting.actiefMs(); meting.scherm('eindtest-vragen'); meting.zetLevel(17);
     const vragen = await kiesVragen();
     const antwoorden = [];
     let i = 0;
@@ -124,6 +127,7 @@ export async function speelEindtest({ profiel, gebruiker, levels, naarHuis, naar
       const v = vragen[i];
       const P = pagina({ stemming: 'denkt', voortgang: i + 1 });
       P.blok.vervang(v.vraag, { stemming: 'denkt', label: v.thema.naam });
+      const getoondOp = meting.actiefMs();
       const volgorde = schud(v.opties.map((t, k) => ({ t, juist: k === v.juist })));
       let gekozen = null;
       const opties = volgorde.map((o, k) => h('button', { class: 'optie', 'aria-pressed': 'false', onclick: () => {
@@ -134,7 +138,8 @@ export async function speelEindtest({ profiel, gebruiker, levels, naarHuis, naar
       const verder = knop(i === vragen.length - 1 ? 'Klaar' : 'Volgende', () => {
         const juist = volgorde[gekozen].juist;
         antwoorden.push({ juist, gekozen: volgorde[gekozen].t });
-        data.bewaarAntwoord({ speler: gebruiker.id, level: 17, vraag: v.code, soort: 'basis', gekozen: volgorde[gekozen].t, juist });
+        data.bewaarAntwoord({ speler: gebruiker.id, level: 17, vraag: v.code, soort: 'basis', gekozen: volgorde[gekozen].t, juist,
+          duur_ms: Math.round(meting.actiefMs() - getoondOp), poging: pogingen + 1 });
         data.onthoudGesteld([v.code]);
         i++; toonVraag();
       }, { disabled: true });
@@ -152,7 +157,7 @@ export async function speelEindtest({ profiel, gebruiker, levels, naarHuis, naar
     const rij = { speler: gebruiker.id, level: 17, sterren: 0, basis_juist: Math.max(beste, score), basis_totaal: E.aantal, extra_juist: 0, extra_totaal: 0,
       herhalingen: pogingen + 1, afgewerkt: geslaagd || !!vroeger?.afgewerkt, ...(geslaagd ? { afgewerkt_op: new Date().toISOString() } : {}) };
     try { await data.bewaarVoortgang(rij); } catch { toast('Je resultaat kon nog niet bewaard worden. Het wordt later doorgestuurd.'); }
-    data.meld('eindtest_poging', { level: 17, waarde: { score, geslaagd } });
+    data.meld('eindtest_poging', { level: 17, waarde: { score, geslaagd, ...(meting.aan ? { duur_s: Math.round((meting.actiefMs() - pogingBegin) / 1000) } : {}) } });
 
     const P = pagina({ stemming: geslaagd ? 'blij' : 'bezorgd' });
     // Per thema twee bolletjes: groen juist, rood fout.
@@ -195,6 +200,7 @@ export async function speelEindtest({ profiel, gebruiker, levels, naarHuis, naar
   // (de video is zo gemaakt dat elk beeldje apart op te zoeken is). Loslaten te vroeg: de sleutel gaat terug.
   // Bij het sleutelgat speelt de video verder, de kluis gaat open en het bedrag verschijnt.
   function kluisOpen() {
+    meting.scherm('kluis-openen');
     const P = pagina({ stemming: 'blij' });
     const T0 = 0.5, T1 = 2.9;                    // sleutel bij het boek → sleutel in het slot (seconden)
     const VAN = { x: 0.153, y: 0.458 }, NAAR = { x: 0.444, y: 0.452 }; // plaats in het beeld (0 tot 1)
@@ -248,6 +254,7 @@ export async function speelEindtest({ profiel, gebruiker, levels, naarHuis, naar
     let getoond = false;
     function toonBedrag() {
       if (getoond) return; getoond = true;
+      data.meld('kluis_geopend');
       bedrag.replaceChildren(h('b', {}, `€ ${KLUIS_BEDRAG.toLocaleString('nl-BE')}`), h('span', {}, 'is jouw startkapitaal'));
       bedrag.classList.add('zichtbaar');
       geluid.vast();

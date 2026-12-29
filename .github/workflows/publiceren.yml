@@ -32,7 +32,7 @@ jobs:
       - name: Site klaarzetten
         run: |
           rm -rf site && cp -r app site
-          sed -i "s/kdk-BOUW/kdk-${GITHUB_SHA::8}/" site/sw.js
+          sed -i "s/kdk-BOUW/kdk-${GITHUB_SHA::8}/" site/sw.js site/js/config.js
           touch site/.nojekyll
       - name: Publiceren naar de branch gh-pages
         run: |

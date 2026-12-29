@@ -4,6 +4,7 @@
 import { h, toon, toast, vraag } from './ui.js';
 import { bewaarCode, isIos, moetInstalleren, installeerScherm } from './installeren.js';
 import * as data from './data.js';
+import * as meting from './meting.js';
 import { APP_URL, VERANTWOORDELIJKE, NAAM, BASELINE } from './config.js';
 
 const AANTAL_LEVELS = 16;
@@ -93,6 +94,7 @@ function kindToevoegen(code, info, opties, eerste) {
       if (opties.huidige) await data.uitloggen();
       const u = await data.maakKind({ code, ouderEmail: info.email, voornaam: v, geboortejaar: Number(jaar.value), wachtwoord: ww1.value,
         naamOuder: naam.value.trim(), toestemmingTekst: TOESTEMMING });
+      meting.wisselSpeler(); data.meld('account_gemaakt', { waarde: { rol: 'kind' } });
       if (mail2 && mail2 !== info.email.toLowerCase() && !await data.zetTweedeOuder(mail2)) toast('Het adres van de tweede ouder is niet bewaard. Geef het door aan de beheerder.');
       history.replaceState(null, '', location.pathname);
       klaar(u, v, info.max_kinderen - (info.kinderen || []).length - 1, opties.naAccount);
@@ -154,6 +156,7 @@ function ouderToevoegen(code, info, opties) {
     try {
       if (opties.huidige) await data.uitloggen();
       const u = await data.maakOuder({ code, email: info.email, voornaam: v, geboortejaar: Number(jaar.value), wachtwoord: ww1.value });
+      meting.wisselSpeler(); data.meld('account_gemaakt', { waarde: { rol: 'ouder' } });
       history.replaceState(null, '', location.pathname);
       toon(h('main', { class: 'scherm' }, logo(),
         kaart('Je account is klaar',
@@ -208,12 +211,18 @@ export function privacyInhoud() {
       'Het e-mailadres en de naam van de ouder of voogd, en wanneer toestemming gegeven werd. Als je dat invult, ook het e-mailadres van een tweede ouder, enkel om de rapporten te sturen. Elk kind krijgt een eigen login die van dat e-mailadres afgeleid is; e-mails gaan altijd naar de ouder(s).',
       'Een wachtwoord, versleuteld opgeslagen: niemand kan het lezen, ook de beheerder niet.',
       'De voornaam en het geboortejaar van het kind, en de keuzes in de app (kleur, begeleider).',
-      'De voortgang in de app: welke levels af zijn, de antwoorden op de vragen en de getallen van de kluis. Bij het startkapitaal ook de gekozen verdeling.'),
+      'De voortgang in de app: welke levels af zijn, de antwoorden op de vragen en de getallen van de kluis. Bij het startkapitaal ook de gekozen verdeling.',
+      ...(meting.aan ? ['Hoe de app gebruikt wordt: wanneer en hoe lang ze openstaat, welke schermen bekeken worden, hoe lang een antwoord duurt, welke keuzes in de oefeningen gemaakt worden en welke fouten er in de app optreden. Daarbij ook het soort toestel, het besturingssysteem, de browser en de grootte van het scherm, in grove klassen.'] : [])),
     blok('Meldingen op de gsm', 'Zet je kind zelf een seintje voor het maandrapport aan, dan bewaren we het technische adres van dat toestel. De melding loopt via de dienst van de browser of telefoon (bijvoorbeeld Google of Apple), versleuteld. Uitzetten kan altijd bij ‘Ik’; dan wissen we dat adres.'),
     blok('Waarvoor?',
       'Om de app te laten werken en de voortgang te bewaren, om het niveau aan te passen en uitleg te verbeteren, en om korte e-mails te sturen over het startkapitaal.',
-      'We houden ook bij hoe de app gebruikt wordt, bijvoorbeeld welke levels gestart en afgewerkt worden, hoe lang dat duurt en op welk soort toestel. Dat gebruiken we enkel om de app te verbeteren. Na 12 maanden, of als het account gewist wordt, maken we die gegevens anoniem: ze zijn dan niet meer aan een persoon gekoppeld. We gebruiken geen externe trackers.',
-      'We gebruiken de gegevens niet voor reclame, maken er geen profiel van en verkopen of delen ze met niemand.'),
+      ...(meting.aan ? [
+        'We houden bij hoe de app gebruikt wordt, om ze te verbeteren: waar spelers vastlopen of stoppen, welke vragen moeilijk zijn, wat te lang duurt en waar fouten zitten. Die gegevens horen bij het account, zodat we zien hoe iemand door de app gaat. In onze overzichten staat geen naam, enkel een schuilnaam.',
+        'We bewaren geen IP-adres en geen locatie, maken geen schermopnames, bewaren geen toetsaanslagen of vrije tekst en gebruiken geen externe trackers. Van de e-mails houden we enkel bij of ze verstuurd zijn, niet of ze geopend worden.',
+        'Na 12 maanden, of als het account gewist wordt, maken we de gebruiksgegevens anoniem: ze zijn dan niet meer aan een persoon gekoppeld.',
+        'We gebruiken de gegevens niet voor reclame, nemen er geen automatische beslissingen mee over je kind, en verkopen of delen ze met niemand.']
+      : ['We houden ook bij hoe de app gebruikt wordt, bijvoorbeeld welke levels gestart en afgewerkt worden, hoe lang dat duurt en op welk soort toestel. Dat gebruiken we enkel om de app te verbeteren. Na 12 maanden, of als het account gewist wordt, maken we die gegevens anoniem: ze zijn dan niet meer aan een persoon gekoppeld. We gebruiken geen externe trackers.',
+        'We gebruiken de gegevens niet voor reclame, maken er geen profiel van en verkopen of delen ze met niemand.'])),
     blok('Waar staan ze?',
       'De app staat bij GitHub Pages. De gegevens staan in een beveiligde databank bij Supabase, in een datacenter in Zürich (Zwitserland). Volgens de Europese Commissie beschermt Zwitserland persoonsgegevens even goed als de Europese Unie. E-mails worden verstuurd via een gewone e-maildienst. Die diensten verwerken de gegevens enkel om de app te laten werken.'),
     blok('Hoe lang?',

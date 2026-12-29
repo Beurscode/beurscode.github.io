@@ -2,6 +2,7 @@
 import { h, toon, toast } from './ui.js';
 import { speler } from './audio.js';
 import * as data from './data.js';
+import * as meting from './meting.js';
 
 let klank = null;
 // Een opname die uit is, loslaten: anders blijft er op de iPhone een mediaspeler op het vergrendelscherm staan.
@@ -39,6 +40,7 @@ export const kaartjeGezien = (id) => localStorage.getItem(sleutel(id)) === '1';
 // Met een opname: een opvallende luisterknop, en de tekst schuift mee met de stem, zoals een aftiteling.
 // De eerste keer verschijnt de knop om verder te gaan pas als de opname gedaan is (of als ze niet kan spelen).
 export function toonKaartje(kaartje, spelerId, verder, knopTekst = 'Let’s go!', soort = 'kaart') {
+  meting.scherm(soort === 'kluis' ? 'kaartje-kluis' : 'kaartje');
   let beeld = h('div', { style: { fontSize: '56px', textAlign: 'center', paddingTop: '12px' }, 'aria-hidden': 'true' }, soort === 'kluis' ? '🔑' : '🎁');
   if (kaartje[`heeft_foto_${soort}`]) {
     beeld = h('div', { class: 'kaartje-foto' });

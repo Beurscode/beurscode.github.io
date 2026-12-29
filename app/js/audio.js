@@ -1,3 +1,4 @@
+import * as meting from './meting.js';
 // De stem van de begeleider. Eén audio-element dat telkens hergebruikt wordt:
 // zo mag de telefoon na de eerste tik ook de volgende zinnen afspelen.
 const el = new Audio();
@@ -80,7 +81,7 @@ export const speler = {
       enveloppe(url).then((e) => { if (huidige === sessie && el.src.endsWith(url)) sessie.env = e; });
       el.src = url;
       el.onended = () => { sessie.gespeeld++; volgende(); };
-      el.onerror = volgende;
+      el.onerror = () => { meting.fout('audio', { id, bericht: 'Opname ontbreekt of kon niet laden' }); volgende(); };
       el.play().then(() => { if (huidige === sessie && !sessie.gepauzeerd) start?.(); })
         .catch(() => { if (huidige === sessie) { huidige = null; einde?.('fout'); } });
     };
