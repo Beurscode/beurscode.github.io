@@ -86,7 +86,7 @@ export function laadBeeldenVoor(profiel) {
 // Tussen dicht en open liggen tussenbeelden, en de mond schuift telkens maar één beeld per stap op: zo gaat hij
 // vloeiend open en dicht in plaats van te springen. Op false: de foto blijft stil en er gloeit een rand mee.
 const MOND_BEWEEGT = true;
-const MONDBEELDEN = { man: 7, vrouw: 5 }; // img/<wie>-mond0.webp (dicht) tot de laatste (wijd open)
+const MONDBEELDEN = { man: 7, vrouw: 6 }; // img/<wie>-mond0.webp (dicht) tot de laatste (wijd open)
 // Welk mondbeeld past bij hoe luid de stem nu klinkt (0 = stil, 1 = luid).
 function mondVoor(wie, niveau) {
   if (wie === 'man') return niveau > 0.75 ? 'praat3' : niveau > 0.45 ? 'praat2' : niveau > 0.2 ? 'praat' : 'neutraal';
