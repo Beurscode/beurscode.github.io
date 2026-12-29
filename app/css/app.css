@@ -636,3 +636,19 @@ svg.grafiek.kaart-wereld { width: 100%; height: auto; max-height: none; }
 .kaartje-foto.klein-beeld img { max-height: 130px; transform: none; border-width: 3px; }
 
 .spelregels { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 4px; }
+
+/* Persoonlijk kaartje: grote luisterknop en de tekst als aftiteling */
+.luister-knop { font-size: 19px; animation: wenkt-groot 2.2s ease-in-out infinite; }
+.luister-knop.speelt { animation: none; }
+.luister-icoon { display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--op-accent); color: var(--accent); font-size: 14px; }
+@keyframes wenkt-groot { 0%,100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 55%, transparent) } 50% { box-shadow: 0 0 0 10px transparent } }
+.persoonlijk-kaartje p { margin: 0 0 14px; }
+.persoonlijk-kaartje p:last-child { margin-bottom: 0; }
+.persoonlijk-kaartje.aftiteling { position: relative; max-height: 46vh; overflow-y: auto; scroll-behavior: auto;
+  -webkit-mask-image: linear-gradient(transparent 0, #000 28px, #000 calc(100% - 40px), transparent 100%);
+  mask-image: linear-gradient(transparent 0, #000 28px, #000 calc(100% - 40px), transparent 100%); padding-bottom: 30vh; }
+.persoonlijk-kaartje.aftiteling.gedaan { padding-bottom: 20px; }
+.persoonlijk-kaartje.aftiteling p { transition: opacity .6s; }
+.persoonlijk-kaartje.aftiteling:has(p.nu) p:not(.nu) { opacity: .4; }
+.verborgen-knop { display: none; }
+.verschijnt { animation: feest .6s ease-out both; }

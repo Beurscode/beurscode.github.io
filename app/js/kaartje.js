@@ -27,19 +27,81 @@ const sleutel = (id) => `kdk-kaartje-${id}`;
 export const kaartjeGezien = (id) => localStorage.getItem(sleutel(id)) === '1';
 
 // Eén kaartje: foto, opname en tekst. soort 'kaart' is het kaartje bij de start, 'kluis' dat als de kluis opengaat.
+// Met een opname: een opvallende luisterknop, en de tekst schuift mee met de stem, zoals een aftiteling.
+// De eerste keer verschijnt de knop om verder te gaan pas als de opname gedaan is (of als ze niet kan spelen).
 export function toonKaartje(kaartje, spelerId, verder, knopTekst = 'Let’s go!', soort = 'kaart') {
   let beeld = h('div', { style: { fontSize: '56px', textAlign: 'center', paddingTop: '12px' }, 'aria-hidden': 'true' }, soort === 'kluis' ? '🔑' : '🎁');
   if (kaartje[`heeft_foto_${soort}`]) {
     beeld = h('div', { class: 'kaartje-foto' });
     data.laadFoto(spelerId, soort).then((bron) => { if (bron) beeld.replaceChildren(h('img', { src: bron, alt: 'Foto van mama en papa' })); else beeld.remove(); }, () => beeld.remove());
   }
+  const metAudio = !!kaartje[`heeft_audio_${soort}`];
+  const wachten = metAudio && knopTekst !== 'Terug'; // opnieuw lezen via 'Ik': de knop staat er meteen
+  const verderKnop = h('button', { class: `knop${wachten ? ' verborgen-knop' : ''}`, onclick: () => { stopOpname(); if (soort === 'kaart') localStorage.setItem(sleutel(spelerId), '1'); verder(); } }, knopTekst);
+  const toonVerder = () => { if (!verderKnop.classList.contains('verborgen-knop')) return; verderKnop.classList.remove('verborgen-knop'); verderKnop.classList.add('verschijnt'); overslaan.remove(); };
+  const overslaan = h('button', { class: 'linkknop klein', type: 'button', onclick: () => { stopOpname(); knop?.zetRust(); toonVerder(); } }, 'Verder zonder luisteren');
+
+  // De tekst in alinea's, zodat we weten waar de stem ongeveer is.
+  const alineas = String(kaartje[soort] || '').split(/\n\s*\n/).map((a) => a.trim()).filter(Boolean).map((a) => h('p', {}, a));
+  const tekst = h('div', { class: `kaart persoonlijk-kaartje${metAudio ? ' aftiteling' : ''}` }, alineas);
+  const knop = metAudio ? aftitelKnop(spelerId, soort, tekst, alineas, toonVerder) : null;
+
   toon(h('main', { class: 'scherm' },
     beeld,
     h('h1', { style: { textAlign: 'center' } }, 'Een woordje van mama en papa'),
-    kaartje[`heeft_audio_${soort}`] ? luisterKnop(spelerId, soort) : null,
-    h('div', { class: 'kaart persoonlijk-kaartje' }, kaartje[soort]),
-    h('div', { class: 'duw-onder' },
-      h('button', { class: 'knop', onclick: () => { stopOpname(); if (soort === 'kaart') localStorage.setItem(sleutel(spelerId), '1'); verder(); } }, knopTekst))));
+    knop, tekst,
+    h('div', { class: 'duw-onder', style: { display: 'flex', flexDirection: 'column', gap: '8px', alignItems: 'center' } }, verderKnop, wachten ? overslaan : null)));
+}
+
+// De grote luisterknop met de aftiteling. Tik: afspelen, nog eens tikken: pauze, dan verder waar het was.
+function aftitelKnop(spelerId, soort, tekst, alineas, klaar) {
+  let bron = null, a = null, lus = 0, handmatig = false;
+  const laden = data.laadOpname(spelerId, soort).then((b) => { bron = b; }, () => {}); // vooraf laden: iPhone speelt enkel af vlak na een tik
+  const label = h('span', {}, 'Luister naar papa');
+  const icoon = h('span', { class: 'luister-icoon', 'aria-hidden': 'true' }, '▶');
+  const knop = h('button', { class: 'knop luister-knop', type: 'button' }, icoon, label);
+  const zet = (i, t) => { icoon.textContent = i; label.textContent = t; };
+  knop.zetRust = () => { cancelAnimationFrame(lus); knop.classList.remove('speelt'); zet('▶', 'Luister naar papa'); };
+  // Gewicht per alinea: het aantal tekens, plus een korte pauze tussen twee alinea's.
+  const gewicht = alineas.map((p) => p.textContent.length + 25);
+  const totaal = gewicht.reduce((s, g) => s + g, 0) || 1;
+  const volg = () => {
+    if (!a) return;
+    const d = a.duration && isFinite(a.duration) ? a.duration : 0;
+    if (d) {
+      let rest = (a.currentTime / d) * totaal, i = 0;
+      while (i < alineas.length - 1 && rest > gewicht[i]) { rest -= gewicht[i]; i += 1; }
+      const p = alineas[i], deel = Math.min(1, rest / gewicht[i]);
+      alineas.forEach((x, k) => x.classList.toggle('nu', k === i));
+      if (!handmatig) {
+        const doel = p.offsetTop + deel * p.offsetHeight - tekst.clientHeight * 0.4;
+        tekst.scrollTop += (Math.max(0, doel) - tekst.scrollTop) * 0.12;
+      }
+    }
+    lus = requestAnimationFrame(volg);
+  };
+  ['wheel', 'touchmove'].forEach((e) => tekst.addEventListener(e, () => { handmatig = true; }, { passive: true }));
+  knop.addEventListener('click', async () => {
+    if (a && !a.paused) { a.pause(); knop.zetRust(); zet('▶', 'Verder luisteren'); return; }
+    if (!bron) { zet('…', 'Even geduld…'); await laden; }
+    if (!bron) { knop.zetRust(); toast('De opname kon niet geladen worden.'); klaar(); return; }
+    speler.stop();
+    if (!a) {
+      a = new Audio(bron); klank = a;
+      a.onended = () => {
+        cancelAnimationFrame(lus); knop.classList.remove('speelt'); zet('↺', 'Nog eens luisteren');
+        alineas.forEach((x) => x.classList.remove('nu')); tekst.classList.add('gedaan');
+        tekst.scrollTo({ top: tekst.scrollHeight, behavior: 'smooth' });
+        a = null; klank = null; klaar();
+      };
+    }
+    klank = a; handmatig = false; tekst.classList.remove('gedaan');
+    knop.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    try { await a.play(); } catch { knop.zetRust(); toast('Tik nog eens om te luisteren.'); return; }
+    knop.classList.add('speelt'); zet('❚❚', 'Pauze');
+    cancelAnimationFrame(lus); lus = requestAnimationFrame(volg);
+  });
+  return knop;
 }
 
 // Foto verkleinen tot hoogstens 1200 beeldpunten. Zo laadt ze snel, en verdwijnen ook de verborgen gegevens zoals de plaats.
