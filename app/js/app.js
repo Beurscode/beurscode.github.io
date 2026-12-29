@@ -35,6 +35,10 @@ async function laadAlles() {
   speler.stem = st.profiel.begeleider === 'man' ? 'man' : 'vrouw';
   laadBeeldenVoor(st.profiel);
   [st.voortgang, st.code] = await Promise.all([data.laadVoortgang(st.gebruiker.id), data.laadCode(st.gebruiker.id)]);
+  // Een afgewerkt level waarvan het getal nooit ingedraaid werd (app gesloten na de badge, of geen internet op dat moment):
+  // het getal alsnog op zijn plaats zetten, anders blijft er een schijf open die je enkel met het hele level opnieuw krijgt.
+  const afgewerkt = new Set(st.voortgang.filter((v) => v.afgewerkt && v.level <= 16).map((v) => v.level));
+  for (const c of st.code) if (!c.gekraakt && afgewerkt.has(c.level) && !st.profiel.ouder) { c.gekraakt = true; data.markeerGekraakt(st.gebruiker.id, c.level); }
   st.profiel.kaartje = await data.laadKaartje(st.gebruiker.id);
   const lijst = (await fetch('content/levels.json').then((r) => r.json())).levels;
   // Een level is speelbaar als het klaar is. Is het nog niet vrijgegeven, dan kan enkel de beheerder het al testen.

@@ -37,13 +37,27 @@ export async function speelEindtest({ profiel, gebruiker, levels, naarHuis, naar
       zetKnoppen(...k) { knoppen.replaceChildren(...k.flat().filter(Boolean)); },
     };
   }
-  const knop = (tekst, onclick, extra = {}) => h('button', { class: 'knop', onclick, ...extra }, tekst);
-  const tweede = (tekst, onclick) => h('button', { class: 'knop tweede', onclick }, tekst);
+  // Knoppen die een dubbele of snelle tik negeren, en niets doen zolang een vorige tik nog bezig is (bv. de vragen laden).
+  const knop = (tekst, onclick, extra = {}) => {
+    let laatst = 0; let bezigMet = false;
+    return h('button', { class: 'knop', ...extra, onclick: async (e) => {
+      const nu = Date.now();
+      if (bezigMet || nu - laatst < 450) return;
+      laatst = nu; bezigMet = true;
+      try { await Promise.race([onclick(e), new Promise((ok) => setTimeout(ok, 8000))]); } finally { bezigMet = false; }
+    } }, tekst);
+  };
+  const tweede = (tekst, onclick) => knop(tekst, onclick, { class: 'knop tweede' });
   let bezig = false;
+  let stopVraagOpen = false;
   async function stoppen() {
     if (!bezig) { speler.stop(); naarHuis(); return; }
+    if (stopVraagOpen) return;
+    stopVraagOpen = true;
     speler.pauzeer();
-    if (await vraag('Wil je stoppen? Deze poging telt dan niet. Je kan later opnieuw beginnen.', { ja: 'Stoppen', nee: 'Doorgaan' })) { speler.stop(); naarHuis(); } else speler.hervat();
+    const stop = await vraag('Wil je stoppen? Deze poging telt dan niet. Je kan later opnieuw beginnen.', { ja: 'Stoppen', nee: 'Doorgaan' });
+    stopVraagOpen = false;
+    if (stop) { speler.stop(); naarHuis(); } else speler.hervat();
   }
 
   // Eerdere pogingen

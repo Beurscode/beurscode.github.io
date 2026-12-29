@@ -115,11 +115,16 @@ export async function speelLevel({ inhoud, profiel, gebruiker, levels, naarHuis,
     h('span', { class: 'levelnaam' }, `${L.bonus ? `Bonus ${L.level - 100}` : `Level ${L.level}`} · ${L.titel}`));
 
   let afgesloten = false; // na de afsluiting is het level bewaard: dan gewoon terug, zonder vraag
+  let stopVraagOpen = false; // een tweede tik op het kruisje opent geen tweede vraag (anders blijft de stem daarna gepauzeerd)
   async function stoppen() {
     if (afgesloten) { speler.stop(); opruimen?.(); naarHuis(); return; }
+    if (stopVraagOpen) return;
+    stopVraagOpen = true;
     const wasGepauzeerd = speler.gepauzeerd;
     speler.pauzeer();
-    if (await bevestigVraag('Wil je stoppen? Je begint dit level dan later opnieuw.', { ja: 'Stoppen', nee: 'Doorgaan' })) { data.meld('level_gestopt', { level: L.level, stap: st.fase }); speler.stop(); opruimen?.(); naarHuis(); }
+    const stop = await bevestigVraag('Wil je stoppen? Je begint dit level dan later opnieuw.', { ja: 'Stoppen', nee: 'Doorgaan' });
+    stopVraagOpen = false;
+    if (stop) { data.meld('level_gestopt', { level: L.level, stap: st.fase }); speler.stop(); opruimen?.(); naarHuis(); }
     else if (!wasGepauzeerd && !speler.hervat() && !speler.gepauzeerd && !speler.speelt) hervat?.();
   }
 
@@ -141,7 +146,17 @@ export async function speelLevel({ inhoud, profiel, gebruiker, levels, naarHuis,
       zetKnoppen(...k) { knoppen.replaceChildren(...k.flat().filter(Boolean)); },
     };
   }
-  const knop = (tekst, onclick, extra = {}) => h('button', { class: 'knop', onclick, ...extra }, tekst);
+  // Een knop die een dubbele of snelle tik negeert (bv. twee keer Verder na een vraag zou een vraag overslaan),
+  // en niets doet zolang een vorige tik nog bezig is (bv. bewaren zonder internet).
+  const knop = (tekst, onclick, extra = {}) => {
+    let laatst = 0; let bezig = false;
+    return h('button', { class: 'knop', ...extra, onclick: async (e) => {
+      const nu = Date.now();
+      if (bezig || nu - laatst < 450) return;
+      laatst = nu; bezig = true;
+      try { await Promise.race([onclick(e), new Promise((ok) => setTimeout(ok, 8000))]); } finally { bezig = false; } // nooit langer dan 8 s geblokkeerd
+    } }, tekst);
+  };
 
   // Van links naar rechts vegen = een scherm terug. Niet op schuifbalken, het wiel of een simulatie.
   function veegTerug(el) {
@@ -500,7 +515,7 @@ export async function speelLevel({ inhoud, profiel, gebruiker, levels, naarHuis,
       maakWiel({ start: getal, aan: aantal, alleenTonen: true })));
     if (L.level >= 16) { // na het laatste getal: de eindtest
       P.zetKnoppen(naarEindtest ? knop('Naar de eindtest', naarEindtest) : h('button', { class: 'knop', disabled: true }, 'De eindtest komt binnenkort'),
-        h('button', { class: 'knop tweede', onclick: naarHuis }, 'Later'));
+        knop('Later', naarHuis, { class: 'knop tweede' }));
     } else {
       // Hoeveel nieuwe levels vandaag, dit level meegeteld (als het vandaag voor het eerst afgewerkt werd).
       const dit = levels.find((l) => l.level === L.level);
@@ -513,12 +528,12 @@ export async function speelLevel({ inhoud, profiel, gebruiker, levels, naarHuis,
         return P.blok.zeg({ ids: [K.naKlik.id, 'alg-genoeg-1'], tekst: `${K.naKlik.tekst} ${VAST_ZIN.genoeg}` });
       }
       if (pauze && volgende?.beschikbaar) {
-        P.zetKnoppen(knop('Pauze nemen', naarHuis), h('button', { class: 'knop tweede', onclick: () => naarLevel(volgende.level) }, 'Toch verder'));
+        P.zetKnoppen(knop('Pauze nemen', naarHuis), knop('Toch verder', () => naarLevel(volgende.level), { class: 'knop tweede' }));
         return P.blok.zeg({ ids: [K.naKlik.id, 'alg-pauze-1'], tekst: `${K.naKlik.tekst} ${VAST_ZIN.pauze}` });
       }
       P.zetKnoppen(volgende?.beschikbaar ? knop('Volgend level', () => naarLevel(volgende.level))
         : h('button', { class: 'knop', disabled: true }, `Level ${L.level + 1} komt binnenkort`),
-      h('button', { class: 'knop tweede', onclick: naarHuis }, 'Pauze nemen'));
+      knop('Pauze nemen', naarHuis, { class: 'knop tweede' }));
     }
     P.blok.zeg(K.naKlik);
   }

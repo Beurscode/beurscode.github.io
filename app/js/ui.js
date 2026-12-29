@@ -41,11 +41,15 @@ export function toast(tekst) {
 
 // Een vraag in de stijl van de app, in plaats van het grijze venster van de browser.
 // Geeft true (ja) of false (nee, tik naast het venster of Escape).
+let sluitVorigeVraag = null;
 export function vraag(tekst, { ja = 'OK', nee = 'Annuleren' } = {}) {
   return new Promise((klaar) => {
-    document.querySelector('.dialoog-achter')?.remove();
+    sluitVorigeVraag?.(false); // een vraag die nog openstaat, krijgt eerst 'nee' als antwoord
+    document.querySelector('.dialoog-achter:not(.melding-venster)')?.remove();
     const vorige = document.activeElement;
-    const sluit = (antwoord) => { document.removeEventListener('keydown', toets); achter.remove(); vorige?.focus?.(); klaar(antwoord); };
+    let dicht = false;
+    const sluit = (antwoord) => { if (dicht) return; dicht = true; if (sluitVorigeVraag === sluit) sluitVorigeVraag = null; document.removeEventListener('keydown', toets); achter.remove(); vorige?.focus?.(); klaar(antwoord); };
+    sluitVorigeVraag = sluit;
     const toets = (e) => { if (e.key === 'Escape') sluit(false); };
     const jaKnop = h('button', { class: 'knop', onclick: () => sluit(true) }, ja);
     const venster = h('div', { class: 'dialoog', role: 'alertdialog', 'aria-modal': 'true' },
