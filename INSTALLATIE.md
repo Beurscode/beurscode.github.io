@@ -1,4 +1,4 @@
-# Mijn startkapitaal – zo zet je de app klaar
+# Beurscode – zo zet je de app klaar
 
 Dit doe je één keer. Daarna werkt de app op iPhone en Android via één link.
 

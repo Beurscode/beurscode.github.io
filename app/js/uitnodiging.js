@@ -7,7 +7,7 @@ import * as data from './data.js';
 import { APP_URL, VERANTWOORDELIJKE, NAAM, BASELINE } from './config.js';
 
 const AANTAL_LEVELS = 16;
-const TOESTEMMING = 'Ik ben ouder of voogd van dit kind. Ik geef toestemming dat het Mijn startkapitaal gebruikt en dat de gegevens bewaard worden zoals in de privacytekst staat.';
+const TOESTEMMING = 'Ik ben ouder of voogd van dit kind. Ik geef toestemming dat het Beurscode gebruikt en dat de gegevens bewaard worden zoals in de privacytekst staat.';
 const link = (code) => `${APP_URL}?uitnodiging=${encodeURIComponent(code)}`;
 const kaart = (titel, ...inhoud) => h('div', { class: 'kaart', style: { display: 'flex', flexDirection: 'column', gap: '8px' } }, h('b', {}, titel), ...inhoud);
 const p = (tekst) => h('p', { style: { margin: 0 } }, tekst);
@@ -100,8 +100,8 @@ function kindToevoegen(code, info, opties, eerste) {
   } },
   logo(),
   eerste ? h('h1', {}, `Welkom${info.voornaam_ouder ? `, ${info.voornaam_ouder}` : ''}`) : h('h1', {}, 'Nog een kind toevoegen'),
-  eerste ? p(`Je bent uitgenodigd om gratis mee te spelen met Mijn startkapitaal, in de testfase. Met deze link kunnen tot ${info.max_kinderen} kinderen meespelen, elk met een eigen account.`) : null,
-  eerste ? kaart('Wat is Mijn startkapitaal?',
+  eerste ? p(`Je bent uitgenodigd om gratis mee te spelen met Beurscode, in de testfase. Met deze link kunnen tot ${info.max_kinderen} kinderen meespelen, elk met een eigen account.`) : null,
+  eerste ? kaart('Wat is Beurscode?',
     p('Een leer-app waarmee jongeren spelend de basis van sparen en beleggen ontdekken: rente, spreiden, kosten, risico en hoe je zelf rustig blijft als de beurs daalt.'),
     p(`Er zijn ${AANTAL_LEVELS} korte levels van 10 à 20 minuten, met uitleg, kleine animaties en vragen. Na elk level kraakt je kind een getal van de kluis; na een eindtest gaat de kluis open. Daarin zit een startkapitaal, dat je kind zelf verdeelt en een jaar opvolgt. Jij krijgt elke maand een idee om er samen over te praten.`),
     p('De app vraagt nooit geld of bankgegevens, er is geen reclame, en ze geeft geen beleggingsadvies.')) : null,
@@ -114,7 +114,7 @@ function kindToevoegen(code, info, opties, eerste) {
   h('div', { class: 'kaart', style: { display: 'flex', flexDirection: 'column', gap: '14px' } },
     h('b', {}, eerste ? 'Je eerste kind toevoegen' : 'Gegevens van je kind'),
     h('div', { class: 'veld' }, h('label', {}, 'Jouw e-mailadres'), h('input', { type: 'email', value: info.email, readonly: true, style: { opacity: 0.75 } })),
-    h('p', { class: 'klein', style: { margin: 0 } }, 'Alle mails van Mijn startkapitaal gaan naar dit adres. Klopt het niet? Laat het de beheerder weten voor je verdergaat.'),
+    h('p', { class: 'klein', style: { margin: 0 } }, 'Alle mails van Beurscode gaan naar dit adres. Klopt het niet? Laat het de beheerder weten voor je verdergaat.'),
     h('div', { class: 'veld' }, h('label', { for: 'naam-ouder' }, 'Jouw naam (ouder of voogd)'), naam),
     tweede ? h('div', { class: 'veld' }, h('label', { for: 'mail-tweede' }, 'E-mailadres van een tweede ouder (optioneel)'), tweede,
       h('p', { class: 'klein', style: { margin: 0 } }, 'Enkel voor de rapporten van de kinderen. Vraag eerst of dat mag.')) : null,
@@ -167,7 +167,7 @@ function ouderToevoegen(code, info, opties) {
   p('Leer zelf mee wat je kinderen leren. Je account telt niet mee bij de kinderen van deze gezinslink.'),
   h('div', { class: 'kaart', style: { display: 'flex', flexDirection: 'column', gap: '14px' } },
     h('div', { class: 'veld' }, h('label', {}, 'Je e-mailadres (om in te loggen)'), h('input', { type: 'email', value: info.email, readonly: true, autocomplete: 'username', style: { opacity: 0.75 } })),
-    h('p', { class: 'klein', style: { margin: 0 } }, 'Alle mails van Mijn startkapitaal gaan naar dit adres. Klopt het niet? Laat het de beheerder weten voor je verdergaat.'),
+    h('p', { class: 'klein', style: { margin: 0 } }, 'Alle mails van Beurscode gaan naar dit adres. Klopt het niet? Laat het de beheerder weten voor je verdergaat.'),
     h('div', { class: 'veld' }, h('label', { for: 'naam-ouder' }, 'Je voornaam'), naam),
     h('div', { class: 'veld' }, h('label', { for: 'jaar-ouder' }, 'Je geboortejaar'), jaar),
     h('div', { class: 'veld' }, h('label', { for: 'ww1' }, 'Kies een wachtwoord (minstens 8 tekens)'), ww1),
@@ -203,7 +203,7 @@ export function privacyInhoud() {
   const v = VERANTWOORDELIJKE;
   const blok = (titel, ...tekst) => h('section', { style: { display: 'flex', flexDirection: 'column', gap: '6px' } }, h('h3', { style: { margin: 0 } }, titel), ...tekst.map(p));
   return h('div', { style: { display: 'flex', flexDirection: 'column', gap: '16px' } },
-    blok('Wie is verantwoordelijk?', `Mijn startkapitaal wordt gemaakt en beheerd door ${v.naam}.`, h('span', {}, 'Contact: ', contact(), '.')),
+    blok('Wie is verantwoordelijk?', `Beurscode wordt gemaakt en beheerd door ${v.naam}.`, h('span', {}, 'Contact: ', contact(), '.')),
     blok('Welke gegevens bewaren we?',
       'Het e-mailadres en de naam van de ouder of voogd, en wanneer toestemming gegeven werd. Als je dat invult, ook het e-mailadres van een tweede ouder, enkel om de rapporten te sturen. Elk kind krijgt een eigen login die van dat e-mailadres afgeleid is; e-mails gaan altijd naar de ouder(s).',
       'Een wachtwoord, versleuteld opgeslagen: niemand kan het lezen, ook de beheerder niet.',
@@ -239,12 +239,12 @@ export function privacyVenster() {
 // Beheer: gezinnen uitnodigen
 // ---------------------------------------------------------------------------
 export function mailVoor(u) {
-  const onderwerp = 'Je kind leren beleggen? Probeer gratis Mijn startkapitaal';
+  const onderwerp = 'Je kind leren beleggen? Probeer gratis Beurscode';
   const tot = u.geldig_tot ? new Date(u.geldig_tot).toLocaleDateString('nl-BE', { day: 'numeric', month: 'long' }) : null;
   const tekst = [
     `Hallo${u.voornaam_ouder ? ` ${u.voornaam_ouder}` : ''},`, '',
     'Als ouder wil je je kinderen meegeven wat ze later echt nodig hebben. Leren omgaan met geld hoort daar voor mij zeker bij. Op school leren jongeren wel iets over budget en sparen, maar hoe beleggen werkt, blijft voor veel tieners een ver-van-mijn-bedshow. Terwijl net zij de tijd aan hun kant hebben.', '',
-    'Daarom maakte ik Mijn startkapitaal: een leer-app die tieners spelend de basis van sparen en beleggen uitlegt. Daarna verdelen ze een virtueel startkapitaal en volgen ze dat een jaar op, samen met jou. Eerlijk en rustig, zonder hype. Ik zou het fijn vinden als jouw kinderen willen meetesten. Meespelen is gratis.', '',
+    'Daarom maakte ik Beurscode: een leer-app die tieners spelend de basis van sparen en beleggen uitlegt. Daarna verdelen ze een virtueel startkapitaal en volgen ze dat een jaar op, samen met jou. Eerlijk en rustig, zonder hype. Ik zou het fijn vinden als jouw kinderen willen meetesten. Meespelen is gratis.', '',
     'Wat leren ze?',
     '• Waarom geld op een spaarrekening minder waard kan worden, en hoe de rentesneeuwbal werkt.',
     '• Wat aandelen, obligaties en ETF’s zijn, en waarom spreiden belangrijk is.',

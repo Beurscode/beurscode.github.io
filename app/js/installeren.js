@@ -33,7 +33,7 @@ export function installeerScherm({ naam = '', verder }) {
   if (isIos && code) history.replaceState(null, '', `${location.pathname}?uitnodiging=${encodeURIComponent(code)}`); // dit adres komt achter het icoon
   const daarna = isIos
     ? (code ? `Open de app nu met het icoon op het beginscherm. Kies daar ${naam ? `‘${naam}’` : 'je naam'} en vul één keer het wachtwoord in.` : 'Open de app nu met het icoon op het beginscherm en log daar één keer in.')
-    : 'Open de app nu met het icoon op je beginscherm. Zie je het niet? Zoek ‘Startkapitaal’ tussen al je apps en sleep het naar je beginscherm.';
+    : 'Open de app nu met het icoon op je beginscherm. Zie je het niet? Zoek ‘Beurscode’ tussen al je apps en sleep het naar je beginscherm.';
   const later = () => { localStorage.setItem(LATER, '1'); bijAanbod = null; if (location.search) history.replaceState(null, '', location.pathname); verder(); };
   const vak = h('div', { style: { display: 'flex', flexDirection: 'column', gap: '12px' } });
   const klaar = () => { bijAanbod = null; vak.replaceChildren(h('div', { class: 'kaart' }, h('b', {}, 'De app wordt toegevoegd'), h('p', { style: { margin: '6px 0 0' } }, daarna))); };

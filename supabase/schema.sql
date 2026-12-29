@@ -1,4 +1,4 @@
--- Mijn startkapitaal: database
+-- Beurscode: database
 -- Plak dit volledige bestand één keer in Supabase › SQL Editor › New query en klik op Run.
 -- Het mag gerust opnieuw uitgevoerd worden: bestaande gegevens blijven staan.
 

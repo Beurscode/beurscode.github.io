@@ -1,4 +1,4 @@
-// Mijn startkapitaal – de app: inloggen, kennismaking, leerpad, kluis, ik en beheer.
+// Beurscode – de app: inloggen, kennismaking, leerpad, kluis, ik en beheer.
 import { h, toon, toast, kop, navBalk, begeleiderBlok, svg, sterren, avatarSrc, laadBeeldenVoor, toonIcoon, zetKluisTab } from './ui.js';
 import { speler } from './audio.js';
 import { maakWiel } from './wiel.js';

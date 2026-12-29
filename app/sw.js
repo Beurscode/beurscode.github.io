@@ -30,7 +30,7 @@ self.addEventListener('activate', (e) => {
 self.addEventListener('push', (e) => {
   let m = {};
   try { m = e.data.json(); } catch { /* lege melding: standaardtekst */ }
-  e.waitUntil(self.registration.showNotification(m.titel || 'Mijn startkapitaal', { body: m.tekst || 'Er staat iets nieuws klaar.', icon: 'img/icon-192.png', tag: 'rapport', lang: 'nl' }));
+  e.waitUntil(self.registration.showNotification(m.titel || 'Beurscode', { body: m.tekst || 'Er staat iets nieuws klaar.', icon: 'img/icon-192.png', tag: 'rapport', lang: 'nl' }));
 });
 self.addEventListener('notificationclick', (e) => {
   e.notification.close();
