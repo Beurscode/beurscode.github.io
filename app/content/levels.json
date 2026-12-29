@@ -107,10 +107,10 @@
     },
     {
       "level": 16,
-      "titel": "Alles op een rij",
+      "titel": "De risicoladder",
       "klaar": true,
-      "badge": "Ontcijferaar",
-      "badgeIcoon": "🧩"
+      "badge": "Afweger",
+      "badgeIcoon": "⚖️"
     }
   ]
 }

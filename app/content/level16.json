@@ -1,8 +1,8 @@
 {
  "level": 16,
- "titel": "Alles op een rij",
- "badge": "Ontcijferaar",
- "badgeIcoon": "🧩",
+ "titel": "De risicoladder",
+ "badge": "Afweger",
+ "badgeIcoon": "⚖️",
  "duur": {
   "basis": 16,
   "verdieping": 19
@@ -12,7 +12,7 @@
    "type": "emoji",
    "icoon": "🪜",
    "titel": "De risicoladder",
-   "tekst": "Alles op een rij"
+   "tekst": "Van sparen tot bitcoin"
   },
   "coach": [
    {

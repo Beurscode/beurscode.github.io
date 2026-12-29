@@ -309,7 +309,7 @@ C[15] = dict(
     sim=None,
     fixes=[])
 C[16] = dict(
-    start=emoji('🪜', 'De risicoladder', 'Alles op een rij'), badge='🧩',
+    start=emoji('🪜', 'De risicoladder', 'Van sparen tot bitcoin'), badge='⚖️',
     beelden={1: {0: {'type': 'ladder', 'titel': 'De risicoladder', 'treden': [
                      {'icoon': '🏦', 'naam': 'Spaarrekening', 'score': 0}, {'icoon': '📄', 'naam': 'Wereldobligaties', 'score': 2},
                      {'icoon': '🌍', 'naam': 'Wereldaandelen', 'score': 4}, {'icoon': '🪙', 'naam': 'Goud', 'score': 4},
