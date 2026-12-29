@@ -19,7 +19,7 @@ KERN = {
     10: ('Niet in paniek verkopen, FOMO en de kudde herkennen, elke maand beleggen, verkopen als je het geld nodig hebt.', [14]),
 }
 TEKSTEN = {
-    'intro': 'Dit is de eindtest: de sleutel van de kluis. Je krijgt 20 vragen over tien thema’s uit alle levels. Heb je er minstens 16 juist, dan gaat de kluis open. Lukt het niet, dan mag je opnieuw, zo vaak je wil.',
+    'intro': 'Dit is de eindtest: de sleutel naar je startkapitaal. Je krijgt 20 vragen over tien thema’s uit alle levels. Heb je er minstens 16 juist, dan gaat de kluis open. Lukt het niet, dan mag je opnieuw, zo vaak je wil.',
     'verdieping': 'Omdat je de verdieping volgt, tellen hier ook de verdiepingsvragen mee.',
     'herhalingTip': 'De extra vragen in de levels liepen niet altijd vlot. Kijk eerst even naar de tien thema’s, dan ben je er klaar voor.',
     'herhaling': 'Dit zijn de tien thema’s van de eindtest. Lees ze rustig door. Tik op een level als je het nog eens wil spelen.',
@@ -29,7 +29,7 @@ TEKSTEN = {
     'nietVoor': 'Je had er',
     'nietNa': 'van de 20 juist, en je hebt er 16 nodig. Hieronder zie je wat er misliep, met de uitleg. Herhaal gerust een level en probeer daarna opnieuw.',
     'sleutel': 'Je hebt de sleutel verdiend. Sleep hem van het boek naar het sleutelgat.',
-    'kluisOpen': 'De kluis is open! Je hebt de code gekraakt en de sleutel verdiend met je kennis. Dit is jouw startkapitaal. Jij beslist nu hoe je het verdeelt.',
+    'kluisOpen': 'Je startkapitaal is vrij! De kluis is open: je hebt de code gekraakt en de sleutel verdiend met je kennis. Dit is jouw startkapitaal. Jij beslist nu hoe je het verdeelt.',
 }
 
 def maak(md):

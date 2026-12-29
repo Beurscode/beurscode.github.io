@@ -27,7 +27,7 @@ export async function speelEindtest({ profiel, gebruiker, levels, naarHuis, naar
         voortgang ? h('div', { class: 'balkjes', 'aria-hidden': 'true' }, Array.from({ length: E.aantal }, (_, i) => h('i', { class: i < voortgang ? 'aan' : '' }))) : h('div', { style: { flex: 1 } }),
         voortgang ? h('span', { class: 'levelnaam' }, `${voortgang}/${E.aantal}`) : null,
         stemKnop()),
-      h('span', { class: 'levelnaam' }, '🔑 Eindtest · de sleutel van de kluis'));
+      h('span', { class: 'levelnaam' }, '🔑 Eindtest · de sleutel naar je startkapitaal'));
     toon(h('main', { class: `scherm les ${klasse}` }, kop, blok, slot, knoppen));
     return {
       blok,
@@ -60,7 +60,7 @@ export async function speelEindtest({ profiel, gebruiker, levels, naarHuis, naar
     P.zetSlot(
       h('div', { class: 'kaart', style: { textAlign: 'center', display: 'flex', flexDirection: 'column', gap: '8px', alignItems: 'center' } },
         h('div', { style: { fontSize: '48px' }, 'aria-hidden': 'true' }, '🔑'),
-        h('h2', { style: { margin: 0 } }, profiel.ouder ? 'De eindtest' : 'De sleutel van de kluis'),
+        h('h2', { style: { margin: 0 } }, profiel.ouder ? 'De eindtest' : 'De sleutel naar je startkapitaal'),
         h('div', { class: 'rij', style: { width: '100%' } },
           h('div', { class: 'vakje' }, h('span', {}, 'vragen'), h('b', {}, '20')),
           h('div', { class: 'vakje' }, h('span', {}, 'thema’s'), h('b', {}, '10')),
@@ -68,7 +68,7 @@ export async function speelEindtest({ profiel, gebruiker, levels, naarHuis, naar
       pogingen ? h('p', { class: 'zacht', style: { margin: 0, textAlign: 'center' } }, `Poging ${pogingen + 1} · je beste score tot nu toe: ${beste} van 20`) : null,
       verdieping ? h('p', { class: 'klein', style: { margin: 0, textAlign: 'center' } }, 'Verdieping: per thema een basisvraag en een verdiepingsvraag.') : null);
     P.zetKnoppen(knop('Start de eindtest', poging), tweede('Eerst de thema’s herhalen', herhaling));
-    const introOuder = { tekst: 'Dit is de eindtest. Je krijgt 20 vragen over tien thema’s uit alle levels. Heb je er minstens 16 juist, dan gaat de buit open. Lukt het niet, dan mag je opnieuw, zo vaak je wil.' };
+    const introOuder = { tekst: 'Dit is de eindtest. Je krijgt 20 vragen over tien thema’s uit alle levels. Heb je er minstens 16 juist, kan je daarna je startkapitaal beleggen. Lukt het niet, dan mag je opnieuw, zo vaak je wil.' };
     const zinnen = [profiel.ouder ? introOuder : T.intro, verdieping ? T.verdieping : null, zwak ? T.herhalingTip : null].filter(Boolean);
     let i = 0;
     const volgende = (r) => { if (r === 'gestopt' || !P.blok.isConnected || i >= zinnen.length) return; P.blok.zeg(zinnen[i++], volgende); };
@@ -162,7 +162,7 @@ export async function speelEindtest({ profiel, gebruiker, levels, naarHuis, naar
     if (geslaagd && profiel.ouder) {
       P.zetSlot(themaKaart);
       P.zetKnoppen(knop('Naar het leerpad', naarHuis));
-      P.blok.zeg({ tekst: `Gelukt! Je had er **${score}** van de 20 juist. De buit is open: daar verdeel je je eigen € 1.000.` });
+      P.blok.zeg({ tekst: `Gelukt! Je had er **${score}** van de 20 juist. Nu kan je je startkapitaal beleggen: je verdeelt je eigen € 1.000.` });
       return;
     }
     if (geslaagd) {
@@ -238,7 +238,7 @@ export async function speelEindtest({ profiel, gebruiker, levels, naarHuis, naar
       bedrag.classList.add('zichtbaar');
       geluid.vast();
       sprankelOver(vak);
-      P.zetSlot(h('h1', { class: 'feest', style: { textAlign: 'center' } }, profiel.voornaam ? `Proficiat, ${profiel.voornaam}!` : 'De kluis is open!'), vak);
+      P.zetSlot(h('h1', { class: 'feest', style: { textAlign: 'center' } }, profiel.voornaam ? `Proficiat, ${profiel.voornaam}!` : 'Je startkapitaal is vrij!'), vak);
       const eigen = profiel.kaartje; // persoonlijk kaartje van de ouders, op een eigen scherm na de kluis
       P.zetKnoppen(eigen?.kluis
         ? knop('Een woordje van mama en papa', () => { speler.stop(); toonKaartje(eigen, gebruiker.id, naarHuis, 'Naar het leerpad', 'kluis'); })

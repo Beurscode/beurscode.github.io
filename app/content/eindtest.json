@@ -4,7 +4,7 @@
  "teksten": {
   "intro": {
    "id": "et-intro",
-   "tekst": "Dit is de eindtest: de sleutel van de kluis. Je krijgt 20 vragen over tien thema’s uit alle levels. Heb je er minstens 16 juist, dan gaat de kluis open. Lukt het niet, dan mag je opnieuw, zo vaak je wil."
+   "tekst": "Dit is de eindtest: de sleutel naar je startkapitaal. Je krijgt 20 vragen over tien thema’s uit alle levels. Heb je er minstens 16 juist, dan gaat de kluis open. Lukt het niet, dan mag je opnieuw, zo vaak je wil."
   },
   "verdieping": {
    "id": "et-verdieping",
@@ -44,7 +44,7 @@
   },
   "kluisOpen": {
    "id": "et-kluisOpen",
-   "tekst": "De kluis is open! Je hebt de code gekraakt en de sleutel verdiend met je kennis. Dit is jouw startkapitaal. Jij beslist nu hoe je het verdeelt."
+   "tekst": "Je startkapitaal is vrij! De kluis is open: je hebt de code gekraakt en de sleutel verdiend met je kennis. Dit is jouw startkapitaal. Jij beslist nu hoe je het verdeelt."
   }
  },
  "themas": [

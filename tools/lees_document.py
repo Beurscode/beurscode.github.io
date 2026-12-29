@@ -29,7 +29,7 @@ def _codes(t):
 
 def lees_lesteksten(md):
     start = md.index('\n# Lesteksten')
-    eind = re.search(r'\n## (Bonus|Buit)', md[start:]).start() + start
+    eind = re.search(r'\n## (Bonus|Buit|Beleg je startkapitaal)', md[start:]).start() + start
     levels = {}
     for titel, inhoud in _blokken(md[start:eind], '## '):
         m = re.match(r'Level (\d+) · (.+)', titel)

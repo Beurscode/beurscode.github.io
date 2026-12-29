@@ -191,10 +191,10 @@ function kiesNaam() {
 
 function kennismaking() {
   const p = st.profiel;
-  const tekst = `**Hoi, ik ben ${p.begeleider_naam}!** Ik ga je helpen om de kluis te kraken door je stap voor stap dingen bij te leren over beleggen. Elk level dat je afwerkt, kraakt een getal van de code.`;
+  const tekst = `**Hoi, ik ben ${p.begeleider_naam}!** Ik help je stap voor stap om te leren beleggen. Elk level dat je afwerkt, geeft je een getal van de code. Zo speel je je startkapitaal vrij.`;
   const ballon = begeleiderBlok(p, tekst, { audioIds: ['alg-kennis-1'], groot: true });
   toon(h('main', { class: 'scherm' }, ballon,
-    h('div', { class: 'kaart', style: { background: 'var(--accent-zacht)', border: 0 } }, h('b', {}, '16 getallen'), ' in de code. Heb je ze allemaal, dan wacht de eindtest: de sleutel van de kluis.'),
+    h('div', { class: 'kaart', style: { background: 'var(--accent-zacht)', border: 0 } }, h('b', {}, '16 getallen'), ' in de code. Heb je ze allemaal en slaag je voor de eindtest, dan gaat de kluis met je startkapitaal open.'),
     h('div', { class: 'duw-onder' }, h('button', { class: 'knop', onclick: () => leerpad() }, 'Naar het leerpad'))));
   ballon.spreek();
 }
@@ -216,8 +216,8 @@ function leerpad() {
   const p = st.profiel;
   const etV = st.voortgang.find((x) => x.level === 17);
   const ouder = !!p.ouder;
-  const tekst = !nu ? (etV?.afgewerkt ? (ouder ? 'Je hebt de eindtest gehaald. Nu kan je je eigen € 1.000 verdelen: dat is de buit.' : 'De kluis is open! Je hebt de code gekraakt en de sleutel verdiend.')
-    : (ouder ? 'Alle levels zijn afgewerkt. Nu wacht de eindtest.' : 'Alle levels zijn afgewerkt. Nu wacht de eindtest: de sleutel van de kluis.'))
+  const tekst = !nu ? (etV?.afgewerkt ? (ouder ? 'Je hebt de eindtest gehaald. Nu kan je je startkapitaal beleggen.' : 'Je startkapitaal is vrij! Je hebt de code gekraakt en de sleutel verdiend.')
+    : (ouder ? 'Alle levels zijn afgewerkt. Nu wacht de eindtest.' : 'Alle levels zijn afgewerkt. Nu wacht de eindtest: de sleutel naar je startkapitaal.'))
     : nu.beschikbaar ? (st.voortgang.length ? `${p.voornaam ? `Hoi ${p.voornaam}! ` : ''}Klaar voor level ${nu.level}? Vandaag: ${nu.titel.toLowerCase()}` : `${p.voornaam ? `Hoi ${p.voornaam}! ` : ''}Klaar voor je eerste level? We beginnen bij prijzen en je spaargeld.`)
       : `Level ${nu.level} is nog in de maak. Je hoort het als het klaar is.`;
   const coach = h('div', { class: 'paneel', style: { display: 'flex', gap: '12px', alignItems: 'flex-end' } },
@@ -251,14 +251,14 @@ function leerpad() {
   // Pas 'aan de beurt' (gele rand) na level 16; daarvoor ziet de beheerder hem als 'open om te testen'.
   const eindtestRij = h('button', { class: `levelrij${et.open && et.alleLevels && !et.geslaagd ? ' nu' : ''}${!et.open ? ' dicht' : ''}`, disabled: !et.open || undefined, onclick: openEindtest },
     h('span', { class: 'nr' }, et.open ? '🔑' : svg('slot', 16)),
-    h('span', { style: { display: 'flex', flexDirection: 'column' } }, h('span', { class: 'naam' }, ouder ? 'Eindtest' : 'Eindtest: de sleutel van de kluis'),
+    h('span', { style: { display: 'flex', flexDirection: 'column' } }, h('span', { class: 'naam' }, ouder ? 'Eindtest' : 'Eindtest: de sleutel naar je startkapitaal'),
       h('span', { class: 'sub' }, et.geslaagd ? `Geslaagd · beste score ${et.beste} van 20` : et.pogingen ? `${et.pogingen} ${et.pogingen === 1 ? 'poging' : 'pogingen'} · beste score ${et.beste} van 20`
         : et.open ? (et.alleLevels ? 'Klaar om te starten' : 'Open om te testen · zonder stem') : 'Na level 16')));
-  // De buit: na de eindtest de € 1.000 zelf beleggen en een jaar opvolgen (de beheerder kan het altijd testen).
+  // Beleg je startkapitaal: na de eindtest de € 1.000 zelf beleggen en een jaar opvolgen (de beheerder kan het altijd testen).
   const bonusOpen = et.geslaagd || st.profiel?.rol === 'beheerder';
   const bonusRij = h('button', { class: `levelrij${et.geslaagd ? ' nu' : ''}${!bonusOpen ? ' dicht' : ''}`, disabled: !bonusOpen || undefined, onclick: openBonus },
     h('span', { class: 'nr' }, bonusOpen ? '💶' : svg('slot', 16)),
-    h('span', { style: { display: 'flex', flexDirection: 'column' } }, h('span', { class: 'naam' }, et.geslaagd ? 'Buit: beleg je € 1.000' : 'Buit: beleg je startkapitaal'),
+    h('span', { style: { display: 'flex', flexDirection: 'column' } }, h('span', { class: 'naam' }, 'Beleg je startkapitaal'),
       h('span', { class: 'sub' }, et.geslaagd ? 'Verdeel je geld en volg het een jaar' : bonusOpen ? 'Open om te testen' : 'Na de eindtest')));
   // De andere bonuslevels: wie de basis kent, krijgt er extra achtergrond bij (na de eindtest, de beheerder altijd).
   const bonusAf = data.bonusAf(st.gebruiker.id, st.voortgang);
@@ -348,7 +348,7 @@ function kluis() {
       const et = eindtestStand();
       return h('button', { class: 'kaart', disabled: !et.open || undefined, onclick: openEindtest, style: { display: 'flex', gap: '12px', alignItems: 'center', textAlign: 'left', width: '100%' } },
         et.open ? h('span', { style: { fontSize: '24px' } }, '🔑') : svg('slot', 22),
-        h('div', {}, h('b', {}, et.geslaagd ? 'De kluis is open' : 'Eindtest: de sleutel'),
+        h('div', {}, h('b', {}, et.geslaagd ? 'Je startkapitaal is vrij' : 'Eindtest: de sleutel'),
           h('div', { class: 'klein' }, et.geslaagd ? `Geslaagd met ${et.beste} van 20` : et.open ? 'Tik om de eindtest te starten' : 'Gaat open als alle 16 schijven goed staan')));
     })()), navBalk('kluis', ga));
 }
@@ -428,7 +428,7 @@ async function beheer() {
       h('div', {}, h('h2', {}, 'Beheer'), h('span', { class: 'klein' }, 'Alleen voor de beheerder'))),
     await uitnodigingenKaart(beheer),
     h('h3', { style: { margin: '6px 0 0' } }, 'Spelers'),
-    h('p', { class: 'klein', style: { margin: 0 } }, 'Geef elke speler een naam die jij herkent, en kies basis of verdieping. Koppel bestaande accounts aan een gezin, zodat ze bij de buit kunnen vergelijken. Wie je als ouder koppelt, krijgt ook de rapporten van de kinderen per e-mail. Basis en extra tonen de score bij de eerste poging.'),
+    h('p', { class: 'klein', style: { margin: 0 } }, 'Geef elke speler een naam die jij herkent, en kies basis of verdieping. Koppel bestaande accounts aan een gezin, zodat ze hun startkapitaal kunnen vergelijken. Wie je als ouder koppelt, krijgt ook de rapporten van de kinderen per e-mail. Basis en extra tonen de score bij de eerste poging.'),
     rijen), navBalk('ik', ga));
 }
 

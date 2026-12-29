@@ -1,4 +1,4 @@
-// De buit 'Beleg je € 1.000': na de eindtest verdeelt de speler de € 1.000 één keer over de beleggingen uit de
+// 'Beleg je startkapitaal': na de eindtest verdeelt de speler de € 1.000 één keer over de beleggingen uit de
 // lessen. Daarna volgen we de portefeuille een jaar lang met echte koersen (app/data/bonus.json, elke dag bijgewerkt).
 // In de achtergrond een echte ETF of ETP in euro (de jaarlijkse kost zit in de koers); de speler ziet enkel de index.
 import { h, toon, toast, vraag, kop, avatarSrc } from './ui.js';
@@ -60,7 +60,7 @@ export async function speelBonus({ profiel, gebruiker, naarHuis }) {
   } catch { toast('De koersen konden niet geladen worden.'); return naarHuis(); }
   try { port = await data.laadBonus(gebruiker.id); } catch (e) {
     return toon(h('main', { class: 'scherm' }, kop(), h('div', { class: 'kaart' }, h('b', {}, 'Bijna klaar'),
-      h('p', {}, e.message === 'niet-klaar' ? (profiel.rol === 'beheerder' ? 'Voer eerst supabase/bonus.sql uit in Supabase (SQL Editor). Daarna kan je je € 1.000 verdelen.' : 'De buit wordt nog klaargezet. Probeer het later opnieuw.') : 'Je portefeuille kon niet geladen worden. Probeer het later opnieuw.')),
+      h('p', {}, e.message === 'niet-klaar' ? (profiel.rol === 'beheerder' ? 'Voer eerst supabase/bonus.sql uit in Supabase (SQL Editor). Daarna kan je je € 1.000 verdelen.' : 'Het beleggen van je startkapitaal wordt nog klaargezet. Probeer het later opnieuw.') : 'Je portefeuille kon niet geladen worden. Probeer het later opnieuw.')),
       h('button', { class: 'knop', onclick: naarHuis }, 'Terug')));
   }
   return port ? overzicht({ profiel, gebruiker, naarHuis, koersen, port }) : verdeel({ profiel, gebruiker, naarHuis, koersen });
@@ -117,8 +117,8 @@ function verdeel({ profiel, gebruiker, naarHuis, koersen }) {
   }
   werkBij();
   toon(h('main', { class: 'scherm' }, kop(),
-    h('div', {}, h('h2', {}, 'Buit · Beleg je € 1.000'), h('span', { class: 'klein' }, 'Verdeel je geld over de beleggingen die je leerde')),
-    coach(profiel, `${profiel.voornaam ? `${profiel.voornaam}, je` : 'Je'} hebt de kluis gekraakt. Verdeel nu de € 1.000 zoals jij wil. Je kiest één keer; daarna volgen we een jaar lang wat je beleggingen echt doen. Er is geen goed of fout antwoord.`),
+    h('div', {}, h('h2', {}, 'Beleg je startkapitaal'), h('span', { class: 'klein' }, 'Verdeel je geld over de beleggingen die je leerde')),
+    coach(profiel, `${profiel.voornaam ? `${profiel.voornaam}, je` : 'Je'} hebt je startkapitaal vrijgespeeld. Verdeel nu de € 1.000 zoals jij wil. Je kiest één keer; daarna volgen we een jaar lang wat je beleggingen echt doen. Er is geen goed of fout antwoord.`),
     h('div', { class: 'kaart bonus-verdeel' }, rijen, h('div', { class: 'bonus-som' }, somEl, kostEl)),
     h('p', { class: 'klein', style: { margin: 0 } }, 'Achter elke keuze zit één product dat de index volgt: een ETF, voor goud een ETC en voor bitcoin een ETN. Dat product heeft een kleine jaarlijkse kost, die al in de koers zit. Per belegging betaal je bij de aankoop € 2 aan de broker en beurstaks: 0,12% voor de ETF’s en voor bitcoin, 0,35% voor goud. De spaarrekening kost niets en krijgt de gemiddelde Belgische spaarrente.'),
     knop, h('button', { class: 'knop tweede', onclick: naarHuis }, 'Later')));
@@ -238,7 +238,7 @@ function overzicht({ profiel, gebruiker, naarHuis, koersen, port }) {
     : dagen > 0 ? `Je portefeuille is ${e0(nu)} waard. Elke maand komt hier een rapport bij. Staat een belegging 10% of meer onder haar top, dan zie je dat hier.`
       : `Het jaar is om. Je € 1.000 is nu ${e0(nu)} waard. Bekijk de maandrapporten om te zien hoe het liep.`;
   toon(h('main', { class: 'scherm' }, kop(),
-    h('div', {}, h('h2', {}, 'Jouw buit'), h('span', { class: 'klein' }, `Gestart op ${datumTekst(port.start)} · ${dagen > 0 ? `nog ${dagen} dagen` : 'het jaar is om'}`)),
+    h('div', {}, h('h2', {}, 'Jouw startkapitaal'), h('span', { class: 'klein' }, `Gestart op ${datumTekst(port.start)} · ${dagen > 0 ? `nog ${dagen} dagen` : 'het jaar is om'}`)),
     coach(profiel, ballonTekst),
     h('div', { class: 'kaart bonus-totaal' }, h('small', { class: 'klein' }, laatste < port.start ? 'Waarde na de aankoop, kosten betaald' : `Waarde op ${datumTekst(laatste)}`), h('b', { class: 'bonus-groot' }, e0(nu)),
       h('span', { class: verschil >= 0 ? 'plus' : 'min' }, `${verschil >= 0 ? '+' : '−'}${e0(Math.abs(verschil))} (${pct((nu / INLEG - 1) * 100)}) sinds de start`), lijn(reeks)),

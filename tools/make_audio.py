@@ -9,8 +9,8 @@ from xml.sax.saxutils import escape
 
 STEMMEN = {"vrouw": "nl-BE-DenaNeural", "man": "nl-BE-ArnaudNeural"}
 VAST = {
-    "alg-stem-1": "Hoi! Ik help je om de kluis te kraken. Samen leren we stap voor stap hoe beleggen werkt.",
-    "alg-kennis-1": "Ik ga je helpen om de kluis te kraken door je stap voor stap dingen bij te leren over beleggen. Elk level dat je afwerkt, kraakt een getal van de code.",
+    "alg-stem-1": "Hoi! Ik help je om je startkapitaal vrij te spelen. Samen leren we stap voor stap hoe beleggen werkt.",
+    "alg-kennis-1": "Ik help je stap voor stap om te leren beleggen. Elk level dat je afwerkt, geeft je een getal van de code. Zo speel je je startkapitaal vrij.",
 }
 for n in range(0, 100):
     VAST[f"getal-{n:02d}"] = f"{n}."
