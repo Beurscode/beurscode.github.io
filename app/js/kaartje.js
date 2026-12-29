@@ -26,13 +26,32 @@ export function luisterKnop(spelerId, soort) {
 const sleutel = (id) => `kdk-kaartje-${id}`;
 export const kaartjeGezien = (id) => localStorage.getItem(sleutel(id)) === '1';
 
-export function toonKaartje(kaartje, spelerId, verder, knopTekst = 'Let’s go!') {
+// Eén kaartje: foto, opname en tekst. soort 'kaart' is het kaartje bij de start, 'kluis' dat als de kluis opengaat.
+export function toonKaartje(kaartje, spelerId, verder, knopTekst = 'Let’s go!', soort = 'kaart') {
+  let beeld = h('div', { style: { fontSize: '56px', textAlign: 'center', paddingTop: '12px' }, 'aria-hidden': 'true' }, soort === 'kluis' ? '🔑' : '🎁');
+  if (kaartje[`heeft_foto_${soort}`]) {
+    beeld = h('div', { class: 'kaartje-foto' });
+    data.laadFoto(spelerId, soort).then((bron) => { if (bron) beeld.replaceChildren(h('img', { src: bron, alt: 'Foto van mama en papa' })); else beeld.remove(); }, () => beeld.remove());
+  }
   toon(h('main', { class: 'scherm' },
-    h('div', { style: { fontSize: '56px', textAlign: 'center', paddingTop: '12px' }, 'aria-hidden': 'true' }, '🎁'),
-    kaartje.heeft_audio_kaart ? luisterKnop(spelerId, 'kaart') : null,
-    h('div', { class: 'kaart persoonlijk-kaartje' }, kaartje.kaart),
+    beeld,
+    h('h1', { style: { textAlign: 'center' } }, 'Een woordje van mama en papa'),
+    kaartje[`heeft_audio_${soort}`] ? luisterKnop(spelerId, soort) : null,
+    h('div', { class: 'kaart persoonlijk-kaartje' }, kaartje[soort]),
     h('div', { class: 'duw-onder' },
-      h('button', { class: 'knop', onclick: () => { stopOpname(); localStorage.setItem(sleutel(spelerId), '1'); verder(); } }, knopTekst))));
+      h('button', { class: 'knop', onclick: () => { stopOpname(); if (soort === 'kaart') localStorage.setItem(sleutel(spelerId), '1'); verder(); } }, knopTekst))));
+}
+
+// Foto verkleinen tot hoogstens 1200 beeldpunten. Zo laadt ze snel, en verdwijnen ook de verborgen gegevens zoals de plaats.
+async function verkleinFoto(bestand) {
+  const adres = URL.createObjectURL(bestand);
+  try {
+    const im = new Image(); im.src = adres; await im.decode();
+    const f = Math.min(1, 1200 / Math.max(im.naturalWidth, im.naturalHeight));
+    const c = document.createElement('canvas'); c.width = Math.round(im.naturalWidth * f); c.height = Math.round(im.naturalHeight * f);
+    c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
+    return c.toDataURL('image/jpeg', 0.82);
+  } catch { throw new Error('Deze foto kan niet gelezen worden. Kies een JPG of PNG.'); } finally { URL.revokeObjectURL(adres); }
 }
 
 // Beheer: het kaartje van één speler schrijven, met een eigen opname erbij.
@@ -56,7 +75,18 @@ export function kaartjeBeheer(s, bestaand) {
       e.target.value = ''; werkBij();
     } });
     werkBij();
-    return [h('b', {}, titel), vak, h('button', { class: 'knop tweede klein-knop', type: 'button', onclick: async () => { try { await data.bewaarKaartje(s.id, { [soort]: vak.value.trim() || null }); toast('Tekst bewaard'); } catch (e) { toast(e.message); } } }, 'Tekst bewaren'), stand, bestand, hoor, wis];
+    const fotoStand = h('span', { class: 'klein' }), fotoVak = h('div', { class: 'kaartje-foto klein-beeld' });
+    const fotoWis = h('button', { class: 'linkknop', type: 'button', onclick: async () => { try { await data.bewaarKaartje(s.id, { [`foto_${soort}`]: null }); toonFoto(null); toast('Foto gewist'); } catch (e) { toast(e.message); } } }, 'Foto wissen');
+    const toonFoto = (bron) => { fotoStand.textContent = bron ? 'Er staat een foto bij.' : 'Nog geen foto.'; fotoWis.hidden = !bron; fotoVak.hidden = !bron; fotoVak.replaceChildren(...(bron ? [h('img', { src: bron, alt: 'Foto bij het kaartje' })] : [])); };
+    toonFoto(null);
+    if (k[`heeft_foto_${soort}`]) data.laadFoto(s.id, soort).then(toonFoto, () => {});
+    const foto = h('input', { type: 'file', accept: 'image/*', 'aria-label': `Foto bij: ${titel}`, onchange: async (e) => {
+      const f = e.target.files[0]; if (!f) return;
+      fotoStand.textContent = 'Foto wordt bewaard…';
+      try { const url = await verkleinFoto(f); await data.bewaarKaartje(s.id, { [`foto_${soort}`]: url }); toonFoto(url); toast('Foto bewaard'); } catch (err) { toast(err.message || 'Bewaren lukte niet.'); fotoStand.textContent = 'De foto is niet bewaard.'; }
+      e.target.value = '';
+    } });
+    return [h('b', {}, titel), vak, h('button', { class: 'knop tweede klein-knop', type: 'button', onclick: async () => { try { await data.bewaarKaartje(s.id, { [soort]: vak.value.trim() || null }); toast('Tekst bewaard'); } catch (e) { toast(e.message); } } }, 'Tekst bewaren'), h('b', { class: 'klein' }, 'Opname'), stand, bestand, hoor, wis, h('b', { class: 'klein' }, 'Foto'), fotoStand, foto, fotoVak, fotoWis];
   };
   return h('details', {}, h('summary', { style: { fontWeight: 700, padding: '6px 0' } }, `Persoonlijk kaartje${k.kaart ? ' ✓' : ''}`),
     h('div', { style: { display: 'flex', flexDirection: 'column', gap: '8px', paddingTop: '6px' } }, deel('kaart', 'Bij de start', 9), deel('kluis', 'Als de kluis opengaat', 5)));

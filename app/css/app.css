@@ -626,3 +626,8 @@ svg.grafiek.kaart-wereld { width: 100%; height: auto; max-height: none; }
 
 /* Persoonlijk kaartje van de ouders */
 .persoonlijk-kaartje { white-space: pre-line; font-size: 17px; line-height: 1.5; padding: 20px; }
+.kaartje-foto { min-height: 180px; display: grid; place-items: center; }
+.kaartje-foto img { display: block; max-width: 100%; max-height: 46vh; border-radius: 18px; border: 6px solid #fff; box-shadow: 0 6px 20px rgb(0 0 0 / .22); transform: rotate(-1.2deg); }
+.kaartje-foto.klein-beeld { min-height: 0; justify-items: start; }
+.kaartje-foto.klein-beeld[hidden] { display: none; }
+.kaartje-foto.klein-beeld img { max-height: 130px; transform: none; border-width: 3px; }

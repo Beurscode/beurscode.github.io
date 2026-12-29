@@ -7,7 +7,7 @@ import { speler, getalId, geluid } from './audio.js';
 import { pasIn } from './level.js';
 import * as data from './data.js';
 import { KLUIS_BEDRAG } from './config.js';
-import { luisterKnop, stopOpname } from './kaartje.js';
+import { toonKaartje } from './kaartje.js';
 
 export async function speelEindtest({ profiel, gebruiker, levels, naarHuis, naarLevel }) {
   const E = await fetch('content/eindtest.json').then((r) => r.json());
@@ -239,10 +239,11 @@ export async function speelEindtest({ profiel, gebruiker, levels, naarHuis, naar
       geluid.vast();
       sprankelOver(vak);
       P.zetSlot(h('h1', { class: 'feest', style: { textAlign: 'center' } }, profiel.voornaam ? `Proficiat, ${profiel.voornaam}!` : 'De kluis is open!'), vak);
-      const eigen = profiel.kaartje; // persoonlijke tekst van de ouders, met hun eigen opname in plaats van de stem
-      const naar = knop('Naar het leerpad', () => { stopOpname(); naarHuis(); });
-      if (eigen?.kluis && eigen.heeft_audio_kluis) P.zetKnoppen(luisterKnop(gebruiker.id, 'kluis'), naar); else P.zetKnoppen(naar);
-      P.blok.zeg(eigen?.kluis ? { tekst: `**Van papa:** ${eigen.kluis}` } : T.kluisOpen);
+      const eigen = profiel.kaartje; // persoonlijk kaartje van de ouders, op een eigen scherm na de kluis
+      P.zetKnoppen(eigen?.kluis
+        ? knop('Een woordje van mama en papa', () => { speler.stop(); toonKaartje(eigen, gebruiker.id, naarHuis, 'Naar het leerpad', 'kluis'); })
+        : knop('Naar het leerpad', naarHuis));
+      P.blok.zeg(T.kluisOpen);
     }
     // Voor wie niet kan slepen (toetsenbord, schermlezer): één tik volstaat.
     const noodknop = h('button', { class: 'knop tweede klein-knop', onclick: open }, 'Lukt slepen niet? Tik hier');

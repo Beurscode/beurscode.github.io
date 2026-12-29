@@ -154,14 +154,15 @@ export async function zetWeergavenaam(speler, naam) {
 
 // Persoonlijk kaartje (tabel kaartjes, zie supabase/kaartjes.sql). Bestaat de tabel nog niet, dan is er gewoon geen kaartje.
 export async function laadKaartje(id) {
-  try { const { data } = await sb.from('kaartjes').select('kaart, kluis, heeft_audio_kaart, heeft_audio_kluis').eq('speler', id).maybeSingle(); return data || null; } catch { return null; }
+  try { const { data } = await sb.from('kaartjes').select('kaart, kluis, heeft_audio_kaart, heeft_audio_kluis, heeft_foto_kaart, heeft_foto_kluis').eq('speler', id).maybeSingle(); return data || null; } catch { return null; }
 }
 export async function laadKaartjes() {
-  const { data, error } = await sb.from('kaartjes').select('speler, kaart, kluis, heeft_audio_kaart, heeft_audio_kluis');
+  const { data, error } = await sb.from('kaartjes').select('speler, kaart, kluis, heeft_audio_kaart, heeft_audio_kluis, heeft_foto_kaart, heeft_foto_kluis');
   return error ? null : data || [];
 }
-export async function laadOpname(id, soort) {
-  const kolom = soort === 'kluis' ? 'audio_kluis' : 'audio_kaart';
+export const laadOpname = (id, soort) => laadBijlage(id, soort === 'kluis' ? 'audio_kluis' : 'audio_kaart');
+export const laadFoto = (id, soort) => laadBijlage(id, soort === 'kluis' ? 'foto_kluis' : 'foto_kaart');
+async function laadBijlage(id, kolom) {
   const { data } = await sb.from('kaartjes').select(kolom).eq('speler', id).maybeSingle();
   return data?.[kolom] || null;
 }
