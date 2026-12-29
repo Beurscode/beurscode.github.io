@@ -106,7 +106,7 @@ function frituur(sim, ctx) {
   };
   const start = () => { st = { waarde: 1000, dividend: 0, jaar: 1, tweede: false }; toon(); jaar1(); };
   const jaar1 = () => stap('Een warme zomer, veel klanten. De frituur maakt winst. Waarvoor stem jij?', [
-    ['Winst uitdelen als dividend', () => { st.dividend += 80; toon(); ctx.zeg('dividend', true); jaar2(); }],
+    ['Een deel van de winst uitdelen als dividend', () => { st.dividend += 50; st.waarde *= 1.03; toon(); ctx.zeg('dividend', true); jaar2(); }],
     ['Investeren in een nieuwe frietmachine', () => { st.waarde *= 1.08; toon(); ctx.zeg('investering', true); jaar2(); }]]);
   const jaar2 = () => { st.jaar = 2; stap('Naast de frituur opent een nieuwe hamburgerzaak. De winst daalt.', [['Verder', () => { st.waarde *= 0.88; toon(); jaar3(); }]]); };
   const jaar3 = () => { st.jaar = 3; stap('De eigenares twijfelt. Waarvoor stem jij?', [
@@ -114,7 +114,7 @@ function frituur(sim, ctx) {
     ['Voorzichtig blijven', () => { st.tweede = false; jaar45(); }]]); };
   const jaar45 = () => {
     st.jaar = 4;
-    if (!st.tweede) { st.waarde *= 1.04 * 1.04; st.dividend += 60; toon(); return einde('De frituur blijft klein en maakt elk jaar een beetje winst. Je kreeg nog wat dividend.', 'dividend'); }
+    if (!st.tweede) { st.waarde *= 1.04 * 1.04; st.dividend += 60; toon(); return einde('De frituur blijft klein en maakt elk jaar een beetje winst. Je kreeg nog wat dividend.', 'klein'); }
     if (Math.random() < 0.5) { st.waarde *= 1.35 * 1.2; toon(); return einde('De tweede frituur loopt goed. Kopers willen meer betalen voor jouw stukje.', 'groei'); }
     st.waarde = 30; toon(); return einde('De tweede frituur verliest geld. Er komen schulden bij en de frituur gaat bijna failliet.', 'failliet');
   };

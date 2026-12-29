@@ -286,18 +286,22 @@
    },
    "dividend": {
     "id": "l3-sim-1",
-    "tekst": "Je kreeg geld op je rekening, maar je stukje werd niet meer waard. Het geld zit nu bij jou in plaats van in de frituur."
+    "tekst": "De frituur maakte 80 euro winst op jouw stukje. Je kreeg er 50 van als dividend, de andere 30 bleef in de frituur. Daarom is je stukje nu 1.030 euro waard."
+   },
+   "klein": {
+    "id": "l3-sim-2",
+    "tekst": "De frituur bleef klein. Je stukje werd een beetje meer waard, en je kreeg nog wat dividend. Weinig risico, maar ook weinig groei."
    },
    "investering": {
-    "id": "l3-sim-2",
+    "id": "l3-sim-3",
     "tekst": "Geen dividend dit jaar, maar de frituur investeert. Als dat lukt, willen kopers later vaak meer betalen voor jouw stukje."
    },
    "failliet": {
-    "id": "l3-sim-3",
+    "id": "l3-sim-4",
     "tekst": "Zo kan het ook aflopen. Je aandeel is bijna niets meer waard, maar meer dan 1.000 euro verlies je niet. Stel je voor dat je al je geld in deze ene frituur had gestoken."
    },
    "groei": {
-    "id": "l3-sim-4",
+    "id": "l3-sim-5",
     "tekst": "Deze keer groeide de frituur. Onthoud wel: je wist op voorhand niet hoe het zou aflopen. Speel gerust nog eens: de afloop is elke keer anders."
    }
   }

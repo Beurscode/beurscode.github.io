@@ -117,7 +117,7 @@ C[3] = dict(
                      {'waarde': 200, 'label': 'schulden\nbij de bank'}, {'waarde': 0, 'label': 'failliet'}],
                      'vloerTekst': 'Lager dan € 0 kan niet: je verliest hooguit je € 1.000. De schulden betaal jij niet.'}}},
     sim=dict(type='frituur', start='Nu ben jij aandeelhouder. Je hebt één aandeel van 1.000 euro in De Gouden Friet. Vijf jaar lang gebeurt er van alles, en twee keer mag jij mee stemmen.',
-             sleutels={'Coach na een dividend': 'dividend', 'Coach na een investering': 'investering', 'Coach bij een faillissement': 'failliet', 'Coach als de frituur groeit': 'groei'}),
+             sleutels={'Coach na een dividend': 'dividend', 'Coach na een investering': 'investering', 'Coach bij een faillissement': 'failliet', 'Coach als de frituur groeit': 'groei', 'Coach als de frituur klein blijft': 'klein'}),
     fixes=[])
 C[4] = dict(
     start=emoji('📈', 'Koersen op het scherm', 'Ze gaan op en neer.'), badge='📈',
