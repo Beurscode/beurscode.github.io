@@ -368,18 +368,9 @@ export async function speelLevel({ inhoud, profiel, gebruiker, levels, naarHuis,
   function tekenSimulatieLevel1(klaar) {
     const C = L.simulatie.coach;
     const P = pagina();
-    let laatst = 'start';
     let wacht;
-    const sim = simulatieGsm((t) => {
-      let sleutel;
-      if (t.rente === t.inflatie) sleutel = 'renteGelijk';
-      else if (t.inflatie >= 10 && t.rente < t.inflatie) sleutel = 'inflatieTien';
-      else sleutel = t.rente < t.inflatie ? 'renteLager' : 'renteHoger';
-      if (laatst === 'start' && t.rente === 1 && t.inflatie === 3 && t.jaren === 1) return; // de beginstand
-      if (sleutel === laatst) return;
-      clearTimeout(wacht);
-      wacht = setTimeout(() => { if (!P.blok.isConnected) return; laatst = sleutel; P.blok.zeg(C[sleutel]); }, 600);
-    });
+    // De coach zegt altijd hetzelfde, los van hoe de speler de schuifbalken zet: eerst de opdracht, daarna de uitleg.
+    const sim = simulatieGsm(() => {});
     P.zetSlot(sim);
     let afgerond = false;
     const verder = knop('Verder', () => {
@@ -393,7 +384,7 @@ export async function speelLevel({ inhoud, profiel, gebruiker, levels, naarHuis,
     });
     P.zetKnoppen(verder);
     opruimen = () => clearTimeout(wacht);
-    P.blok.zeg(C.start);
+    P.blok.zeg(C.start, (r) => { if (r !== 'gestopt' && C.uitleg) wacht = setTimeout(() => { if (P.blok.isConnected && !afgerond) P.blok.zeg(C.uitleg); }, 400); });
   }
 
   async function afsluiting() {
