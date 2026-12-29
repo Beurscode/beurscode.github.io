@@ -336,9 +336,9 @@ function kluis() {
     return h('span', { class: c ? 'aan' : '' }, c ? c.getal : '?');
   });
   toon(h('main', { class: 'scherm met-nav' },
-    h('div', {}, h('h2', {}, 'Jouw code'), h('span', { class: 'klein' }, `${aantal} van de 16 schijven op hun plaats`)),
+    h('div', {}, h('h2', {}, 'Jouw kluis'), h('span', { class: 'klein' }, `${aantal} van de 16 schijven op hun plaats`)),
     h('div', { class: 'kaart', style: { background: 'var(--vlak)', border: 0, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '12px', padding: '20px' } },
-      wiel, h('b', { style: { color: 'var(--op-vlak)' } }, aantal >= 16 ? 'De code is ontcijferd!' : `Nog ${16 - aantal} schijven tot de sleutel`)),
+      wiel, h('b', { style: { color: 'var(--op-vlak)' } }, aantal >= 16 ? (eindtestStand().geslaagd ? 'De kluis is open!' : 'Alle schijven staan goed. Nu nog de sleutel.') : `Nog ${16 - aantal} schijven tot de sleutel`)),
     h('h3', {}, 'Jouw code'), h('div', { class: 'code-raster' }, vakjes),
     h('h3', {}, `Jouw badges · ${st.levels.filter((l) => l.afgewerkt).length} van 16`),
     h('div', { class: 'badges groot' }, st.levels.map((l) => h('div', { class: `badge-tegel${l.afgewerkt ? ' heb' : ''}` },
