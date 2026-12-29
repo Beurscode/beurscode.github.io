@@ -794,7 +794,7 @@ GETALLEN = [
     dict(level=15, tekst='dan betaal je 10 procent op die winst. Maar de eerste 10.000 euro winst per jaar is vrijgesteld', soort='bron', bron='fod-meerwaardebelasting', status='ok'),
     dict(level=15, tekst='De belasting is 10% op de winst boven €10.000 per jaar', soort='bron', bron='fod-meerwaardebelasting', status='ok'),
     dict(level=15, tekst='Krijg je dat dividend uitbetaald, dan houdt de overheid in België 30 procent in', soort='bron', bron='wikifin-rv', status='ok'),
-    dict(level=15, tekst='Een deel van de winst; ja, er wordt 30% ingehouden', soort='bron', bron='wikifin-rv', status='ok'),
+    dict(level=15, tekst='Geld voor de aandeelhouders, meestal uit de winst; ja, er wordt 30% ingehouden', soort='bron', bron='wikifin-rv', status='ok'),
     dict(level=15, tekst='op het deel van de winst dat uit rente komt 30 procent roerende voorheffing, en op de rest de meerwaardebelasting', soort='bron', bron=['wikifin-rv', 'bnp-meerwaardebelasting'], status='ok'),
     dict(level=15, tekst='0,35 procent voor losse aandelen en voor een goud-ETC', soort='bron', bron=['wikifin-tob', 'testaankoop-tob-etc'], status='ok'),
     dict(level=15, tekst='Hanne heeft na 10 jaar ongeveer 1.930 euro', soort='berekening', bron='rekenvoorbeeld', status='ok',

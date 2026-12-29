@@ -229,8 +229,8 @@
   "B3": {
    "vraag": "Wat is een dividend, en wordt het in België belast?",
    "opties": [
-    "Een deel van de winst; nee, het is vrij van belasting",
-    "Een deel van de winst; ja, er wordt 30% ingehouden",
+    "Geld voor de aandeelhouders, meestal uit de winst; nee, het is vrij van belasting",
+    "Geld voor de aandeelhouders, meestal uit de winst; ja, er wordt 30% ingehouden",
     "Een vaste rente; ja, er wordt 10% ingehouden"
    ],
    "juist": 1,
