@@ -1,4 +1,4 @@
--- Pushmelding 'Je rapport staat klaar' op de gsm van een speler (enkel als die dat zelf aanzet).
+-- Pushmeldingen op de gsm van een speler (enkel als die dat zelf aanzet): herinnering na 3 dagen zonder level, en het maandrapport.
 -- Uitvoeren in Supabase › SQL Editor (één keer). Veilig om opnieuw te draaien.
 
 -- Eén toestel per rij. Het adres (endpoint) komt van de browser: Google, Apple, Mozilla of Microsoft.
@@ -21,6 +21,8 @@ alter table public.push_sleutel enable row level security;
 revoke all on public.push_toestellen, public.push_sleutel from anon, authenticated;
 grant select, delete on public.push_toestellen to service_role;
 grant select, insert on public.push_sleutel to service_role;
+-- Herinnering na 3 dagen zonder nieuw level: de dagelijkse job leest wanneer elk level afgewerkt werd.
+grant select on public.voortgang to service_role;
 
 create or replace function public.push_publiek()
 returns text language sql security definer set search_path = public stable as $$ select publiek from public.push_sleutel where id = 1 $$;
