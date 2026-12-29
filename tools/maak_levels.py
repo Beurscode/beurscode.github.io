@@ -75,9 +75,10 @@ C = {}
 C[2] = dict(
     start=emoji('❄️', 'De rentesneeuwbal', 'Hij rolt vanzelf verder.'),
     badge='❄️',
-    beelden={1: {0: staven('Winst per jaar op € 100 aan 7%', [{'label': f'j{k}', 'waarde': round(7 * 1.07 ** (k - 1), 2), 'tekst': f'{7 * 1.07 ** (k - 1):.0f}'} for k in range(1, 11)],
+    beelden={1: {0: staven('Winst per jaar op € 100 aan 7%', [{'label': f'j{k}', 'waarde': round(7 * 1.07 ** (k - 1), 2), 'deel': 7, 'tekst': f'{7 * 1.07 ** (k - 1):.0f}'} for k in range(1, 11)],
                           eenheid='€', opeenvolgend=True, tempo=300, hoogte=110, onder=[{'label': 'start', 'waarde': '€ 100'}, {'label': 'na 10 jaar', 'waarde': '± € 197'}],
-                          voetnoot='Winst in euro, jaar 1 tot 10. Elk jaar iets meer.'),
+                          legende=[{'kleur': 'grijs', 'tekst': 'de vaste € 7'}, {'kleur': 'accent', 'tekst': 'winst op winst'}],
+                          voetnoot='Winst in euro, jaar 1 tot 10. Het gouden stuk wordt elk jaar groter.'),
                  5: {'type': 'lijnen', 'titel': '€ 100 aan 7% over 30 jaar', 'yAs': '€', 'series': [
                      {'naam': 'rente op rente', 'groei': 7, 'start': 100, 'jaren': 30, 'eindLabel': '€ 761'},
                      {'naam': 'enkelvoudige rente', 'punten': [100 + 7 * j for j in range(31)], 'kleur': 'grijs', 'stippel': True, 'eindLabel': '€ 310'}],

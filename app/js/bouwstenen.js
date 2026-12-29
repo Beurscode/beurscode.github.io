@@ -61,7 +61,9 @@ function staven(spec) {
   const max = spec.max || Math.max(...spec.items.map((i) => Math.abs(i.waarde)));
   const hoogte = spec.hoogte || 120;
   const delen = spec.items.map((it) => {
-    const balk = h('i', { class: it.accent ? 'accent' : it.kleur || '', style: { height: '4px', background: it.kleur ? kleurVan(it.kleur) : undefined } });
+    // Met 'deel': de balk in twee kleuren, onderaan het vaste deel (grijs), erboven de rest (goud), bv. de winst op winst.
+    const tweeKleuren = it.deel != null && it.waarde > 0 ? `linear-gradient(to top, var(--paneel-rand) ${Math.min(100, (it.deel / it.waarde) * 100)}%, var(--accent) 0)` : undefined;
+    const balk = h('i', { class: it.accent ? 'accent' : it.kleur || '', style: { height: '4px', background: tweeKleuren || (it.kleur ? kleurVan(it.kleur) : undefined) } });
     const lab = h('b', {}, spec.statisch && !spec.verborgenWaarden ? (it.tekst ?? opmaak(it.waarde, spec.eenheid, spec.decimalen)) : '');
     return { it, balk, lab, el: h('div', { class: 'staaf' }, h('div', { class: 'staaf-top' }, lab, balk), h('span', {}, it.label)) };
   });
@@ -71,8 +73,10 @@ function staven(spec) {
     if (spec.opeenvolgend) setTimeout(doe, k * (spec.tempo || 350)); else doe();
   });
   const onder = spec.onder ? h('div', { class: 'rij' }, spec.onder.map((o) => h('div', { class: 'vakje' }, h('span', {}, o.label), h('b', {}, o.waarde)))) : null;
+  const legende = spec.legende ? h('div', { class: 'staaf-legende' }, spec.legende.map((l) => h('span', {}, h('i', { style: { background: l.kleur === 'accent' ? 'var(--accent)' : l.kleur === 'grijs' ? 'var(--paneel-rand)' : kleurVan(l.kleur) } }), l.tekst))) : null;
   const el = h('div', { class: 'kaart visual' }, kop(spec),
     h('div', { class: 'staven compact', style: { height: 'auto', minHeight: `${hoogte + 50}px`, paddingTop: '4px' } }, delen.map((d) => d.el)),
+    legende,
     onder,
     voet(spec));
   if (spec.statisch) { setTimeout(() => zet(true), 0); return el; }

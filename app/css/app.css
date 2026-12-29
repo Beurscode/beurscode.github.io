@@ -652,3 +652,6 @@ svg.grafiek.kaart-wereld { width: 100%; height: auto; max-height: none; }
 .persoonlijk-kaartje.aftiteling:has(p.nu) p:not(.nu) { opacity: .4; }
 .verborgen-knop { display: none; }
 .verschijnt { animation: feest .6s ease-out both; }
+.staaf-legende { display: flex; gap: 16px; justify-content: center; font-size: 13px; color: var(--zacht); }
+.staaf-legende span { display: inline-flex; align-items: center; gap: 6px; }
+.staaf-legende i { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }

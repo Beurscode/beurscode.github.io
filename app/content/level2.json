@@ -37,51 +37,61 @@
        {
         "label": "j1",
         "waarde": 7.0,
+        "deel": 7,
         "tekst": "7"
        },
        {
         "label": "j2",
         "waarde": 7.49,
+        "deel": 7,
         "tekst": "7"
        },
        {
         "label": "j3",
         "waarde": 8.01,
+        "deel": 7,
         "tekst": "8"
        },
        {
         "label": "j4",
         "waarde": 8.58,
+        "deel": 7,
         "tekst": "9"
        },
        {
         "label": "j5",
         "waarde": 9.18,
+        "deel": 7,
         "tekst": "9"
        },
        {
         "label": "j6",
         "waarde": 9.82,
+        "deel": 7,
         "tekst": "10"
        },
        {
         "label": "j7",
         "waarde": 10.51,
+        "deel": 7,
         "tekst": "11"
        },
        {
         "label": "j8",
         "waarde": 11.24,
+        "deel": 7,
         "tekst": "11"
        },
        {
         "label": "j9",
         "waarde": 12.03,
+        "deel": 7,
         "tekst": "12"
        },
        {
         "label": "j10",
         "waarde": 12.87,
+        "deel": 7,
         "tekst": "13"
        }
       ],
@@ -99,7 +109,17 @@
         "waarde": "± € 197"
        }
       ],
-      "voetnoot": "Winst in euro, jaar 1 tot 10. Elk jaar iets meer."
+      "legende": [
+       {
+        "kleur": "grijs",
+        "tekst": "de vaste € 7"
+       },
+       {
+        "kleur": "accent",
+        "tekst": "winst op winst"
+       }
+      ],
+      "voetnoot": "Winst in euro, jaar 1 tot 10. Het gouden stuk wordt elk jaar groter."
      },
      "coach": [
       {
@@ -112,7 +132,7 @@
       },
       {
        "id": "l2-b1-3",
-       "tekst": "Kijk naar de rentesneeuwbal. Hoe dikker hij wordt, hoe meer sneeuw er elke keer aan blijft plakken. Na 10 jaar is je winst per jaar al bijna het dubbele van in het begin."
+       "tekst": "Kijk naar de rentesneeuwbal. Hoe dikker hij wordt, hoe meer sneeuw er elke keer aan blijft plakken. Na 10 jaar is je winst per jaar al bijna het dubbele van in het begin. Het gouden stuk bovenaan elke balk is winst op je winst."
       },
       {
        "id": "l2-b1-4",
@@ -186,7 +206,7 @@
      "coach": [
       {
        "id": "l2-b1-6",
-       "tekst": "Zonder rente op rente heet het enkelvoudige rente: je krijgt elk jaar alleen winst op je startbedrag. 100 euro aan 7 procent wordt dan na 30 jaar 310 euro. Met rente op rente wordt het 761 euro. Hetzelfde geld, dezelfde rente, meer dan dubbel zoveel.",
+       "tekst": "Zonder rente op rente heet het enkelvoudige rente: je krijgt elk jaar alleen winst op je startbedrag. Na 10 jaar heb je dan 170 euro in plaats van 197: het verschil is het gouden stuk uit de staven. 100 euro aan 7 procent wordt dan na 30 jaar 310 euro. Met rente op rente wordt het 761 euro. Hetzelfde geld, dezelfde rente, meer dan dubbel zoveel.",
        "verdieping": true
       }
      ]
