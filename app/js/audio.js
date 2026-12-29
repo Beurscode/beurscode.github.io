@@ -1,6 +1,7 @@
 // De stem van de begeleider. Eén audio-element dat telkens hergebruikt wordt:
 // zo mag de telefoon na de eerste tik ook de volgende zinnen afspelen.
 const el = new Audio();
+const klok = { ct: -1, t: 0, vorig: 0, bron: '' };
 el.preload = 'auto';
 let huidige = null;
 
@@ -122,8 +123,16 @@ export const speler = {
   },
   // Hoe ver de huidige zin is (0 tot 1), om de tekst mee te laten schuiven.
   voortgang() {
-    if (!this.speelt || !el.duration || !isFinite(el.duration)) return null;
-    return el.currentTime / el.duration;
+    if (!this.speelt || !el.duration || !isFinite(el.duration)) { klok.ct = -1; return null; }
+    // Sommige telefoons werken de afspeeltijd maar een paar keer per seconde bij. Tussendoor schatten we hem
+    // met de klok, en hij gaat nooit een klein stukje achteruit: zo schuift de tekst vloeiend mee.
+    const nu = performance.now() / 1000; const ct = el.currentTime;
+    if (el.src !== klok.bron) { klok.bron = el.src; klok.vorig = 0; klok.ct = -1; }
+    if (ct !== klok.ct) { klok.ct = ct; klok.t = nu; }
+    let schat = ct + Math.min(0.4, (nu - klok.t) * (el.playbackRate || 1));
+    if (schat < klok.vorig && klok.vorig - schat < 1) schat = klok.vorig;
+    klok.vorig = schat;
+    return Math.min(1, schat / el.duration);
   },
 
   stop() {

@@ -133,7 +133,7 @@ export function begeleiderBlok(profiel, tekst, { audioIds = [], stemming = 'neut
 
   let ids = audioIds; let na = null; let huidigePara = null; let handmatig = false;
   herhaal.hidden = !ids.length;
-  const zelfGescrold = () => { handmatig = true; };
+  const zelfGescrold = () => { handmatig = true; ballon.style.removeProperty('--schuif'); };
   ballon.addEventListener('touchstart', zelfGescrold, { passive: true });
   ballon.addEventListener('wheel', zelfGescrold, { passive: true });
 
@@ -167,8 +167,15 @@ export function begeleiderBlok(profiel, tekst, { audioIds = [], stemming = 'neut
     const v = speler.voortgang();
     if (vast && huidigePara && !handmatig && v !== null) {
       const teVeel = huidigePara.offsetHeight - ballon.clientHeight + 24;
-      if (teVeel > 0) ballon.scrollTop = huidigePara.offsetTop - 10 + teVeel * Math.min(1, Math.max(0, (v - 0.1) / 0.8));
-    }
+      if (teVeel > 0) {
+        // Telefoons schuiven per hele pixel: dat geeft kleine schokjes. Daarom schuift de ballon per pixel,
+        // en de tekst zelf schuift het stukje van een pixel dat ontbreekt, zodat alles vloeiend loopt.
+        const doel = huidigePara.offsetTop - 10 + teVeel * Math.min(1, Math.max(0, (v - 0.1) / 0.8));
+        ballon.scrollTop = Math.floor(doel);
+        const rest = doel - ballon.scrollTop;
+        ballon.style.setProperty('--schuif', `${rest > 0 && rest < 1 ? -rest.toFixed(3) : 0}px`);
+      }
+    } else ballon.style.removeProperty('--schuif');
     raf = requestAnimationFrame(lus);
   };
   const stopMond = () => { if (raf) cancelAnimationFrame(raf); raf = null; zetBeeld(stem); luid = 0; mondNu = 0; mondPos = 0; mondDoel = 0; vorige = 0; img.style.removeProperty('--luid'); };

@@ -87,6 +87,7 @@ h3 { font-size: 16px; font-weight: 800; }
 .ballon .extra-label { vertical-align: 2px; margin-right: 2px; }
 /* Vaste hoogte: nieuwe zinnen komen eronder, de tekst schuift mee en de rest van het scherm verspringt niet. */
 .ballon.vast { height: var(--ballon-h); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+.ballon.vast > * { transform: translateY(var(--schuif, 0px)); }
 .paneel .ballon { border: 0; }
 .spreekknop { width: 36px; height: 36px; border-radius: 999px; border: 0; background: var(--navy); color: var(--bg);
   display: flex; align-items: center; justify-content: center; flex: none; }
