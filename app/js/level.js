@@ -277,7 +277,7 @@ export async function speelLevel({ inhoud, profiel, gebruiker, levels, naarHuis,
         else if (j === gekozen) b.classList.add('fout');
         b.classList.remove('gekozen');
       });
-      P.blok.vervang(`**${juist ? 'Juist!' : 'Dat klopt niet.'}** ${metBegrippen(v.uitleg)}`, { stemming: juist ? 'blij' : 'bezorgd', label });
+      P.blok.vervang(`**${juist ? 'Juist!' : 'Mis.'}** ${metBegrippen(v.uitleg)}`, { stemming: juist ? 'blij' : 'bezorgd', label });
       if (soort === 'basis' && juist && !profiel.ouder) punt.classList.remove('verborgen');
       P.zetKnoppen(knop('Verder', () => klaar(juist)));
     }
