@@ -6,6 +6,7 @@ import { speelLevel } from './level.js';
 import { speelEindtest } from './eindtest.js';
 import { speelBonus } from './bonus.js';
 import { uitnodigingScherm, uitnodigingenKaart, privacyVenster } from './uitnodiging.js';
+import { toonKaartje, kaartjeGezien, kaartjeBeheer, stopOpname } from './kaartje.js';
 import * as data from './data.js';
 import { VERSIE, ENQUETE_URL, NAAM, BASELINE } from './config.js';
 
@@ -32,6 +33,7 @@ async function laadAlles() {
   speler.stem = st.profiel.begeleider === 'man' ? 'man' : 'vrouw';
   laadBeeldenVoor(st.profiel);
   [st.voortgang, st.code] = await Promise.all([data.laadVoortgang(st.gebruiker.id), data.laadCode(st.gebruiker.id)]);
+  st.profiel.kaartje = await data.laadKaartje(st.gebruiker.id);
   const lijst = (await fetch('content/levels.json').then((r) => r.json())).levels;
   // Een level is speelbaar als het klaar is. Is het nog niet vrijgegeven, dan kan enkel de beheerder het al testen.
   const beheerder = st.profiel?.rol === 'beheerder';
@@ -180,7 +182,7 @@ function kennismaking() {
 // Tabbladen
 // ---------------------------------------------------------------------------
 function ga(tab) {
-  speler.stop();
+  speler.stop(); stopOpname();
   ({ leerpad, kluis, spelletjes, ik })[tab]?.();
 }
 
@@ -353,6 +355,7 @@ function ik() {
       h('b', {}, 'Zet de app op je beginscherm'),
       h('span', { class: 'zacht' }, isIos ? 'Tik in Safari onderaan op Deel (vierkantje met pijl) en kies ‘Zet op beginscherm’.'
         : 'Tik in Chrome rechtsboven op de drie puntjes en kies ‘App installeren’ of ‘Toevoegen aan startscherm’.')) : null,
+    p.kaartje?.kaart ? h('button', { class: 'knop tweede', onclick: () => toonKaartje(p.kaartje, st.gebruiker.id, ik, 'Terug') }, 'Je kaartje opnieuw lezen') : null,
     p.rol === 'beheerder' ? h('button', { class: 'knop tweede', onclick: beheer }, 'Beheer') : null,
     h('button', { class: 'knop tweede', onclick: async () => { await data.uitloggen(); st.gebruiker = null; loginScherm(); } }, 'Uitloggen'),
     h('button', { class: 'linkknop', onclick: privacyVenster }, 'Privacy'),
@@ -369,6 +372,7 @@ async function beheer() {
   try { spelers = await data.laadSpelers(); } catch (e) { toast('Beheer kon niet geladen worden.'); return; }
   // Gezinnen: om bestaande accounts aan een gezinslink te koppelen (voor het vergelijken bij de buit).
   const [gezinnen, leden] = await Promise.all([data.laadUitnodigingen().catch(() => []), data.laadGezinsleden().catch(() => [])]);
+  const kaartjes = await data.laadKaartjes().catch(() => null); // null: de tabel bestaat nog niet
   const gezinKeuze = (s) => {
     const lid = leden.find((l) => l.speler === s.id);
     const ouderVak = h('input', { type: 'checkbox', checked: lid?.ouder || undefined });
@@ -395,6 +399,7 @@ async function beheer() {
     return h('div', { class: 'kaart', style: { display: 'flex', flexDirection: 'column', gap: '10px' } },
       h('div', { style: { display: 'flex', gap: '10px', alignItems: 'center' } }, naamInp, niveau),
       gezinKeuze(s),
+      kaartjes ? kaartjeBeheer(s, kaartjes.find((k) => k.speler === s.id)) : null,
       h('span', { class: 'klein' }, `${s.rol === 'beheerder' ? 'Beheerder · ' : ''}${laatste ? `laatst afgewerkt: level ${laatste.level}` : 'nog geen level afgewerkt'}${s.begeleider_naam ? ` · begeleider ${s.begeleider_naam}` : ''}`),
       detail.length ? h('table', { class: 'tabel' }, h('tr', {}, h('th', {}, ''), h('th', {}, 'Sterren'), h('th', {}, 'Basis'), h('th', {}, 'Extra'), h('th', {}, 'Herh.')), detail) : null);
   });
@@ -422,9 +427,14 @@ async function start() {
   }
   data.wachtrijLegen();
   data.zetMeldSpeler(st.gebruiker?.id); data.meld('app_geopend');
-  if (!st.profiel.onboarding_klaar) welkom();
-  else if (!st.profiel.voornaam || !st.profiel.geboortejaar) overJou({ verder: leerpad });
-  else leerpad();
+  const verder = () => {
+    if (!st.profiel.onboarding_klaar) welkom();
+    else if (!st.profiel.voornaam || !st.profiel.geboortejaar) overJou({ verder: leerpad });
+    else leerpad();
+  };
+  // Een persoonlijk kaartje van de ouders komt één keer, voor al de rest. Daarna staat het bij 'Ik'.
+  if (st.profiel.kaartje?.kaart && !kaartjeGezien(st.gebruiker.id)) toonKaartje(st.profiel.kaartje, st.gebruiker.id, verder);
+  else verder();
 }
 
 async function opstart() {

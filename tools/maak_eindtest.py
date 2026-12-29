@@ -29,7 +29,7 @@ TEKSTEN = {
     'nietVoor': 'Je had er',
     'nietNa': 'van de 20 juist, en je hebt er 16 nodig. Hieronder zie je wat er misliep, met de uitleg. Herhaal gerust een level en probeer daarna opnieuw.',
     'sleutel': 'Je hebt de sleutel verdiend. Sleep hem van het boek naar het sleutelgat.',
-    'kluisOpen': 'De kluis is open! Je hebt de code gekraakt en de sleutel verdiend met je kennis. Wat je met dit bedrag kan doen, bekijk je binnenkort.',
+    'kluisOpen': 'De kluis is open! Je hebt de code gekraakt en de sleutel verdiend met je kennis. Dit is jouw startkapitaal. Jij beslist nu hoe je het verdeelt.',
 }
 
 def maak(md):

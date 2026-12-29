@@ -623,3 +623,6 @@ svg.grafiek.kaart-wereld { width: 100%; height: auto; max-height: none; }
 .kies-les.juist { background: var(--juist-zacht); border-color: var(--juist); }
 .kies-les.schud { animation: schud .35s; }
 @keyframes schud { 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+
+/* Persoonlijk kaartje van de ouders */
+.persoonlijk-kaartje { white-space: pre-line; font-size: 17px; line-height: 1.5; padding: 20px; }

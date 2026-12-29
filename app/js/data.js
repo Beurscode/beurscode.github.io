@@ -152,6 +152,24 @@ export async function zetWeergavenaam(speler, naam) {
   if (error) throw error;
 }
 
+// Persoonlijk kaartje (tabel kaartjes, zie supabase/kaartjes.sql). Bestaat de tabel nog niet, dan is er gewoon geen kaartje.
+export async function laadKaartje(id) {
+  try { const { data } = await sb.from('kaartjes').select('kaart, kluis, heeft_audio_kaart, heeft_audio_kluis').eq('speler', id).maybeSingle(); return data || null; } catch { return null; }
+}
+export async function laadKaartjes() {
+  const { data, error } = await sb.from('kaartjes').select('speler, kaart, kluis, heeft_audio_kaart, heeft_audio_kluis');
+  return error ? null : data || [];
+}
+export async function laadOpname(id, soort) {
+  const kolom = soort === 'kluis' ? 'audio_kluis' : 'audio_kaart';
+  const { data } = await sb.from('kaartjes').select(kolom).eq('speler', id).maybeSingle();
+  return data?.[kolom] || null;
+}
+export async function bewaarKaartje(id, velden) {
+  const { error } = await sb.from('kaartjes').upsert({ speler: id, ...velden }, { onConflict: 'speler' });
+  if (error) throw new Error('Bewaren lukte niet. ' + (error.message || ''));
+}
+
 // Bonuslevel 'Beleg je € 1.000': één verdeling per speler (tabel bonus_portefeuille, zie supabase/bonus.sql).
 // Geeft null als er nog geen verdeling is; gooit 'niet-klaar' als de tabel nog niet bestaat.
 export async function laadBonus(id) {
