@@ -76,10 +76,15 @@ export function avatarSrc(profiel, stemming = 'neutraal') {
   return `img/${wie}-${BEELDEN[wie][stemming] || 'neutraal'}.webp`;
 }
 // Alle beelden van de begeleider alvast laden, zodat er niets knippert.
+// Geeft een belofte die klaar is als alle mondbeelden geladen zijn (één keer per begeleider; de beelden blijven bewaard).
+const geladen = {};
 export function laadBeeldenVoor(profiel) {
   const wie = wieVan(profiel);
+  if (geladen[wie]) return geladen[wie];
   const lijst = [...Object.keys(BEELDEN[wie]).filter((s) => !s.startsWith('praat')), ...(MOND_BEWEEGT ? Array.from({ length: MONDBEELDEN[wie] }, (_, i) => `mond${i}`).slice(1) : [])];
-  for (const s of lijst) { const i = new Image(); i.src = avatarSrc(profiel, s); }
+  const beelden = lijst.map((s) => { const i = new Image(); i.src = avatarSrc(profiel, s); return i; });
+  geladen[wie] = Promise.all(beelden.map((i) => (i.decode ? i.decode() : Promise.resolve()).catch(() => {}))).then(() => beelden);
+  return geladen[wie];
 }
 
 // De mond beweegt mee met de stem, via een reeks beelden waarin enkel de mond verandert (ogen en hoofd staan stil).
@@ -168,7 +173,11 @@ export function begeleiderBlok(profiel, tekst, { audioIds = [], stemming = 'neut
   };
   const stopMond = () => { if (raf) cancelAnimationFrame(raf); raf = null; zetBeeld(stem); luid = 0; mondNu = 0; mondPos = 0; mondDoel = 0; vorige = 0; img.style.removeProperty('--luid'); };
 
+  // De stem start pas als de mondbeelden er zijn (hooguit 1,5 seconde wachten), anders praat de coach eerst met een stille mond.
+  const beeldenKlaar = Promise.race([laadBeeldenVoor(profiel), new Promise((ok) => setTimeout(ok, 1500))]);
+  let beeldenZijnKlaar = false; beeldenKlaar.then(() => { beeldenZijnKlaar = true; });
   function spreek(nieuweIds = ids, nieuwNa = na) {
+    if (!beeldenZijnKlaar) { actief = true; beeldenKlaar.then(() => { if (blok.isConnected) spreek(nieuweIds, nieuwNa); }); return; }
     ids = nieuweIds; na = nieuwNa;
     herhaal.hidden = !ids.length;
     actief = true;
