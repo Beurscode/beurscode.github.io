@@ -504,7 +504,11 @@ async function opstart() {
       // Net geopend? Dan is alles al vers van de server gehaald, en is herladen niet nodig.
       if (!hadAl || herladen || performance.now() < 30000) return;
       herladen = true;
-      if (!document.querySelector('.scherm.les, form')) location.reload(); // nooit midden in een level of formulier
+      // Nooit midden in een level, de eindtest, een kaartje of een formulier: dan wachten tot de speler daar klaar is.
+      const bezig = () => !!document.querySelector('.scherm.les, form, .persoonlijk-kaartje');
+      if (!bezig()) { location.reload(); return; }
+      const wacht = new MutationObserver(() => { if (!bezig()) { wacht.disconnect(); location.reload(); } });
+      wacht.observe(document.getElementById('app'), { childList: true });
     });
     navigator.serviceWorker.addEventListener('message', (e) => { if (e.data?.soort === 'melding') toonMelding(e.data.tekst); });
     navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then((reg) => {
