@@ -11,6 +11,9 @@ STEMMEN = {"vrouw": "nl-BE-DenaNeural", "man": "nl-BE-ArnaudNeural"}
 VAST = {
     "alg-stem-1": "Hoi! Ik help je om je startkapitaal vrij te spelen. Samen leren we stap voor stap hoe beleggen werkt.",
     "alg-kennis-1": "Ik help je stap voor stap om te leren beleggen. Elk level dat je afwerkt, geeft je een getal van de code. Zo speel je je startkapitaal vrij.",
+    # Dagritme (zelfde tekst als VAST_ZIN in app/js/level.js)
+    "alg-pauze-1": "Twee levels vandaag, goed bezig. Een pauze helpt om te onthouden wat je leerde. Wil je toch verder, dan kan dat.",
+    "alg-genoeg-1": "Drie levels vandaag: genoeg voor nu. Wat je leerde, blijft beter hangen als je er een nacht over slaapt. Morgen gaat het volgende level open.",
 }
 for n in range(0, 100):
     VAST[f"getal-{n:02d}"] = f"{n}."

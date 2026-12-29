@@ -305,3 +305,12 @@ export function meld(soort, { level = null, stap = null, waarde = null } = {}) {
       .then(() => {}, () => {});
   } catch { /* niets */ }
 }
+
+// Dagelimiet: hoogstens 3 nieuwe levels (1 tot 16) per kalenderdag. Opnieuw spelen, de eindtest en de bonuslevels tellen niet.
+export const MAX_PER_DAG = 3;
+const dag = (d) => { const x = new Date(d); return `${x.getFullYear()}-${x.getMonth() + 1}-${x.getDate()}`; };
+export function vandaagAf(voortgang = [], behalve = null) {
+  const vandaag = dag(Date.now());
+  return voortgang.filter((v) => v.level >= 1 && v.level <= 16 && v.level !== behalve && v.afgewerkt && v.afgewerkt_op && dag(v.afgewerkt_op) === vandaag).length;
+}
+export const opDag = (d) => !!d && dag(d) === dag(Date.now());

@@ -1,4 +1,4 @@
-// Pushmelding op de gsm als het maandrapport klaarstaat. Enkel als de speler dat zelf aanzet (zie supabase/pushmeldingen.sql).
+// Pushmelding op de gsm: na 3 dagen zonder nieuw level, en later als het maandrapport klaarstaat. Enkel als de speler dat zelf aanzet (zie supabase/pushmeldingen.sql).
 import { h, toast } from './ui.js';
 import { isIos, opBeginscherm } from './installeren.js';
 import * as data from './data.js';
@@ -54,12 +54,12 @@ export function meldingVak(spelerId, { vragen = false } = {}) {
     vak.hidden = weg; vak.style.display = weg ? 'none' : 'flex';
     if (weg) return;
     const knop = (tekst, klasse, doe) => { const k = h('button', { class: klasse, type: 'button', onclick: async () => { k.disabled = true; try { await doe(); } catch { toast('Dat lukte niet. Probeer het later nog eens.'); } teken(); } }, tekst); return k; };
-    const aan = (tekst) => knop(tekst, 'knop', async () => { toast(await zetAan(spelerId) ? 'Je krijgt een seintje bij elk rapport' : 'Meldingen staan niet aan'); });
+    const aan = (tekst) => knop(tekst, 'knop', async () => { toast(await zetAan(spelerId) ? 'Je krijgt een seintje op dit toestel' : 'Meldingen staan niet aan'); });
     const nee = h('button', { class: 'linkknop', type: 'button', onclick: () => { localStorage.setItem(NEE, '1'); teken(); } }, 'Nee, dank je');
-    const uitleg = { aan: 'Je krijgt één keer per maand een melding op dit toestel.', uit: 'Eén melding per maand op dit toestel. Uitzetten kan altijd bij ‘Ik’.',
+    const uitleg = { aan: 'Als je 3 dagen geen level speelde, en later één keer per maand bij je rapport.', uit: 'Als je 3 dagen geen level speelde, en later één keer per maand als je rapport klaarstaat. Uitzetten kan altijd bij ‘Ik’.',
       geweigerd: 'Meldingen zijn geblokkeerd op dit toestel. Je kan ze weer toelaten in de instellingen van je telefoon of browser.',
       beginscherm: 'Op een iPhone of iPad kan dat enkel als de app op je beginscherm staat. Tik in Safari op Deel en kies ‘Zet op beginscherm’. Open de app daarna van daar.' }[s];
-    vak.replaceChildren(h('b', {}, s === 'aan' ? '🔔 Seintje bij elk maandrapport' : 'Wil je een seintje als je maandrapport klaarstaat?'), h('span', { class: 'zacht' }, uitleg),
+    vak.replaceChildren(h('b', {}, s === 'aan' ? '🔔 Seintjes staan aan' : 'Wil je een seintje op je gsm?'), h('span', { class: 'zacht' }, uitleg),
       ...(s === 'uit' ? [aan('Ja, graag')] : []), ...(s === 'aan' ? [knop('Uitzetten', 'knop tweede', zetUit)] : []), ...(vragen ? [nee] : []));
   };
   teken();

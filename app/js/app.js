@@ -41,6 +41,9 @@ async function laadAlles() {
   const beheerder = st.profiel?.rol === 'beheerder';
   st.levels = lijst.map((l) => ({ ...l, beschikbaar: l.klaar && (l.vrijgegeven !== false || beheerder), test: l.klaar && l.vrijgegeven === false,
     ...(st.voortgang.find((v) => v.level === l.level) || {}) }));
+  // Dagelimiet: na 3 nieuwe levels vandaag gaat het volgende pas morgen open (niet voor de beheerder).
+  const volgende = st.levels.find((l) => !l.afgewerkt);
+  if (volgende && !beheerder && data.vandaagAf(st.voortgang) >= data.MAX_PER_DAG) Object.assign(volgende, { beschikbaar: false, morgen: true });
   st.bonuslevels = await fetch('content/bonuslevels.json').then((r) => r.json()).catch(() => []);
 }
 
@@ -194,7 +197,13 @@ function kennismaking() {
   const tekst = `**Hoi, ik ben ${p.begeleider_naam}!** Ik help je stap voor stap om te leren beleggen. Elk level dat je afwerkt, geeft je een getal van de code. Zo speel je je startkapitaal vrij.`;
   const ballon = begeleiderBlok(p, tekst, { audioIds: ['alg-kennis-1'], groot: true });
   toon(h('main', { class: 'scherm' }, ballon,
-    h('div', { class: 'kaart', style: { background: 'var(--accent-zacht)', border: 0 } }, h('b', {}, '16 getallen'), ' in de code. Heb je ze allemaal en slaag je voor de eindtest, dan gaat de kluis met je startkapitaal open.'),
+    h('div', { class: 'kaart', style: { background: 'var(--accent-zacht)', border: 0, display: 'flex', flexDirection: 'column', gap: '8px' } },
+      h('div', {}, h('b', {}, '16 getallen'), ' in de code. Heb je ze allemaal en slaag je voor de eindtest, dan gaat de kluis met je startkapitaal open.'),
+      h('ul', { class: 'spelregels' },
+        h('li', {}, 'Een level duurt 10 à 20 minuten. Je speelt er hoogstens 3 per dag.'),
+        h('li', {}, 'Probeer alles binnen een maand af te werken.'),
+        h('li', {}, 'Een fout antwoord is niet erg: je krijgt uitleg en de vraag komt later terug.'),
+        h('li', {}, 'Met minstens 80% juist krijg je het getal.'))),
     h('div', { class: 'duw-onder' }, h('button', { class: 'knop', onclick: () => leerpad() }, 'Naar het leerpad'))));
   ballon.spreek();
 }
@@ -219,6 +228,7 @@ function leerpad() {
   const tekst = !nu ? (etV?.afgewerkt ? (ouder ? 'Je hebt de eindtest gehaald. Nu kan je je startkapitaal beleggen.' : 'Je startkapitaal is vrij! Je hebt de code ontcijferd en de sleutel verdiend.')
     : (ouder ? 'Alle levels zijn afgewerkt. Nu wacht de eindtest.' : 'Alle levels zijn afgewerkt. Nu wacht de eindtest: de sleutel naar je startkapitaal.'))
     : nu.beschikbaar ? (st.voortgang.length ? `${p.voornaam ? `Hoi ${p.voornaam}! ` : ''}Klaar voor level ${nu.level}? Vandaag: ${nu.titel.toLowerCase()}` : `${p.voornaam ? `Hoi ${p.voornaam}! ` : ''}Klaar voor je eerste level? We beginnen bij prijzen en je spaargeld.`)
+      : nu.morgen ? `Drie levels vandaag: genoeg voor nu. Morgen gaat level ${nu.level} open.`
       : `Level ${nu.level} is nog in de maak. Je hoort het als het klaar is.`;
   const coach = h('div', { class: 'paneel', style: { display: 'flex', gap: '12px', alignItems: 'flex-end' } },
     h('img', { class: 'avatar', src: avatarSrc(p), alt: p.begeleider_naam || '' }),
@@ -239,7 +249,7 @@ function leerpad() {
     const beheerder = st.profiel?.rol === 'beheerder';
     // De beheerder kan elk level dat klaar is openen, om te testen; spelers volgen de volgorde.
     const open = l.afgewerkt || (isNu && l.beschikbaar) || (beheerder && l.klaar);
-    const sub = (l.afgewerkt ? (l.badge && !ouder ? `Badge behaald: ${l.badge}` : 'Afgewerkt') : isNu ? (l.beschikbaar ? 'Nu aan de beurt' : 'Binnenkort') : open ? 'Open om te testen' : 'Nog op slot')
+    const sub = (l.afgewerkt ? (l.badge && !ouder ? `Badge behaald: ${l.badge}` : 'Afgewerkt') : isNu ? (l.beschikbaar ? 'Nu aan de beurt' : l.morgen ? 'Morgen weer open' : 'Binnenkort') : open ? 'Open om te testen' : 'Nog op slot')
       + (beheerder && l.test ? ' · nog niet vrijgegeven, zonder stem' : '');
     return h('button', { class: `levelrij${isNu ? ' nu' : ''}${l.afgewerkt && !isNu ? ' af' : ''}${!open ? ' dicht' : ''}`, disabled: !open || undefined, onclick: () => openLevel(l.level) },
       h('span', { class: 'nr' }, open ? l.level : svg('slot', 16)),
@@ -269,7 +279,9 @@ function leerpad() {
       h('span', { style: { display: 'flex', flexDirection: 'column' } }, h('span', { class: 'naam' }, `Bonus ${b.level - 100}: ${b.titel}`),
         h('span', { class: 'sub' }, af ? (ouder ? 'Afgewerkt' : `Badge behaald: ${b.badge}`) : et.geslaagd ? `Extra achtergrond · ${b.duur.basis} à ${b.duur.verdieping} min` : bonusOpen ? 'Open om te testen' : 'Na de eindtest')));
   });
-  toon(h('main', { class: 'scherm met-nav' }, kop(), coach, ouder ? null : kluisKaart, h('h3', {}, 'Leerpad'),
+  // Na het eerste level: vragen of de speler een seintje wil (na 3 dagen zonder level, en later bij elk maandrapport).
+  const seintje = st.voortgang.some((v) => v.level >= 1 && v.level <= 16 && v.afgewerkt) && !et.geslaagd ? meldingVak(st.gebruiker.id, { vragen: true }) : null;
+  toon(h('main', { class: 'scherm met-nav' }, kop(), coach, ouder ? null : kluisKaart, seintje, h('h3', {}, 'Leerpad'),
     h('div', { style: { display: 'flex', flexDirection: 'column', gap: '10px' } }, rijen, eindtestRij, bonusRij, bonusLevels),
     ENQUETE_URL && et.geslaagd ? h('a', { class: 'kaart', href: ENQUETE_URL, target: '_blank', rel: 'noopener', style: { display: 'flex', flexDirection: 'column', gap: '4px', textDecoration: 'none', color: 'inherit' } },
       h('b', {}, 'Help de app beter maken'), h('span', { class: 'zacht' }, ouder ? 'Vul de korte enquête in.' : 'Vul samen met je ouder de korte enquête in.')) : null), navBalk('leerpad', ga));
@@ -373,7 +385,7 @@ function ik() {
     !opBeginscherm() ? h('div', { class: 'kaart', style: { display: 'flex', flexDirection: 'column', gap: '6px' } },
       h('b', {}, 'Zet de app op je beginscherm'),
       h('ol', { class: 'zacht', style: { margin: 0, paddingLeft: '22px' } }, stappen().map((t) => h('li', {}, t)))) : null,
-    eindtestStand().geslaagd ? meldingVak(st.gebruiker.id) : null,
+    meldingVak(st.gebruiker.id),
     p.kaartje?.kaart ? h('button', { class: 'knop tweede', onclick: () => toonKaartje(p.kaartje, st.gebruiker.id, ik, 'Terug') }, 'Je kaartje opnieuw lezen') : null,
     p.rol === 'beheerder' ? h('button', { class: 'knop tweede', onclick: beheer }, 'Beheer') : null,
     h('button', { class: 'knop tweede', onclick: async () => { await data.uitloggen(); st.gebruiker = null; loginScherm(); } }, 'Uitloggen'),

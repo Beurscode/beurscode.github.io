@@ -10,6 +10,12 @@ import { speler, getalId } from './audio.js';
 import { maakWiel } from './wiel.js';
 import * as data from './data.js';
 
+// Vaste zinnen van de coach over het dagritme (ingesproken via tools/make_audio.py, VAST).
+const VAST_ZIN = {
+  pauze: 'Twee levels vandaag, goed bezig. Een pauze helpt om te onthouden wat je leerde. Wil je toch verder, dan kan dat.',
+  genoeg: 'Drie levels vandaag: genoeg voor nu. Wat je leerde, blijft beter hangen als je er een nacht over slaapt. Morgen gaat het volgende level open.',
+};
+
 const geslaagd = (juist, totaal) => totaal === 0 || juist / totaal >= 0.8 || (totaal === 4 && juist >= 3);
 // Hoe lang iemand ongeveer nodig heeft om een zin te lezen als de stem uit staat.
 const leesTijd = (tekst) => Math.max(2500, (String(tekst).split(/\s+/).length / 2.6) * 1000);
@@ -402,6 +408,8 @@ export async function speelLevel({ inhoud, profiel, gebruiker, levels, naarHuis,
     // Een betere score van vroeger blijft staan.
     const vroeger = (await data.laadVoortgang(gebruiker.id).catch(() => [])).find((v) => v.level === L.level);
     if (vroeger && vroeger.sterren > rij.sterren) Object.assign(rij, { sterren: vroeger.sterren, basis_juist: vroeger.basis_juist, basis_totaal: vroeger.basis_totaal });
+    // Opnieuw gespeeld: de datum van de eerste keer blijft staan (die telt voor de dagelimiet).
+    if (vroeger?.afgewerkt && vroeger.afgewerkt_op) rij.afgewerkt_op = vroeger.afgewerkt_op;
     let bewaard = true;
     if (L.bonus) { data.bewaarBonusAf(gebruiker.id, L.level, rij); afgesloten = true; data.meld('level_afgewerkt', { level: L.level, waarde: { duur_s: Math.round((Date.now() - begin) / 1000), herhalingen: st.herhalingen } }); return afsluitingBonus(); }
     try { await data.bewaarVoortgang(rij); } catch { bewaard = false; }
@@ -503,6 +511,20 @@ export async function speelLevel({ inhoud, profiel, gebruiker, levels, naarHuis,
       P.zetKnoppen(naarEindtest ? knop('Naar de eindtest', naarEindtest) : h('button', { class: 'knop', disabled: true }, 'De eindtest komt binnenkort'),
         h('button', { class: 'knop tweede', onclick: naarHuis }, 'Later'));
     } else {
+      // Hoeveel nieuwe levels vandaag, dit level meegeteld (als het vandaag voor het eerst afgewerkt werd).
+      const dit = levels.find((l) => l.level === L.level);
+      const vandaag = data.vandaagAf(levels, L.level) + (!dit?.afgewerkt || data.opDag(dit.afgewerkt_op) ? 1 : 0);
+      const beheerder = profiel.rol === 'beheerder';
+      const genoeg = !beheerder && vandaag >= data.MAX_PER_DAG;
+      const pauze = !beheerder && vandaag === data.MAX_PER_DAG - 1;
+      if (genoeg) {
+        P.zetKnoppen(knop('Naar het leerpad', naarHuis));
+        return P.blok.zeg({ ids: [K.naKlik.id, 'alg-genoeg-1'], tekst: `${K.naKlik.tekst} ${VAST_ZIN.genoeg}` });
+      }
+      if (pauze && volgende?.beschikbaar) {
+        P.zetKnoppen(knop('Pauze nemen', naarHuis), h('button', { class: 'knop tweede', onclick: () => naarLevel(volgende.level) }, 'Toch verder'));
+        return P.blok.zeg({ ids: [K.naKlik.id, 'alg-pauze-1'], tekst: `${K.naKlik.tekst} ${VAST_ZIN.pauze}` });
+      }
       P.zetKnoppen(volgende?.beschikbaar ? knop('Volgend level', () => naarLevel(volgende.level))
         : h('button', { class: 'knop', disabled: true }, `Level ${L.level + 1} komt binnenkort`),
       h('button', { class: 'knop tweede', onclick: naarHuis }, 'Pauze nemen'));

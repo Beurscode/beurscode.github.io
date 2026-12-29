@@ -3,6 +3,7 @@
 - Staat een belegging 10% of meer onder haar hoogste stand sinds de aankoop, dan krijgt de speler één korte e-mail
   (per top één keer). De details staan in de app.
 - In de eerste dagen van een nieuwe maand: een e-mail dat het maandrapport klaarstaat.
+- Herinnering (pushmelding) als een speler 3 dagen geen nieuw level afwerkte, zolang de eindtest niet gehaald is.
 
 Sleutels komen uit GitHub Secrets en worden nooit getoond. Zonder mailinstellingen (MAIL_SMTP_*) wordt er niets
 verstuurd en ook niets als verstuurd genoteerd, zodat het later alsnog kan.
@@ -104,6 +105,33 @@ def dalingen(port, koersen):
     return uit
 
 
+def herinneringen():
+    """Pushmelding als een speler 3 dagen geen nieuw level afwerkte en de eindtest nog niet haalde.
+    Eén keer per pauze (sleutel: de dag van het laatste level), enkel op toestellen waar de speler meldingen aanzette."""
+    geheim, toestellen = push.laad(api)
+    if not geheim or not toestellen:
+        return
+    gemeld = {(m['speler'], m['sleutel']) for m in (api('/rest/v1/bonus_meldingen?select=speler,sleutel&soort=eq.herinnering') or [])}
+    per = {}
+    for r in api('/rest/v1/voortgang?select=speler,level,afgewerkt_op&afgewerkt=eq.true') or []:
+        per.setdefault(r['speler'], []).append(r)
+    vandaag = datetime.date.today()
+    for speler, rijen in per.items():
+        levels = {r['level'] for r in rijen if 1 <= r['level'] <= 16}
+        if not toestellen.get(speler) or not levels or any(r['level'] == 17 for r in rijen):
+            continue
+        data = [datetime.datetime.fromisoformat(r['afgewerkt_op'].replace('Z', '+00:00')).date() for r in rijen if r.get('afgewerkt_op') and r['level'] <= 17]
+        if not data:
+            continue
+        laatste = max(data)
+        if (vandaag - laatste).days < 3 or (speler, laatste.isoformat()) in gemeld:
+            continue
+        tekst = 'Je volgende level staat klaar. Speel verder aan je code.' if len(levels) < 16 else 'Je hebt alle 16 getallen. De eindtest wacht op je.'
+        print(f'herinnering {speler[:8]}…')
+        if push.stuur_push(api, geheim, toestellen[speler], 'Beurscode', tekst):
+            api('/rest/v1/bonus_meldingen', 'POST', {'speler': speler, 'soort': 'herinnering', 'sleutel': laatste.isoformat(), 'verstuurd': True})
+
+
 def main():
     if not URL or not SLEUTEL:
         print('bonus: geen Supabase-sleutel, overgeslagen'); return
@@ -111,8 +139,11 @@ def main():
         porten = api('/rest/v1/bonus_portefeuille?select=*')
     except urllib.error.HTTPError as e:
         print(f'bonus: tabel nog niet klaar of geen toegang ({e.code}), overgeslagen'); return
+    try:
+        herinneringen()
+    except Exception as e:
+        print(f'herinnering: overgeslagen ({type(e).__name__})')
     if not porten:
-        push.laad(api)  # het sleutelpaar al klaarzetten
         print('bonus: nog geen verdelingen'); return
     koersen = json.load(open(os.path.join(HIER, '..', 'app', 'data', 'bonus.json'), encoding='utf-8'))
     try:
