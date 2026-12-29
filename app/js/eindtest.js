@@ -242,7 +242,7 @@ export async function speelEindtest({ profiel, gebruiker, levels, naarHuis, naar
       const eigen = profiel.kaartje; // persoonlijke tekst van de ouders, met hun eigen opname in plaats van de stem
       const naar = knop('Naar het leerpad', () => { stopOpname(); naarHuis(); });
       if (eigen?.kluis && eigen.heeft_audio_kluis) P.zetKnoppen(luisterKnop(gebruiker.id, 'kluis'), naar); else P.zetKnoppen(naar);
-      P.blok.zeg(eigen?.kluis ? { tekst: eigen.kluis } : T.kluisOpen);
+      P.blok.zeg(eigen?.kluis ? { tekst: `**Van papa:** ${eigen.kluis}` } : T.kluisOpen);
     }
     // Voor wie niet kan slepen (toetsenbord, schermlezer): één tik volstaat.
     const noodknop = h('button', { class: 'knop tweede klein-knop', onclick: open }, 'Lukt slepen niet? Tik hier');
