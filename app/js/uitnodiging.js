@@ -62,6 +62,8 @@ function kindInloggen(kind, { naAccount, huidige }) {
 function kindToevoegen(code, info, opties, eerste) {
   const nu = new Date().getFullYear();
   const naam = h('input', { id: 'naam-ouder', type: 'text', autocomplete: 'name', value: info.voornaam_ouder || '', maxlength: 60 });
+  // Enkel zolang er nog geen tweede ouder is (undefined: de databank kent het veld nog niet).
+  const tweede = info.tweede_ouder === false ? h('input', { id: 'mail-tweede', type: 'email', autocomplete: 'off', maxlength: 200 }) : null;
   const kind = h('input', { id: 'naam-kind', type: 'text', autocomplete: 'off', maxlength: 20 });
   const jaar = h('select', { id: 'jaar-kind', style: { minHeight: '48px', borderRadius: '12px', border: '1.5px solid var(--rand)', background: 'var(--card)', padding: '0 10px', fontSize: '17px' } },
     h('option', { value: '' }, 'Kies het geboortejaar'), Array.from({ length: 13 }, (_, k) => nu - 8 - k).map((j) => h('option', { value: j }, String(j))));
@@ -74,6 +76,8 @@ function kindToevoegen(code, info, opties, eerste) {
     e.preventDefault(); fout.textContent = '';
     const v = kind.value.trim().replace(/\s+/g, ' ');
     if (!naam.value.trim()) { fout.textContent = 'Vul je eigen naam in.'; return; }
+    const mail2 = tweede?.value.trim().toLowerCase() || '';
+    if (mail2 && !/^[^\s@,;<>]+@[^\s@,;<>]+\.[^\s@,;<>]+$/.test(mail2)) { fout.textContent = 'Het e-mailadres van de tweede ouder klopt niet.'; return; }
     if (!v) { fout.textContent = 'Vul de voornaam van je kind in.'; return; }
     if (!jaar.value) { fout.textContent = 'Kies het geboortejaar van je kind.'; return; }
     if (ww1.value.length < 8) { fout.textContent = 'Kies een wachtwoord van minstens 8 tekens.'; return; }
@@ -84,6 +88,7 @@ function kindToevoegen(code, info, opties, eerste) {
       if (opties.huidige) await data.uitloggen();
       const u = await data.maakKind({ code, ouderEmail: info.email, voornaam: v, geboortejaar: Number(jaar.value), wachtwoord: ww1.value,
         naamOuder: naam.value.trim(), toestemmingTekst: TOESTEMMING });
+      if (mail2 && mail2 !== info.email.toLowerCase() && !await data.zetTweedeOuder(mail2)) toast('Het adres van de tweede ouder is niet bewaard. Geef het door aan de beheerder.');
       history.replaceState(null, '', location.pathname);
       klaar(u, v, info.max_kinderen - (info.kinderen || []).length - 1, opties.naAccount);
     } catch (err) { fout.textContent = err.message; knop.disabled = false; knop.textContent = 'Kind toevoegen'; }
@@ -106,6 +111,8 @@ function kindToevoegen(code, info, opties, eerste) {
     h('div', { class: 'veld' }, h('label', {}, 'Jouw e-mailadres'), h('input', { type: 'email', value: info.email, readonly: true, style: { opacity: 0.75 } })),
     h('p', { class: 'klein', style: { margin: 0 } }, 'Alle mails van Mijn startkapitaal gaan naar dit adres. Klopt het niet? Laat het de beheerder weten voor je verdergaat.'),
     h('div', { class: 'veld' }, h('label', { for: 'naam-ouder' }, 'Jouw naam (ouder of voogd)'), naam),
+    tweede ? h('div', { class: 'veld' }, h('label', { for: 'mail-tweede' }, 'E-mailadres van een tweede ouder (optioneel)'), tweede,
+      h('p', { class: 'klein', style: { margin: 0 } }, 'Enkel voor de rapporten van de kinderen. Vraag eerst of dat mag.')) : null,
     h('div', { class: 'veld' }, h('label', { for: 'naam-kind' }, 'Voornaam van je kind'), kind),
     h('div', { class: 'veld' }, h('label', { for: 'jaar-kind' }, 'Geboortejaar van je kind'), jaar),
     h('div', { class: 'veld' }, h('label', { for: 'ww1' }, 'Wachtwoord voor dit kind (minstens 8 tekens)'), ww1),
@@ -193,7 +200,7 @@ export function privacyInhoud() {
   return h('div', { style: { display: 'flex', flexDirection: 'column', gap: '16px' } },
     blok('Wie is verantwoordelijk?', `Mijn startkapitaal wordt gemaakt en beheerd door ${v.naam}.`, h('span', {}, 'Contact: ', contact(), '.')),
     blok('Welke gegevens bewaren we?',
-      'Het e-mailadres en de naam van de ouder of voogd, en wanneer toestemming gegeven werd. Elk kind krijgt een eigen login die van dat e-mailadres afgeleid is; e-mails gaan altijd naar de ouder.',
+      'Het e-mailadres en de naam van de ouder of voogd, en wanneer toestemming gegeven werd. Als je dat invult, ook het e-mailadres van een tweede ouder, enkel om de rapporten te sturen. Elk kind krijgt een eigen login die van dat e-mailadres afgeleid is; e-mails gaan altijd naar de ouder(s).',
       'Een wachtwoord, versleuteld opgeslagen: niemand kan het lezen, ook de beheerder niet.',
       'De voornaam en het geboortejaar van het kind, en de keuzes in de app (kleur, begeleider).',
       'De voortgang in de app: welke levels af zijn, de antwoorden op de vragen en de getallen van de kluis. Bij de buit ook de gekozen verdeling.'),
@@ -284,6 +291,12 @@ export async function uitnodigingenKaart(naWissen) {
       h('span', { class: 'klein' }, leden.some((k) => !k.ouder) ? `Kinderen (${leden.filter((k) => !k.ouder).length} van ${u.max_kinderen}): ${leden.filter((k) => !k.ouder).map((k) => `${k.voornaam}${k.geboortejaar ? ` (${k.geboortejaar})` : ''}`).join(', ')}` : 'Nog geen kinderen toegevoegd'),
       leden.some((k) => k.ouder) ? h('span', { class: 'klein' }, 'De ouder speelt zelf ook mee.') : null,
       h('span', { class: 'klein' }, `${u.verstuurd_op ? `Verstuurd op ${datum(u.verstuurd_op)} · ` : 'Nog niet verstuurd · '}${geldig ? `geldig tot ${datum(u.geldig_tot)}` : 'verlopen'}`),
+      u.tweede_email === undefined ? null : h('div', { class: 'veld' }, h('label', { class: 'klein', for: `tweede-${u.code}` }, 'Rapporten ook naar (tweede ouder)'),
+        h('input', { id: `tweede-${u.code}`, type: 'email', autocomplete: 'off', placeholder: 'optioneel', value: u.tweede_email || '', onchange: async (e) => {
+          const v = e.target.value.trim().toLowerCase();
+          if (v && !/^[^\s@,;<>]+@[^\s@,;<>]+\.[^\s@,;<>]+$/.test(v)) { toast('Dat e-mailadres klopt niet.'); return; }
+          try { await data.wijzigTweedeOuder(u.code, v || null); toast(v ? 'Tweede ouder bewaard' : 'Tweede ouder gewist'); } catch (err) { toast(err.message); }
+        } })),
       h('div', { style: { display: 'flex', gap: '8px', flexWrap: 'wrap' } },
         geldig ? h('a', { class: 'knop klein-knop', href: m.href, onclick: () => { data.markeerVerstuurd(u.code).then(vul); } }, 'Mail versturen') : null,
         h('button', { class: 'knop tweede klein-knop', type: 'button', onclick: async () => {

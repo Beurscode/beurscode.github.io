@@ -20,6 +20,8 @@ create table if not exists public.uitnodigingen (
 -- Velden van een eerdere versie van dit script opruimen (als die al gedraaid werd).
 alter table public.uitnodigingen add column if not exists max_kinderen int not null default 3;
 alter table public.uitnodigingen add column if not exists geldig_tot timestamptz not null default now() + interval '30 days';
+-- Tweede ouder (optioneel): krijgt enkel de rapporten van de kinderen, heeft geen account nodig.
+alter table public.uitnodigingen add column if not exists tweede_email text;
 alter table public.uitnodigingen drop column if exists voornaam_kind, drop column if exists niveau, drop column if exists gebruikt_op,
   drop column if exists speler, drop column if exists toestemming_op, drop column if exists toestemming_naam, drop column if exists toestemming_tekst;
 
@@ -51,15 +53,35 @@ grant select on public.uitnodigingen, public.gezin_leden to service_role;  -- vo
 -- Wat de welkomstpagina mag weten (zonder in te loggen): enkel wie de code heeft.
 drop function if exists public.uitnodiging_info(text);
 create or replace function public.uitnodiging_info(p_code text)
-returns table (email text, voornaam_ouder text, geldig boolean, max_kinderen int, kinderen jsonb)
+returns table (email text, voornaam_ouder text, geldig boolean, max_kinderen int, kinderen jsonb, tweede_ouder boolean)
 language sql security definer set search_path = public stable as $$
   select u.email, u.voornaam_ouder, u.geldig_tot > now(), u.max_kinderen,
          coalesce((select jsonb_agg(jsonb_build_object('voornaam', g.voornaam, 'login', g.login, 'ouder', g.ouder) order by g.ouder desc, g.toestemming_op)
-                   from public.gezin_leden g where g.code = u.code), '[]'::jsonb)
+                   from public.gezin_leden g where g.code = u.code), '[]'::jsonb),
+         u.tweede_email is not null   -- enkel of er één is, nooit het adres zelf
   from public.uitnodigingen u where u.code = p_code;
 $$;
 revoke all on function public.uitnodiging_info(text) from public;
 grant execute on function public.uitnodiging_info(text) to anon, authenticated;
+
+-- Een ouder vult bij het toevoegen van een kind het adres van een tweede ouder in. Dat kan één keer per gezin, vlak nadat
+-- een lid van dat gezin een account kreeg. Wijzigen of wissen doet de beheerder.
+create or replace function public.zet_tweede_ouder(p_email text)
+returns boolean language plpgsql security definer set search_path = public as $$
+declare
+  adres text := lower(trim(p_email));
+begin
+  if adres !~ '^[^[:space:]@,;<>]+@[^[:space:]@,;<>]+[.][^[:space:]@,;<>]+$' or length(adres) > 200 then
+    raise exception 'Dat e-mailadres klopt niet.';
+  end if;
+  update public.uitnodigingen u set tweede_email = adres
+  from public.gezin_leden g
+  where g.speler = auth.uid() and g.code = u.code and g.toestemming_op > now() - interval '15 minutes'
+    and u.tweede_email is null and lower(u.email) <> adres;
+  return found;
+end $$;
+revoke all on function public.zet_tweede_ouder(text) from public, anon;
+grant execute on function public.zet_tweede_ouder(text) to authenticated;
 
 -- Controle bij elk nieuw account: alleen met een geldige gezinslink, met plaats voor nog een kind,
 -- met een login die bij het adres van de ouder hoort, en met toestemming van een ouder of voogd.
@@ -163,3 +185,5 @@ begin
 end $$;
 revoke all on function public.koppel_aan_gezin(uuid, text, boolean) from public;
 grant execute on function public.koppel_aan_gezin(uuid, text, boolean) to authenticated;
+
+notify pgrst, 'reload schema';

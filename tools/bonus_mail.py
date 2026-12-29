@@ -62,9 +62,13 @@ def zoek_ouders(uitnodigingen, leden, gebruikers):
             adres = (gebruikers.get(g['speler']) or {}).get('email')
             if g.get('ouder') and adres:
                 adressen.setdefault(adres.lower(), g['voornaam'])
+        tweede = (u.get('tweede_email') or '').lower()
+        extra = tweede if tweede and tweede not in adressen else None
+        if extra:
+            adressen[extra] = ''
         for g in van_gezin:
             if not g.get('ouder'):
-                uit[g['speler']] = [{'email': a, 'ouder': naam, 'kind': g['voornaam']} for a, naam in adressen.items()]
+                uit[g['speler']] = [{'email': a, 'ouder': naam, 'kind': g['voornaam'], 'tweede': a == extra} for a, naam in adressen.items()]
     return uit
 
 
@@ -73,7 +77,10 @@ def stuur_allen(lezers, maak):
     gelukt = False
     for l in lezers:
         try:
-            gelukt = stuur(l['email'], *maak(l)) or gelukt
+            onderwerp, tekst = maak(l)
+            if l.get('tweede'):
+                tekst += '\n\nJe krijgt deze mail omdat je opgegeven bent als tweede ouder. Liever geen rapporten meer? Antwoord dan op deze mail.'
+            gelukt = stuur(l['email'], onderwerp, tekst) or gelukt
         except Exception as e:
             print(f'  niet verstuurd ({type(e).__name__})')
     return gelukt
@@ -113,7 +120,7 @@ def main():
         print(f'bonus: e-mailadressen niet op te halen ({type(e).__name__})'); gebruikers = {}
     ouders_van = {}
     try:
-        ouders_van = zoek_ouders(api('/rest/v1/uitnodigingen?select=code,email,voornaam_ouder') or [],
+        ouders_van = zoek_ouders(api('/rest/v1/uitnodigingen?select=*') or [],
                                  api('/rest/v1/gezin_leden?select=speler,code,voornaam,ouder') or [], gebruikers)
     except Exception as e:
         print(f'bonus: gezinslinks niet op te halen ({type(e).__name__})')

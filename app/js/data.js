@@ -246,6 +246,14 @@ export async function maakUitnodiging(rij) {
 export async function markeerVerstuurd(code) {
   await sb.from('uitnodigingen').update({ verstuurd_op: new Date().toISOString() }).eq('code', code);
 }
+// Tweede ouder: krijgt enkel de rapporten. Lukt het niet, dan is het kind wel al toegevoegd.
+export async function zetTweedeOuder(email) {
+  try { const { data, error } = await sb.rpc('zet_tweede_ouder', { p_email: email }); return !error && data === true; } catch { return false; }
+}
+export async function wijzigTweedeOuder(code, email) {
+  const { error } = await sb.from('uitnodigingen').update({ tweede_email: email }).eq('code', code);
+  if (error) throw new Error('Bewaren lukte niet.');
+}
 export async function wisUitnodiging(code) {
   const { error } = await sb.from('uitnodigingen').delete().eq('code', code);
   if (error) throw new Error('Wissen lukte niet.');
