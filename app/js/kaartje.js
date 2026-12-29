@@ -5,6 +5,8 @@ import * as data from './data.js';
 
 let klank = null;
 export function stopOpname() { if (klank) { klank.pause(); klank = null; } }
+// De app gaat naar de achtergrond: de opname pauzeren (verder luisteren kan met dezelfde knop).
+export function pauzeerOpname() { try { klank?.pause(); } catch { /* niets */ } }
 
 // Knop om de opname te beluisteren; nog eens tikken stopt ze.
 export function luisterKnop(spelerId, soort) {
@@ -89,6 +91,7 @@ function aftitelKnop(spelerId, soort, tekst, alineas, klaar) {
     speler.stop();
     if (!a) {
       a = new Audio(bron); klank = a;
+      a.onpause = () => { if (!a.ended && a.currentTime > 0) { knop.zetRust(); zet('▶', 'Verder luisteren'); } };
       a.onended = () => {
         cancelAnimationFrame(lus); knop.classList.remove('speelt'); zet('↺', 'Nog eens luisteren');
         alineas.forEach((x) => x.classList.remove('nu')); tekst.classList.add('gedaan');

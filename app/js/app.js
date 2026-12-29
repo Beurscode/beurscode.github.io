@@ -6,7 +6,7 @@ import { speelLevel } from './level.js';
 import { speelEindtest } from './eindtest.js';
 import { speelBonus } from './bonus.js';
 import { uitnodigingScherm, uitnodigingenKaart, privacyVenster } from './uitnodiging.js';
-import { toonKaartje, kaartjeGezien, kaartjeBeheer, stopOpname } from './kaartje.js';
+import { toonKaartje, kaartjeGezien, kaartjeBeheer, stopOpname, pauzeerOpname } from './kaartje.js';
 import { meldingVak } from './melding.js';
 import { moetInstalleren, installeerScherm, opBeginscherm, isIos, stappen, gezinscode, codeUit } from './installeren.js';
 import * as data from './data.js';
@@ -488,6 +488,12 @@ function toonMelding(tekst) {
 }
 
 async function opstart() {
+  // Weg uit de app (ander scherm, gsm vergrendeld): de stem, de opname van het kaartje en video's pauzeren.
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState !== 'hidden') return;
+    speler.pauzeer(); pauzeerOpname();
+    document.querySelectorAll('video').forEach((v) => { try { v.pause(); } catch { /* niets */ } });
+  });
   meldingBijStart = new URLSearchParams(location.search).get('melding');
   if (meldingBijStart) history.replaceState(null, '', location.pathname);
   if ('serviceWorker' in navigator && location.protocol === 'https:') {
