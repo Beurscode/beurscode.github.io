@@ -9,7 +9,8 @@ const KERN = [
   'img/logo.webp', 'img/icon-192.png', 'img/vrouw-neutraal.webp', 'img/vrouw-praat.webp', 'img/vrouw-denkt.webp',
   'img/vrouw-blij.webp', 'img/vrouw-bezorgd.webp', 'img/welkom.webp',
   'img/man-neutraal.webp', 'img/man-praat.webp', 'img/man-praat2.webp', 'img/man-praat3.webp', 'img/man-denkt.webp',
-  'img/man-blij.webp', 'img/man-bezorgd.webp', 'img/man-glimlach.webp', 'img/goudstaven.svg', 'img/bitcoin.svg',
+  'img/man-blij.webp', 'img/man-bezorgd.webp', 'img/man-glimlach.webp',
+  'img/man-mond1.webp', 'img/man-mond2.webp', 'img/man-mond3.webp', 'img/man-mond4.webp', 'img/man-mond5.webp', 'img/man-mond6.webp', 'img/vrouw-mond1.webp', 'img/vrouw-mond2.webp', 'img/vrouw-mond3.webp', 'img/vrouw-mond4.webp', 'img/goudstaven.svg', 'img/bitcoin.svg',
 ];
 
 self.addEventListener('install', (e) => {
