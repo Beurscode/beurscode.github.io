@@ -138,8 +138,16 @@ export function begeleiderBlok(profiel, tekst, { audioIds = [], stemming = 'neut
   const lus = () => {
     if (!blok.isConnected || !speler.speelt) { raf = null; return; }
     const nu = performance.now();
-    if (MOND_BEWEEGT && stem === 'neutraal') {
-      // Kleine schommelingen in het volume negeren (anders trillen de lippen): de mond verandert pas van stand als
+    if (MOND_BEWEEGT && stem === 'neutraal' && !groot && nu >= wisselNa) {
+      // Klein fotootje: de mond volgt het volume vlot, beeld per beeld.
+      const ruw = Math.min(1, speler.niveau() || 0);
+      luid += (ruw - luid) * (ruw > luid ? 0.6 : 0.3);
+      const max = MONDBEELDEN[wie] - 1;
+      const doel = luid < 0.12 ? 0 : Math.min(max, Math.round(luid * max * 1.15));
+      if (doel !== mondNu) { mondNu += Math.sign(doel - mondNu); zetBeeld(mondNu ? `mond${mondNu}` : 'neutraal'); wisselNa = nu + 40; }
+    }
+    if (MOND_BEWEEGT && stem === 'neutraal' && groot) {
+      // Grote foto (beginscherm): kleine schommelingen in het volume negeren (anders trillen de lippen): de mond verandert pas van stand als
       // het verschil groot genoeg is, en gaat dan vlot maar beeld per beeld open of dicht. Zo volgt hij de lettergrepen.
       const dt = Math.min(0.05, (nu - (vorige || nu)) / 1000); vorige = nu;
       const ruw = Math.min(1, speler.niveau() || 0);
