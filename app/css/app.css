@@ -644,7 +644,7 @@ svg.grafiek.kaart-wereld { width: 100%; height: auto; max-height: none; }
 @keyframes wenkt-groot { 0%,100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 55%, transparent) } 50% { box-shadow: 0 0 0 10px transparent } }
 .persoonlijk-kaartje p { margin: 0 0 14px; }
 .persoonlijk-kaartje p:last-child { margin-bottom: 0; }
-.persoonlijk-kaartje.aftiteling { position: relative; max-height: 46vh; overflow-y: auto; scroll-behavior: auto;
+.persoonlijk-kaartje.aftiteling { position: relative; max-height: 46vh; overflow-y: auto;
   -webkit-mask-image: linear-gradient(transparent 0, #000 28px, #000 calc(100% - 40px), transparent 100%);
   mask-image: linear-gradient(transparent 0, #000 28px, #000 calc(100% - 40px), transparent 100%); padding-bottom: 30vh; }
 .persoonlijk-kaartje.aftiteling.gedaan { padding-bottom: 20px; }

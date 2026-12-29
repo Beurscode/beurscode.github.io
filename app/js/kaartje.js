@@ -55,7 +55,7 @@ export function toonKaartje(kaartje, spelerId, verder, knopTekst = 'Let’s go!'
 
 // De grote luisterknop met de aftiteling. Tik: afspelen, nog eens tikken: pauze, dan verder waar het was.
 function aftitelKnop(spelerId, soort, tekst, alineas, klaar) {
-  let bron = null, a = null, lus = 0, handmatig = false;
+  let bron = null, a = null, lus = 0, handmatig = false, huidig = -1;
   const laden = data.laadOpname(spelerId, soort).then((b) => { bron = b; }, () => {}); // vooraf laden: iPhone speelt enkel af vlak na een tik
   const label = h('span', {}, 'Luister naar papa');
   const icoon = h('span', { class: 'luister-icoon', 'aria-hidden': 'true' }, '▶');
@@ -69,13 +69,14 @@ function aftitelKnop(spelerId, soort, tekst, alineas, klaar) {
     if (!a) return;
     const d = a.duration && isFinite(a.duration) ? a.duration : 0;
     if (d) {
-      let rest = (a.currentTime / d) * totaal, i = 0;
+      // Een halve seconde vooruit kijken: de alinea staat er al als de stem eraan begint.
+      let rest = (Math.min(d, a.currentTime + 0.5) / d) * totaal, i = 0;
       while (i < alineas.length - 1 && rest > gewicht[i]) { rest -= gewicht[i]; i += 1; }
-      const p = alineas[i], deel = Math.min(1, rest / gewicht[i]);
-      alineas.forEach((x, k) => x.classList.toggle('nu', k === i));
-      if (!handmatig) {
-        const doel = p.offsetTop + deel * p.offsetHeight - tekst.clientHeight * 0.4;
-        tekst.scrollTop += (Math.max(0, doel) - tekst.scrollTop) * 0.12;
+      if (i !== huidig) {
+        // Per alinea één vloeiende beweging tot ze bovenaan volledig in beeld staat, en dan stilstaan tot de volgende.
+        huidig = i;
+        alineas.forEach((x, k) => x.classList.toggle('nu', k === i));
+        if (!handmatig) tekst.scrollTo({ top: Math.max(0, alineas[i].offsetTop - 14), behavior: 'smooth' });
       }
     }
     lus = requestAnimationFrame(volg);
@@ -95,7 +96,7 @@ function aftitelKnop(spelerId, soort, tekst, alineas, klaar) {
         a = null; klank = null; klaar();
       };
     }
-    klank = a; handmatig = false; tekst.classList.remove('gedaan');
+    klank = a; handmatig = false; huidig = -1; tekst.classList.remove('gedaan');
     knop.scrollIntoView({ behavior: 'smooth', block: 'start' });
     try { await a.play(); } catch { knop.zetRust(); toast('Tik nog eens om te luisteren.'); return; }
     knop.classList.add('speelt'); zet('❚❚', 'Pauze');
