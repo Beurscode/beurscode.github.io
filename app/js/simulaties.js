@@ -108,7 +108,13 @@ function frituur(sim, ctx) {
   const jaar1 = () => stap('Een warme zomer, veel klanten. De frituur maakt winst. Waarvoor stem jij?', [
     ['Een deel van de winst uitdelen als dividend', () => { st.dividend += 50; st.waarde *= 1.03; toon(); ctx.zeg('dividend', true); jaar2(); }],
     ['Investeren in een nieuwe frietmachine', () => { st.waarde *= 1.08; toon(); ctx.zeg('investering', true); jaar2(); }]]);
-  const jaar2 = () => { st.jaar = 2; stap('Naast de frituur opent een nieuwe hamburgerzaak. De winst daalt.', [['Verder', () => { st.waarde *= 0.88; toon(); jaar3(); }]]); };
+  // Jaar 2 wisselt, zodat opnieuw spelen anders aanvoelt.
+  const JAAR2 = [
+    ['Naast de frituur opent een nieuwe hamburgerzaak. De winst daalt.', 0.88],
+    ['Een regenachtige zomer: minder klanten. De winst daalt wat.', 0.94],
+    ['Vlakbij opent een nieuwe school: meer klanten. De winst stijgt.', 1.08]];
+  const jaar2 = () => { st.jaar = 2; const [tekst, factor] = JAAR2[Math.floor(Math.random() * JAAR2.length)];
+    stap(tekst, [['Verder', () => { st.waarde *= factor; toon(); jaar3(); }]]); };
   const jaar3 = () => { st.jaar = 3; stap('De eigenares twijfelt. Waarvoor stem jij?', [
     ['Een tweede frituur openen', () => { st.tweede = true; jaar45(); }],
     ['Voorzichtig blijven', () => { st.tweede = false; jaar45(); }]]); };

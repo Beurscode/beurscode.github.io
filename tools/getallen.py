@@ -439,8 +439,10 @@ GETALLEN = [
     dict(level=3, tekst='je verliest hooguit je € 1.000', soort='bron', bron='rekenvoorbeeld',
          berekening='Een aandeelhouder verliest nooit meer dan wat hij inlegde: de koers kan niet onder 0 euro.', status='ok'),
     dict(level=3, bestand='js/simulaties.js', tekst='st.dividend += 50', toon='De getallen in de frituur-simulatie', soort='bron', bron='rekenvoorbeeld',
-         berekening='Frituur (voorbeeldverhaal): aandeel van 1.000 euro; jaar 1: winst 80 euro (8%), waarvan 50 euro dividend en 30 euro in de frituur (+3%), of investeren: alles in de frituur (+8%); hamburgerzaak: −12%; voorzichtig: 2 × +4% en 60 euro dividend; tweede frituur: kans 50% op +35% en +20%, anders bijna failliet (30 euro).',
+         berekening='Frituur (voorbeeldverhaal): aandeel van 1.000 euro; jaar 1: winst 80 euro (8%), waarvan 50 euro dividend en 30 euro in de frituur (+3%), of investeren: alles in de frituur (+8%); jaar 2, willekeurig: hamburgerzaak −12%, regenachtige zomer −6% of nieuwe school +8%; voorzichtig: 2 × +4% en 60 euro dividend; tweede frituur: kans 50% op +35% en +20%, anders bijna failliet (30 euro).',
          status='ok'),
+    dict(level=3, tekst='Daarom is je stukje nu 1.080 euro waard', soort='berekening', bron='rekenvoorbeeld',
+         berekening='1.000 euro + 80 euro winst, alles in de frituur = 1.080 euro', reken=lambda: 1000 + 80, verwacht=1080, afronding=1, status='ok'),
     dict(level=3, tekst='Daarom is je stukje nu 1.030 euro waard', soort='berekening', bron='rekenvoorbeeld',
          berekening='1.000 euro + 80 euro winst − 50 euro dividend = 1.030 euro', reken=lambda: 1000 + 80 - 50, verwacht=1030, afronding=1, status='ok'),
 
