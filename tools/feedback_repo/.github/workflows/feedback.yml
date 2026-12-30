@@ -1,0 +1,23 @@
+name: Feedback ophalen
+on:
+  schedule:
+    - cron: '23 */3 * * *'
+  issues:
+    types: [closed]
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+concurrency:
+  group: feedback
+  cancel-in-progress: false
+jobs:
+  feedback:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 feedback.py
+        env:
+          FEEDBACK_CODE: ${{ secrets.FEEDBACK_CODE }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
