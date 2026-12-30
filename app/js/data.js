@@ -88,6 +88,7 @@ async function schrijf(actie) {
 async function voerUit({ soort, rij }) {
   let res;
   if (soort === 'voortgang') res = await sb.from('voortgang').upsert(rij, { onConflict: 'speler,level' });
+  else if (soort === 'feedback') res = await sb.from('feedback').upsert(rij, { onConflict: 'uid', ignoreDuplicates: true });
   else if (soort === 'antwoord') res = rij.uid ? await sb.from('antwoorden').upsert(rij, { onConflict: 'uid', ignoreDuplicates: true }) : await sb.from('antwoorden').insert(rij);
   else if (soort === 'gekraakt') res = await sb.from('code').update({ gekraakt: true }).eq('speler', rij.speler).eq('level', rij.level);
   if (res?.error) throw res.error;
@@ -103,6 +104,19 @@ export async function wachtrijLegen() {
   localStorage.setItem(WACHT, JSON.stringify(over));
 }
 
+// Feedbackknop: één melding, via de wachtrij (zonder internet gaat ze later mee; de uid voorkomt dubbels).
+export const bewaarFeedback = (rij) => schrijf({ soort: 'feedback', rij });
+// Wie nu ingelogd is, meteen (uit de bewaarde sessie), of null.
+export function sessieNu() { try { return JSON.parse(localStorage.getItem('kdk-sessie') || 'null')?.user?.id || null; } catch { return null; } }
+export async function laadFeedback() {
+  const { data, error } = await sb.from('feedback').select('*').order('tijd', { ascending: false }).limit(200);
+  if (error) throw new Error(/does not exist|PGRST205|42P01/i.test(`${error.code} ${error.message}`) ? 'Voer eerst supabase/feedback.sql uit in Supabase.' : 'De meldingen konden niet geladen worden.');
+  return data || [];
+}
+export async function zetOpgelost(id, opgelost) {
+  const { error } = await sb.from('feedback').update({ opgelost, opgelost_op: opgelost ? new Date().toISOString() : null }).eq('id', id);
+  if (error) throw new Error('Bewaren lukte niet.');
+}
 // Met de uitgebreide meting ook de antwoordtijd, de poging en een unieke id (niets dubbel); anders enkel het antwoord.
 export function bewaarAntwoord(rij) {
   const { duur_ms: duur, poging, ...basis } = rij;

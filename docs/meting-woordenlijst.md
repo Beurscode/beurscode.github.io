@@ -31,7 +31,7 @@ Elke rij heeft ook: `speler`, `level`, `bezoek`, `versie`, `toestel`, `os`, `bro
 
 | Gebeurtenis | Wanneer | Velden in `waarde` | Vraag |
 |---|---|---|---|
-| `app_geopend` | De app is geladen en de speler is ingelogd | `laadtijd_ms`, `beginscherm` | 1, 10 |
+| `app_geopend` | De app is geladen en de speler is ingelogd | `laadtijd_ms`, `beginscherm`, `stem_aan`, `kleurmodus` (licht of donker) | 1, 10 |
 | `link_geopend` | Een gezinslink wordt geopend (ook zonder account) | `code` (wordt na 12 maanden gewist) | 6 |
 | `account_gemaakt` | Een kind- of ouderaccount is aangemaakt | `rol` (kind of ouder) | 6 |
 | `beginscherm_eerst` | De app wordt voor het eerst vanaf het beginscherm geopend | – | 6 |
@@ -72,15 +72,29 @@ Schermnamen zijn altijd vaste namen en nooit tekst van de speler. Voorbeelden: `
 
 Nieuw: `duur_ms` (antwoordtijd in actieve tijd, van de vraag tot "Controleer"), `poging` (de hoeveelste keer de vraag gesteld werd) en `uid`. Het gekozen antwoord en juist of fout stonden er al. Zo is er geen aparte gebeurtenis nodig en staat niets dubbel. Dit beantwoordt vraag 4.
 
+## Feedback (tabel `feedback`, één rij per melding)
+
+Komt van de feedbackknop (het ballonnetje rechtsboven, op elk scherm). Werkt ook als de uitgebreide meting uit staat.
+
+- `soort`: `tekst`, `werkt_niet`, `geluid`, `te_moeilijk`, `te_makkelijk` of `idee`.
+- `tekst`: de korte uitleg van de speler, hoogstens 200 tekens, mag leeg zijn. Dit is de enige vrije tekst die bewaard wordt.
+- `plaats`: leesbare plaats, bv. `L3 · blok2 · zin l3-b2-1`, `L3 · vragen · vraag B4`, `Eindtest · vragen · vraag E12` of een schermnaam zoals `kluis`.
+- `scherm`, `level`, `onderdeel`, `zin`, `vraag`: dezelfde plaats, per veld. Bij een simulatie staat ook het soort simulatie in `plaats`.
+- `versie`, `toestel`, `os`, `browser`, `kleur` (licht of donker), `bezoek`: om een fout na te spelen.
+- `opgelost`, `opgelost_op`: de beheerder zet dit in Ik › Beheer › Feedback.
+- `gemeld`: de beheerder kreeg er al een seintje over (pushmelding, anders een mail naar het adres van Beurscode), via `tools/feedback_melding.py` elk half uur.
+- Hoogstens 30 meldingen per speler per dag. Zonder internet wacht de melding en gaat ze later mee, zonder dubbels (`uid`).
+
 ## Wat we bewust niet meten
 
-Geen IP-adres, locatie, advertentie-id, schermopnames, toetsaanslagen, vrije tekst, wachtwoorden, namen of e-mailadressen. Geen externe trackers. Geen exacte toestelversie of vingerafdruk, enkel grove klassen. Geen gegevens van mails behalve of ze verstuurd zijn.
+Geen IP-adres, locatie, advertentie-id, schermopnames, toetsaanslagen, vrije tekst (behalve de uitleg bij een feedbackmelding), wachtwoorden, namen of e-mailadressen. Geen externe trackers. Geen exacte toestelversie of vingerafdruk, enkel grove klassen. Geen gegevens van mails behalve of ze verstuurd zijn.
 
 ## Bewaren
 
 - Na 12 maanden maakt de dagelijkse taak (`tools/opruimen.py`) alles anoniem:
   - in `gebeurtenissen` verdwijnen `speler`, `sessie`, `bezoek` en de code van een gezinslink;
   - in `bezoeken` verdwijnt `speler`.
+  - in `feedback` verdwijnen `speler` en `bezoek`; de melding zelf blijft.
 - Bij het wissen van een account gebeurt hetzelfde meteen: de databank maakt de koppeling leeg, en de bezoek-id in de gebeurtenissen verdwijnt ook. De antwoorden blijven, zonder speler.
 - Er wordt niets gewist, ook niet na 12 maanden: alleen de koppeling met de speler verdwijnt.
 - **Testfase:** de overzichten tonen de voornaam met 4 tekens erachter, bv. "Louise · 3fa2", zodat feedback van een speler met de cijfers te vergelijken is. Enkel de beheerder ziet de overzichten. Bij de echte lancering voer je dit uit in de SQL Editor: `update meting_intern.instellingen set namen_tonen = false;`. Daarna staat er enkel een schuilnaam, berekend met een geheime waarde in de databank (`meting_intern.geheim`) en niet met een vaste tekst uit de openbare code.
@@ -104,3 +118,7 @@ Per speler in het eerste jaar:
 | 1.000 | ± 300 MB |
 
 Indexen zijn meegerekend. De gratis versie van Supabase heeft 500 MB. Voorlopig wissen we niets. Pas bij veel spelers moet je beslissen of oude, anonieme gegevens samengevat of gewist worden.
+
+## Instellingen van de speler
+
+Staan in `profielen` en dus altijd bewaard, ook zonder uitgebreide meting: de coach (`begeleider`: vrouw of man), de naam die de speler de coach gaf (`begeleider_naam`), het kleurthema (`thema`) en het niveau. Stem aan of uit en licht of donker staan enkel op het toestel; de uitgebreide meting stuurt ze mee bij `app_geopend`. Alles samen staat per speler in `dashboard.spelersprofiel` (kolommen `begeleider`, `coach_naam`, `thema`, `niveau`, `stem_aan`, `kleurmodus`).

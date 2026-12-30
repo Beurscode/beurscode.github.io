@@ -10,6 +10,7 @@ import { speler, getalId } from './audio.js';
 import { maakWiel } from './wiel.js';
 import * as data from './data.js';
 import * as meting from './meting.js';
+import * as feedback from './feedback.js';
 
 // Vaste zinnen van de coach over het dagritme (ingesproken via tools/make_audio.py, VAST).
 const VAST_ZIN = {
@@ -79,6 +80,9 @@ export async function speelLevel({ inhoud, profiel, gebruiker, levels, naarHuis,
   const n = L.blokjes.length;
   const onderdeelVan = (f) => (f === 0 ? 'start' : f === 1 ? (L.opwarmer ? 'opwarmer' : 'terugblik') : f <= n + 1 ? `blok${f - 1}`
     : f === n + 2 ? 'simulatie' : f === n + 3 ? 'vragen' : f === n + 4 ? 'afsluiting' : 'getal');
+  // Feedbackknop: waar zit de speler nu precies (onderdeel, zin, vraag, simulatie)?
+  const fb = { zin: null, vraag: null, sim: null };
+  feedback.zetBron(() => ({ level: L.level, onderdeel: onderdeelVan(st.fase), ...fb }));
   function volgOnderdeel() {
     const naam = onderdeelVan(st.fase);
     if (naam === ondNaam) return;
@@ -148,7 +152,7 @@ export async function speelLevel({ inhoud, profiel, gebruiker, levels, naarHuis,
       magVooruit ? h('button', { class: `terugknop vooruitknop${kanVooruit() ? '' : ' weg'}`, 'aria-label': 'Volgend scherm (beheerder)', onclick: vooruit }, svg('terug', 18)) : null,
       h('div', { class: 'balkjes', 'aria-hidden': 'true' }, Array.from({ length: fasen }, (_, i) => h('i', { class: i <= st.fase ? 'aan' : '' }))),
       h('span', { class: 'levelnaam' }, `${Math.min(st.fase + 1, fasen)}/${fasen}`),
-      stemKnop()),
+      feedback.knop(), stemKnop()),
     h('span', { class: 'levelnaam' }, `${L.bonus ? `Bonus ${L.level - 100}` : `Level ${L.level}`} · ${L.titel}`));
 
   let afgesloten = false; // na de afsluiting is het level bewaard: dan gewoon terug, zonder vraag
@@ -173,6 +177,7 @@ export async function speelLevel({ inhoud, profiel, gebruiker, levels, naarHuis,
   // Eén scherm met de vaste opbouw.
   function pagina({ stemming = 'neutraal', klasse = '' } = {}) {
     opruimen?.(); opruimen = null; hervat = null;
+    fb.zin = fb.vraag = fb.sim = null;
     volgOnderdeel();
     const blok = begeleiderBlok(profiel, '', { stemming, vast: true });
     const slot = h('div', { class: 'slot' });
@@ -271,6 +276,7 @@ export async function speelLevel({ inhoud, profiel, gebruiker, levels, naarHuis,
       teStarten = null;
       i++;
       const z = lijst[i];
+      fb.zin = z.id || null;
       if (z.visual && z.visual !== beeldNaam) {
         if (meting.aan) { sluitBeeld(); beeldMeting = { naam: String(typeof z.visual === 'string' ? z.visual : z.visual.type || 'beeld').slice(0, 40), sinds: meting.actiefMs() }; }
         beeldNaam = z.visual;
@@ -315,6 +321,7 @@ export async function speelLevel({ inhoud, profiel, gebruiker, levels, naarHuis,
   }
   function tekenVraag(v, code, soort, volgorde, label, bewaard, klaar) {
     const P = pagina({ stemming: 'denkt', klasse: 'vraag-scherm' });
+    fb.vraag = String(code).slice(0, 40);
     P.blok.vervang(v.vraag, { stemming: 'denkt', label });
     let gekozen = null;
     const getoondOp = meting.actiefMs();
@@ -416,6 +423,7 @@ export async function speelLevel({ inhoud, profiel, gebruiker, levels, naarHuis,
   function tekenSimulatie(S, metVerdieping, klaar) {
     const C = S.coach;
     const P = pagina({ klasse: 'met-sim' });
+    fb.sim = S.type;
     const gezegd = new Set();
     const keuzes = []; const simBegin = meting.actiefMs(); // meting: welke afloop of reactie de speler kreeg (vaste sleutels)
     if (!simGemeld.has(S.type)) { simGemeld.add(S.type); data.meld('sim_gestart', { level: L.level, waarde: { sim: S.type } }); }
@@ -447,6 +455,7 @@ export async function speelLevel({ inhoud, profiel, gebruiker, levels, naarHuis,
     const sim = simulatieGsm(() => {});
     P.zetSlot(sim);
     const simBegin = meting.actiefMs();
+    fb.sim = 'gsm';
     if (!simGemeld.has('gsm')) { simGemeld.add('gsm'); data.meld('sim_gestart', { level: L.level, waarde: { sim: 'gsm' } }); }
     let afgerond = false;
     const verder = knop('Verder', () => {

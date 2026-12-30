@@ -28,7 +28,7 @@ create table if not exists public.meting_lijst (
 );
 alter table public.meting_lijst enable row level security;
 insert into public.meting_lijst (soort, velden) values
-  ('app_geopend',        '{laadtijd_ms,beginscherm}'),
+  ('app_geopend',        '{laadtijd_ms,beginscherm,stem_aan,kleurmodus}'),
   ('link_geopend',       '{code}'),
   ('account_gemaakt',    '{rol}'),
   ('beginscherm_eerst',  '{}'),
@@ -554,7 +554,11 @@ select dashboard.schuilnaam(p.id) as speler,
        (select b.toestel from public.bezoeken b where b.speler = p.id order by b.laatst_server desc limit 1) as toestel,
        (select b.os from public.bezoeken b where b.speler = p.id order by b.laatst_server desc limit 1) as os,
        (select b.browser from public.bezoeken b where b.speler = p.id order by b.laatst_server desc limit 1) as browser,
-       (select bool_or(b.beginscherm) from public.bezoeken b where b.speler = p.id) as op_beginscherm
+       (select bool_or(b.beginscherm) from public.bezoeken b where b.speler = p.id) as op_beginscherm,
+       -- instellingen: naam van de coach, en (laatst gekend bij het openen van de app) stem aan of uit, licht of donker
+       p.begeleider_naam as coach_naam,
+       (select (g.waarde ->> 'stem_aan')::boolean from public.gebeurtenissen g where g.speler = p.id and g.soort = 'app_geopend' and g.waarde ? 'stem_aan' order by g.tijd desc limit 1) as stem_aan,
+       (select g.waarde ->> 'kleurmodus' from public.gebeurtenissen g where g.speler = p.id and g.soort = 'app_geopend' and g.waarde ? 'kleurmodus' order by g.tijd desc limit 1) as kleurmodus
 from public.profielen p
 join auth.users u on u.id = p.id
 left join public.gezin_leden gl on gl.speler = p.id;

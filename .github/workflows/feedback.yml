@@ -1,0 +1,29 @@
+name: Feedback-seintje
+on:
+  schedule:
+    - cron: '7,37 * * * *'   # elk half uur
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  feedback:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: check-accounts
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Seintje aan de beheerder bij nieuwe meldingen
+        env:
+          SUPABASE_URL: https://hijzhdwcoybapwswkvws.supabase.co
+          SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+          MAIL_SMTP_HOST: ${{ secrets.MAIL_SMTP_HOST }}
+          MAIL_SMTP_PORT: ${{ secrets.MAIL_SMTP_PORT }}
+          MAIL_SMTP_USER: ${{ secrets.MAIL_SMTP_USER }}
+          MAIL_SMTP_PASS: ${{ secrets.MAIL_SMTP_PASS }}
+          MAIL_VAN: ${{ secrets.MAIL_VAN }}
+        run: |
+          pip install -q pywebpush==2.5.0
+          cd tools && python feedback_melding.py

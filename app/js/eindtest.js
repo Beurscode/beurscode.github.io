@@ -7,11 +7,14 @@ import { speler, getalId, geluid } from './audio.js';
 import { pasIn } from './level.js';
 import * as data from './data.js';
 import * as meting from './meting.js';
+import * as feedback from './feedback.js';
 import { KLUIS_BEDRAG } from './config.js';
 import { toonKaartje } from './kaartje.js';
 
 export async function speelEindtest({ profiel, gebruiker, levels, naarHuis, naarLevel }) {
   const E = await fetch('content/eindtest.json').then((r) => r.json());
+  let fbVraag = null;
+  feedback.zetBron(() => ({ level: 17, onderdeel: meting.huidig()?.replace('eindtest-', '') || 'eindtest', vraag: document.querySelector('.optie') ? fbVraag : null }));
   const T = E.teksten;
   const verdieping = profiel.niveau === 'verdieping';
   let opruimen = null;
@@ -27,7 +30,7 @@ export async function speelEindtest({ profiel, gebruiker, levels, naarHuis, naar
         h('button', { class: 'sluit', 'aria-label': 'Eindtest stoppen', onclick: stoppen }, svg('sluit', 18)),
         voortgang ? h('div', { class: 'balkjes', 'aria-hidden': 'true' }, Array.from({ length: E.aantal }, (_, i) => h('i', { class: i < voortgang ? 'aan' : '' }))) : h('div', { style: { flex: 1 } }),
         voortgang ? h('span', { class: 'levelnaam' }, `${voortgang}/${E.aantal}`) : null,
-        stemKnop()),
+        feedback.knop(), stemKnop()),
       h('span', { class: 'levelnaam' }, '🔑 Eindtest · de sleutel naar je startkapitaal'));
     toon(h('main', { class: `scherm les ${klasse}` }, kop, blok, slot, knoppen));
     return {
@@ -125,6 +128,7 @@ export async function speelEindtest({ profiel, gebruiker, levels, naarHuis, naar
     const toonVraag = () => {
       if (i >= vragen.length) return resultaat(vragen, antwoorden);
       const v = vragen[i];
+      fbVraag = v.code;
       const P = pagina({ stemming: 'denkt', voortgang: i + 1 });
       P.blok.vervang(v.vraag, { stemming: 'denkt', label: v.thema.naam });
       const getoondOp = meting.actiefMs();

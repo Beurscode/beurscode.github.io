@@ -2,7 +2,7 @@
 
 ## 1. Databank klaarzetten (één keer)
 1. Ga naar Supabase › SQL Editor › New query. Plak `supabase/statistieken.sql` en klik Run.
-2. Plak in een nieuwe query `supabase/meting.sql` en klik Run. Dat is de uitgebreide meting. Beide bestanden mag je opnieuw uitvoeren, in elke volgorde.
+2. Plak in een nieuwe query `supabase/meting.sql` en klik Run. Dat is de uitgebreide meting. Doe daarna hetzelfde met `supabase/feedback.sql` (de feedbackknop). Alle bestanden mag je opnieuw uitvoeren.
 3. Maak een nieuwe query met je eigen sterk wachtwoord en klik Run. Bewaar het wachtwoord enkel in je wachtwoordbeheerder.
    `alter role dashboard_lezer with password 'jouw-sterk-wachtwoord';`
 4. Ga naar Supabase › Connect (bovenaan) › Session pooler. Noteer de host (bijvoorbeeld aws-0-eu-central-1.pooler.supabase.com) en de poort (5432).
@@ -37,7 +37,7 @@ De leesaccount ziet enkel het schema `dashboard`, nooit de tabellen zelf. Er sta
 ### Per account en per gezin
 | Overzicht | Wat erin staat |
 |---|---|
-| `dashboard.spelersprofiel` | Eén rij per account met gezin, rol (kind, ouder, beheerder), leeftijd, niveau, begeleider, kleur, aanmaakdatum, levels af, sterren, getallen, eindtest (geslaagd, beste score, pogingen), startkapitaal verdeeld, bezoeken, actieve minuten en dagen, laatst actief, dagen stil, % juist, seintjes aan, toestel, besturingssysteem en browser. Ook beheerder en testaccounts: filter op `telt_mee`. |
+| `dashboard.spelersprofiel` | Eén rij per account met gezin, rol (kind, ouder, beheerder), leeftijd, niveau, coach (vrouw of man) en de naam die de speler hem of haar gaf, kleurthema, stem aan of uit en licht of donker (laatst gekend), aanmaakdatum, levels af, sterren, getallen, eindtest (geslaagd, beste score, pogingen), startkapitaal verdeeld, bezoeken, actieve minuten en dagen, laatst actief, dagen stil, % juist, seintjes aan, toestel, besturingssysteem en browser. Ook beheerder en testaccounts: filter op `telt_mee`. |
 | `dashboard.gezinnen` | Per gezin: aantal kinderen, of de ouder meespeelt, gemiddeld aantal levels af, eindtest geslaagd, actieve minuten samen en of een tweede ouder het rapport krijgt |
 
 Koppel in Looker Studio met de kolom `speler` (of `gezin`) aan elk ander overzicht, via "Gegevens samenvoegen". Zo kan je bijvoorbeeld de stopplaatsen per leeftijd of per gezin bekijken.
@@ -55,12 +55,19 @@ Koppel in Looker Studio met de kolom `speler` (of `gezin`) aan elk ander overzic
 | 8. Meldingen en mails | `dashboard.meldingen` (per maand: aangezet, geweigerd, uitgezet, aangetikt, verstuurde pushmeldingen en mails) |
 | 9. Fouten | `dashboard.foutgroepen` |
 | 10. Techniek | `dashboard.techniek` (versie, toestel, besturingssysteem, browser, schermklasse, mediane laadtijd) |
+| 11. Feedback | `dashboard.feedback` (één rij per melding: tijd, speler, soort, uitleg, plaats, level, onderdeel, zin of vraag, toestel, besturingssysteem, browser, licht of donker, opgelost), `dashboard.feedback_per_plaats` (aantal meldingen, spelers en open meldingen per level of scherm, onderdeel en soort) |
+
+### Feedback koppelen aan het gebruik
+- Voeg `dashboard.feedback` samen met `dashboard.spelersprofiel` op `speler`: zo zie je bij elke melding de leeftijd, het niveau en het gezin.
+- Zet `dashboard.feedback_per_plaats` naast `dashboard.levelgebruik` en `dashboard.stopplaatsen_detail`: veel meldingen én veel stops op dezelfde plaats wijzen op een probleem.
+- De kolom `plaats` (bv. `L3 · blok2 · zin l3-b2-1` of `L3 · vraag B4`) is dezelfde als in de app (Ik › Beheer › Feedback). Met de zin- of vraagcode vind je de tekst meteen terug in de lesteksten of de vragenbank.
+- Soorten: `tekst` (tekst klopt niet), `werkt_niet`, `geluid`, `te_moeilijk` (te moeilijk of onduidelijk), `te_makkelijk` (te gemakkelijk of saai), `idee`.
 
 ### De eerste overzichten (blijven werken)
 `dashboard.dagelijks`, `dashboard.levels`, `dashboard.stopplaatsen`, `dashboard.vragen`, `dashboard.eindtest`, `dashboard.bonus`, `dashboard.gezinslinks`, `dashboard.toestellen`, `dashboard.spelers` en `dashboard.fouten`. Ze tellen de beheerder en testaccounts nog mee. Gebruik `dashboard.spelers_echt` voor de spelerslijst zonder die accounts.
 
 ## 4. Bewaren
-Na 12 maanden maakt de dagelijkse taak de gebruiksgegevens anoniem. Ze worden niet gewist: de koppeling met de speler verdwijnt, de cijfers blijven. Bij het wissen van een account gebeurt dat meteen. Daarna staan die gegevens nog in de overzichten, zonder schuilnaam.
+Na 12 maanden maakt de dagelijkse taak de gebruiksgegevens en de feedbackmeldingen anoniem. Ze worden niet gewist: de koppeling met de speler verdwijnt, de cijfers blijven. Bij het wissen van een account gebeurt dat meteen. Daarna staan die gegevens nog in de overzichten, zonder schuilnaam.
 
 Let op: zodra je bij de lancering de namen uitzet, krijgt elke speler een schuilnaam die met een geheime waarde in de databank berekend wordt. Die is anders dan de schuilnaam van voor `meting.sql`.
 

@@ -45,7 +45,7 @@ function schermKlasse() {
   return b < 360 ? 'klein' : b < 400 ? 'gewoon' : b < 600 ? 'groot' : 'tablet';
 }
 const beginscherm = () => { try { return matchMedia('(display-mode: standalone)').matches || navigator.standalone === true; } catch { return false; } };
-const techniek = () => ({ versie: BOUW, os: besturing(), browser: browserNaam(), scherm_klasse: schermKlasse(), toestel: toestel() });
+export const techniek = () => ({ versie: BOUW, os: besturing(), browser: browserNaam(), scherm_klasse: schermKlasse(), toestel: toestel() });
 
 // --- Wie is ingelogd (rechtstreeks uit de bewaarde sessie, zonder te wachten) ---
 function sessie() {
@@ -94,15 +94,16 @@ function sluitScherm() {
 }
 // Een scherm: altijd een vaste naam (nooit een naam of tekst van de speler).
 export function scherm(naam) {
-  if (!aan) return;
+  const n = String(naam || '').slice(0, 40);
+  if (!aan) { huidigScherm = n; return; } // ook zonder meting: de feedbackknop wil weten waar de speler is
   try {
-    const n = String(naam || '').slice(0, 40);
     if (n === huidigScherm) return;
     sluitScherm(); huidigScherm = n; schermSinds = actiefMs();
     if (bezoek) { bezoek.laatste_scherm = n; bezoek.vuil = true; bewaarBezoek(); }
   } catch { /* niets */ }
 }
 export const huidig = () => huidigScherm;
+export const bezoekId = () => bezoek?.id || null;
 
 // --- Gebeurtenissen ---
 let huidigLevel = null;

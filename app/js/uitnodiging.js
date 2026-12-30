@@ -217,6 +217,7 @@ export function privacyInhoud() {
       'Een wachtwoord, versleuteld opgeslagen: niemand kan het lezen, ook de beheerder niet.',
       'De voornaam en het geboortejaar van het kind, en de keuzes in de app (kleur, begeleider).',
       'De voortgang in de app: welke levels af zijn, de antwoorden op de vragen en de getallen van de kluis. Bij het startkapitaal ook de gekozen verdeling.',
+      'Meldingen via de feedbackknop: wat er aan de hand is, de korte uitleg als die geschreven wordt, de plaats in de app en het soort toestel.',
       ...(meting.aan ? ['Hoe de app gebruikt wordt: wanneer en hoe lang ze openstaat, welke schermen bekeken worden, hoe lang een antwoord duurt, welke keuzes in de oefeningen gemaakt worden en welke fouten er in de app optreden. Daarbij ook het soort toestel, het besturingssysteem, de browser en de grootte van het scherm, in grove klassen.'] : [])),
     blok('Meldingen op de gsm', 'Zet je kind zelf een seintje voor het maandrapport aan, dan bewaren we het technische adres van dat toestel. De melding loopt via de dienst van de browser of telefoon (bijvoorbeeld Google of Apple), versleuteld. Uitzetten kan altijd bij ‘Ik’; dan wissen we dat adres.'),
     blok('Waarvoor?',
@@ -224,7 +225,7 @@ export function privacyInhoud() {
       ...(meting.aan ? [
         'We houden bij hoe de app gebruikt wordt, om ze te verbeteren: waar spelers vastlopen of stoppen, welke vragen moeilijk zijn, wat te lang duurt en waar fouten zitten. Die gegevens horen bij het account, zodat we zien hoe iemand door de app gaat.',
         'Beurscode is nog in een testfase. Zolang dat zo is, staat in onze overzichten de voornaam, zodat we feedback van een speler kunnen vergelijken met wat er in de app gebeurde. Enkel de beheerder ziet die overzichten. Bij de echte lancering vervangen we de voornaam door een schuilnaam.',
-        'We bewaren geen IP-adres en geen locatie, maken geen schermopnames, bewaren geen toetsaanslagen of vrije tekst en gebruiken geen externe trackers. Van de e-mails houden we enkel bij of ze verstuurd zijn, niet of ze geopend worden.',
+        'We bewaren geen IP-adres en geen locatie, maken geen schermopnames, bewaren geen toetsaanslagen en geen vrije tekst, behalve de uitleg die iemand zelf via de feedbackknop stuurt, en gebruiken geen externe trackers. Van de e-mails houden we enkel bij of ze verstuurd zijn, niet of ze geopend worden.',
         'Na 12 maanden, of als het account gewist wordt, maken we de gebruiksgegevens anoniem: ze zijn dan niet meer aan een persoon gekoppeld.',
         'We gebruiken de gegevens niet voor reclame, nemen er geen automatische beslissingen mee over je kind, en verkopen of delen ze met niemand.']
       : ['We houden ook bij hoe de app gebruikt wordt, bijvoorbeeld welke levels gestart en afgewerkt worden, hoe lang dat duurt en op welk soort toestel. Dat gebruiken we enkel om de app te verbeteren. Na 12 maanden, of als het account gewist wordt, maken we die gegevens anoniem: ze zijn dan niet meer aan een persoon gekoppeld. We gebruiken geen externe trackers.',

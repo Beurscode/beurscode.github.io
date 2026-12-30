@@ -11,6 +11,7 @@ import { meldingVak } from './melding.js';
 import { moetInstalleren, installeerScherm, opBeginscherm, isIos, stappen, gezinscode, codeUit } from './installeren.js';
 import * as data from './data.js';
 import * as meting from './meting.js';
+import * as feedback from './feedback.js';
 import { VERSIE, ENQUETE_URL, NAAM, BASELINE } from './config.js';
 
 const THEMAS = [
@@ -456,10 +457,59 @@ async function beheer() { meting.scherm('beheer');
     h('div', { style: { display: 'flex', alignItems: 'center', gap: '10px' } },
       h('button', { class: 'sluit', 'aria-label': 'Terug', onclick: ik }, svg('terug', 18)),
       h('div', {}, h('h2', {}, 'Beheer'), h('span', { class: 'klein' }, 'Alleen voor de beheerder'))),
+    await feedbackKaart(spelers),
     await uitnodigingenKaart(beheer),
     h('h3', { style: { margin: '6px 0 0' } }, 'Spelers'),
     h('p', { class: 'klein', style: { margin: 0 } }, 'Geef elke speler een naam die jij herkent, en kies basis of verdieping. Koppel bestaande accounts aan een gezin, zodat ze hun startkapitaal kunnen vergelijken. Wie je als ouder koppelt, krijgt ook de rapporten van de kinderen per e-mail. Basis en extra tonen de score bij de eerste poging.'),
     rijen), navBalk('ik', ga));
+}
+
+// Beheer › Feedback: de meldingen van de feedbackknop, nieuwste eerst.
+async function feedbackKaart(spelers) {
+  let n = null;
+  try { n = (await data.laadFeedback()).filter((f) => !f.opgelost).length; } catch (e) { n = null; }
+  return h('button', { class: 'kaart', type: 'button', onclick: () => feedbackLijst(spelers), style: { display: 'flex', justifyContent: 'space-between', alignItems: 'center', textAlign: 'left', font: 'inherit', color: 'inherit', cursor: 'pointer' } },
+    h('div', {}, h('strong', {}, 'Feedback'), h('div', { class: 'klein' }, n === null ? 'Nog niet beschikbaar' : n ? `${n} open melding${n === 1 ? '' : 'en'}` : 'Geen open meldingen')),
+    h('span', { 'aria-hidden': 'true', style: { transform: 'rotate(180deg)', display: 'inline-flex' } }, svg('terug', 18)));
+}
+async function feedbackLijst(spelers) { meting.scherm('beheer-feedback');
+  let lijst = [];
+  try { lijst = await data.laadFeedback(); } catch (e) { toast(e.message); return; }
+  let toonOpgelost = false;
+  const lijstVak = h('div', { style: { display: 'flex', flexDirection: 'column', gap: '10px' } });
+  const wie = (id) => {
+    const s = spelers.find((x) => x.id === id);
+    if (!s) return 'verwijderd account';
+    const leeftijd = s.geboortejaar ? `${new Date().getFullYear() - s.geboortejaar} j` : null;
+    return [s.weergavenaam || s.voornaam || 'speler', s.rol === 'kind' ? null : s.rol, leeftijd, s.niveau].filter(Boolean).join(' · ');
+  };
+  const wanneer = (t) => new Date(t).toLocaleString('nl-BE', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+  const teken = () => {
+    const zicht = lijst.filter((f) => toonOpgelost || !f.opgelost);
+    lijstVak.replaceChildren(...(zicht.length ? zicht.map((f) => {
+      const knopOpgelost = h('button', { class: 'knop tweede', type: 'button', style: { minHeight: '40px', flex: 1 }, onclick: async () => {
+        try { await data.zetOpgelost(f.id, !f.opgelost); f.opgelost = !f.opgelost; toast(f.opgelost ? 'Opgelost' : 'Terug open'); teken(); } catch (e) { toast(e.message); }
+      } }, f.opgelost ? 'Terug openzetten' : 'Opgelost');
+      const kopieer = h('button', { class: 'knop tweede', type: 'button', style: { minHeight: '40px', flex: 1 }, onclick: async () => {
+        try { await navigator.clipboard.writeText(f.plaats || ''); toast('Plaats gekopieerd'); } catch { toast(f.plaats || ''); }
+      } }, 'Kopieer plaats');
+      return h('div', { class: 'kaart', style: { display: 'flex', flexDirection: 'column', gap: '6px', opacity: f.opgelost ? 0.6 : 1 } },
+        h('div', { style: { display: 'flex', justifyContent: 'space-between', gap: '8px' } }, h('strong', {}, feedback.soortNaam(f.soort)), h('span', { class: 'klein' }, wanneer(f.tijd))),
+        f.tekst ? h('p', { style: { margin: 0 } }, f.tekst) : null,
+        h('span', { class: 'fb-plaats', style: { alignSelf: 'flex-start' } }, f.plaats || f.scherm || 'app'),
+        h('span', { class: 'klein' }, wie(f.speler)),
+        h('span', { class: 'klein' }, [f.toestel, f.os, f.browser, f.kleur, f.versie].filter(Boolean).join(' · ')),
+        h('div', { style: { display: 'flex', gap: '8px' } }, knopOpgelost, kopieer));
+    }) : [h('p', { class: 'klein' }, toonOpgelost ? 'Nog geen meldingen.' : 'Geen open meldingen.')]));
+  };
+  const schakel = h('label', { class: 'klein', style: { display: 'flex', gap: '8px', alignItems: 'center' } },
+    h('input', { type: 'checkbox', onchange: (e) => { toonOpgelost = e.target.checked; teken(); } }), 'Ook opgeloste tonen');
+  teken();
+  toon(h('main', { class: 'scherm met-nav' },
+    h('div', { style: { display: 'flex', alignItems: 'center', gap: '10px' } },
+      h('button', { class: 'sluit', 'aria-label': 'Terug', onclick: beheer }, svg('terug', 18)),
+      h('div', {}, h('h2', {}, 'Feedback'), h('span', { class: 'klein' }, 'Nieuwste eerst'))),
+    schakel, lijstVak), navBalk('ik', ga));
 }
 
 // ---------------------------------------------------------------------------
@@ -478,7 +528,8 @@ async function start() {
   data.wachtrijLegen();
   meting.wisselSpeler();
   data.zetMeldSpeler(st.gebruiker?.id);
-  data.meld('app_geopend', { waarde: meting.aan ? { laadtijd_ms: Math.round(performance.now()), beginscherm: opBeginscherm() } : null });
+  data.meld('app_geopend', { waarde: meting.aan ? { laadtijd_ms: Math.round(performance.now()), beginscherm: opBeginscherm(),
+    stem_aan: !speler.uit, kleurmodus: matchMedia('(prefers-color-scheme: dark)').matches ? 'donker' : 'licht' } : null });
   const verder = () => {
     if (!st.profiel.onboarding_klaar) welkom();
     else if (!st.profiel.voornaam || !st.profiel.geboortejaar) overJou({ verder: leerpad });
@@ -560,6 +611,7 @@ async function opstart() {
   window.addEventListener('unhandledrejection', (e) => meldFout(e.reason?.message || e.reason, 'promise'));
   st.gebruiker = await data.huidigeGebruiker();
   meting.start({ laadtijdMs: performance.now() });
+  feedback.vasteKnop();
   const uitnodiging = new URLSearchParams(location.search).get('uitnodiging');
   if (uitnodiging) {
     data.zetMeldSpeler(st.gebruiker?.id); data.meld('link_geopend', { waarde: { code: uitnodiging.slice(0, 40) } });
