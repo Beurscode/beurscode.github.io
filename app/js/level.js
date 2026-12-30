@@ -27,6 +27,26 @@ const leesTijd = (tekst) => Math.max(2500, (String(tekst).split(/\s+/).length / 
 // minstens zo lang te zien was, zodat zijn animatie kon afspelen.
 const ALINEAS_PER_RUST = 3;
 const MIN_BEELD_MS = 4000;
+// Kijkmoment: tijdens een animatie zwijgt de begeleider en krijgt het beeld een gouden randje. Hooguit zo lang.
+const MAX_KIJK_MS = 8000;
+// Tijd tussen twee stappen van een animatie, als het beeld er zelf geen opgeeft (om een pauze niet voor het einde te houden).
+const STAP_MS = { teller: 1000, verloop: 2200, honderd: 3200, ranglijst: 2600, periodes: 2600, 'mandje-teller': 1100 };
+const beweegt = (el) => !!el?.start && !!el.querySelector?.('.speelknop');
+// Wacht tot er in het beeld niets meer verandert (of tot MAX_KIJK_MS). Geeft een functie terug om ermee te stoppen.
+function kijkMoment(el, beeld, klaar) {
+  const stil = Math.max(900, (beeld?.tempo || STAP_MS[beeld?.type || beeld] || 0) + 300);
+  const begin = Date.now(); let laatst = begin;
+  el.classList.add('kijk');
+  const kijker = new MutationObserver(() => { laatst = Date.now(); });
+  kijker.observe(el, { subtree: true, childList: true, characterData: true, attributes: true });
+  const loopt = () => (el.getAnimations?.({ subtree: true }) || []).some((a) => a.playState === 'running' && Number.isFinite(a.effect?.getComputedTiming().endTime));
+  const stop = () => { clearInterval(tik); kijker.disconnect(); el.classList.remove('kijk'); };
+  const tik = setInterval(() => {
+    if (loopt()) laatst = Date.now();
+    if (Date.now() - laatst >= stil || Date.now() - begin >= MAX_KIJK_MS || !el.isConnected) { stop(); klaar(); }
+  }, 150);
+  return stop;
+}
 
 // Het vak voor het beeld krimpt mee als het scherm te klein is, zodat je niet hoeft te scrollen.
 export function pasIn(slot) {
@@ -266,7 +286,7 @@ export async function speelLevel({ inhoud, profiel, gebruiker, levels, naarHuis,
   function tekenLes(lijst, klaar, opties) {
     const P = pagina(opties);
     let i = -1; let beeldNaam = null; let teStarten = null; let wacht = null;
-    let sindsRust = 0; let beeldSinds = Date.now(); let puntjes = null; let keuzeOpen = null; // keuzeOpen: een beeld waarin je nog moet kiezen
+    let sindsRust = 0; let beeldSinds = Date.now(); let puntjes = null; let stopKijk = null; let keuzeOpen = null; // keuzeOpen: een beeld waarin je nog moet kiezen
     let beeldMeting = null; // welk beeld (animatie) er staat, en sinds wanneer (actieve tijd)
     const sluitBeeld = () => {
       if (!beeldMeting) return;
@@ -284,9 +304,13 @@ export async function speelLevel({ inhoud, profiel, gebruiker, levels, naarHuis,
     const naZin = (reden) => {
       if (reden === 'gestopt' || !P.blok.isConnected) return;
       const door = () => {
-        if (teStarten?.start) { teStarten.start(); beeldSinds = Date.now(); }
-        teStarten = null;
+        const el = teStarten; teStarten = null;
         sindsRust++;
+        if (el?.start) { el.start(); beeldSinds = Date.now(); }
+        // Eerst kijken, dan pas verder praten (of de beurt aan de speler geven).
+        if (beweegt(el)) stopKijk = kijkMoment(el, beeldNaam, () => { stopKijk = null; naBeeld(); }); else naBeeld();
+      };
+      const naBeeld = () => {
         const nz = lijst[i + 1];
         const rust = () => { verderKnop.classList.add('wenkt'); puntjes?.classList.add('klaar'); };
         // Rustpunt: op het einde, na ALINEAS_PER_RUST alinea's, of waar de inhoud dat vraagt (wachtVoor).
@@ -302,6 +326,7 @@ export async function speelLevel({ inhoud, profiel, gebruiker, levels, naarHuis,
     };
     function volgende() {
       clearTimeout(wacht);
+      stopKijk?.(); stopKijk = null;
       if (!P.blok.isConnected) return;
       verderKnop.classList.remove('wenkt');
       teStarten?.start?.(); // wie doorspringt, ziet het vorige beeld toch nog bewegen
@@ -324,11 +349,12 @@ export async function speelLevel({ inhoud, profiel, gebruiker, levels, naarHuis,
         }
       }
       P.blok.zeg(z, naZin);
-      // Drie rustige puntjes achter de zin als er vanzelf nog tekst volgt. Bij de laatste zin, of als je eerst op
-      // 'Verder' moet tikken, staan ze er niet: dan is dit voorlopig alle tekst.
+      // Drie rustige puntjes achter de zin als er vanzelf nog tekst volgt. Bij de laatste zin, als je eerst op
+      // 'Verder' moet tikken of als er eerst een animatie komt, staan ze er niet. Zo heeft elk signaal één betekenis:
+      // puntjes = er komt tekst, gouden randje = kijk naar het beeld, 'Verder' licht op = jouw beurt.
       puntjes?.remove(); puntjes = null;
       const nz = lijst[i + 1];
-      if (nz && !nz.wachtVoor && !keuzeOpen && sindsRust + 1 < ALINEAS_PER_RUST) {
+      if (nz && !nz.wachtVoor && !keuzeOpen && !beweegt(teStarten) && sindsRust + 1 < ALINEAS_PER_RUST) {
         puntjes = h('span', { class: 'puntjes', 'aria-hidden': 'true' }, h('i'), h('i'), h('i'));
         P.blok.ballon.querySelector('.zin:last-child')?.append(puntjes);
       }
@@ -336,11 +362,12 @@ export async function speelLevel({ inhoud, profiel, gebruiker, levels, naarHuis,
     // Stem aan of uit tijdens het lezen: uit = verder op leestijd, aan = de huidige zin opnieuw.
     const weg = speler.opWissel((uit) => {
       if (!P.blok.isConnected) { weg(); return; }
+      if (stopKijk) return; // de zin is al uit: na de animatie gaat het vanzelf verder
       clearTimeout(wacht);
       if (uit) naZin('stil');
       else setTimeout(() => { if (!speler.speelt && !speler.gepauzeerd) P.blok.spreek(); }, 0); // al verder gelezen: de huidige zin
     });
-    function stopAlles() { clearTimeout(wacht); weg(); }
+    function stopAlles() { clearTimeout(wacht); stopKijk?.(); stopKijk = null; weg(); }
     opruimen = stopAlles;
     volgende();
   }
