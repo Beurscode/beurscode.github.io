@@ -86,7 +86,7 @@ const tweeBalken = (a, b, na, nb) => h('div', { class: 'twee' }, h('div', {}, ba
 
 // ---------- Stand en filters ----------
 let ruw = null; const inhoud = {}; const eindtest = {}; let themas = []; let titels = {}; let wijzigingen = []; let extra = {}; const open = new Set(); let geladen = 0; let bezig = false;
-const START = { periode: '30', sinds: '', niveau: '', rol: 'kind', leeftijd: '', k: '' };
+const START = { periode: '30', sinds: '', rol: 'kind', leeftijd: '', k: '' };
 let F = { ...START }; try { F = { ...F, ...JSON.parse(localStorage.getItem('kdk-cijfers-filter') || '{}') }; } catch { /* standaard */ }
 let sorteer = { k: 'juist', op: true }; let vraagLevel = '';
 const LEEFTIJD = { '-12': [0, 12], '13-14': [13, 14], '15-17': [15, 17], '18+': [18, 200] };
@@ -94,7 +94,7 @@ function filter() {
   const nu = Math.floor(Date.now() / 1000) + 60; const begin = R.dagBegin(nu); const eersteT = Math.min(nu - R.DAG, ...ruw.spelers.map((s) => s.sinds));
   let van = F.periode === '7' ? begin - 6 * R.DAG : F.periode === '30' ? begin - 29 * R.DAG : F.periode === 'sinds' && F.sinds ? new Date(`${F.sinds}T00:00:00`).getTime() / 1000 : R.dagBegin(eersteT);
   if (!(van < nu)) van = begin;
-  const l = LEEFTIJD[F.leeftijd]; const ks = new Set(ruw.spelers.filter((s) => (!F.niveau || s.niveau === F.niveau) && (!F.rol || (F.rol === 'ouder') === (s.rol === 'ouder')) && (!l || (s.leeftijd >= l[0] && s.leeftijd <= l[1])) && (!F.k || String(s.k) === F.k)).map((s) => s.k));
+  const l = LEEFTIJD[F.leeftijd]; const ks = new Set(ruw.spelers.filter((s) => (!F.rol || (F.rol === 'ouder') === (s.rol === 'ouder')) && (!l || (s.leeftijd >= l[0] && s.leeftijd <= l[1])) && (!F.k || String(s.k) === F.k)).map((s) => s.k));
   const alleen = ks.size < ruw.spelers.length;
   return { nu, van, tot: nu, ks, alleen, vorig: F.periode === 'alles' ? null : { van: van - (nu - van), tot: van } };
 }
@@ -104,7 +104,7 @@ function filterbalk() {
   const anders = Object.keys(START).some((k) => k !== 'sinds' && F[k] !== START[k]);
   return h('div', { class: 'filters' }, kiezer('Periode', 'periode', [['7', 'Laatste 7 dagen'], ['30', 'Laatste 30 dagen'], ['alles', 'Alles'], ['sinds', 'Sinds een datum']]),
     F.periode === 'sinds' ? h('label', {}, h('span', {}, 'Vanaf'), h('input', { type: 'date', value: F.sinds, max: new Date().toISOString().slice(0, 10), onchange: zet('sinds') })) : null,
-    kiezer('Wie', 'rol', [['', 'Iedereen'], ['kind', 'Kinderen'], ['ouder', 'Ouders']]), kiezer('Versie', 'niveau', [['', 'Alle'], ['basis', 'Basis'], ['verdieping', 'Verdieping']]),
+    kiezer('Wie', 'rol', [['', 'Iedereen'], ['kind', 'Kinderen'], ['ouder', 'Ouders']]),
     kiezer('Leeftijd', 'leeftijd', [['', 'Alle'], ['-12', 'Tot 12 jaar'], ['13-14', '13 en 14 jaar'], ['15-17', '15 tot 17 jaar'], ['18+', '18 en ouder']]),
     kiezer('Speler', 'k', [['', 'Alle'], ...[...ruw.spelers].sort((a, b) => kort(a.naam).localeCompare(kort(b.naam))).map((s) => [String(s.k), kort(s.naam)])]),
     anders ? h('button', { onclick: () => { F = { ...START }; localStorage.removeItem('kdk-cijfers-filter'); teken(); } }, 'Wis filters') : null);
@@ -145,14 +145,14 @@ function spelers(P) {
   return h('div', { class: 'raster' },
     kaart('Waar staan ze?', null, { breed: 1 }, h('div', { class: 'tegels klein' }, groepen.map((g) => h('div', { class: 'tegel vlak' }, h('b', {}, getal(lijst.filter((x) => x.groep === g).length)), h('span', {}, g), h('small', { class: 'zacht' }, UITLEG[g]))))),
     kaart('Alle spelers', 'Tik op een speler voor de resultaten per level en per vraag. Speeltijd volgt de gekozen periode, de rest toont de stand van nu.', { breed: 1 }, lijst.length ? tabel(kop, lijst.flatMap((x) => { const s = x.s;
-      return openRij([[h('b', {}, kort(s.naam)), h('div', { class: 'zacht' }, [s.rol, s.leeftijd && `${s.leeftijd} jaar`, s.niveau].filter(Boolean).join(' · '))], h('span', { class: `label g-${x.groep.split(' ')[0]}` }, x.groep), [geleden(x.laatst), x.scherm && h('div', { class: 'zacht' }, scherm(x.scherm))], h('div', { style: { minWidth: '100px' } }, `${s.levels_af} van 16`, balk(100 * s.levels_af / 16)), h('span', { class: s.antwoorden < R.MIN ? 'grijs' : null }, proc(s.pct_juist)), getal(s.sterren), duur(x.min)], kop, `s${s.k}`, () => spelerDetail(s)); })) : leeg('Geen spelers in deze groep. Wis de filters bovenaan.')),
+      return openRij([[h('b', {}, kort(s.naam)), h('div', { class: 'zacht' }, [s.rol, s.leeftijd && `${s.leeftijd} jaar`].filter(Boolean).join(' · '))], h('span', { class: `label g-${x.groep.split(' ')[0]}` }, x.groep), [geleden(x.laatst), x.scherm && h('div', { class: 'zacht' }, scherm(x.scherm))], h('div', { style: { minWidth: '100px' } }, `${s.levels_af} van 16`, balk(100 * s.levels_af / 16)), h('span', { class: s.antwoorden < R.MIN ? 'grijs' : null }, proc(s.pct_juist)), getal(s.sterren), duur(x.min)], kop, `s${s.k}`, () => spelerDetail(s)); })) : leeg('Geen spelers in deze groep. Wis de filters bovenaan.')),
     kaart('Per gezin', 'Hoe ver de kinderen staan, en of de ouder meespeelt.', { breed: 1 }, gez.length ? tabel(['Gezin', 'Kinderen', 'Ouder speelt mee', { t: 'Levels klaar per kind', r: 1 }, { t: 'Samen gespeeld', r: 1 }, 'Laatst actief'], gez.map(([g, r]) => { const kind = r.filter((s) => s.rol === 'kind'); return [kort(g), kind.map((s) => kort(s.naam)).join(', ') || '–', r[0].ouder_speelt_mee ? 'ja' : 'nee', getal(R.gem(kind.map((s) => s.levels_af)), 1), duur(R.som(r.map((s) => s.actieve_minuten)) * 60), geleden(Math.max(...r.map((s) => R.stand(s, ruw, f.nu).laatst || 0)) || null)]; })) : leeg('Nog geen gezinnen in deze groep.')));
 }
 function spelerDetail(s) {
   const vg = ruw.voortgang.filter((v) => v.k === s.k); const an = ruw.antwoorden.filter((a) => a.k === s.k); const tijd = (n) => R.mediaan(ruw.ev.filter((e) => e.k === s.k && e.soort === 'level_afgewerkt' && e.level === n).map((e) => Number(e.w.actief_s)));
   const mis = an.filter((a) => a.juist === false && (a.soort === 'basis' || a.soort === 'extra')).reverse(); const st = s.stem_aan === null || s.stem_aan === undefined ? null : s.stem_aan ? 'stem aan' : 'stem uit';
   return h('div', { class: 'binnen' }, h('p', { class: 'zacht' }, [`account sinds ${dagmaand(s.sinds)}`, s.gezin && `gezin ${kort(s.gezin)}`, `coach: ${s.begeleider || '–'}${s.coach_naam ? ` (${s.coach_naam})` : ''}`, st, s.kleurmodus, s.os, s.op_beginscherm ? 'app op het beginscherm' : 'in de browser', s.seintjes_aan ? 'seintjes aan' : 'seintjes uit'].filter(Boolean).join(' · ')),
-    vg.length ? tabel(['Level', 'Sterren', { t: 'Basisvragen', r: 1 }, { t: 'Verdieping', r: 1 }, { t: 'Herhaald', r: 1 }, { t: 'Tijd', r: 1 }, 'Klaar op'], vg.map((v) => [levelNaam(v.level), v.level <= 16 && v.sterren ? '★'.repeat(v.sterren) : '–', v.bt ? `${v.bj}/${v.bt}` : '–', v.et ? `${v.ej}/${v.et}` : '–', v.level === 17 ? mv(v.herhaald, 'poging', 'pogingen') : v.herhaald ? 'ja' : 'nee', duur(tijd(v.level)), v.af && v.t ? dagmaand(v.t) : '–'])) : leeg('Nog geen level afgewerkt.'),
+    vg.length ? tabel(['Level', 'Sterren', { t: 'Vragen', r: 1 }, { t: 'Extra (vroeger)', r: 1 }, { t: 'Herhaald', r: 1 }, { t: 'Tijd', r: 1 }, 'Klaar op'], vg.map((v) => [levelNaam(v.level), v.level <= 16 && v.sterren ? '★'.repeat(v.sterren) : '–', v.bt ? `${v.bj}/${v.bt}` : '–', v.et ? `${v.ej}/${v.et}` : '–', v.level === 17 ? mv(v.herhaald, 'poging', 'pogingen') : v.herhaald ? 'ja' : 'nee', duur(tijd(v.level)), v.af && v.t ? dagmaand(v.t) : '–'])) : leeg('Nog geen level afgewerkt.'),
     mis.length ? [h('h3', {}, `Fout bij de eerste keer (${mis.length})`), h('div', { class: 'lijst' }, mis.slice(0, 12).map((a) => h('div', { class: 'item' }, h('span', { class: 'zacht' }, `${levelNaam(a.level)}${a.soort === 'extra' ? ' · verdieping' : ''} · ${dagmaand(a.t)}`), h('div', {}, vraagTekst(a.level, a.vraag)?.vraag || a.vraag), h('div', { class: 'zacht' }, `Koos: ${a.gekozen || '–'}`))), mis.length > 12 ? h('p', { class: 'zacht' }, `En nog ${mis.length - 12} oudere.`) : null)] : null);
 }
 
@@ -255,7 +255,7 @@ const haal = (n) => fetch(n).then((r) => (r.ok ? r.json() : null)).catch(() => n
 async function laadInhoud() {
   if (themas.length) return; const nrs = [...Array.from({ length: 16 }, (_, i) => i + 1), 101, 102, 103];
   const [lv, et, wz, ...alle] = await Promise.all([haal('../content/levels.json'), haal('../content/eindtest.json'), haal('wijzigingen.json'), ...nrs.map((n) => haal(`../content/level${n}.json`))]);
-  nrs.forEach((n, i) => { if (alle[i]) inhoud[n] = alle[i]; }); titels = Object.fromEntries((lv?.levels || []).map((x) => [x.level, x.titel])); themas = et?.themas || []; themas.forEach((t) => [...t.basis, ...t.verdieping].forEach((q) => { eindtest[q.code] = q; }));
+  nrs.forEach((n, i) => { if (alle[i]) inhoud[n] = alle[i]; }); titels = Object.fromEntries((lv?.levels || []).map((x) => [x.level, x.titel])); themas = et?.themas || []; themas.forEach((t) => t.vragen.forEach((q) => { eindtest[q.code] = q; }));
   wijzigingen = (wz?.lijst || []).map((w) => ({ ...w, t: new Date(w.tijd).getTime() / 1000 }));
 }
 async function laad() {

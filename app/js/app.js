@@ -308,7 +308,7 @@ function leerpad() { meting.scherm('leerpad'); meting.zetLevel(null);
     return h('button', { class: `levelrij${af ? ' af' : ''}${!bonusOpen ? ' dicht' : ''}`, disabled: !bonusOpen || undefined, onclick: () => openLevel(b.level) },
       h('span', { class: 'nr' }, bonusOpen ? toonIcoon(b.badgeIcoon) : svg('slot', 16)),
       h('span', { style: { display: 'flex', flexDirection: 'column' } }, h('span', { class: 'naam' }, `Bonus ${b.level - 100}: ${b.titel}`),
-        h('span', { class: 'sub' }, bonusOpen && isBezig(b.level) ? 'Bezig' : af ? (ouder ? 'Afgewerkt' : `Badge behaald: ${b.badge}`) : et.geslaagd ? `Extra achtergrond · ${b.duur.basis} à ${b.duur.verdieping} min` : bonusOpen ? 'Open om te testen' : 'Na de eindtest')));
+        h('span', { class: 'sub' }, bonusOpen && isBezig(b.level) ? 'Bezig' : af ? (ouder ? 'Afgewerkt' : `Badge behaald: ${b.badge}`) : et.geslaagd ? `Extra achtergrond · ± ${b.duur} min` : bonusOpen ? 'Open om te testen' : 'Na de eindtest')));
   });
   // Na het eerste level: vragen of de speler een seintje wil (na 3 dagen zonder level, en later bij elk maandrapport).
   const seintje = st.voortgang.some((v) => v.level >= 1 && v.level <= 16 && v.afgewerkt) && !et.geslaagd ? meldingVak(st.gebruiker.id, { vragen: true }) : null;
@@ -404,7 +404,7 @@ function ik() { meting.scherm('ik');
   toon(h('main', { class: 'scherm met-nav' }, h('h2', {}, 'Ik'),
     h('div', { class: 'kaart', style: { display: 'flex', gap: '12px', alignItems: 'center' } },
       h('img', { class: 'avatar klein', src: avatarSrc(p), alt: '' }),
-      h('div', {}, h('b', {}, p.begeleider_naam || 'Je begeleider'), h('div', { class: 'klein' }, p.niveau === 'verdieping' ? 'Versie: verdieping' : 'Versie: basis'))),
+      h('div', {}, h('b', {}, p.begeleider_naam || 'Je begeleider'), h('div', { class: 'klein' }, 'Je begeleider'))),
     h('div', { class: 'kaart', style: { display: 'flex', flexDirection: 'column', gap: '10px' } },
       p.voornaam ? h('div', {}, h('b', {}, p.voornaam), h('div', { class: 'klein' }, p.geboortejaar ? `geboren in ${p.geboortejaar}` : '')) : null,
       h('button', { class: 'knop tweede', onclick: () => { meting.knop('ik_naam'); overJou({ verder: ik }); } }, 'Je naam of geboortejaar wijzigen'),
@@ -452,13 +452,9 @@ async function beheer() { meting.scherm('beheer');
     const laatste = af[0];
     const naamInp = h('input', { value: s.weergavenaam || '', placeholder: 'bv. Dochter', style: { minHeight: '40px', borderRadius: '10px', border: '1.5px solid var(--rand)', padding: '0 10px', background: 'var(--card)', width: '100%' },
       onchange: async (e) => { try { await data.zetWeergavenaam(s.id, e.target.value.trim()); toast('Naam bewaard'); } catch { toast('Bewaren lukte niet'); } } });
-    const niveau = h('select', { style: { minHeight: '40px', borderRadius: '10px', border: '1.5px solid var(--rand)', background: 'var(--card)', padding: '0 8px' },
-      onchange: async (e) => { try { await data.zetNiveau(s.id, e.target.value); toast('Niveau bewaard'); } catch { toast('Bewaren lukte niet'); } } },
-    h('option', { value: 'basis', selected: s.niveau === 'basis' || undefined }, 'Basis'),
-    h('option', { value: 'verdieping', selected: s.niveau === 'verdieping' || undefined }, 'Verdieping'));
     const detail = s.voortgang.sort((a, b) => a.level - b.level).map((v) => h('tr', {},
       h('td', {}, `Level ${v.level}`), h('td', {}, sterren(v.sterren)),
-      h('td', {}, `${v.basis_juist}/${v.basis_totaal}`), h('td', {}, v.extra_totaal ? `${v.extra_juist}/${v.extra_totaal}` : '–'), h('td', {}, String(v.herhalingen))));
+      h('td', {}, `${v.basis_juist}/${v.basis_totaal}`), h('td', {}, String(v.herhalingen))));
     const naamVan = s.weergavenaam || s.voornaam || 'deze speler';
     const verwijder = s.rol === 'beheerder' || s.id === st.gebruiker?.id ? null
       : h('button', { class: 'linkknop klein', type: 'button', style: { color: 'var(--fout)', alignSelf: 'flex-start' },
@@ -471,12 +467,12 @@ async function beheer() { meting.scherm('beheer');
       h('input', { type: 'checkbox', checked: s.test || undefined, onchange: async (e) => { try { await data.zetTest(s.id, e.target.checked); toast(e.target.checked ? 'Telt niet mee in de cijfers' : 'Telt weer mee in de cijfers'); } catch (err) { toast(err.message); e.target.checked = !e.target.checked; } } }),
       'testaccount (telt niet mee in de cijfers)') : null;
     return h('div', { class: 'kaart', style: { display: 'flex', flexDirection: 'column', gap: '10px' } },
-      h('div', { style: { display: 'flex', gap: '10px', alignItems: 'center' } }, naamInp, niveau),
+      h('div', { style: { display: 'flex', gap: '10px', alignItems: 'center' } }, naamInp),
       testVak,
       gezinKeuze(s),
       kaartjes ? kaartjeBeheer(s, kaartjes.find((k) => k.speler === s.id)) : null,
       h('span', { class: 'klein' }, `${s.rol === 'beheerder' ? 'Beheerder · ' : ''}${laatste ? `laatst afgewerkt: level ${laatste.level}` : 'nog geen level afgewerkt'}${s.begeleider_naam ? ` · begeleider ${s.begeleider_naam}` : ''}`),
-      detail.length ? h('table', { class: 'tabel' }, h('tr', {}, h('th', {}, ''), h('th', {}, 'Sterren'), h('th', {}, 'Basis'), h('th', {}, 'Extra'), h('th', {}, 'Herh.')), detail) : null,
+      detail.length ? h('table', { class: 'tabel' }, h('tr', {}, h('th', {}, ''), h('th', {}, 'Sterren'), h('th', {}, 'Juist'), h('th', {}, 'Herh.')), detail) : null,
       verwijder);
   });
   toon(h('main', { class: 'scherm met-nav' },
@@ -488,7 +484,7 @@ async function beheer() { meting.scherm('beheer');
       h('strong', {}, 'Cijfers'), h('div', { class: 'klein' }, 'Wie waar zit, speeltijd, moeilijke vragen en fouten')),
     await uitnodigingenKaart(beheer),
     h('h3', { style: { margin: '6px 0 0' } }, 'Spelers'),
-    h('p', { class: 'klein', style: { margin: 0 } }, 'Geef elke speler een naam die jij herkent, en kies basis of verdieping. Koppel bestaande accounts aan een gezin, zodat ze hun startkapitaal kunnen vergelijken. Wie je als ouder koppelt, krijgt ook de rapporten van de kinderen per e-mail. Basis en extra tonen de score bij de eerste poging.'),
+    h('p', { class: 'klein', style: { margin: 0 } }, 'Geef elke speler een naam die jij herkent. Koppel bestaande accounts aan een gezin, zodat ze hun startkapitaal kunnen vergelijken. Wie je als ouder koppelt, krijgt ook de rapporten van de kinderen per e-mail. ‘Juist’ toont de score bij de eerste poging.'),
     rijen), navBalk('ik', ga));
 }
 
@@ -509,7 +505,7 @@ async function feedbackLijst(spelers) { meting.scherm('beheer-feedback');
     const s = spelers.find((x) => x.id === id);
     if (!s) return 'verwijderd account';
     const leeftijd = s.geboortejaar ? `${new Date().getFullYear() - s.geboortejaar} j` : null;
-    return [s.weergavenaam || s.voornaam || 'speler', s.rol === 'kind' ? null : s.rol, leeftijd, s.niveau].filter(Boolean).join(' · ');
+    return [s.weergavenaam || s.voornaam || 'speler', s.rol === 'kind' ? null : s.rol, leeftijd].filter(Boolean).join(' · ');
   };
   const wanneer = (t) => new Date(t).toLocaleString('nl-BE', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
   const teken = () => {

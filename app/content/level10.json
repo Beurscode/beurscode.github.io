@@ -3,10 +3,7 @@
  "titel": "Geld uitlenen: obligaties",
  "badge": "Geldschieter",
  "badgeIcoon": "📜",
- "duur": {
-  "basis": 12,
-  "verdieping": 17
- },
+ "duur": 17,
  "start": {
   "visual": {
    "type": "emoji",
@@ -85,9 +82,9 @@
     }
    ],
    "vragen": [
-    "B1"
-   ],
-   "extra": []
+    "B1",
+    "V5"
+   ]
   },
   {
    "titel": "Meer risico, meer rente",
@@ -139,9 +136,12 @@
     }
    ],
    "vragen": [
-    "B2"
+    "B2",
+    "V2",
+    "V3",
+    "V4"
    ],
-   "extra": [
+   "verdieping": [
     "V2",
     "V3",
     "V4"
@@ -213,8 +213,7 @@
    "vragen": [
     "B3",
     "B4"
-   ],
-   "extra": []
+   ]
   },
   {
    "titel": "Als de rente stijgt",
@@ -239,22 +238,18 @@
      "coach": [
       {
        "id": "l10-b4-1",
-       "tekst": "Je hebt een obligatie die 2 procent rente geeft. Een jaar later geven nieuwe obligaties 4 procent. Wil iemand jouw obligatie nog kopen? Alleen als hij ze goedkoper krijgt. Daarom daalt de waarde van bestaande obligaties als de rente stijgt.",
-       "verdieping": true
+       "tekst": "Je hebt een obligatie die 2 procent rente geeft. Een jaar later geven nieuwe obligaties 4 procent. Wil iemand jouw obligatie nog kopen? Alleen als hij ze goedkoper krijgt. Daarom daalt de waarde van bestaande obligaties als de rente stijgt."
       },
       {
        "id": "l10-b4-2",
-       "tekst": "Dat gebeurde in 2022. De rente steeg snel, en een brede obligatie-ETF daalde dat jaar met meer dan 10 procent. Wie een obligatie tot het einde houdt, krijgt wel zijn geld terug, als de lener betaalt. Een obligatie-ETF heeft geen einddatum: hij herstelt vooral doordat hij daarna obligaties met een hogere rente koopt.",
-       "verdieping": true
+       "tekst": "Dat gebeurde in 2022. De rente steeg snel, en een brede obligatie-ETF daalde dat jaar met meer dan 10 procent. Wie een obligatie tot het einde houdt, krijgt wel zijn geld terug, als de lener betaalt. Een obligatie-ETF heeft geen einddatum: hij herstelt vooral doordat hij daarna obligaties met een hogere rente koopt."
       }
      ]
     }
    ],
-   "vragen": [],
-   "extra": [
+   "vragen": [
     "V1"
-   ],
-   "enkelVerdieping": true
+   ]
   }
  ],
  "simulatie": {
@@ -271,10 +266,9 @@
    },
    "einde": {
     "id": "l10-sim-3",
-    "tekst": "Wie houdt, krijgt op het einde zijn 1.000 euro terug. Maar hij krijgt wel minder rente dan wie vandaag een nieuwe obligatie koopt. Dat verschil is ongeveer wat je obligatie vandaag minder waard is. Verkopen of houden: de gemiste rente betaal je hoe dan ook. Een obligatie-ETF koopt en verkoopt voortdurend obligaties, daarom zie je zijn waarde dalen als de rente stijgt."
+    "tekst": "Wie de obligatie houdt, krijgt op het einde zijn 1.000 euro terug. Maar hij krijgt minder rente dan wie vandaag een nieuwe obligatie koopt."
    }
-  },
-  "enkelVerdieping": true
+  }
  },
  "afsluiting": {
   "coach": {
@@ -373,20 +367,22 @@
    ],
    "juist": 1,
    "uitleg": "Met een staatsbon leen je geld aan de Belgische staat, voor een vaste tijd en aan een vaste rente. In juni 2026 gaf de staatsbon op 1 jaar 2,5%. Omdat België een goede rating heeft, ligt die rente lager dan bij een bedrijf met veel schulden."
+  },
+  "V5": {
+   "vraag": "Een bedrijf gaat failliet. Wie krijgt als eerste geld terug uit wat er overblijft?",
+   "opties": [
+    "De aandeelhouders, want zij zijn de eigenaars",
+    "De schuldeisers, zoals obligatiehouders",
+    "Iedereen tegelijk, volgens wat hij inlegde"
+   ],
+   "juist": 1,
+   "uitleg": "Schuldeisers gaan voor. Aandeelhouders krijgen pas iets als alle schulden betaald zijn, en dat is zelden. Daarom is een aandeel riskanter dan een obligatie van hetzelfde bedrijf."
   }
  },
  "algemeen": {
   "vragenIntro": {
    "id": "alg-vragen-1",
    "tekst": "Eens kijken of je alles goed onthouden hebt."
-  },
-  "extraIntro": {
-   "id": "alg-extra-1",
-   "tekst": "Nu volgen extra vragen voor wie verder wil. Ze tellen niet mee voor je badge, dus probeer gerust."
-  },
-  "extraLaag": {
-   "id": "alg-extra-2",
-   "tekst": "De extra vragen waren moeilijker. Die ideeën komen terug in de terugblik van de volgende levels."
   },
   "herhaling": {
    "id": "alg-herh-1",

@@ -3,10 +3,7 @@
  "titel": "Alle eieren in één mand?",
  "badge": "Spreider",
  "badgeIcoon": "🥚",
- "duur": {
-  "basis": 15,
-  "verdieping": 18
- },
+ "duur": 18,
  "start": {
   "visual": {
    "type": "emoji",
@@ -56,8 +53,7 @@
    "vragen": [
     "B1",
     "B2"
-   ],
-   "extra": []
+   ]
   },
   {
    "titel": "Wat is een index?",
@@ -125,8 +121,7 @@
     "B4",
     "B5",
     "B6"
-   ],
-   "extra": []
+   ]
   },
   {
    "titel": "Snap je het niet, beleg er dan niet in",
@@ -181,45 +176,24 @@
      "coach": [
       {
        "id": "l6-b3-3",
-       "tekst": "Op de beurs waren er tot nu toe telkens een paar steraandelen: bedrijven waarvan het aandeel over de jaren veel meer opbrengt dan het gemiddelde van de markt.",
-       "verdieping": true
-      },
-      {
-       "id": "l6-b3-3-2",
-       "tekst": "Een onderzoek naar alle Amerikaanse beursbedrijven van 1926 tot 2016, ongeveer 26.000, toonde dat ongeveer 4 op de 100 zo’n steraandeel waren. Samen zorgden ze voor alles wat de beurs méér opbracht dan spaargeld.",
-       "verdieping": true,
-       "wachtVoor": true
-      },
-      {
-       "id": "l6-b3-3-3",
-       "tekst": "De andere aandelen brachten samen ongeveer evenveel op als spaargeld. Daar zaten ook winnaars tussen, maar meer dan de helft van alle aandelen verloor over de hele tijd dat ze op de beurs stonden zelfs geld. Die winsten en verliezen vielen samen ongeveer tegen elkaar weg.",
-       "verdieping": true,
-       "wachtVoor": true
+       "tekst": "Een onderzoek bekeek ongeveer 26.000 Amerikaanse aandelen, van 1926 tot 2016. Ongeveer 4 op de 100 zorgden samen voor alles wat de beurs méér opbracht dan spaargeld. Dat zijn steraandelen. Welke bedrijven dat worden, weet niemand op voorhand."
       },
       {
        "id": "l6-b3-4",
-       "tekst": "Welke bedrijven de volgende steraandelen worden, weet op voorhand niemand. Wie ze zelf probeert te kiezen, heeft vooral geluk nodig. Beleggers zeggen het zo: zoek niet naar de speld in de hooiberg, koop de hele hooiberg. In een brede ETF zitten de steraandelen bijna zeker in het mandje, welke het ook worden.",
+       "tekst": "De andere aandelen brachten samen ongeveer evenveel op als spaargeld. Daar zaten ook winnaars tussen, maar meer dan de helft van alle aandelen verloor over de hele tijd dat ze op de beurs stonden zelfs geld. Die winsten en verliezen vielen samen ongeveer tegen elkaar weg.",
        "verdieping": true
       },
       {
        "id": "l6-b3-5",
-       "tekst": "Veel beleggers die jarenlang losse aandelen kozen, stappen later over naar brede ETF’s. Ze hoeven dan niet meer zelf de winnaars te zoeken en hangen niet meer af van een paar bedrijven.",
-       "verdieping": true
-      },
-      {
-       "id": "l6-b3-6",
-       "tekst": "Spreiden maakt het risico van één bedrijf klein, maar neemt niet alle risico weg. Daalt de hele markt, dan daalt een gespreid mandje mee. Daarom blijft een lange horizon belangrijk.",
+       "tekst": "Wie de steraandelen zelf probeert te kiezen, heeft vooral geluk nodig. Beleggers zeggen het zo: zoek niet naar de speld in de hooiberg, koop de hele hooiberg. In een brede ETF zitten de steraandelen bijna zeker in het mandje, welke het ook worden.",
        "verdieping": true
       }
      ]
     }
    ],
    "vragen": [
-    "B3"
-   ],
-   "extra": [
+    "B3",
     "V1",
-    "V2",
     "V3"
    ]
   }
@@ -334,16 +308,6 @@
    "juist": 0,
    "uitleg": "Die paar steraandelen zelf op voorhand kiezen is vooral geluk. Beleggers zeggen het zo: zoek niet naar de speld in de hooiberg, maar koop de hele hooiberg. Welke bedrijven het worden, weet op voorhand niemand. Met een brede ETF mis je ze bijna zeker niet."
   },
-  "V2": {
-   "vraag": "Na jaren losse aandelen stapt een belegger over naar breed gespreide ETF’s. Wat is daarvoor de sterkste reden?",
-   "opties": [
-    "ETF’s stijgen op termijn sneller dan losse aandelen",
-    "ETF’s hebben geen kosten, losse aandelen wel",
-    "Minder afhankelijk zijn van eigen keuzes en van één bedrijf"
-   ],
-   "juist": 2,
-   "uitleg": "Spreiden geeft geen gegarandeerd hoger rendement, wel de beste kans op het marktrendement met minder risico."
-  },
   "V3": {
    "vraag": "Neemt spreiden al het risico weg?",
    "opties": [
@@ -359,14 +323,6 @@
   "vragenIntro": {
    "id": "alg-vragen-1",
    "tekst": "Eens kijken of je alles goed onthouden hebt."
-  },
-  "extraIntro": {
-   "id": "alg-extra-1",
-   "tekst": "Nu volgen extra vragen voor wie verder wil. Ze tellen niet mee voor je badge, dus probeer gerust."
-  },
-  "extraLaag": {
-   "id": "alg-extra-2",
-   "tekst": "De extra vragen waren moeilijker. Die ideeën komen terug in de terugblik van de volgende levels."
   },
   "herhaling": {
    "id": "alg-herh-1",

@@ -5,10 +5,7 @@
  "titel": "Het beursnieuws ontcijferd",
  "badge": "Nieuwslezer",
  "badgeIcoon": "📰",
- "duur": {
-  "basis": 16,
-  "verdieping": 21
- },
+ "duur": 20,
  "stem": false,
  "start": {
   "visual": {
@@ -140,8 +137,7 @@
    "vragen": [
     "B1",
     "B2"
-   ],
-   "extra": []
+   ]
   },
   {
    "titel": "De rente en de centrale bank",
@@ -252,10 +248,10 @@
    ],
    "vragen": [
     "B3",
-    "B4"
+    "B4",
+    "V2"
    ],
-   "extra": [
-    "V1",
+   "verdieping": [
     "V2"
    ]
   },
@@ -346,8 +342,7 @@
    ],
    "vragen": [
     "B5"
-   ],
-   "extra": []
+   ]
   },
   {
    "titel": "De Magnificent 7",
@@ -477,9 +472,6 @@
    ],
    "vragen": [
     "B6"
-   ],
-   "extra": [
-    "V3"
    ]
   },
   {
@@ -584,9 +576,7 @@
     }
    ],
    "vragen": [
-    "B7"
-   ],
-   "extra": [
+    "B7",
     "V4"
    ]
   },
@@ -624,8 +614,7 @@
      "coach": [
       {
        "id": "l101-b6-1",
-       "tekst": "In het nieuws hoor je soms: dit is een bubbel. Dat is als een prijs veel sneller stijgt dan wat iets oplevert. Mensen kopen dan vooral omdat de prijs stijgt, en dat lokt nog meer kopers. Tot er geen nieuwe kopers meer zijn: dan knapt de bel.",
-       "verdieping": true
+       "tekst": "In het nieuws hoor je soms: dit is een bubbel. Dat is als een prijs veel sneller stijgt dan wat iets oplevert. Mensen kopen dan vooral omdat de prijs stijgt, en dat lokt nog meer kopers. Tot er geen nieuwe kopers meer zijn: dan knapt de bel."
       }
      ]
     },
@@ -657,8 +646,7 @@
      "coach": [
       {
        "id": "l101-b6-2",
-       "tekst": "Het bekendste recente voorbeeld is de internetbubbel. Rond 2000 wilde iedereen aandelen van internetbedrijven, ook van bedrijven zonder winst. De Nasdaq stond in maart 2000 op een top, zakte tot oktober 2002 met ongeveer 78 procent, en stond pas in 2015 weer even hoog. Het internet bleef wel, maar de prijzen waren veel te snel gestegen.",
-       "verdieping": true
+       "tekst": "Het bekendste recente voorbeeld is de internetbubbel. Rond 2000 wilde iedereen aandelen van internetbedrijven, ook van bedrijven zonder winst. De Nasdaq stond in maart 2000 op een top, zakte tot oktober 2002 met ongeveer 78 procent, en stond pas in 2015 weer even hoog. Het internet bleef wel, maar de prijzen waren veel te snel gestegen."
       },
       {
        "id": "l101-b6-3",
@@ -698,12 +686,13 @@
      ]
     }
    ],
-   "vragen": [],
-   "extra": [
+   "vragen": [
     "V5",
     "V6"
    ],
-   "enkelVerdieping": true
+   "verdieping": [
+    "V6"
+   ]
   }
  ],
  "simulatie": {
@@ -797,16 +786,6 @@
    "juist": 1,
    "uitleg": "Niemand weet vooraf hoe lang een daling duurt. Wie in paniek verkoopt, moet ook het moment kiezen om terug in te stappen. Wie lang belegt, verandert zijn plan meestal niet door één kop."
   },
-  "V1": {
-   "vraag": "De ECB verhoogt de rente. Wat gebeurt er meestal met de waarde van obligaties die al bestaan?",
-   "opties": [
-    "Ze stijgt, want rente is goed voor obligaties",
-    "Ze daalt, want nieuwe obligaties geven nu meer rente",
-    "Ze blijft gelijk, want de rente van een obligatie ligt vast"
-   ],
-   "juist": 1,
-   "uitleg": "Wie een oude obligatie met minder rente koopt, wil daarvoor minder betalen. Daarom zie je een obligatie-ETF dalen als de rente stijgt."
-  },
   "V2": {
    "vraag": "De ECB verhoogt de rente, precies zoals iedereen verwachtte. De beurs beweegt bijna niet. Waarom?",
    "opties": [
@@ -816,16 +795,6 @@
    ],
    "juist": 2,
    "uitleg": "Koersen houden al rekening met wat beleggers verwachten. Vooral een verrassing beweegt de koersen."
-  },
-  "V3": {
-   "vraag": "De Magnificent 7 zakken samen sterk. Waarom merk je dat ook in een brede wereldaandelen-ETF?",
-   "opties": [
-    "Omdat een wereldaandelen-ETF enkel in techbedrijven belegt",
-    "Omdat een index elk bedrijf weegt naar zijn beurswaarde, en die zeven zijn heel groot",
-    "Omdat de zeven bedrijven samen de wereldaandelen-ETF beheren en sturen"
-   ],
-   "juist": 1,
-   "uitleg": "In de S&P 500 zijn de zeven samen ongeveer een derde. Ook in de wereldlijst wegen de grootste bedrijven het zwaarst. Je bent breed gespreid, maar niet gelijk verdeeld."
   },
   "V4": {
    "vraag": "Wat is een recessie?",
@@ -862,14 +831,6 @@
   "vragenIntro": {
    "id": "alg-vragen-1",
    "tekst": "Eens kijken of je alles goed onthouden hebt."
-  },
-  "extraIntro": {
-   "id": "alg-extra-1",
-   "tekst": "Nu volgen extra vragen voor wie verder wil. Ze tellen niet mee voor je badge, dus probeer gerust."
-  },
-  "extraLaag": {
-   "id": "alg-extra-2",
-   "tekst": "De extra vragen waren moeilijker. Kijk gerust nog eens terug."
   },
   "herhaling": {
    "id": "alg-herh-1",

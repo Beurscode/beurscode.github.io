@@ -3,10 +3,7 @@
   "titel": "Wat doet je geld op de spaarrekening?",
   "badge": "Prijzenspeurder",
   "badgeIcoon": "mandje",
-  "duur": {
-    "basis": 12,
-    "verdieping": 14
-  },
+  "duur": 14,
   "start": {
     "visual": "titel-mandje",
     "coach": [
@@ -73,9 +70,7 @@
         }
       ],
       "vragen": [
-        "B2"
-      ],
-      "extra": [
+        "B2",
         "V4"
       ]
     },
@@ -117,9 +112,7 @@
       "vragen": [
         "B1",
         "B3",
-        "B4"
-      ],
-      "extra": [
+        "B4",
         "V1",
         "V3"
       ]
@@ -155,9 +148,7 @@
         }
       ],
       "vragen": [
-        "B5"
-      ],
-      "extra": [
+        "B5",
         "V2"
       ]
     }
@@ -302,14 +293,6 @@
     "vragenIntro": {
       "id": "alg-vragen-1",
       "tekst": "Eens kijken of je alles goed onthouden hebt."
-    },
-    "extraIntro": {
-      "id": "alg-extra-1",
-      "tekst": "Nu volgen extra vragen voor wie verder wil. Ze tellen niet mee voor je badge, dus probeer gerust."
-    },
-    "extraLaag": {
-      "id": "alg-extra-2",
-      "tekst": "De extra vragen waren moeilijker. Die ideeën komen terug in de terugblik van de volgende levels."
     },
     "herhaling": {
       "id": "alg-herh-1",

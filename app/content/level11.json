@@ -3,10 +3,7 @@
  "titel": "Goud",
  "badge": "Goudzoeker",
  "badgeIcoon": "img/goudstaven.svg",
- "duur": {
-  "basis": 13,
-  "verdieping": 16
- },
+ "duur": 16,
  "start": {
   "visual": {
    "type": "emoji",
@@ -63,8 +60,7 @@
    ],
    "vragen": [
     "B2"
-   ],
-   "extra": []
+   ]
   },
   {
    "titel": "Waarom kopen mensen het dan?",
@@ -127,8 +123,7 @@
    ],
    "vragen": [
     "B1"
-   ],
-   "extra": []
+   ]
   },
   {
    "titel": "Lang dalen, snel stijgen",
@@ -207,9 +202,10 @@
     }
    ],
    "vragen": [
-    "B3"
+    "B3",
+    "V2"
    ],
-   "extra": [
+   "verdieping": [
     "V2"
    ]
   },
@@ -253,10 +249,6 @@
    ],
    "vragen": [
     "B4"
-   ],
-   "extra": [
-    "V1",
-    "V3"
    ]
   }
  ],
@@ -272,8 +264,7 @@
     "id": "l11-sim-2",
     "tekst": "Het hangt ervan af wanneer je begint. Sinds 2000 hielp een beetje goud. Sinds 1980, en ook sinds 2010 of 2013, kostte het rendement. Goud maakt het geheel anders, niet automatisch beter."
    }
-  },
-  "enkelVerdieping": true
+  }
  },
  "afsluiting": {
   "coach": {
@@ -301,7 +292,7 @@
     "Omdat goud op lange termijn het meest opbracht"
    ],
    "juist": 1,
-   "uitleg": "Goud wordt een ‘veilige haven’ genoemd: in sommige crisissen steeg het terwijl aandelen daalden. Dat lukt niet altijd, en sinds 1900 brachten aandelen veel meer op."
+   "uitleg": "Goud beweegt anders dan aandelen: in sommige crisissen steeg het terwijl aandelen daalden. Daarom noemen mensen het een ‘veilige haven’. Dat lukt niet altijd, en sinds 1900 brachten aandelen veel meer op."
   },
   "B2": {
    "vraag": "Wat is het grote verschil tussen goud en een aandeel?",
@@ -333,16 +324,6 @@
    "juist": 1,
    "uitleg": "Een ETC, een exchange traded commodity, is een belegging in een grondstof die je op de beurs koopt. Een goud-ETC volgt de goudprijs. Het goud ligt bij een bewaarder in een kluis, je bewaart zelf niets."
   },
-  "V1": {
-   "vraag": "Wat is een goud-ETC?",
-   "opties": [
-    "Een fonds met aandelen van goudmijnen",
-    "Een belegging die de goudprijs volgt, gedekt door echt goud",
-    "Een spaarrekening met een rente die aan goud gelinkt is"
-   ],
-   "juist": 1,
-   "uitleg": "Een goud-ETC is een belegging die de goudprijs volgt en die je op de beurs koopt. Daarbij ligt er echt goud in een kluis bij een bewaarder. Je bezit het goud niet zelf, maar een recht dat de prijs ervan volgt. Een ETC is een schuldbewijs van de uitgever, gedekt door het goud: je hangt dus ook een beetje af van die uitgever."
-  },
   "V2": {
    "vraag": "Beschermt goud altijd tegen inflatie?",
    "opties": [
@@ -352,30 +333,12 @@
    ],
    "juist": 1,
    "uitleg": "In de jaren 1980 en 1990 werden de prijzen elk jaar hoger, maar goud verloor ongeveer twee derde van zijn waarde. Goud is dus geen zekere bescherming."
-  },
-  "V3": {
-   "vraag": "Iemand stopt een klein deel in goud naast aandelen. Wat is daarvoor een redelijke reden?",
-   "opties": [
-    "Goud zal de aandelen op lange termijn verslaan",
-    "Goud beweegt anders dan aandelen en kan in een crisis helpen",
-    "Goud heeft geen risico, dus het maakt het geheel veilig"
-   ],
-   "juist": 1,
-   "uitleg": "Een klein deel goud kan het geheel anders laten bewegen. Het blijft een belegging die zelf geen winst maakt en even sterk kan schommelen als aandelen. Doe het enkel als je een verlies kan dragen."
   }
  },
  "algemeen": {
   "vragenIntro": {
    "id": "alg-vragen-1",
    "tekst": "Eens kijken of je alles goed onthouden hebt."
-  },
-  "extraIntro": {
-   "id": "alg-extra-1",
-   "tekst": "Nu volgen extra vragen voor wie verder wil. Ze tellen niet mee voor je badge, dus probeer gerust."
-  },
-  "extraLaag": {
-   "id": "alg-extra-2",
-   "tekst": "De extra vragen waren moeilijker. Die ideeën komen terug in de terugblik van de volgende levels."
   },
   "herhaling": {
    "id": "alg-herh-1",

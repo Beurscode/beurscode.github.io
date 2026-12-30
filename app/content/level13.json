@@ -3,10 +3,7 @@
  "titel": "Te mooi om waar te zijn",
  "badge": "Speurneus",
  "badgeIcoon": "🕵️",
- "duur": {
-  "basis": 12,
-  "verdieping": 13
- },
+ "duur": 14,
  "start": {
   "visual": {
    "type": "emoji",
@@ -61,8 +58,7 @@
    "vragen": [
     "B1",
     "B3"
-   ],
-   "extra": []
+   ]
   },
   {
    "titel": "Wat je online en van anderen hoort",
@@ -99,7 +95,7 @@
       },
       {
        "id": "l13-b2-2",
-       "tekst": "Let wel op. Bij sommigen zie je alleen de winsten, niet de verliezen. Soms worden ze betaald om iets aan te prijzen. En soms kopen ze eerst zelf, laten hun volgers de prijs omhoog duwen en verkopen dan. Wie het laatst koopt, betaalt de prijs. Een goede finfluencer zegt wanneer hij betaald wordt en belooft niets."
+       "tekst": "Let wel op. Bij sommigen zie je alleen de winsten, niet de verliezen. Soms worden ze betaald om iets aan te prijzen. En soms kopen ze eerst zelf, laten hun volgers de prijs omhoog duwen en verkopen dan. Wie het laatst koopt, betaalt de prijs. Dat heet pump and dump: oppompen en dumpen. Een goede finfluencer zegt wanneer hij betaald wordt en belooft niets."
       }
      ]
     },
@@ -149,22 +145,18 @@
       },
       {
        "id": "l13-b2-6",
-       "tekst": "Soms gaat het nog een stap verder. Een groep koopt goedkoop een onbekend muntje of aandeel, en prijst het daarna overal online aan. De koers schiet omhoog, de groep verkoopt, en de koers zakt in elkaar. Dat heet pump and dump: oppompen en dumpen. Wie te laat instapt, betaalt de rekening.",
-       "verdieping": true
+       "tekst": "Zie je een advertentie waarin een bekende Belg een belegging aanprijst? Wees dan extra voorzichtig. Oplichters gebruiken vaak de naam of de foto van bekende mensen, met uitspraken die ze nooit deden."
       },
       {
        "id": "l13-b2-7",
-       "tekst": "En let op jezelf. Wie iets gekocht heeft, zoekt vaak vooral berichten die bevestigen dat het een goede keuze was. Dat heet bevestigingsdrang. Zoek daarom bewust ook naar argumenten tegen je keuze.",
-       "verdieping": true
+       "tekst": "En let op jezelf. Wie iets gekocht heeft, zoekt vaak vooral berichten die bevestigen dat het een goede keuze was. Dat heet bevestigingsdrang. Zoek daarom bewust ook naar argumenten tegen je keuze."
       }
      ]
     }
    ],
    "vragen": [
     "B2",
-    "B4"
-   ],
-   "extra": [
+    "B4",
     "V1",
     "V2"
    ]
@@ -275,14 +267,6 @@
   "vragenIntro": {
    "id": "alg-vragen-1",
    "tekst": "Eens kijken of je alles goed onthouden hebt."
-  },
-  "extraIntro": {
-   "id": "alg-extra-1",
-   "tekst": "Nu volgen extra vragen voor wie verder wil. Ze tellen niet mee voor je badge, dus probeer gerust."
-  },
-  "extraLaag": {
-   "id": "alg-extra-2",
-   "tekst": "De extra vragen waren moeilijker. Die ideeën komen terug in de terugblik van de volgende levels."
   },
   "herhaling": {
    "id": "alg-herh-1",

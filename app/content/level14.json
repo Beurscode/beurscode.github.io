@@ -3,10 +3,7 @@
  "titel": "Je hoofd is je grootste risico",
  "badge": "Zenmeester",
  "badgeIcoon": "🧘",
- "duur": {
-  "basis": 16,
-  "verdieping": 19
- },
+ "duur": 19,
  "start": {
   "visual": {
    "type": "emoji",
@@ -202,17 +199,16 @@
       },
       {
        "id": "l14-b1-4",
-       "tekst": "Schrijf dat plan op: waarom je belegt, hoe lang je het geld niet nodig hebt, en wat je doet als het daalt. Bij een daling herlees je het. Zo laat je je minder meeslepen door paniek of hype.",
-       "verdieping": true
+       "tekst": "Schrijf je plan op: waarom je belegt, en wanneer je verkoopt. Lees het opnieuw als de koers daalt."
       }
      ]
     }
    ],
    "vragen": [
     "B1",
-    "B2"
-   ],
-   "extra": []
+    "B2",
+    "V7"
+   ]
   },
   {
    "titel": "FOMO en de kudde",
@@ -271,8 +267,7 @@
       },
       {
        "id": "l14-b2-5",
-       "tekst": "Ook overmoed is een valkuil: na een goed jaar denken veel mensen dat het hun eigen verdienste was, terwijl vaak gewoon de hele markt steeg. Volgens onderzoek van Morningstar doen beleggers door zulke gevoelens ongeveer 1 procent per jaar slechter dan de fondsen waarin ze beleggen: ze kopen na stijgingen en verkopen na dalingen.",
-       "verdieping": true
+       "tekst": "Ook overmoed is een valkuil: na een goed jaar denken veel mensen dat het hun eigen verdienste was, terwijl vaak gewoon de hele markt steeg. Volgens onderzoek van Morningstar doen beleggers door zulke gevoelens ongeveer 1 procent per jaar slechter dan de fondsen waarin ze beleggen: ze kopen na stijgingen en verkopen na dalingen."
       }
      ]
     }
@@ -280,9 +275,6 @@
    "vragen": [
     "B3",
     "B4"
-   ],
-   "extra": [
-    "V4"
    ]
   },
   {
@@ -382,16 +374,14 @@
      "coach": [
       {
        "id": "l14-b3-6",
-       "tekst": "Heb je al een grote som? Alles meteen beleggen bracht historisch ongeveer 2 keer op 3 meer op dan het over 3 maanden spreiden, gemeten na een jaar, volgens Vanguard. Gespreid instappen deed het wel meestal beter dan cash laten staan. Een weetje: zo’n som gespreid instappen heet in het Engels dollar cost averaging. Elke maand beleggen wat je verdient, is iets anders: periodiek beleggen.",
-       "verdieping": true
+       "tekst": "Heb je al een grote som? Alles meteen beleggen bracht historisch ongeveer 2 keer op 3 meer op dan het over 3 maanden spreiden, gemeten na een jaar, volgens Vanguard. Gespreid instappen deed het wel meestal beter dan cash laten staan. Een weetje: zo’n som gespreid instappen heet in het Engels dollar cost averaging. Elke maand beleggen wat je verdient, is iets anders: periodiek beleggen."
       }
      ]
     }
    ],
    "vragen": [
     "B5"
-   ],
-   "extra": []
+   ]
   },
   {
    "titel": "Wanneer verkoop je?",
@@ -447,11 +437,12 @@
     }
    ],
    "vragen": [
-    "B6"
-   ],
-   "extra": [
+    "B6",
     "V6",
-    "V1",
+    "V2"
+   ],
+   "verdieping": [
+    "V6",
     "V2"
    ]
   }
@@ -534,16 +525,6 @@
    "juist": 1,
    "uitleg": "Een wereldaandelen-ETF is voor de lange termijn. Verkoop je zonder doel, dan staat het geld weer op de bank, stopt je rentesneeuwbal en betaal je kosten en beurstaks. Daarna moet je ook nog raden wanneer je terug instapt. Weet waarvoor je het geld nodig hebt voor je verkoopt."
   },
-  "V1": {
-   "vraag": "Een aandeel daalde 60%. Je vriend zegt: ‘Het is nu goedkoop, koop!’ Wat klopt?",
-   "opties": [
-    "Meestal wel: het slechte nieuws zit dan al in de prijs",
-    "Het moet nu wel herstellen, want zo’n sterke daling wordt altijd snel goedgemaakt",
-    "Sterk gedaald is niet hetzelfde als goedkoop: het kan verder dalen"
-   ],
-   "juist": 2,
-   "uitleg": "Grijp niet naar een vallend mes. Een koers zakt vaak om een reden, en kan nog veel verder zakken."
-  },
   "V2": {
    "vraag": "Je kocht een aandeel aan €100, het staat nu op €70. Wat is de beste vraag?",
    "opties": [
@@ -554,16 +535,6 @@
    "juist": 0,
    "uitleg": "Je aankoopprijs zegt niets over wat het aandeel nu waard is. Beslis op wat nu het beste is, niet op wat je ooit betaalde."
   },
-  "V4": {
-   "vraag": "Waarom zijn beleggers vaak slechter af dan de fondsen waarin ze beleggen?",
-   "opties": [
-    "Omdat het fonds hun deel van de winst pas na jaren uitbetaalt",
-    "Omdat ze te lang belegd blijven, ook als de markt al lang gestegen is",
-    "Omdat ze kopen na stijgingen en verkopen na dalingen"
-   ],
-   "juist": 2,
-   "uitleg": "Onderzoek van Morningstar toont dat beleggers door verkeerd getimed kopen en verkopen jaarlijks een deel van het rendement van hun eigen fondsen mislopen."
-  },
   "V6": {
    "vraag": "Wat is het verschil tussen winst nemen op één aandeel en op een brede wereldaandelen-ETF?",
    "opties": [
@@ -573,20 +544,22 @@
    ],
    "juist": 1,
    "uitleg": "Is één aandeel een groot deel van je geld geworden, dan kan verkopen het risico spreiden. Een brede ETF is al gespreid over meer dan duizend bedrijven. Daar is er meestal geen reden om te verkopen, tenzij je het geld nodig hebt."
+  },
+  "V7": {
+   "vraag": "Waarom is het goed om te weten waarom je iets koopt?",
+   "opties": [
+    "Om later aan anderen te bewijzen dat je juist had gekozen",
+    "Om later te zien of je bij je plan bleef, ook als het tegenzat",
+    "Omdat je anders je belegging later nooit meer kan verkopen"
+   ],
+   "juist": 1,
+   "uitleg": "Wie zijn redenen kent, laat zich minder meeslepen door het nieuws van de dag en blijft makkelijker bij zijn plan."
   }
  },
  "algemeen": {
   "vragenIntro": {
    "id": "alg-vragen-1",
    "tekst": "Eens kijken of je alles goed onthouden hebt."
-  },
-  "extraIntro": {
-   "id": "alg-extra-1",
-   "tekst": "Nu volgen extra vragen voor wie verder wil. Ze tellen niet mee voor je badge, dus probeer gerust."
-  },
-  "extraLaag": {
-   "id": "alg-extra-2",
-   "tekst": "De extra vragen waren moeilijker. Die ideeën komen terug in de terugblik van de volgende levels."
   },
   "herhaling": {
    "id": "alg-herh-1",

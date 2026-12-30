@@ -76,7 +76,7 @@ with sync_playwright() as pw:
         p.fill('#email', 'b@x.be'); p.fill('#ww', 'geheim'); p.get_by_role('button', name='Inloggen').click(); p.wait_for_timeout(1200)
     p.get_by_role('button', name=re.compile(f'^{N} ')).first.click() if False else None
     et = json.load(open(APP + '/content/eindtest.json'))
-    alleT = {q['vraag']: q for t in et['themas'] for q in t['basis'] + t['verdieping']}
+    alleT = {q['vraag']: q for t in et['themas'] for q in t['vragen']}
     FOUT = int(os.environ.get('FOUT', '0'))
     for ronde in range(int(os.environ.get('RONDES', '1'))):
         p.locator('.levelrij', has_text='Eindtest').click(); p.wait_for_timeout(900); shot(f'intro{ronde}')

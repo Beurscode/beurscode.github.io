@@ -167,10 +167,6 @@ export async function laadSpelers() {
   const { data: voortgang } = await sb.from('voortgang').select('*');
   return profielen.map((p) => ({ ...p, voortgang: (voortgang || []).filter((v) => v.speler === p.id) }));
 }
-export async function zetNiveau(speler, niveau) {
-  const { error } = await sb.rpc('zet_niveau', { p_speler: speler, p_niveau: niveau });
-  if (error) throw error;
-}
 export async function verwijderGebruiker(speler) {
   const { error } = await sb.rpc('verwijder_gebruiker', { p_speler: speler });
   if (!error) return;

@@ -1,6 +1,6 @@
 // De simulaties en interactieve beelden van level 2 tot 16.
 // Elke simulatie krijgt ctx: { zeg(sleutel) } om de begeleider te laten reageren (één keer per sleutel,
-// tenzij opnieuw: true), en { verdieping } voor extra lijnen in de verdieping.
+// tenzij opnieuw: true), en { geboortejaar }.
 import { LANDEN as KAART, PUNTEN as KAART_PUNTEN, KAART_W, KAART_H } from './wereldkaart.js';
 import { h, euro } from './ui.js';
 import { KOERSEN } from './koersen.js';
@@ -72,7 +72,7 @@ function sneeuwbal(sim, ctx) {
     eind.textContent = e0(e);
     sub.textContent = st.opnemen ? `Je nam elk jaar je winst op: samen ${e0(st.bedrag * r * st.jaren)}. De bal bleef even groot.`
       : `Daarvan is ${e0(Math.max(0, e - enkel[enkel.length - 1]))} winst op winst.`;
-    graf.teken([...(ctx.verdieping && !st.opnemen ? [{ p: enkel, kleur: 'var(--zachter)', stippel: true, dik: 2 }] : []), { p: samen, stip: true }]);
+    graf.teken([...(!st.opnemen ? [{ p: enkel, kleur: 'var(--zachter)', stippel: true, dik: 2 }] : []), { p: samen, stip: true }]);
   };
   const wijzig = (sleutel) => (v) => {
     st[sleutel] = v; reken();
@@ -89,7 +89,7 @@ function sneeuwbal(sim, ctx) {
     schuif({ label: 'Startbedrag', min: 10, max: 1000, stap: 10, waarde: st.bedrag, toon: (v) => `€ ${v}`, opWijzig: wijzig('bedrag') }),
     schuif({ label: 'Rendement per jaar', min: 0, max: 10, stap: 0.5, waarde: st.rendement, toon: (v) => pct(v), opWijzig: wijzig('rendement') }),
     schuif({ label: 'Jaren', min: 1, max: 50, stap: 1, waarde: st.jaren, toon: (v) => `${v}`, opWijzig: wijzig('jaren') }),
-    ctx.verdieping ? h('p', { class: 'klein', style: { margin: 0 } }, 'Stippellijn: enkelvoudige rente (zonder rente op rente).') : null);
+    h('p', { class: 'klein', style: { margin: 0 } }, 'Stippellijn: enkelvoudige rente (zonder rente op rente).'));
   reken();
   return el;
 }
@@ -266,8 +266,8 @@ function blijven(sim, ctx) {
 
 // ---------- Level 6: 5 aandelen of ze allemaal? ----------
 const BEDRIJVEN = [['🚲', 'Fietsfabriek'], ['🍫', 'Chocoladehuis'], ['☀️', 'Zonnepark'], ['🎮', 'Spellenmaker'], ['🍕', 'Pizzaketen'], ['🚚', 'Pakjesdienst'],
-  ['💊', 'Apotheek+'], ['👟', 'Sportschoen'], ['🏗️', 'Bouwbedrijf'], ['📱', 'Appmaker'], ['🧃', 'Sapfabriek'], ['✈️', 'Vliegtuigonderdelen'], ['🏦', 'Spaarbank'],
-  ['🐶', 'Dierenvoer'], ['⚡', 'Batterijfabriek'], ['🎬', 'Filmstudio'], ['🧸', 'Speelgoedwinkel'], ['🛢️', 'Oliebedrijf'], ['🤖', 'Robotbouwer'], ['☕', 'Koffiebrander']];
+  ['💊', 'Apotheek+'], ['👟', 'Sportschoen'], ['🏗️', 'Bouwbedrijf'], ['📱', 'Appmaker'], ['🧃', 'Sapfabriek'], ['✈️', 'Vliegtuigen'], ['🏦', 'Spaarbank'],
+  ['🐶', 'Dierenvoer'], ['⚡', 'Batterijfabriek'], ['🎬', 'Filmstudio'], ['🧸', 'Speelgoed'], ['🛢️', 'Oliebedrijf'], ['🤖', 'Robotbouwer'], ['☕', 'Koffiebrander']];
 function spreiding(sim, ctx) {
   let gekozen = new Set(); let speelbeurten = 0;
   const raster = h('div', { class: 'bedrijven' });
@@ -451,7 +451,7 @@ function beheerders(sim, ctx) {
   return el;
 }
 
-// ---------- Level 10: de rentewip (verdieping) ----------
+// ---------- Level 10: de rentewip ----------
 function rentewip(sim, ctx) {
   // Twee wegen naast elkaar: vandaag verkopen (de prijs) of houden tot het einde (je € 1.000 terug + de rente).
   // Onderaan de kern: wat je obligatie minder waard is, is ongeveer de rente die je mist tegenover een nieuwe.
@@ -484,7 +484,7 @@ function rentewip(sim, ctx) {
   return el;
 }
 
-// ---------- Level 11: goud sinds je geboorte (verdieping) ----------
+// ---------- Level 11: goud sinds je geboorte ----------
 // € 1.000 belegd in je geboortejaar (ten vroegste 1980): helemaal in wereldaandelen, of met een deel goud.
 // Twee uitkomsten naast elkaar, het verschil in het midden. Echte jaarcijfers in euro, elk jaar terug in dezelfde verhouding.
 function goudcrisis(sim, ctx) {

@@ -20,8 +20,7 @@ KERN = {
 }
 TEKSTEN = {
     'intro': 'Dit is de eindtest: de sleutel naar je startkapitaal. Je krijgt 20 vragen over tien thema’s uit alle levels. Heb je er minstens 16 juist, dan gaat de kluis open. Lukt het niet, dan mag je opnieuw, zo vaak je wil.',
-    'verdieping': 'Omdat je de verdieping volgt, tellen hier ook de verdiepingsvragen mee.',
-    'herhalingTip': 'De extra vragen in de levels liepen niet altijd vlot. Kijk eerst even naar de tien thema’s, dan ben je er klaar voor.',
+    'herhalingTip': 'Niet alle vragen in de levels liepen vlot. Kijk eerst even naar de tien thema’s, dan ben je er klaar voor.',
     'herhaling': 'Dit zijn de tien thema’s van de eindtest. Lees ze rustig door. Tik op een level als je het nog eens wil spelen.',
     'tijdens': 'Kies telkens het antwoord dat volgens jou klopt. Of het juist was, zie je op het einde.',
     'geslaagdVoor': 'Gelukt! Je had er',
@@ -37,7 +36,7 @@ def maak(md):
     uit = {'drempel': 16, 'aantal': 20,
            'teksten': {k: {'id': f'et-{k}', 'tekst': v} for k, v in TEKSTEN.items()},
            'themas': [{'nr': t['nr'], 'naam': t['naam'], 'kern': KERN[t['nr']][0], 'levels': KERN[t['nr']][1],
-                       'basis': t['basis'], 'verdieping': t['verdieping']} for t in themas]}
+                       'vragen': t['basis'] + t['verdieping']} for t in themas]}
     with open(os.path.join(HIER, '..', 'app', 'content', 'eindtest.json'), 'w', encoding='utf-8') as f:
         json.dump(uit, f, ensure_ascii=False, indent=1); f.write('\n')
     print(len(themas), 'thema’s,', sum(len(t['basis']) + len(t['verdieping']) for t in themas), 'vragen')

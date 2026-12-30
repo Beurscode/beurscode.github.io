@@ -1,6 +1,6 @@
 # Verdergaan waar je zat: speelt een level met foute antwoorden (MODUS=half|fout) en sluit de app telkens hard af:
 # in de uitleg, bij de simulatie, net na Controleer en voor een onbeantwoorde vraag. Op het einde moet elke vraag precies één keer tellen.
-# START=thuis LEVEL=3 NIVEAU=verdieping MODUS=half SCENARIO=s_bezig.py
+# START=thuis LEVEL=3 MODUS=half SCENARIO=s_bezig.py
 from collections import Counter
 D = json.load(open(APP + f'/content/level{N}.json')); alle = {v['vraag']: v for v in D['vragen'].values()}; modus = os.environ.get('MODUS', 'half')
 sleutel = f'kdk-bezig-{UID}-{N}'
@@ -54,8 +54,7 @@ an = [a for a in db['antwoorden'] if a['level'] == N and a['soort'] in ('basis',
 tel_ = Counter((a['soort'], a['vraag']) for a in an); assert max(tel_.values()) == 1, tel_
 assert v_[0]['basis_totaal'] == sum(a['soort'] == 'basis' for a in an) and v_[0]['basis_juist'] == sum(a['soort'] == 'basis' and a['juist'] for a in an)
 assert v_[0]['extra_totaal'] == sum(a['soort'] == 'extra' for a in an) and v_[0]['extra_juist'] == sum(a['soort'] == 'extra' and a['juist'] for a in an)
-verdieping = os.environ.get('NIVEAU') == 'verdieping'
-verwacht = sum(len(b_['vragen']) for b_ in D['blokjes'] if verdieping or not b_.get('enkelVerdieping'))
+verwacht = sum(len(b_['vragen']) for b_ in D['blokjes'])
 assert v_[0]['basis_totaal'] == verwacht, (v_[0]['basis_totaal'], verwacht)
 assert stand() is None, 'stand niet gewist na het afwerken'
 # Ouder dan een week, ernaast tikken en opnieuw beginnen

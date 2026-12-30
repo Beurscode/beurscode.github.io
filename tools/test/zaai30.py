@@ -8,7 +8,7 @@ V = lambda t, *r: next(T[k] for k in T if k.split('(')[0] == 'public.' + t or k.
 namen = 'Lotte Sam Noor Finn Emma Jef Mila Stan Anna Wout Julie Seppe Fien Milan Elise Arne Lina Tuur Roos Lars Amber Kobe Nina Vic Hanne Bram Jules Marie Wim Els'.split()
 moeilijk = {}
 def vraag(u, t, n, c, soort, kan, poging=1):
-    v = (L[n]['vragen'] if n < 17 else None); vv = v[c] if v else next(x for th in E['themas'] for x in th['basis'] + th['verdieping'] if x['code'] == c)
+    v = (L[n]['vragen'] if n < 17 else None); vv = v[c] if v else next(x for th in E['themas'] for x in th['vragen'] if x['code'] == c)
     m = moeilijk.setdefault((n, c), random.uniform(-.35, .2)); juist = random.random() < min(.98, max(.1, kan + m)); o = vv['opties']
     g = o[vv['juist']] if juist else random.choices([x for i, x in enumerate(o) if i != vv['juist']], [5, 1] if len(o) > 2 else [1])[0]
     V('antwoorden', u, n, c if soort != 'terugblik' else f'L{n}-{c}', soort, g, juist, poging, random.randint(4000, 38000), t); return juist
@@ -38,8 +38,6 @@ for i, naam in enumerate(namen):
                 for _ in range(2): m = random.randint(1, n - 1); vraag(u, t, m, random.choice([c for c in L[m]['vragen'] if c[0] == 'B']), 'terugblik', kan - .05)
             for bl in d['blokjes']:
                 for c in bl['vragen']: bt += 1; ok = vraag(u, bezig, n, c, 'basis', kan); bj += ok; ond['vragen'] += 18
-                if niv == 'verdieping':
-                    for c in bl.get('extra') or []: et += 1; ej += vraag(u, bezig, n, c, 'extra', kan - .1); ond['vragen'] += 22
             s = sum(ond.values()); act += s; t += dt.timedelta(seconds=s + 30); sch += [[f'L{n}-blok1', 90000], [f'L{n}-vragen', 80000]]
             V('voortgang', u, n, 3 if bj == bt else 2 if bj / bt >= .7 else 1, bj, bt, ej, et, int(bj / bt < .7), True, t); ev('level_afgewerkt', n, {'actief_s': s, 'duur_s': s, 'herhalingen': int(bj / bt < .7), 'stem_aan': random.random() < .7, 'terug': random.randint(0, 4), 'vooruit': 0, 'overslaan': random.randint(0, 8), 'onderdelen': ond}, t); ev('getal_ontcijferd', n, {'duur_s': random.randint(6, 40)}, t)
             if n in (2, 9): ev('tevreden', n, {'score': random.choices([1, 2, 3, 4, 5], [1, 3, 8, 9, 5] if n == 2 else [2, 5, 8, 6, 2])[0]}, t)
@@ -47,7 +45,7 @@ for i, naam in enumerate(namen):
         if n == 17 and random.random() < .9:
             sc = 0
             for th in E['themas']:
-                for x in (random.sample(th['basis'], 1) + random.sample(th['verdieping'], 1)) if niv == 'verdieping' else random.sample(th['basis'], 2): sc += vraag(u, t, 17, x['code'], 'basis', kan)
+                for x in random.sample(th['vragen'], 2): sc += vraag(u, t, 17, x['code'], 'basis', kan)
             ev('eindtest_poging', 17, {'score': sc, 'geslaagd': sc >= 14, 'duur_s': 420}, t); V('voortgang', u, 17, 0, sc, 20, 0, 0, 1, sc >= 14, t)
             if sc >= 14: ev('kluis_geopend', None, None, t); ev('tevreden', 17, {'score': random.choice([3, 4, 5, 5])}, t)
         if random.random() < .05: ev('fout', n if n < 17 else 16, {'soort': random.choice(['js', 'audio', 'traag']), 'bericht': random.choice(['Opname ontbreekt', 'x is niet gedefinieerd']), 'bron': 'level.js:12', 'scherm': 'L3-blok1'}, t)

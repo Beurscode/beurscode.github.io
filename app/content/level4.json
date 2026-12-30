@@ -3,10 +3,7 @@
  "titel": "De beurs en je broker",
  "badge": "Beursganger",
  "badgeIcoon": "📈",
- "duur": {
-  "basis": 14,
-  "verdieping": 17
- },
+ "duur": 17,
  "start": {
   "visual": {
    "type": "emoji",
@@ -72,8 +69,7 @@
    "vragen": [
     "B1",
     "B3"
-   ],
-   "extra": []
+   ]
   },
   {
    "titel": "Hoe ontstaat een koers?",
@@ -142,7 +138,17 @@
      "coach": [
       {
        "id": "l4-b2-3",
-       "tekst": "Kijk wat er gebeurt als er plots meer mensen willen kopen dan verkopen. De koers stijgt, terwijl er aan de frituur niets veranderd is. Koersen bewegen door verwachtingen en stemming, ook als er geen nieuws is over het bedrijf. De koers is dus wat kopers er op dat moment voor willen betalen. Dat is niet altijd hetzelfde als wat het bedrijf echt waard is."
+       "tekst": "Kijk wat er gebeurt als er plots meer mensen willen kopen dan verkopen. De koers stijgt, terwijl er aan de frituur niets veranderd is."
+      },
+      {
+       "id": "l4-b2-3-2",
+       "tekst": "Koersen bewegen door verwachtingen en stemming, ook zonder nieuws over het bedrijf zelf. Soms komt het door ander nieuws, over de economie of over een ander bedrijf. Stel: energie wordt plots veel duurder. Een vliegtuigmaatschappij verbruikt veel energie, dus haar aandeel kan dalen. Het aandeel van een bedrijf dat energie verkoopt, kan net stijgen.",
+       "wachtVoor": true
+      },
+      {
+       "id": "l4-b2-3-3",
+       "tekst": "De koers is dus wat kopers er op dat moment voor willen betalen. Dat is niet altijd hetzelfde als wat het bedrijf echt waard is.",
+       "wachtVoor": true
       },
       {
        "id": "l4-b2-4",
@@ -152,9 +158,7 @@
     }
    ],
    "vragen": [
-    "B5"
-   ],
-   "extra": [
+    "B5",
     "V1",
     "V2",
     "V4"
@@ -224,25 +228,13 @@
       {
        "id": "l4-b3-3",
        "tekst": "Goed om te weten: de aandelen die je koopt, zijn van jou, niet van de broker. De broker bewaart ze alleen voor jou, apart van zijn eigen geld. Wat een broker niet doet: je beschermen tegen een dalende koers. Dat risico draag je zelf."
-      },
-      {
-       "id": "l4-b3-4",
-       "tekst": "Je kan op twee manieren kopen. Met een marktorder koop je meteen en betaal je de laagste prijs waarvoor een verkoper op dat moment wil verkopen. Met een limietorder zeg je zelf hoeveel je maximaal wil betalen. Wil niemand zo laag verkopen, dan gebeurt er niets tot de prijs zakt.",
-       "verdieping": true
-      },
-      {
-       "id": "l4-b3-5",
-       "tekst": "Ook tussen brokers verschillen de kosten: per aankoop, per jaar of per beurs. Vergelijken loont, zeker als je vaak kleine bedragen belegt.",
-       "verdieping": true
       }
      ]
     }
    ],
    "vragen": [
     "B2",
-    "B4"
-   ],
-   "extra": [
+    "B4",
     "V3"
    ]
   }
@@ -364,14 +356,14 @@
    "uitleg": "De koers ontstaat uit vraag en aanbod. Meer kopers dan verkopers duwen de prijs omhoog."
   },
   "V2": {
-   "vraag": "Een aandeel daalt 3% op een dag zonder nieuws over het bedrijf. Wat is de meest logische verklaring?",
+   "vraag": "Een aandeel daalt vandaag 3%. Er is geen nieuws over het bedrijf zelf. Wat is een logische verklaring?",
    "opties": [
-    "Het bedrijf maakte die dag verlies",
-    "De broker verlaagde de prijs van het aandeel",
-    "Er wilden die dag meer mensen verkopen dan kopen"
+    "Het bedrijf maakt verlies, want anders daalt een koers niet",
+    "Ander nieuws maakte veel beleggers ongerust",
+    "De broker verlaagde de prijs van het aandeel"
    ],
-   "juist": 2,
-   "uitleg": "Koersen bewegen ook door de stemming op de markt, niet alleen door nieuws over het bedrijf zelf."
+   "juist": 1,
+   "uitleg": "Een koers reageert niet alleen op nieuws over het bedrijf zelf. Ook nieuws over een ander bedrijf, nieuws over de economie of een sombere stemming op de beurs kan beleggers doen verkopen. Zo kan een aandeel dalen zonder nieuws over het bedrijf zelf. Omgekeerd kan ander nieuws een aandeel ook doen stijgen."
   },
   "V3": {
    "vraag": "Je plaatst een marktorder voor een ETF. Verkopers vragen nu €11,02, €11,03 en €11,05. Aan welke prijs koop je?",
@@ -398,14 +390,6 @@
   "vragenIntro": {
    "id": "alg-vragen-1",
    "tekst": "Eens kijken of je alles goed onthouden hebt."
-  },
-  "extraIntro": {
-   "id": "alg-extra-1",
-   "tekst": "Nu volgen extra vragen voor wie verder wil. Ze tellen niet mee voor je badge, dus probeer gerust."
-  },
-  "extraLaag": {
-   "id": "alg-extra-2",
-   "tekst": "De extra vragen waren moeilijker. Die ideeën komen terug in de terugblik van de volgende levels."
   },
   "herhaling": {
    "id": "alg-herh-1",

@@ -3,10 +3,7 @@
  "titel": "Een stukje van een bedrijf",
  "badge": "Mede-eigenaar",
  "badgeIcoon": "🍟",
- "duur": {
-  "basis": 13,
-  "verdieping": 16
- },
+ "duur": 16,
  "start": {
   "visual": {
    "type": "emoji",
@@ -119,8 +116,7 @@
    "vragen": [
     "B1",
     "B5"
-   ],
-   "extra": []
+   ]
   },
   {
    "titel": "Winst en dividend",
@@ -206,9 +202,11 @@
    ],
    "vragen": [
     "B2",
-    "B3"
+    "B3",
+    "V1",
+    "V2"
    ],
-   "extra": [
+   "verdieping": [
     "V1",
     "V2"
    ]
@@ -256,22 +254,13 @@
       },
       {
        "id": "l3-b3-4",
-       "tekst": "Bij een faillissement worden eerst de schuldeisers betaald, zoals wie het bedrijf geld leende: de obligatiehouders. Aandeelhouders komen pas daarna, en meestal blijft er dan niets over. Daarom is een aandeel riskanter dan een lening aan hetzelfde bedrijf.",
-       "verdieping": true
-      },
-      {
-       "id": "l3-b3-5",
-       "tekst": "Dat is het grote verschil tussen sparen en beleggen. Sparen is stabiel maar groeit traag. Beleggen geeft kans op meer rendement, met kans op tijdelijk of zelfs definitief verlies.",
-       "verdieping": true
+       "tekst": "Er is dus een groot verschil tussen sparen en beleggen. Sparen is stabiel maar groeit traag. Beleggen geeft kans op meer rendement, met kans op tijdelijk of zelfs definitief verlies."
       }
      ]
     }
    ],
    "vragen": [
-    "B4"
-   ],
-   "extra": [
-    "V3",
+    "B4",
     "V4"
    ]
   }
@@ -398,16 +387,6 @@
    "juist": 0,
    "uitleg": "Met je dividend koop je extra aandelen. Volgend jaar krijg je dus dividend op meer aandelen. Zo rolt de rentesneeuwbal verder."
   },
-  "V3": {
-   "vraag": "Een bedrijf gaat failliet. Wie krijgt als eerste geld terug uit wat er overblijft?",
-   "opties": [
-    "De aandeelhouders, want zij zijn de eigenaars",
-    "De schuldeisers, zoals obligatiehouders",
-    "Iedereen tegelijk, volgens wat hij inlegde"
-   ],
-   "juist": 1,
-   "uitleg": "Schuldeisers gaan voor. Aandeelhouders krijgen pas iets als alle schulden betaald zijn, en dat is zelden. Daarom is een aandeel riskanter dan een obligatie van hetzelfde bedrijf."
-  },
   "V4": {
    "vraag": "Wat is het belangrijkste verschil tussen sparen en beleggen?",
    "opties": [
@@ -423,14 +402,6 @@
   "vragenIntro": {
    "id": "alg-vragen-1",
    "tekst": "Eens kijken of je alles goed onthouden hebt."
-  },
-  "extraIntro": {
-   "id": "alg-extra-1",
-   "tekst": "Nu volgen extra vragen voor wie verder wil. Ze tellen niet mee voor je badge, dus probeer gerust."
-  },
-  "extraLaag": {
-   "id": "alg-extra-2",
-   "tekst": "De extra vragen waren moeilijker. Die ideeën komen terug in de terugblik van de volgende levels."
   },
   "herhaling": {
    "id": "alg-herh-1",

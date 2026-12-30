@@ -105,9 +105,7 @@ export async function speelLevel({ inhoud, profiel, gebruiker, levels, naarHuis,
   const stemWeg = speler.opWissel(() => { tel.stem++; });
   const st = {
     fase: 0, opwarmer: null,
-    verdiepingVanaf: profiel.niveau === 'verdieping' ? 0 : Infinity,
-    reeks: 0, extraIntroGezegd: false,
-    basisJuist: 0, basisTotaal: 0, extraJuist: 0, extraTotaal: 0,
+    reeks: 0, basisJuist: 0, basisTotaal: 0,
     foutBlokjes: new Set(), herhaling: false, herhalingen: 0, terugblikJuist: 0,
   };
   if (hervatStand) Object.assign(st, hervatStand.st, { foutBlokjes: new Set(hervatStand.st.foutBlokjes) });
@@ -115,9 +113,9 @@ export async function speelLevel({ inhoud, profiel, gebruiker, levels, naarHuis,
   let onthouden = !!hervatStand;
   function onthoud(punt) {
     onthouden = true;
-    const { opwarmer, reeks, basisJuist, basisTotaal, extraJuist, extraTotaal, foutBlokjes, herhaling, herhalingen, terugblikJuist } = st;
+    const { opwarmer, reeks, basisJuist, basisTotaal, foutBlokjes, herhaling, herhalingen, terugblikJuist } = st;
     bezig.bewaar(gebruiker.id, L.level, { vorm, punt, pogingen,
-      st: { opwarmer, reeks, basisJuist, basisTotaal, extraJuist, extraTotaal, foutBlokjes: [...foutBlokjes], herhaling, herhalingen, terugblikJuist } });
+      st: { opwarmer, reeks, basisJuist, basisTotaal, foutBlokjes: [...foutBlokjes], herhaling, herhalingen, terugblikJuist } });
   }
   const fasen = L.blokjes.length + 6; // start, opwarmer, blokjes, simulatie, vragen, afsluiting, getal
   const n = L.blokjes.length;
@@ -141,7 +139,7 @@ export async function speelLevel({ inhoud, profiel, gebruiker, levels, naarHuis,
     Object.keys(ond).forEach((k) => { ond[k] = Math.round(ond[k]); });
     return { actief_s: Math.round((nu - actiefBegin) / 1000), onderdelen: ond };
   };
-  const verdiepingAan = (b) => b >= st.verdiepingVanaf;
+  const isVerdieping = new Set(L.blokjes.flatMap((b) => b.verdieping || [])); // vragen met het label Verdieping (tellen gewoon mee)
   const maakBeeld = (v) => (typeof v === 'string' && !EXTRA_BEELDEN[v] ? beeld(v, { opwarmer: st.opwarmer }) : bouwBeeld(v, {}, EXTRA_BEELDEN));
   let hervat = null; // wat er moet gebeuren als iemand toch niet stopt
   let opruimen = null; // timers van het vorige scherm
@@ -375,17 +373,14 @@ export async function speelLevel({ inhoud, profiel, gebruiker, levels, naarHuis,
   }
 
   // Kaarten van een blokje omzetten naar één doorlopende reeks zinnen, met het beeld bij de eerste zin.
-  const zinnenVan = (kaarten, metVerdieping) => kaarten.flatMap((k) => {
-    const coach = k.coach.filter((z) => !z.verdieping || metVerdieping);
-    return coach.map((z, j) => ({ ...z, visual: j === 0 ? k.visual : undefined }));
-  });
+  const zinnenVan = (kaarten) => kaarten.flatMap((k) => k.coach.map((z, j) => ({ ...z, visual: j === 0 ? k.visual : undefined })));
 
-  // Een meerkeuzevraag. soort: basis | extra | herkansing
+  // Een meerkeuzevraag. soort: basis | herkansing | terugblik
   // naAntwoord(juist): meteen bij het controleren, nog voor de speler op Verder tikt.
   function vraag(code, soort, klaar, eigen = null, naAntwoord = null) {
     const v = eigen || L.vragen[code];
     const volgorde = schud(v.opties.map((t, i) => ({ t, juist: i === v.juist })));
-    const label = soort === 'extra' ? 'Extra' : soort === 'herkansing' ? 'Nog eens' : soort === 'terugblik' ? 'Terugblik' : null;
+    const label = soort === 'herkansing' ? 'Nog eens' : soort === 'terugblik' ? 'Terugblik' : isVerdieping.has(code) ? 'Verdieping' : null;
     const bewaard = { gekozen: null, naAntwoord }; // het antwoord blijft staan als je terugbladert
     scherm((naVerder) => tekenVraag(v, code, soort, volgorde, label, bewaard, naVerder || ((juist) => klaar(juist))), () => klaar(true));
   }
@@ -414,7 +409,6 @@ export async function speelLevel({ inhoud, profiel, gebruiker, levels, naarHuis,
         duur_ms: Math.round(meting.actiefMs() - getoondOp), poging: pogingen[code] });
       if (soort === 'terugblik') { if (juist) st.terugblikJuist++; }
       if (soort === 'basis') { st.basisTotaal++; if (juist) { st.basisJuist++; st.reeks++; } else st.reeks = 0; }
-      if (soort === 'extra') { st.extraTotaal++; if (juist) st.extraJuist++; }
       bewaard.naAntwoord?.(juist);
       toonAntwoord(juist);
     }
@@ -436,9 +430,7 @@ export async function speelLevel({ inhoud, profiel, gebruiker, levels, naarHuis,
   function blokje(b, klaar) {
     const B = L.blokjes[b];
     st.fase = 2 + b;
-    const metVerdieping = verdiepingAan(b);
-    if (B.enkelVerdieping && !metVerdieping) return klaar(); // blokje enkel voor de verdieping
-    lesPagina(zinnenVan(B.kaarten, metVerdieping), klaar);
+    lesPagina(zinnenVan(B.kaarten), klaar);
   }
 
   function alleBlokjes(klaar, lijst = L.blokjes.map((_, i) => i), vanaf = 0) {
@@ -451,17 +443,15 @@ export async function speelLevel({ inhoud, profiel, gebruiker, levels, naarHuis,
     volgende();
   }
 
-  // De vragenronde op het einde: eerst alle basisvragen in de volgorde van de blokjes, dan de foute nog eens
-  // (telt niet meer mee), en in de verdieping daarna de extra vragen. Bij een herhaling: enkel de vragen van
+  // De vragenronde op het einde: alle vragen in de volgorde van de blokjes, dan de foute nog eens
+  // (telt niet meer mee). Bij een herhaling: enkel de vragen van
   // de blokjes met fouten, door elkaar, tot ze juist zijn.
   // De stand van de ronde (R) wordt na elk antwoord onthouden, zodat je bij de eerste onbeantwoorde vraag kan verdergaan.
   function vragenRonde(lijst, klaar, bewaard = null) {
     st.fase = 3 + L.blokjes.length;
-    const telt = (b) => !L.blokjes[b].enkelVerdieping || verdiepingAan(b);
     const nieuw = () => {
-      const basis = lijst.filter(telt).flatMap((b) => L.blokjes[b].vragen.map((code) => ({ b, code })));
-      return { deel: 'basis', reeks: st.herhaling ? schud(basis) : basis, i: 0, herkansen: [], h: 0,
-        extra: st.herhaling ? [] : lijst.filter((b) => verdiepingAan(b)).flatMap((b) => L.blokjes[b].extra || []), k: 0 };
+      const basis = lijst.flatMap((b) => L.blokjes[b].vragen.map((code) => ({ b, code })));
+      return { deel: 'basis', reeks: st.herhaling ? schud(basis) : basis, i: 0, herkansen: [], h: 0 };
     };
     const R = bewaard || nieuw();
     const bewaar = () => onthoud({ f: 'vragen', R });
@@ -477,26 +467,13 @@ export async function speelLevel({ inhoud, profiel, gebruiker, levels, naarHuis,
     };
     const herkansingen = () => {
       R.deel = 'herkansing';
-      if (R.h >= R.herkansen.length) return extra();
+      if (R.h >= R.herkansen.length) return klaar();
       const code = R.herkansen[R.h];
       bewaar();
       R.h++;
       vraag(code, 'herkansing', herkansingen, null, (juist) => { if (!juist && st.herhaling) R.herkansen.push(code); bewaar(); });
     };
-    const extra = () => {
-      R.deel = 'extra';
-      if (!R.extra.length) return klaar();
-      if (R.k > 0) return stel();
-      bewaar();
-      lesPagina([L.algemeen.extraIntro], stel);
-    };
-    const stel = () => {
-      if (R.k >= R.extra.length) return klaar();
-      bewaar();
-      vraag(R.extra[R.k++], 'extra', stel, null, bewaar);
-    };
     if (R.deel === 'herkansing') return herkansingen();
-    if (R.deel === 'extra') return extra();
     if (R.i > 0) return vragen();
     bewaar();
     lesPagina([st.herhaling ? null : L.algemeen.vragenIntro].filter(Boolean), vragen);
@@ -505,20 +482,19 @@ export async function speelLevel({ inhoud, profiel, gebruiker, levels, naarHuis,
   // Simulaties van level 2 en verder: de begeleider reageert op wat je doet.
   function simulatie(klaar) {
     const S = L.simulatie;
-    const metVerdieping = verdiepingAan(L.blokjes.length);
-    if (!S || (S.enkelVerdieping && !metVerdieping)) return klaar();
+    if (!S) return klaar();
     if (S.type === 'gsm') return simulatieLevel1(klaar);
     st.fase = 2 + L.blokjes.length;
-    scherm((naVerder) => tekenSimulatie(S, metVerdieping, naVerder || klaar), klaar);
+    scherm((naVerder) => tekenSimulatie(S, naVerder || klaar), klaar);
   }
-  function tekenSimulatie(S, metVerdieping, klaar) {
+  function tekenSimulatie(S, klaar) {
     const C = S.coach;
     const P = pagina({ klasse: 'met-sim' });
     fb.sim = S.type;
     const gezegd = new Set();
     const keuzes = []; const simBegin = meting.actiefMs(); // meting: welke afloop of reactie de speler kreeg (vaste sleutels)
     if (!simGemeld.has(S.type)) { simGemeld.add(S.type); data.meld('sim_gestart', { level: L.level, waarde: { sim: S.type } }); }
-    const ctx = { verdieping: metVerdieping, geboortejaar: profiel.geboortejaar, zeg: (k, opnieuw = false) => {
+    const ctx = { geboortejaar: profiel.geboortejaar, zeg: (k, opnieuw = false) => {
       if (!C[k] || !P.blok.isConnected || (!opnieuw && gezegd.has(k))) return;
       if (k !== 'start' && k !== 'afronden' && keuzes.length < 20) keuzes.push(String(k).slice(0, 30));
       gezegd.add(k); P.blok.zeg(C[k]);
@@ -571,7 +547,7 @@ export async function speelLevel({ inhoud, profiel, gebruiker, levels, naarHuis,
     const sterAantal = st.herhalingen > 0 ? 1 : (st.basisJuist === st.basisTotaal ? 3 : 2);
     const rij = {
       speler: gebruiker.id, level: L.level, sterren: sterAantal,
-      basis_juist: st.basisJuist, basis_totaal: st.basisTotaal, extra_juist: st.extraJuist, extra_totaal: st.extraTotaal,
+      basis_juist: st.basisJuist, basis_totaal: st.basisTotaal, extra_juist: 0, extra_totaal: 0,
       herhalingen: st.herhalingen, afgewerkt: true, afgewerkt_op: new Date().toISOString(),
     };
     // Een betere score van vroeger blijft staan.
@@ -588,7 +564,6 @@ export async function speelLevel({ inhoud, profiel, gebruiker, levels, naarHuis,
 
     if (profiel.ouder) return afsluitingOuder(bewaard, rij);
     const P = pagina({ stemming: 'blij' });
-    const extraLaag = st.extraTotaal && st.extraJuist < st.extraTotaal / 2;
     const gedaan = levels.filter((l) => l.afgewerkt || l.level === L.level).length;
     const foutTekst = h('p', { class: 'fout-tekst' }, 'Je resultaat kon nog niet bewaard worden. Zorg voor internet en tik op Verder.');
     P.zetSlot(h('div', { 'data-scrollen': '', style: { display: 'flex', flexDirection: 'column', gap: '12px' } },
@@ -596,7 +571,6 @@ export async function speelLevel({ inhoud, profiel, gebruiker, levels, naarHuis,
         h('div', { style: { fontSize: '36px', lineHeight: 1 } }, toonIcoon(L.badgeIcoon && L.badgeIcoon !== 'mandje' ? L.badgeIcoon : '🧺')),
         profiel.voornaam ? h('b', { class: 'feest-naam' }, `Proficiat, ${profiel.voornaam}!`) : null,
         h('span', { class: 'label' }, 'Badge behaald'), h('h2', {}, L.badge)),
-      st.extraTotaal ? h('p', { class: 'zacht', style: { margin: 0, textAlign: 'center' } }, `Extra vragen: ${st.extraJuist} van ${st.extraTotaal} juist`) : null,
       // Alle badges: wat je al hebt in kleur, wat nog komt in grijs
       h('div', { class: 'kaart badges-overzicht' },
         h('div', { style: { display: 'flex', justifyContent: 'space-between' } }, h('b', {}, 'Jouw badges'), h('span', { class: 'klein' }, `${gedaan} van 16`)),
@@ -609,7 +583,7 @@ export async function speelLevel({ inhoud, profiel, gebruiker, levels, naarHuis,
       bewaard ? null : foutTekst));
     P.zetKnoppen(knop('Naar het getal', async () => {
       if (!bewaard) { try { await data.bewaarVoortgang(rij); bewaard = true; bezig.wis(gebruiker.id, L.level); foutTekst.remove(); } catch { toast('Nog geen verbinding. Probeer zo meteen opnieuw.'); return; } }
-      if (extraLaag) lesPagina([L.algemeen.extraLaag], kraken); else kraken();
+      kraken();
     }));
     P.blok.zeg(L.afsluiting.coach);
   }
@@ -621,8 +595,7 @@ export async function speelLevel({ inhoud, profiel, gebruiker, levels, naarHuis,
     P.zetSlot(h('div', { class: `kaart${profiel.ouder ? '' : ' feest'}`, style: { textAlign: 'center', display: 'flex', flexDirection: 'column', gap: '6px', alignItems: 'center' } },
       profiel.ouder ? null : h('div', { style: { fontSize: '36px', lineHeight: 1 } }, toonIcoon(L.badgeIcoon || '🏅')),
       !profiel.ouder && profiel.voornaam ? h('b', { class: 'feest-naam' }, `Proficiat, ${profiel.voornaam}!`) : null,
-      h('span', { class: 'label' }, profiel.ouder ? 'Bonuslevel afgewerkt' : 'Badge behaald'), h('h2', { style: { margin: 0 } }, profiel.ouder ? L.titel : L.badge),
-      st.extraTotaal ? h('p', { class: 'zacht', style: { margin: 0 } }, `Extra vragen: ${st.extraJuist} van ${st.extraTotaal} juist`) : null));
+      h('span', { class: 'label' }, profiel.ouder ? 'Bonuslevel afgewerkt' : 'Badge behaald'), h('h2', { style: { margin: 0 } }, profiel.ouder ? L.titel : L.badge)));
     P.zetKnoppen(knop('Naar het leerpad', () => naarHuis()));
     P.blok.zeg(L.afsluiting.coach);
   }
@@ -718,7 +691,7 @@ export async function speelLevel({ inhoud, profiel, gebruiker, levels, naarHuis,
     P.zetSlot(h('div', { style: { display: 'flex', flexDirection: 'column', gap: '12px' } },
       h('div', {}, h('h1', {}, L.bonus ? `Bonus ${L.level - 100}` : `Level ${L.level}`), h('p', { class: 'zacht', style: { margin: 0 } }, L.titel)),
       maakBeeld(L.start.visual),
-      h('p', { class: 'klein', style: { margin: 0 } }, `Ongeveer ${L.duur[profiel.niveau === 'verdieping' ? 'verdieping' : 'basis']} minuten`)));
+      h('p', { class: 'klein', style: { margin: 0 } }, `Ongeveer ${L.duur} minuten`)));
     // Eén tik is genoeg: de knop toont meteen dat hij gehoord heeft, en een tweede tik doet niets meer.
     P.zetKnoppen(knop('Start', (e) => { const b = e.currentTarget; if (b.disabled) return; b.disabled = true; b.textContent = 'Even geduld…'; verder(); }));
     P.blok.zeg(L.start.coach[0]);
@@ -757,8 +730,7 @@ export async function speelLevel({ inhoud, profiel, gebruiker, levels, naarHuis,
   // Eén uit het vorige level en één uit een ouder level, zodat oudere leerstof terugkomt.
   // De herhaling bij de start: vanaf level 4 drie vragen, anders twee. Eén uit het vorige level, de rest uit
   // de oudere levels die tot nu toe het minst herhaald werden, zodat elk level evenveel terugkomt.
-  // Binnen een level: eerst wat je eerder fout had, dan wat je het langst niet zag. Wie de verdieping volgt,
-  // kan ook verdiepingsvragen krijgen. Telt niet mee voor de score.
+  // Binnen een level: eerst wat je eerder fout had, dan wat je het langst niet zag. Telt niet mee voor de score.
   async function terugblik() {
     st.fase = 1;
     const { pool, historiek } = await terugblikData;
@@ -820,13 +792,12 @@ export async function speelLevel({ inhoud, profiel, gebruiker, levels, naarHuis,
   // zodat "Start" meteen reageert.
   const terugblikData = (async () => {
     if (hervatStand) return { pool: [], historiek: [] }; // de herhaling is dan al voorbij
-    const metV = profiel.niveau === 'verdieping';
     const levels = await Promise.all(Array.from({ length: L.bonus ? 16 : Math.max(0, L.level - 1) }, (_, k) =>
       fetch(`content/level${k + 1}.json`).then((r) => r.json()).catch(() => null))); // offline: dan minder keuze
     const pool = [];
     levels.forEach((inh, k) => {
       if (!inh) return;
-      for (const [c, v] of Object.entries(inh.vragen)) if (c.startsWith('B') || (metV && c.startsWith('V'))) pool.push({ n: k + 1, c, v, sleutel: `L${k + 1}-${c}` });
+      for (const [c, v] of Object.entries(inh.vragen)) pool.push({ n: k + 1, c, v, sleutel: `L${k + 1}-${c}` });
     });
     const historiek = await data.laadAntwoorden(gebruiker.id).catch(() => []);
     return { pool, historiek };

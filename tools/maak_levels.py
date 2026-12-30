@@ -401,8 +401,8 @@ CB = {
 
 # Lange stukken in delen, telkens met een rustpunt ('Verder'): bij welke zin een nieuw deel begint (0 = de eerste zin).
 # In het document blijft het één alinea; een stuk van meer dan 450 tekens zonder verdeling geeft een waarschuwing.
-DELEN = {'l5-b2-4': [3], 'l5-b2-5': [3], 'l6-b2-3': [4], 'l6-b2-4': [3], 'l6-b3-3': [1, 3], 'l7-b2-3': [4, 7], 'l7-b3-3': [5],
-         'l9-b2-4': [4, 7, 10], 'l11-b4-1': [2], 'l16-b1-4': [2, 5], 'l16-b2-4': [3], 'l101-b2-4': [4]}
+DELEN = {'l4-b2-3': [2, 7], 'l5-b2-4': [3], 'l6-b2-3': [4], 'l6-b2-4': [3], 'l7-b2-3': [4, 7],
+         'l9-b2-5': [3], 'l11-b4-1': [2], 'l16-b1-4': [2, 5], 'l16-b2-4': [3], 'l101-b2-4': [4]}
 def verdeel(uit):
     for b in uit['blokjes']:
         for k in b['kaarten']:
@@ -436,8 +436,7 @@ def maak_bonus(md):
                 regel = {'id': f'l{n}-b{b}-{i + 1}', 'tekst': z['tekst']}
                 if z['verdieping']: regel['verdieping'] = True
                 huidige['coach'].append(regel)
-            blok = {'titel': B['titel'], 'kaarten': kaarten_uit, 'vragen': B['vragen'], 'extra': B['extra']}
-            if B['enkelVerdieping']: blok['enkelVerdieping'] = True
+            blok = {'titel': B['titel'], 'kaarten': kaarten_uit, 'vragen': B['vragen'], **({'verdieping': B['verdieping']} if B['verdieping'] else {})}
             uit['blokjes'].append(blok)
         S, sc = L['sim'], cfg['sim']
         coach = {}
@@ -446,12 +445,11 @@ def maak_bonus(md):
         uit['simulatie'] = {'titel': S['titel'], 'type': sc['type'], 'coach': coach}
         uit['afsluiting'] = {'coach': {'id': f'l{n}-einde-1', 'tekst': L['afsluiting']}}
         uit['vragen'] = V
-        uit['algemeen'] = {'vragenIntro': {'id': 'alg-vragen-1', 'tekst': 'Eens kijken of je alles goed onthouden hebt.'}, 'extraIntro': {'id': 'alg-extra-1', 'tekst': 'Nu volgen extra vragen voor wie verder wil. Ze tellen niet mee voor je badge, dus probeer gerust.'},
-                           'extraLaag': {'id': 'alg-extra-2', 'tekst': 'De extra vragen waren moeilijker. Kijk gerust nog eens terug.'},
+        uit['algemeen'] = {'vragenIntro': {'id': 'alg-vragen-1', 'tekst': 'Eens kijken of je alles goed onthouden hebt.'},
                            'herhaling': {'id': 'alg-herh-1', 'tekst': 'Nog niet genoeg juist voor dit level. We doen de blokjes met fouten nog eens, met dezelfde vragen in een andere volgorde.'},
                            'herkansing': {'id': 'alg-herk-1', 'tekst': 'Deze vraag kwam al eens. Probeer opnieuw.'}}
         for b in uit['blokjes']:
-            for c in b['vragen'] + b['extra']: assert c in V, f'{titel}: vraag {c} ontbreekt in de vragenbank'
+            for c in b['vragen']: assert c in V, f'{titel}: vraag {c} ontbreekt in de vragenbank'
         verdeel(uit)
         with open(os.path.join(UIT, f'level{n}.json'), 'w', encoding='utf-8') as f:
             json.dump(uit, f, ensure_ascii=False, indent=1); f.write('\n')
@@ -488,8 +486,7 @@ def maak(md):
                 if z['verdieping']: regel['verdieping'] = True
                 if i in wacht: regel['wachtVoor'] = True
                 huidige['coach'].append(regel)
-            blok = {'titel': B['titel'], 'kaarten': kaarten_uit, 'vragen': B['vragen'], 'extra': B['extra']}
-            if B['enkelVerdieping']: blok['enkelVerdieping'] = True
+            blok = {'titel': B['titel'], 'kaarten': kaarten_uit, 'vragen': B['vragen'], **({'verdieping': B['verdieping']} if B['verdieping'] else {})}
             uit['blokjes'].append(blok)
         S, sc = L['sim'], cfg.get('sim')
         if S and sc:
@@ -499,14 +496,13 @@ def maak(md):
                 sleutel = sc['sleutels'].get(r['label'])
                 if sleutel:
                     k += 1; coach[sleutel] = {'id': f'l{n}-sim-{k}', 'tekst': fix(r['tekst'], 'les')}
-            uit['simulatie'] = {'titel': S['titel'], 'type': sc['type'], 'coach': coach, **({'enkelVerdieping': True} if S['enkelVerdieping'] else {})}
+            uit['simulatie'] = {'titel': S['titel'], 'type': sc['type'], 'coach': coach}
         uit['afsluiting'] = {'coach': {'id': f'l{n}-einde-1', 'tekst': fix(L['afsluiting'], 'les')}}
         K = kraken[n]
         uit['kraken'] = {'voorGetal': {'id': f'l{n}-kraak-1', 'tekst': K['voorGetal']}, 'titel': K['titel'], 'naKlik': {'id': f'l{n}-kraak-3', 'tekst': K['naKlik']},
                          **({'naGetal': {'id': f'l{n}-kraak-2', 'tekst': K['naGetal']}} if K['naGetal'] else {})}
         uit['vragen'] = {c: {**v, 'vraag': fix(v['vraag'], 'vragen'), 'uitleg': fix(v['uitleg'], 'vragen'), 'opties': [fix(o, 'vragen') for o in v['opties']]} for c, v in vragen[n].items()}
-        uit['algemeen'] = {'vragenIntro': {'id': 'alg-vragen-1', 'tekst': 'Eens kijken of je alles goed onthouden hebt.'}, 'extraIntro': {'id': 'alg-extra-1', 'tekst': 'Nu volgen extra vragen voor wie verder wil. Ze tellen niet mee voor je badge, dus probeer gerust.'},
-                           'extraLaag': {'id': 'alg-extra-2', 'tekst': 'De extra vragen waren moeilijker. Die ideeën komen terug in de terugblik van de volgende levels.'},
+        uit['algemeen'] = {'vragenIntro': {'id': 'alg-vragen-1', 'tekst': 'Eens kijken of je alles goed onthouden hebt.'},
                            'herhaling': {'id': 'alg-herh-1', 'tekst': 'Nog niet genoeg juist voor dit level. We doen de blokjes met fouten nog eens, met dezelfde vragen in een andere volgorde.'},
                            'herkansing': {'id': 'alg-herk-1', 'tekst': 'Deze vraag kwam al eens. Probeer opnieuw.'}}
         # Controle: elke tekstverbetering moet ergens gebruikt zijn

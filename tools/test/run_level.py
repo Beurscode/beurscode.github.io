@@ -93,6 +93,7 @@ with sync_playwright() as pw:
         p.wait_for_timeout(int(os.environ.get('SEC','8'))*700); shot('kaartje-einde'); b.close(); print('FOUTEN:', errors[:8]); httpd.shutdown(); sys.exit()
     if os.environ.get('ALLEENTHUIS'):
         shot('thuis'); b.close(); print('FOUTEN:', errors[:8]); httpd.shutdown(); sys.exit()
+    if p.locator('.tevreden').count(): p.get_by_role('button', name='Overslaan').click(); p.wait_for_timeout(500)  # smileyvraag na de eindtest
     rijen = p.locator('.levelrij'); rijen.nth(N - 1 if N < 100 else 18 + N - 101).click(); p.wait_for_timeout(600)
     if os.environ.get('COACHTEST'):
         p.wait_for_timeout(1500)
@@ -121,6 +122,8 @@ with sync_playwright() as pw:
             p.locator('.knoppen').get_by_role('button', name='Controleer').click(); p.wait_for_timeout(200)
             if stappen < 40 and os.environ.get('VRAAGSHOTS'): shot('vraag')
             p.get_by_role('button', name='Verder', exact=True).click(); p.wait_for_timeout(200); continue
+        if p.locator('.slot .opties .optie:not([disabled])').count() and not p.locator('.knoppen').get_by_role('button', name='Controleer').count():  # opwarmer van level 1
+            p.locator('.slot .optie').first.click(); p.wait_for_timeout(300); continue
         if 'Naar het getal' in txt: shot('afsluiting'); p.get_by_role('button', name='Naar het getal').click(); p.wait_for_timeout(800); break
         if N > 100 and p.get_by_role('button', name='Naar het leerpad').count(): shot('afsluiting'); print('BONUS KLAAR'); p.get_by_role('button', name='Naar het leerpad').click(); p.wait_for_timeout(800); shot('leerpad'); break
         if p.locator('.slot .sim').count():

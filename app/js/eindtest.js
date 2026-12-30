@@ -16,7 +16,6 @@ export async function speelEindtest({ profiel, gebruiker, levels, naarHuis, naar
   let fbVraag = null;
   feedback.zetBron(() => ({ level: 17, onderdeel: meting.huidig()?.replace('eindtest-', '') || 'eindtest', vraag: document.querySelector('.optie') ? fbVraag : null }));
   const T = E.teksten;
-  const verdieping = profiel.niveau === 'verdieping';
   let opruimen = null;
 
   // Eén scherm met de vaste opbouw, zoals in de levels.
@@ -68,9 +67,9 @@ export async function speelEindtest({ profiel, gebruiker, levels, naarHuis, naar
   const vroeger = (await data.laadVoortgang(gebruiker.id).catch(() => [])).find((v) => v.level === 17);
   const pogingen = vroeger?.herhalingen || 0;
   const beste = vroeger?.basis_juist || 0;
-  // Zwakke extra vragen in de levels? Dan eerst een korte herhaling aanraden.
-  const extraJ = levels.reduce((a, l) => a + (l.extra_juist || 0), 0), extraT = levels.reduce((a, l) => a + (l.extra_totaal || 0), 0);
-  const zwak = extraT >= 4 && extraJ / extraT < 0.5;
+  // Veel fouten in de levels? Dan eerst een korte herhaling aanraden.
+  const juist = levels.reduce((a, l) => a + (l.basis_juist || 0), 0), totaal = levels.reduce((a, l) => a + (l.basis_totaal || 0), 0);
+  const zwak = totaal > 0 && juist / totaal < 0.75;
 
   function intro() {
     meting.scherm('eindtest-intro');
@@ -84,11 +83,10 @@ export async function speelEindtest({ profiel, gebruiker, levels, naarHuis, naar
           h('div', { class: 'vakje' }, h('span', {}, 'vragen'), h('b', {}, '20')),
           h('div', { class: 'vakje' }, h('span', {}, 'thema’s'), h('b', {}, '10')),
           h('div', { class: 'vakje' }, h('span', {}, 'nodig'), h('b', {}, '16 juist')))),
-      pogingen ? h('p', { class: 'zacht', style: { margin: 0, textAlign: 'center' } }, `Poging ${pogingen + 1} · je beste score tot nu toe: ${beste} van 20`) : null,
-      verdieping ? h('p', { class: 'klein', style: { margin: 0, textAlign: 'center' } }, 'Verdieping: per thema een basisvraag en een verdiepingsvraag.') : null);
+      pogingen ? h('p', { class: 'zacht', style: { margin: 0, textAlign: 'center' } }, `Poging ${pogingen + 1} · je beste score tot nu toe: ${beste} van 20`) : null);
     P.zetKnoppen(knop('Start de eindtest', poging), tweede('Eerst de thema’s herhalen', herhaling));
     const introOuder = { tekst: 'Dit is de eindtest. Je krijgt 20 vragen over tien thema’s uit alle levels. Heb je er minstens 16 juist, kan je daarna je startkapitaal beleggen. Lukt het niet, dan mag je opnieuw, zo vaak je wil.' };
-    const zinnen = [profiel.ouder ? introOuder : T.intro, verdieping ? T.verdieping : null, zwak ? T.herhalingTip : null].filter(Boolean);
+    const zinnen = [profiel.ouder ? introOuder : T.intro, zwak ? T.herhalingTip : null].filter(Boolean);
     let i = 0;
     const volgende = (r) => { if (r === 'gestopt' || !P.blok.isConnected || i >= zinnen.length) return; P.blok.zeg(zinnen[i++], volgende); };
     volgende();
@@ -103,7 +101,7 @@ export async function speelEindtest({ profiel, gebruiker, levels, naarHuis, naar
     P.blok.zeg(T.herhaling);
   }
 
-  // Kies per thema 2 vragen: in de basis 2 basisvragen, in de verdieping 1 basis + 1 verdieping.
+  // Kies per thema 2 vragen, voor iedereen uit dezelfde lijst.
   // Eerst vragen die de speler nog niet kreeg; zijn die op, dan willekeurig uit de rest.
   async function kiesVragen() {
     const gesteld = await data.laadGesteldeVragen(gebruiker.id).catch(() => new Set());
@@ -113,8 +111,7 @@ export async function speelEindtest({ profiel, gebruiker, levels, naarHuis, naar
     };
     const gekozen = [];
     for (const t of E.themas) {
-      const qs = verdieping ? [...trek(t.basis, 1), ...trek(t.verdieping, 1)] : trek(t.basis, 2);
-      qs.forEach((q) => gekozen.push({ ...q, thema: t }));
+      trek(t.vragen, 2).forEach((q) => gekozen.push({ ...q, thema: t }));
     }
     return schud(gekozen);
   }

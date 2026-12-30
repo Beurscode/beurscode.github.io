@@ -33,7 +33,7 @@ with sync_playwright() as pw:
                     if p.locator('tr.klik').count(): p.locator('tr.klik').nth(1).click(); p.wait_for_timeout(150)
                     p.screenshot(path=f'{UIT}/{naam}-{x}.png', full_page=True)
                 print(naam, mode, x, 'kaarten', p.locator('.kaart').count(), '| te breed:', p.evaluate('document.documentElement.scrollWidth > innerWidth'), '| fouten:', fouten); fouten.clear()
-        for lab, wel in (('Periode', '7'), ('Periode', 'alles'), ('Periode', 'sinds'), ('Versie', 'verdieping'), ('Leeftijd', '18+'), ('Speler', '3')):
+        for lab, wel in (('Periode', '7'), ('Periode', 'alles'), ('Periode', 'sinds'), ('Leeftijd', '18+'), ('Speler', '3')):
             p.locator('.filters label', has_text=lab).locator('select').first.select_option(wel); p.wait_for_timeout(120)
             for x in PAG: p.evaluate(f"location.hash='{x}'"); p.wait_for_timeout(60)
         print(naam, 'filters fouten:', fouten); c.close()

@@ -3,10 +3,7 @@
  "titel": "Kan een expert de markt verslaan?",
  "badge": "Marktvolger",
  "badgeIcoon": "🌴",
- "duur": {
-  "basis": 14,
-  "verdieping": 17
- },
+ "duur": 17,
  "start": {
   "visual": {
    "type": "emoji",
@@ -64,11 +61,6 @@
       },
       {
        "id": "l9-b1-3",
-       "tekst": "Ook een ETF kan actief of passief zijn. ‘ETF’ zegt hoe je het fonds koopt, niet hoe het belegt. Zo’n actieve ETF is meestal duurder dan een index-ETF.",
-       "verdieping": true
-      },
-      {
-       "id": "l9-b1-4",
        "tekst": "De vraag is dus: brengt het kiezen genoeg extra op om de hogere kost te betalen?"
       }
      ]
@@ -76,8 +68,7 @@
    ],
    "vragen": [
     "B1"
-   ],
-   "extra": []
+   ]
   },
   {
    "titel": "Wat de cijfers zeggen",
@@ -210,34 +201,26 @@
       },
       {
        "id": "l9-b2-4",
-       "tekst": "Waarom lukt het zo weinig beheerders? Eerst het gemiddelde. Alle beleggers samen bezitten de hele markt. Samen halen ze dus precies het rendement van de markt, vóór kosten.",
+       "tekst": "Waarom lukt het zo weinig beheerders? Alle beleggers samen bezitten de hele markt. Samen halen ze dus precies het rendement van de markt, vóór kosten. Wint de ene meer, dan wint een andere minder. Wie hoge kosten betaalt, houdt gemiddeld dus minder over."
+      },
+      {
+       "id": "l9-b2-5",
+       "tekst": "En jaar na jaar boven de markt blijven, is nog moeilijker. Een beheerder moet elk jaar opnieuw meer winnen dan zijn kosten. Bij elke aankoop staat aan de andere kant vaak ook een expert, en nieuws zit snel in de koers.",
        "verdieping": true
       },
       {
-       "id": "l9-b2-4-2",
-       "tekst": "Wie een index volgt, haalt ook dat marktrendement. Dan halen de actieve beleggers samen óók het marktrendement: wint de ene meer, dan wint een andere minder. Na hun hogere kosten komen ze samen onder de markt uit.",
-       "verdieping": true,
-       "wachtVoor": true
-      },
-      {
-       "id": "l9-b2-4-3",
-       "tekst": "En jaar na jaar boven de markt blijven, is nog moeilijker. Een beheerder moet elk jaar opnieuw meer winnen dan zijn kosten. Bij elke aankoop staat aan de andere kant vaak ook een expert, en nieuws zit snel in de koers.",
-       "verdieping": true,
-       "wachtVoor": true
-      },
-      {
-       "id": "l9-b2-4-4",
+       "id": "l9-b2-5-2",
        "tekst": "Op korte termijn speelt geluk een grote rol. En een klein aantal bedrijven zorgt voor het grootste deel van de beurswinst: wie die mist, blijft achter. Een index heeft ze altijd.",
        "verdieping": true,
        "wachtVoor": true
       },
       {
-       "id": "l9-b2-5",
+       "id": "l9-b2-6",
        "tekst": "Let ook op cijfers die beter lijken dan ze zijn. Fondsen die minder goed presteren, worden vaak opgedoekt of samengevoegd. Kijk je alleen naar de fondsen die nog bestaan, dan lijken actieve fondsen beter dan ze waren. Dat heet overlevingsbias. Het SPIVA-onderzoek telt de opgedoekte fondsen wel mee.",
        "verdieping": true
       },
       {
-       "id": "l9-b2-6",
+       "id": "l9-b2-7",
        "tekst": "Veel beleggers kopen het fonds dat de laatste jaren het best deed. Vaak komt dat geld binnen net na de beste periode. Dat heet achter het rendement aanlopen.",
        "verdieping": true
       }
@@ -246,12 +229,13 @@
    ],
    "vragen": [
     "B2",
-    "B3"
-   ],
-   "extra": [
+    "B3",
     "V1",
-    "V2",
-    "V3"
+    "V3",
+    "V2"
+   ],
+   "verdieping": [
+    "V2"
    ]
   },
   {
@@ -301,8 +285,7 @@
    "vragen": [
     "B4",
     "B5"
-   ],
-   "extra": []
+   ]
   }
  ],
  "simulatie": {
@@ -426,14 +409,6 @@
   "vragenIntro": {
    "id": "alg-vragen-1",
    "tekst": "Eens kijken of je alles goed onthouden hebt."
-  },
-  "extraIntro": {
-   "id": "alg-extra-1",
-   "tekst": "Nu volgen extra vragen voor wie verder wil. Ze tellen niet mee voor je badge, dus probeer gerust."
-  },
-  "extraLaag": {
-   "id": "alg-extra-2",
-   "tekst": "De extra vragen waren moeilijker. Die ideeën komen terug in de terugblik van de volgende levels."
   },
   "herhaling": {
    "id": "alg-herh-1",

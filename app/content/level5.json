@@ -3,10 +3,7 @@
  "titel": "Waarom koersen schommelen",
  "badge": "Golfrijder",
  "badgeIcoon": "🌊",
- "duur": {
-  "basis": 14,
-  "verdieping": 17
- },
+ "duur": 17,
  "start": {
   "visual": {
    "type": "emoji",
@@ -66,8 +63,7 @@
    "vragen": [
     "B1",
     "B4"
-   ],
-   "extra": []
+   ]
   },
   {
    "titel": "Twintig jaar in één lijn",
@@ -175,12 +171,6 @@
        "id": "l5-b2-5",
        "tekst": "Hoeveel was dat? Volgens een jaarlijks onderzoek van de Zwitserse bank UBS groeiden aandelen wereldwijd sinds 1900 met ongeveer 5 procent per jaar bovenop de inflatie. Dat is een gemiddelde over meer dan 100 jaar, met grote verschillen tussen periodes.",
        "verdieping": true
-      },
-      {
-       "id": "l5-b2-5-2",
-       "tekst": "Een groot deel van het rendement komt ook van een klein aantal sterke dagen, vaak vlak na een grote daling. Wie in zo’n periode uitstapt en een paar van die dagen mist, haalt over de jaren een veel lager rendement.",
-       "verdieping": true,
-       "wachtVoor": true
       }
      ]
     },
@@ -213,6 +203,10 @@
       {
        "id": "l5-b2-7",
        "tekst": "En kon iemand die dalingen op voorhand zien aankomen? Achteraf lijkt het logisch. Op voorhand voorspelde niemand ze betrouwbaar, en ook niet wanneer het herstel zou komen. Daarom verandert een langetermijnbelegger zijn plan niet door het nieuws van één dag."
+      },
+      {
+       "id": "l5-b2-8",
+       "tekst": "Een groot deel van het rendement komt van een klein aantal sterke dagen, vaak vlak na een grote daling. Wie in zo’n periode uitstapt en een paar van die dagen mist, haalt over de jaren een veel lager rendement."
       }
      ]
     }
@@ -220,9 +214,7 @@
    "vragen": [
     "B2",
     "B3",
-    "B5"
-   ],
-   "extra": [
+    "B5",
     "V5"
    ]
   },
@@ -279,25 +271,15 @@
       },
       {
        "id": "l5-b3-3",
-       "tekst": "Beleggers noemen die schommeling volatiliteit. Wie meer rendement wil, moet meestal meer volatiliteit aanvaarden. Maar meer volatiliteit is geen garantie op meer rendement. En een daling herstellen vraagt meer dan je denkt: zakt iets 50 procent, van 1.000 naar 500 euro, dan moet het daarna verdubbelen, plus 100 procent, om terug op 1.000 euro te staan.",
-       "verdieping": true
-      },
-      {
-       "id": "l5-b3-4",
-       "tekst": "Hoeveel schommeling jij aankan, hangt vooral af van twee dingen: hoe lang je het geld niet nodig hebt, en of je rustig blijft als je waarde daalt. Wat vrienden verdienen of wat de beurs vorig jaar deed, zegt daar niets over.",
-       "verdieping": true
+       "tekst": "Hoe sterk een koers schommelt, heet volatiliteit. Een daling herstellen vraagt meer dan je denkt. Stel: 1.000 euro zakt met 50 procent naar 500 euro. Dan moet die 500 euro met 100 procent stijgen om terug op 1.000 euro te staan."
       }
      ]
     }
    ],
    "vragen": [
-    "B6"
-   ],
-   "extra": [
+    "B6",
     "V1",
-    "V2",
-    "V3",
-    "V4"
+    "V2"
    ]
   }
  ],
@@ -425,26 +407,6 @@
    "juist": 2,
    "uitleg": "Een sterk jaar trekt veel kopers aan, maar zegt niets betrouwbaars over het volgende."
   },
-  "V3": {
-   "vraag": "Wat bepaalt het meest hoeveel risico jij kan nemen?",
-   "opties": [
-    "Hoeveel rendement je vrienden halen",
-    "Hoe lang je het geld niet nodig hebt, en of je rustig blijft bij dalingen",
-    "Hoe goed de beurs het de laatste maanden deed, en wat de experts voor volgend jaar verwachten"
-   ],
-   "juist": 1,
-   "uitleg": "Wie het geld pas over jaren nodig heeft, heeft tijd om dalingen uit te zitten. Je risicobereidheid kan ook veranderen naarmate je ouder wordt."
-  },
-  "V4": {
-   "vraag": "Zet deze beleggingen in volgorde van weinig naar veel schommeling, zoals het meestal is.",
-   "opties": [
-    "Spaargeld, aandelen, obligaties, bitcoin",
-    "Spaargeld, obligaties, aandelen, bitcoin",
-    "Obligaties, spaargeld, bitcoin, aandelen"
-   ],
-   "juist": 1,
-   "uitleg": "Deze volgorde zie je later nog terug op de risicoladder."
-  },
   "V5": {
    "vraag": "Wat is een berenmarkt?",
    "opties": [
@@ -460,14 +422,6 @@
   "vragenIntro": {
    "id": "alg-vragen-1",
    "tekst": "Eens kijken of je alles goed onthouden hebt."
-  },
-  "extraIntro": {
-   "id": "alg-extra-1",
-   "tekst": "Nu volgen extra vragen voor wie verder wil. Ze tellen niet mee voor je badge, dus probeer gerust."
-  },
-  "extraLaag": {
-   "id": "alg-extra-2",
-   "tekst": "De extra vragen waren moeilijker. Die ideeën komen terug in de terugblik van de volgende levels."
   },
   "herhaling": {
    "id": "alg-herh-1",

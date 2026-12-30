@@ -5,10 +5,7 @@
  "titel": "Zelf aandelen kiezen?",
  "badge": "Aandelenspeurder",
  "badgeIcoon": "🔍",
- "duur": {
-  "basis": 15,
-  "verdieping": 17
- },
+ "duur": 17,
  "stem": false,
  "start": {
   "visual": {
@@ -115,9 +112,7 @@
     }
    ],
    "vragen": [
-    "B1"
-   ],
-   "extra": [
+    "B1",
     "V1"
    ]
   },
@@ -207,9 +202,10 @@
     }
    ],
    "vragen": [
-    "B2"
+    "B2",
+    "V2"
    ],
-   "extra": [
+   "verdieping": [
     "V2"
    ]
   },
@@ -279,8 +275,7 @@
    ],
    "vragen": [
     "B3"
-   ],
-   "extra": []
+   ]
   },
   {
    "titel": "Waarom is het moeilijk?",
@@ -344,8 +339,7 @@
    ],
    "vragen": [
     "B4"
-   ],
-   "extra": []
+   ]
   },
   {
    "titel": "Meme stocks",
@@ -371,8 +365,7 @@
    ],
    "vragen": [
     "B5"
-   ],
-   "extra": []
+   ]
   }
  ],
  "simulatie": {
@@ -471,14 +464,6 @@
   "vragenIntro": {
    "id": "alg-vragen-1",
    "tekst": "Eens kijken of je alles goed onthouden hebt."
-  },
-  "extraIntro": {
-   "id": "alg-extra-1",
-   "tekst": "Nu volgen extra vragen voor wie verder wil. Ze tellen niet mee voor je badge, dus probeer gerust."
-  },
-  "extraLaag": {
-   "id": "alg-extra-2",
-   "tekst": "De extra vragen waren moeilijker. Kijk gerust nog eens terug."
   },
   "herhaling": {
    "id": "alg-herh-1",

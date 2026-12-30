@@ -3,10 +3,7 @@
  "titel": "Bitcoin en speculatie",
  "badge": "Koel hoofd",
  "badgeIcoon": "img/bitcoin.svg",
- "duur": {
-  "basis": 13,
-  "verdieping": 16
- },
+ "duur": 16,
  "start": {
   "visual": {
    "type": "emoji",
@@ -71,8 +68,7 @@
    "vragen": [
     "B2",
     "B3"
-   ],
-   "extra": []
+   ]
   },
   {
    "titel": "Grote stijgingen, grote dalingen",
@@ -145,12 +141,9 @@
    ],
    "vragen": [
     "B1",
-    "B4"
-   ],
-   "extra": [
-    "V2",
     "V3",
-    "V4"
+    "B4",
+    "V2"
    ]
   },
   {
@@ -182,8 +175,7 @@
      ]
     }
    ],
-   "vragen": [],
-   "extra": [
+   "vragen": [
     "V1"
    ]
   }
@@ -289,30 +281,12 @@
    ],
    "juist": 2,
    "uitleg": "Wie speculeert, kan alleen winnen als de prijs stijgt. Bij aandelen staat er winst van bedrijven tegenover, bij obligaties rente. Daarom noemen veel mensen goud en bitcoin speculatief: daar hangt alles af van de prijs die anderen later willen betalen."
-  },
-  "V4": {
-   "vraag": "Iemand stopt een klein deel van zijn geld in bitcoin. Wanneer kan dat verstandig zijn?",
-   "opties": [
-    "Als de koers de laatste maanden sterk gestegen is",
-    "Als hij weet wat hij koopt en een groot verlies kan dragen",
-    "Als hij zeker weet dat de koers de komende jaren verder stijgt"
-   ],
-   "juist": 1,
-   "uitleg": "Net als bij goud kan een klein deel in bitcoin, als je weet wat je koopt en een verlies kan dragen. Het blijft speculatief en kan sterk dalen."
   }
  },
  "algemeen": {
   "vragenIntro": {
    "id": "alg-vragen-1",
    "tekst": "Eens kijken of je alles goed onthouden hebt."
-  },
-  "extraIntro": {
-   "id": "alg-extra-1",
-   "tekst": "Nu volgen extra vragen voor wie verder wil. Ze tellen niet mee voor je badge, dus probeer gerust."
-  },
-  "extraLaag": {
-   "id": "alg-extra-2",
-   "tekst": "De extra vragen waren moeilijker. Die ideeën komen terug in de terugblik van de volgende levels."
   },
   "herhaling": {
    "id": "alg-herh-1",

@@ -67,6 +67,7 @@ with sync_playwright() as pw:
     p.goto(f'http://127.0.0.1:{PORT}/index.html'); p.wait_for_timeout(1000)
     if p.locator('#email').count():
         p.fill('#email', 'b@x.be'); p.fill('#ww', 'geheim'); p.get_by_role('button', name='Inloggen').click(); p.wait_for_timeout(1200)
+    if p.locator('.tevreden').count(): p.get_by_role('button', name='Overslaan').click(); p.wait_for_timeout(500)
     shot('leerpad'); p.evaluate("scrollTo(0, 99999)"); shot('leerpad-onder')
     p.locator('.levelrij', has_text='Beleg je startkapitaal').first.click(); p.wait_for_timeout(1500); shot('bonus-start')
     if p.locator('input[type=range]').count():

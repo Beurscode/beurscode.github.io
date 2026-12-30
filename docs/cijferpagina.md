@@ -2,7 +2,7 @@
 
 https://beurscode.github.io/cijfers/ toont het gebruik van de app, enkel aan de beheerder (inloggen met het beheerdersaccount).
 
-- **Pagina's:** Overzicht, Spelers, Levels, Vragen, Gebruik, Feedback en techniek. Bovenaan: periode, kind of ouder, basis of verdieping, leeftijd, speler.
+- **Pagina's:** Overzicht, Spelers, Levels, Vragen, Gebruik, Feedback en techniek. Bovenaan: periode, kind of ouder, leeftijd, speler.
 - **Bestanden** in `app/cijfers/`: `rekenen.js` (cijfers berekenen), `cijfers.js` (tonen), `cijfers.css`, `wijzigingen.json`.
 - **Gegevens:** `public.cijfers_rijen(dagen)` geeft losse, compacte rijen zonder id's of e-mailadressen; `public.cijfers(lijst)` geeft overzichten uit het schema `dashboard`. Beide in `supabase/cijfers.sql`, beide enkel voor de beheerder. Een nieuwe grafiek of filter vraagt dus geen nieuwe SQL.
 - **Voor en na:** zet een aanpassing die je wil volgen in `wijzigingen.json` met `tijd` (wanneer ze online stond), `wat`, en `level` met `onderdeel` (bv. `blok2`) of `vraag`. Dat bestand is openbaar: geen namen of teksten van spelers.

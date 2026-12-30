@@ -5,10 +5,7 @@
   "titel": "Het beursnieuws ontcijferd",
   "badge": "Nieuwslezer",
   "badgeIcoon": "📰",
-  "duur": {
-   "basis": 16,
-   "verdieping": 21
-  }
+  "duur": 20
  },
  {
   "level": 102,
@@ -16,10 +13,7 @@
   "titel": "Zelf aandelen kiezen?",
   "badge": "Aandelenspeurder",
   "badgeIcoon": "🔍",
-  "duur": {
-   "basis": 15,
-   "verdieping": 17
-  }
+  "duur": 17
  },
  {
   "level": 103,
@@ -27,9 +21,6 @@
   "titel": "Bekende beleggers",
   "badge": "Beleggerskenner",
   "badgeIcoon": "📚",
-  "duur": {
-   "basis": 14,
-   "verdieping": 16
-  }
+  "duur": 16
  }
 ]

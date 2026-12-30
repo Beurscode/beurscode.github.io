@@ -3,10 +3,7 @@
  "titel": "De rentesneeuwbal",
  "badge": "Sneeuwbalmaker",
  "badgeIcoon": "❄️",
- "duur": {
-  "basis": 12,
-  "verdieping": 15
- },
+ "duur": 15,
  "start": {
   "visual": {
    "type": "emoji",
@@ -206,17 +203,14 @@
      "coach": [
       {
        "id": "l2-b1-6",
-       "tekst": "Zonder rente op rente heet het enkelvoudige rente: je krijgt elk jaar alleen winst op je startbedrag. Na 10 jaar heb je dan 170 euro in plaats van 197: het verschil is het gouden stuk uit de staven. 100 euro aan 7 procent wordt dan na 30 jaar 310 euro. Met rente op rente wordt het 761 euro. Hetzelfde geld, dezelfde rente, meer dan dubbel zoveel.",
-       "verdieping": true
+       "tekst": "Zonder rente op rente krijg je elk jaar enkel winst op je startbedrag. Dat heet enkelvoudige rente. Stel: je belegt 100 euro aan 7 procent. Na 30 jaar heb je dan 310 euro. Met rente op rente heb je ongeveer 760 euro."
       }
      ]
     }
    ],
    "vragen": [
     "B1",
-    "B4"
-   ],
-   "extra": [
+    "B4",
     "V1"
    ]
   },
@@ -599,20 +593,13 @@
       {
        "id": "l2-b2-4",
        "tekst": "Nog een voorbeeld. Stel dat je vanaf je vijftiende elke maand 50 euro opzij legt. Na 40 jaar heb je zelf 24.000 euro ingelegd. Op een spaarrekening met 1 procent rente wordt dat ongeveer 29.000 euro. In obligaties, dat zijn leningen aan landen of bedrijven, met 3 procent per jaar ongeveer 46.000 euro. En in aandelen met 7 procent per jaar ongeveer 124.000 euro. Het verschil groeit vooral in de laatste jaren."
-      },
-      {
-       "id": "l2-b2-5",
-       "tekst": "De rentesneeuwbal werkt ook in de andere richting. Wat er elk jaar van afgaat, zoals kosten, wordt over vele jaren ook groot. Daar komen we later op terug.",
-       "verdieping": true
       }
      ]
     }
    ],
    "vragen": [
     "B3",
-    "B2"
-   ],
-   "extra": [
+    "B2",
     "V2",
     "V3"
    ]
@@ -741,14 +728,6 @@
   "vragenIntro": {
    "id": "alg-vragen-1",
    "tekst": "Eens kijken of je alles goed onthouden hebt."
-  },
-  "extraIntro": {
-   "id": "alg-extra-1",
-   "tekst": "Nu volgen extra vragen voor wie verder wil. Ze tellen niet mee voor je badge, dus probeer gerust."
-  },
-  "extraLaag": {
-   "id": "alg-extra-2",
-   "tekst": "De extra vragen waren moeilijker. Die ideeën komen terug in de terugblik van de volgende levels."
   },
   "herhaling": {
    "id": "alg-herh-1",

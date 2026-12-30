@@ -5,10 +5,7 @@
  "titel": "Bekende beleggers",
  "badge": "Beleggerskenner",
  "badgeIcoon": "📚",
- "duur": {
-  "basis": 14,
-  "verdieping": 16
- },
+ "duur": 16,
  "stem": false,
  "start": {
   "visual": {
@@ -80,8 +77,7 @@
    ],
    "vragen": [
     "B1"
-   ],
-   "extra": []
+   ]
   },
   {
    "titel": "Warren Buffett en de weddenschap",
@@ -142,8 +138,7 @@
    ],
    "vragen": [
     "B2"
-   ],
-   "extra": []
+   ]
   },
   {
    "titel": "John Bogle en het indexfonds",
@@ -191,8 +186,7 @@
    ],
    "vragen": [
     "B3"
-   ],
-   "extra": []
+   ]
   },
   {
    "titel": "Peter Lynch en Michael Burry",
@@ -249,16 +243,13 @@
       },
       {
        "id": "l103-b4-4",
-       "tekst": "Een latere berekening toonde dat de gemiddelde belegger in het fonds van Lynch van 1981 tot 1990 ongeveer 13 procent per jaar haalde, terwijl het fonds zelf ongeveer 22 procent haalde. Ze stapten in na goede jaren en verkochten na slechte. Een goed fonds helpt dus weinig als je zelf op het verkeerde moment in- en uitstapt.",
-       "verdieping": true
+       "tekst": "Een latere berekening toonde dat de gemiddelde belegger in het fonds van Lynch van 1981 tot 1990 ongeveer 13 procent per jaar haalde, terwijl het fonds zelf ongeveer 22 procent haalde. Ze stapten in na goede jaren en verkochten na slechte. Een goed fonds helpt dus weinig als je zelf op het verkeerde moment in- en uitstapt."
       }
      ]
     }
    ],
    "vragen": [
-    "B4"
-   ],
-   "extra": [
+    "B4",
     "V1"
    ]
   }
@@ -339,14 +330,6 @@
   "vragenIntro": {
    "id": "alg-vragen-1",
    "tekst": "Eens kijken of je alles goed onthouden hebt."
-  },
-  "extraIntro": {
-   "id": "alg-extra-1",
-   "tekst": "Nu volgen extra vragen voor wie verder wil. Ze tellen niet mee voor je badge, dus probeer gerust."
-  },
-  "extraLaag": {
-   "id": "alg-extra-2",
-   "tekst": "De extra vragen waren moeilijker. Kijk gerust nog eens terug."
   },
   "herhaling": {
    "id": "alg-herh-1",

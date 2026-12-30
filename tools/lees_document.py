@@ -60,11 +60,10 @@ def lees_bonus_vragen(md):
 def _les(n, titel, inhoud):
         L = {'level': n, 'titel': titel, 'blokjes': [], 'sim': None}
         kopstuk = inhoud.split('\n### ')[0]
-        dm = re.search(r'ongeveer (\d+) minuten \(basis\), (\d+) minuten', kopstuk)
-        L['duur'] = {'basis': int(dm.group(1)), 'verdieping': int(dm.group(2))} if dm else {'basis': 14, 'verdieping': 17}
+        dm = re.search(r'ongeveer (\d+) minuten', kopstuk)
+        L['duur'] = int(dm.group(1)) if dm else 17
         lm = re.search(r'\*\*Leerdoel:\*\*\s*(.+?)\s\*\*Duur', kopstuk, re.S)
         L['leerdoel'] = _ontmd(lm.group(1)) if lm else ''
-        L['geenSimInBasis'] = 'geen simulatie' in kopstuk
         for sub, tekst in _blokken(inhoud, '### '):
             paras = _paragrafen(tekst)
             if sub.startswith('Start'):
@@ -80,8 +79,7 @@ def _les(n, titel, inhoud):
                     if lm and lm.group(1) == 'Coach': L['terugblik'] = _ontmd(lm.group(2))
             elif sub.startswith('Blokje'):
                 bm = re.match(r'Blokje (\d+) · (.+?)\s*\((.*?)\)\s*$', sub)
-                B = {'titel': bm.group(2) if bm else sub, 'enkelVerdieping': bool(bm and 'enkel verdieping' in bm.group(3)),
-                     'kaarten': [], 'vragen': [], 'extra': []}
+                B = {'titel': bm.group(2) if bm else sub, 'kaarten': [], 'vragen': [], 'verdieping': []}
                 for p in paras:
                     lm = LABEL.match(p)
                     if not lm: continue
@@ -90,19 +88,18 @@ def _les(n, titel, inhoud):
                         B['kaarten'].append({'scherm': _ontmd(rest), 'coach': []})
                     elif lab in ('Coach', 'Verdieping') or lab.startswith('Coach'):
                         if not B['kaarten']: B['kaarten'].append({'scherm': '', 'coach': []})
-                        B['kaarten'][-1]['coach'].append({'tekst': _ontmd(rest), 'verdieping': lab == 'Verdieping' or B['enkelVerdieping']})
+                        B['kaarten'][-1]['coach'].append({'tekst': _ontmd(rest), 'verdieping': lab == 'Verdieping'})
                     elif lab == 'Vragen':
                         volledig = rest
-                        # Alles na 'Verdieping' (vet of niet) of 'in de verdieping' zijn extra vragen.
+                        # Alle vragen tellen mee; wat na 'Verdieping' staat, krijgt in de app dat label.
                         sp = re.split(r'\*\*Verdieping:\*\*|Verdieping:', volledig, maxsplit=1)
-                        basis, extra = sp[0], (sp[1] if len(sp) > 1 else '')
-                        for c in _codes(basis):
-                            (B['extra'] if c.startswith('V') else B['vragen']).append(c)
-                        B['extra'] += _codes(extra)
+                        label = _codes(sp[1]) if len(sp) > 1 else []
+                        B['vragen'] += _codes(sp[0]) + label
+                        B['verdieping'] += label
                 L['blokjes'].append(B)
             elif sub.startswith('Simulatie'):
                 sm = re.match(r'Simulatie · (.+?)\s*\((.*?)\)\s*$', sub)
-                S = {'titel': sm.group(1) if sm else sub, 'enkelVerdieping': bool(sm and 'enkel verdieping' in sm.group(2)), 'scherm': [], 'regels': []}
+                S = {'titel': sm.group(1) if sm else sub, 'scherm': [], 'regels': []}
                 for p in paras:
                     lm = LABEL.match(p)
                     if not lm: continue

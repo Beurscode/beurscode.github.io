@@ -3,10 +3,7 @@
  "titel": "Belastingen bij kopen en verkopen",
  "badge": "Rekenmeester",
  "badgeIcoon": "🧮",
- "duur": {
-  "basis": 12,
-  "verdieping": 14
- },
+ "duur": 14,
  "start": {
   "visual": {
    "type": "emoji",
@@ -67,8 +64,7 @@
    "vragen": [
     "B2",
     "B1"
-   ],
-   "extra": []
+   ]
   },
   {
    "titel": "De meerwaardebelasting",
@@ -78,17 +74,14 @@
      "coach": [
       {
        "id": "l15-b2-1",
-       "tekst": "Sinds 2026 is er in België een meerwaardebelasting: verkoop je aandelen of ETF’s met winst, dan betaal je 10 procent op die winst. Maar de eerste 10.000 euro winst per jaar is vrijgesteld, dus je betaalt pas als je in één jaar meer winst neemt.",
-       "verdieping": true
+       "tekst": "Sinds 2026 is er in België een meerwaardebelasting: verkoop je aandelen of ETF’s met winst, dan betaal je 10 procent op die winst. Maar de eerste 10.000 euro winst per jaar is vrijgesteld, dus je betaalt pas als je in één jaar meer winst neemt."
       }
      ]
     }
    ],
-   "vragen": [],
-   "extra": [
+   "vragen": [
     "V4"
-   ],
-   "enkelVerdieping": true
+   ]
   },
   {
    "titel": "Dividend en roerende voorheffing",
@@ -132,9 +125,7 @@
     }
    ],
    "vragen": [
-    "B3"
-   ],
-   "extra": [
+    "B3",
     "V2"
    ]
   },
@@ -178,9 +169,6 @@
    ],
    "vragen": [
     "B4"
-   ],
-   "extra": [
-    "V3"
    ]
   }
  ],
@@ -256,16 +244,6 @@
    "juist": 1,
    "uitleg": "Zonder uitbetaling is er geen roerende voorheffing."
   },
-  "V3": {
-   "vraag": "Je koopt voor €100 en verkoopt na een maand weer, tien keer per jaar. Wat gebeurt er met je kosten?",
-   "opties": [
-    "Ze blijven gelijk, want je belegt steeds hetzelfde bedrag",
-    "Ze dalen, want je broker geeft korting bij vaak handelen",
-    "Ze lopen op: twintig transacties met kosten en beurstaks"
-   ],
-   "juist": 2,
-   "uitleg": "Elke aankoop en verkoop kost. Wie lang belegd blijft, betaalt die kosten zelden."
-  },
   "V4": {
    "vraag": "Sinds 2026 bestaat in België de meerwaardebelasting: een belasting op de winst als je aandelen of ETF’s verkoopt. Wat klopt?",
    "opties": [
@@ -281,14 +259,6 @@
   "vragenIntro": {
    "id": "alg-vragen-1",
    "tekst": "Eens kijken of je alles goed onthouden hebt."
-  },
-  "extraIntro": {
-   "id": "alg-extra-1",
-   "tekst": "Nu volgen extra vragen voor wie verder wil. Ze tellen niet mee voor je badge, dus probeer gerust."
-  },
-  "extraLaag": {
-   "id": "alg-extra-2",
-   "tekst": "De extra vragen waren moeilijker. Die ideeën komen terug in de terugblik van de volgende levels."
   },
   "herhaling": {
    "id": "alg-herh-1",
