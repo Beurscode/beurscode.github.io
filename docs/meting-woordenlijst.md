@@ -100,7 +100,7 @@ Geen IP-adres, locatie, advertentie-id, schermopnames, toetsaanslagen, vrije tek
   - in `feedback` verdwijnen `speler` en `bezoek`; de melding zelf blijft.
 - Bij het wissen van een account gebeurt hetzelfde meteen: de databank maakt de koppeling leeg, en de bezoek-id in de gebeurtenissen verdwijnt ook. De antwoorden blijven, zonder speler.
 - Er wordt niets gewist, ook niet na 12 maanden: alleen de koppeling met de speler verdwijnt.
-- **Testfase:** de overzichten tonen de voornaam met 4 tekens erachter, bv. "Louise · 3fa2", zodat feedback van een speler met de cijfers te vergelijken is. Enkel de beheerder ziet de overzichten. Bij de echte lancering voer je dit uit in de SQL Editor: `update meting_intern.instellingen set namen_tonen = false;`. Daarna staat er enkel een schuilnaam, berekend met een geheime waarde in de databank (`meting_intern.geheim`) en niet met een vaste tekst uit de openbare code.
+- **Testfase:** de overzichten tonen de voornaam met 4 tekens erachter, bv. "Lotte · 3fa2", zodat feedback van een speler met de cijfers te vergelijken is. Enkel de beheerder ziet de overzichten. Bij de echte lancering voer je dit uit in de SQL Editor: `update meting_intern.instellingen set namen_tonen = false;`. Daarna staat er enkel een schuilnaam, berekend met een geheime waarde in de databank (`meting_intern.geheim`) en niet met een vaste tekst uit de openbare code.
 - Fouten waar de app niets aan kan doen, zoals een opname of database-oproep die mislukt omdat er geen internet is, worden niet bewaard.
 
 ## Opslag (schatting)
