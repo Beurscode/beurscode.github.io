@@ -113,7 +113,8 @@ function kindToevoegen(code, info, opties, eerste) {
   eerste ? kaart('Wat is Beurscode?',
     p('Een leer-app waarmee jongeren spelend de basis van sparen en beleggen ontdekken: rente, spreiden, kosten, risico en hoe je zelf rustig blijft als de beurs daalt.'),
     p(`Er zijn ${AANTAL_LEVELS} korte levels van 10 à 20 minuten, met uitleg, kleine animaties en vragen. Na elk level ontcijfert je kind een getal van de code; na een eindtest gaat de kluis open. Daarin zit een startkapitaal, dat je kind zelf verdeelt en een jaar opvolgt. Jij krijgt elke maand een idee om er samen over te praten.`),
-    p('De app vraagt nooit geld of bankgegevens, er is geen reclame, en ze geeft geen beleggingsadvies.')) : null,
+    p('De app vraagt nooit geld of bankgegevens en er is geen reclame.'),
+    p('Beurscode legt uit hoe beleggen werkt. We kennen je persoonlijke situatie niet en raden nooit aan om iets te kopen of te verkopen. Het is dus geen beleggingsadvies. Wie belegt, kan geld verliezen. Het verleden is geen garantie voor de toekomst.')) : null,
   eerste ? kaart('De testfase', p('Meespelen is gratis. Op het einde vragen we je om een korte online enquête in te vullen, zodat we de app kunnen verbeteren.'),
     p('Wil je zelf ook bijleren? Met dezelfde link kan je ook een account voor jezelf maken. Dat telt niet mee bij de kinderen.'),
     h('button', { class: 'linkknop', type: 'button', style: { alignSelf: 'flex-start', padding: '4px 0' }, onclick: () => ouderToevoegen(code, info, opties) }, 'Eerst zelf een account maken')) : null,
@@ -238,9 +239,9 @@ export const privacyVenster = () => leesVenster('Privacytekst', privacyInhoud())
 
 // Over Beurscode: wat het wel en niet is (geen beleggingsadvies).
 export const overVenster = () => leesVenster('Over Beurscode', h('div', { style: { display: 'flex', flexDirection: 'column', gap: '10px' } },
-  p('Beurscode legt uit hoe beleggen werkt. Het is geen beleggingsadvies: we zeggen niet wat je moet kopen of verkopen.'),
+  p('Beurscode legt uit hoe beleggen werkt. We kennen je persoonlijke situatie niet en raden nooit aan om iets te kopen of te verkopen. Het is dus geen beleggingsadvies.'),
   p('Voorbeelden en cijfers dienen om te leren. Productnamen staan er als voorbeeld, niet als aanbeveling.'),
-  p('Het verleden is geen garantie voor de toekomst.')));
+  p('Wie belegt, kan geld verliezen. Het verleden is geen garantie voor de toekomst.')));
 
 function leesVenster(titel, inhoud) {
   const venster = h('div', { class: 'venster-achter', role: 'dialog', 'aria-modal': 'true', 'aria-label': titel,

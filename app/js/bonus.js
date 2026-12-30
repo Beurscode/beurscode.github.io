@@ -121,6 +121,7 @@ function verdeel({ profiel, gebruiker, naarHuis, koersen }) {
   toon(h('main', { class: 'scherm' }, kop(),
     h('div', {}, h('h2', {}, 'Beleg je startkapitaal'), h('span', { class: 'klein' }, 'Verdeel je geld over de beleggingen die je leerde')),
     coach(profiel, `${profiel.voornaam ? `${profiel.voornaam}, je` : 'Je'} hebt je startkapitaal vrijgespeeld. Verdeel nu de € 1.000 zoals jij wil. Je kiest één keer; daarna volgen we een jaar lang wat je beleggingen echt doen. Er is geen goed of fout antwoord.`),
+    h('p', { class: 'klein bonus-geen-advies', style: { margin: 0 } }, 'Deze beleggingen staan hier om van te leren, niet omdat wij ze aanraden. Koersen kunnen vertraagd zijn of een fout bevatten.'),
     h('div', { class: 'kaart bonus-verdeel' }, rijen, h('div', { class: 'bonus-som' }, somEl, kostEl)),
     h('p', { class: 'klein', style: { margin: 0 } }, 'Achter elke keuze zit één product dat de index volgt: een ETF, voor goud een ETC en voor bitcoin een ETN. Dat product heeft een kleine jaarlijkse kost, die al in de koers zit. Per belegging betaal je bij de aankoop € 2 aan de broker en beurstaks: 0,12% voor de ETF’s en voor bitcoin, 0,35% voor goud. De spaarrekening kost niets en krijgt de gemiddelde Belgische spaarrente.'),
     knop, h('button', { class: 'knop tweede', onclick: naarHuis }, 'Later')));
