@@ -1,0 +1,28 @@
+@font-face { font-family: 'Plus Jakarta Sans'; font-display: swap; font-weight: 200 800; src: url(../fonts/plus-jakarta-sans-latin-wght-normal.woff2) format('woff2'); }
+:root { --bg: #F4F6FA; --card: #FFF; --rand: #DDE3EE; --tekst: #16213A; --zacht: #56627A; --reeks: #2F6FD0; --spoor: #EEF1F6; --accent: #F2B632; --op-accent: #16213A; --fout: #B4232A; color-scheme: light;
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
+@media (prefers-color-scheme: dark) { :root { --bg: #14102A; --card: #2B2452; --rand: #4B4182; --tekst: #ECEAF5; --zacht: #B4AECD; --reeks: #7DB1F7; --spoor: #3A3268; --accent: #F5C542; --op-accent: #14102A; --fout: #FF9C9C; color-scheme: dark; } }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--tekst); font-size: 15px; line-height: 1.45; }
+#pagina { max-width: 1200px; margin: 0 auto; padding: 20px 16px 48px; }
+h1 { font-size: 24px; margin: 0; } h2 { font-size: 17px; margin: 0 0 4px; }
+p { margin: 0; } .zacht { color: var(--zacht); font-size: 13px; } .fout { color: var(--fout); }
+.kop { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; margin-bottom: 16px; } .kop > div { flex: 1; min-width: 180px; }
+button, input { font: inherit; } button { min-height: 40px; padding: 0 16px; border-radius: 12px; border: 1px solid var(--rand); background: var(--card); color: var(--tekst); cursor: pointer; font-weight: 600; }
+button.hoofd { background: var(--accent); color: var(--op-accent); border: 0; } button:focus-visible, input:focus-visible, tr:focus-visible { outline: 2px solid var(--reeks); outline-offset: 2px; }
+.tegels { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-bottom: 12px; }
+.kaart { background: var(--card); border: 1px solid var(--rand); border-radius: 16px; padding: 16px; min-width: 0; }
+.tegel b { display: block; font-size: 28px; line-height: 1.2; }
+.raster { display: grid; gap: 12px; align-items: start; grid-template-columns: minmax(0, 1fr); } @media (min-width: 900px) { .raster { grid-template-columns: repeat(2, minmax(0, 1fr)); } .breed { grid-column: 1 / -1; } }
+.schuif { overflow-x: auto; margin-top: 10px; } table { border-collapse: collapse; width: 100%; } th, td { text-align: left; padding: 8px 12px 8px 0; border-top: 1px solid var(--rand); vertical-align: top; }
+th { color: var(--zacht); font-size: 12px; font-weight: 600; border-top: 0; white-space: nowrap; } .r { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+tr.klik { cursor: pointer; } tr.klik td:first-child { font-weight: 700; } tr.detail > td { border-top: 0; padding: 0 0 12px 12px; }
+.dagen { display: flex; align-items: flex-end; gap: 2px; height: 150px; margin-top: 14px; border-bottom: 1px solid var(--rand); }
+.dag { flex: 1; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; } .dag span { font-size: 11px; color: var(--zacht); }
+.dag i { display: block; width: 100%; max-width: 28px; background: var(--reeks); border-radius: 4px 4px 0 0; } .dag:hover i { opacity: .8; }
+.daglabels { display: flex; gap: 2px; } .daglabels span { flex: 1; text-align: center; font-size: 11px; color: var(--zacht); white-space: nowrap; overflow: visible; }
+.balk { background: var(--spoor); border-radius: 4px; height: 10px; min-width: 80px; margin-top: 6px; } .balk i { display: block; height: 100%; background: var(--reeks); border-radius: 4px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; } .chips button { min-height: 32px; padding: 0 12px; border-radius: 99px; font-size: 13px; } .chips button[aria-pressed="true"] { background: var(--tekst); color: var(--bg); }
+.item { border-top: 1px solid var(--rand); padding: 10px 0; overflow-wrap: anywhere; } .item:first-of-type { margin-top: 8px; }
+form { max-width: 360px; margin: 12vh auto 0; display: grid; gap: 12px; } input { width: 100%; min-height: 46px; border-radius: 12px; border: 1.5px solid var(--rand); background: var(--card); color: var(--tekst); padding: 0 12px; }
+#tip { position: fixed; z-index: 5; background: var(--tekst); color: var(--bg); padding: 6px 10px; border-radius: 8px; font-size: 13px; pointer-events: none; transform: translate(-50%, -120%); white-space: nowrap; }

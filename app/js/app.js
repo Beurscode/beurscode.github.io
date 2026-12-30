@@ -482,6 +482,8 @@ async function beheer() { meting.scherm('beheer');
       h('button', { class: 'sluit', 'aria-label': 'Terug', onclick: ik }, svg('terug', 18)),
       h('div', {}, h('h2', {}, 'Beheer'), h('span', { class: 'klein' }, 'Alleen voor de beheerder'))),
     await feedbackKaart(spelers),
+    h('a', { class: 'kaart', href: 'cijfers/', target: '_blank', rel: 'noopener', style: { display: 'block', color: 'inherit', textDecoration: 'none' } },
+      h('strong', {}, 'Cijfers'), h('div', { class: 'klein' }, 'Wie waar zit, speeltijd, moeilijke vragen en fouten')),
     await uitnodigingenKaart(beheer),
     h('h3', { style: { margin: '6px 0 0' } }, 'Spelers'),
     h('p', { class: 'klein', style: { margin: 0 } }, 'Geef elke speler een naam die jij herkent, en kies basis of verdieping. Koppel bestaande accounts aan een gezin, zodat ze hun startkapitaal kunnen vergelijken. Wie je als ouder koppelt, krijgt ook de rapporten van de kinderen per e-mail. Basis en extra tonen de score bij de eerste poging.'),

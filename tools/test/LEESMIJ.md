@@ -8,4 +8,5 @@ en Google Chrome in `/usr/bin/google-chrome` (Playwright).
   Opties: START (thuis|level|eindtest|ik), LEVEL, AF, NIVEAU, PROFROL, ROL, VW/VH, KLEUR, METING, RONDLEIDING, NIEUW (nog geen kennismaking), DUMP, NAAM.
 - `aap_reeks.sh lijst.txt`: meerdere aaptesten, 4 tegelijk (bv. `fb_reeks.txt`).
 - `run_level.py N`, `run_eindtest.py`, `run_uitnodiging.py`, `run_bonus.py`: één level, de eindtest, de gezinslink, het bonuslevel.
+- `run_cijfers.py`: de cijferpagina (`app/cijfers`) met verzonnen gegevens uit een lokale Postgres.
 - `stub.sql`, `rls.sql`: lokale Postgres-test van de SQL-bestanden (rollen en auth nagebootst).
