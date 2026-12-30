@@ -1,7 +1,7 @@
 {
 "bron": "MSCI End of Day Index Data",
-"url": "https://app2.msci.com/products/service/index/indexmaster/getLevelDataForGraph?currency_symbol=EUR&index_variant=NETR&start_date=19991231&end_date=20261229&data_frequency=END_OF_MONTH&index_codes=990100",
-"opgehaald": "2026-12-29",
+"url": "https://app2.msci.com/products/service/index/indexmaster/getLevelDataForGraph?currency_symbol=EUR&index_variant=NETR&start_date=19991231&end_date=20261230&data_frequency=END_OF_MONTH&index_codes=990100",
+"opgehaald": "2026-12-30",
 "index": "990100",
 "munt": "EUR",
 "variant": "netto (NETR)",
