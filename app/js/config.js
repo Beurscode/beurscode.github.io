@@ -18,6 +18,6 @@ export const KLUIS_BEDRAG = 1000;
 // Waar de app staat (voor de persoonlijke uitnodigingslinks).
 export const APP_URL = 'https://beurscode.github.io/';
 // Wie verantwoordelijk is voor de gegevens (privacytekst en uitnodiging). In te vullen door de beheerder.
-export const VERANTWOORDELIJKE = { naam: 'de beheerder van Beurscode', email: '' };
+export const VERANTWOORDELIJKE = { naam: 'de beheerder', email: 'beurscode@gmail.com' }; // naam: nog in te vullen
 // Link naar de online enquête voor de testgroep. Leeg = geen knop.
 export const ENQUETE_URL = '';
