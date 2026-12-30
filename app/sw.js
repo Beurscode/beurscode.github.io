@@ -4,7 +4,7 @@ const CACHE = 'kdk-BOUW';
 const KERN = [
   './', 'index.html', 'manifest.webmanifest', 'manifest-ios.webmanifest', 'css/app.css', 'vendor/supabase.js',
   'js/app.js', 'js/config.js', 'js/data.js', 'js/audio.js', 'js/ui.js', 'js/level.js', 'js/visuals.js', 'js/wiel.js',
-  'js/bouwstenen.js', 'js/simulaties.js', 'js/koersen.js', 'js/wereldkaart.js', 'js/eindtest.js', 'js/bonus.js', 'js/uitnodiging.js', 'js/kaartje.js', 'js/melding.js', 'js/installeren.js', 'js/meting.js', 'js/feedback.js', 'js/rondleiding.js',
+  'js/bouwstenen.js', 'js/simulaties.js', 'js/koersen.js', 'js/wereldkaart.js', 'js/eindtest.js', 'js/bonus.js', 'js/uitnodiging.js', 'js/kaartje.js', 'js/melding.js', 'js/installeren.js', 'js/meting.js', 'js/feedback.js', 'js/rondleiding.js', 'js/bezig.js',
   'content/level1.json', 'content/levels.json',
   'img/logo.webp', 'img/icon-192.png', 'img/vrouw-neutraal.webp', 'img/vrouw-praat.webp', 'img/vrouw-denkt.webp',
   'img/vrouw-blij.webp', 'img/vrouw-bezorgd.webp', 'img/welkom.webp',

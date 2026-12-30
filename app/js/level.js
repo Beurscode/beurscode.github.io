@@ -12,6 +12,7 @@ import * as data from './data.js';
 import * as meting from './meting.js';
 import * as feedback from './feedback.js';
 import * as rondleiding from './rondleiding.js';
+import * as bezig from './bezig.js';
 
 // Vaste zinnen van de coach over het dagritme (ingesproken via tools/make_audio.py, VAST).
 const VAST_ZIN = {
@@ -60,13 +61,20 @@ export function pasIn(slot) {
 export async function speelLevel({ inhoud, profiel, gebruiker, levels, naarHuis, naarLevel, naarEindtest }) {
   const L = inhoud;
   const begin = Date.now();
-  // Meting: hervat (na een eerdere stop), actieve tijd per onderdeel, terugbladeren, overslaan, stem
-  const GESTOPT = `kdk-gestopt-${L.level}`;
-  const hervatNaStop = (() => { try { return localStorage.getItem(GESTOPT) === '1'; } catch { return false; } })();
-  data.meld('level_gestart', { level: L.level, waarde: { hervat: hervatNaStop } });
+  // Was de speler al bezig aan dit level? Dan kiezen: verdergaan of opnieuw beginnen.
+  const vorm = JSON.stringify(L.blokjes.map((b) => [b.vragen, b.extra || []])); // past de inhoud niet meer bij wat bewaard werd: opnieuw
+  let hervatStand = bezig.lees(gebruiker.id, L.level);
+  if (hervatStand && hervatStand.vorm !== vorm) { bezig.wis(gebruiker.id, L.level); hervatStand = null; }
+  if (hervatStand) {
+    const keuze = await bezig.vraagVerder(hervatStand);
+    if (!keuze) return naarHuis();
+    if (keuze === 'opnieuw') { bezig.wis(gebruiker.id, L.level); hervatStand = null; }
+  }
+  // Meting: hervat (verdergegaan waar de speler zat), actieve tijd per onderdeel, terugbladeren, overslaan, stem
+  data.meld('level_gestart', { level: L.level, waarde: { hervat: !!hervatStand } });
   meting.zetLevel(L.level);
   const tel = { terug: 0, vooruit: 0, overslaan: 0, stem: 0 };
-  const pogingen = {}; // per vraag: de hoeveelste keer ze gesteld wordt
+  const pogingen = { ...hervatStand?.pogingen }; // per vraag: de hoeveelste keer ze gesteld wordt
   const simGemeld = new Set();
   const actiefBegin = meting.actiefMs(); const onderdelen = {}; let ondNaam = null; let ondSinds = actiefBegin;
   const stemWeg = speler.opWissel(() => { tel.stem++; });
@@ -77,6 +85,15 @@ export async function speelLevel({ inhoud, profiel, gebruiker, levels, naarHuis,
     basisJuist: 0, basisTotaal: 0, extraJuist: 0, extraTotaal: 0,
     foutBlokjes: new Set(), herhaling: false, herhalingen: 0, terugblikJuist: 0,
   };
+  if (hervatStand) Object.assign(st, hervatStand.st, { foutBlokjes: new Set(hervatStand.st.foutBlokjes) });
+  // Onthouden waar de speler zit: aan het begin van elk blokje, bij de simulatie en na elk antwoord.
+  let onthouden = !!hervatStand;
+  function onthoud(punt) {
+    onthouden = true;
+    const { opwarmer, reeks, basisJuist, basisTotaal, extraJuist, extraTotaal, foutBlokjes, herhaling, herhalingen, terugblikJuist } = st;
+    bezig.bewaar(gebruiker.id, L.level, { vorm, punt, pogingen,
+      st: { opwarmer, reeks, basisJuist, basisTotaal, extraJuist, extraTotaal, foutBlokjes: [...foutBlokjes], herhaling, herhalingen, terugblikJuist } });
+  }
   const fasen = L.blokjes.length + 6; // start, opwarmer, blokjes, simulatie, vragen, afsluiting, getal
   const n = L.blokjes.length;
   const onderdeelVan = (f) => (f === 0 ? 'start' : f === 1 ? (L.opwarmer ? 'opwarmer' : 'terugblik') : f <= n + 1 ? `blok${f - 1}`
@@ -132,7 +149,6 @@ export async function speelLevel({ inhoud, profiel, gebruiker, levels, naarHuis,
     const m = meetWaarden();
     data.meld('level_afgewerkt', { level: L.level, waarde: { duur_s: Math.round((Date.now() - begin) / 1000), herhalingen: st.herhalingen,
       ...(meting.aan ? { actief_s: m.actief_s, onderdelen: m.onderdelen, stem_aan: !speler.uit, stem_wissels: tel.stem, terug: tel.terug, vooruit: tel.vooruit, overslaan: tel.overslaan } : {}) } });
-    try { localStorage.removeItem(GESTOPT); } catch { /* niets */ }
     stemWeg();
   }
   // Voorlopig, om te testen: de beheerder kan ook vooruit, zonder elk scherm volledig te doorlopen.
@@ -161,7 +177,7 @@ export async function speelLevel({ inhoud, profiel, gebruiker, levels, naarHuis,
     if (!rondleiding.nodig('level', levels) || !document.querySelector('.levelkop')) return;
     const kop = (sel) => () => document.querySelector(`.levelkop ${sel}`);
     rondleiding.start('level', [
-      { doel: kop('.sluit[aria-label="Level stoppen"]'), titel: 'Stoppen', tekst: 'Je begint later opnieuw.' },
+      { doel: kop('.sluit[aria-label="Level stoppen"]'), titel: 'Stoppen', tekst: 'Je kan later verdergaan.' },
       { doel: kop('.terugknop:not(.vooruitknop)'), titel: 'Terug', tekst: 'Nog eens lezen wat er stond.' },
       { doel: kop('.balkjes'), titel: 'Blokjes', tekst: 'Hoe ver je bent.' },
       { doel: kop('.feedbackknop'), titel: 'Iets melden', tekst: 'Iets mis of een idee? Laat het weten.' },
@@ -176,12 +192,11 @@ export async function speelLevel({ inhoud, profiel, gebruiker, levels, naarHuis,
     stopVraagOpen = true;
     const wasGepauzeerd = speler.gepauzeerd;
     speler.pauzeer();
-    const stop = await bevestigVraag('Wil je stoppen? Je begint dit level dan later opnieuw.', { ja: 'Stoppen', nee: 'Doorgaan' });
+    const stop = await bevestigVraag(onthouden ? 'Wil je stoppen? Je kan later verdergaan waar je zat.' : 'Wil je stoppen? Je begint dit level dan later opnieuw.', { ja: 'Stoppen', nee: 'Doorgaan' });
     stopVraagOpen = false;
     if (stop) {
       const m = meetWaarden();
       data.meld('level_gestopt', { level: L.level, stap: st.fase, waarde: { onderdeel: ondNaam, actief_s: m.actief_s } });
-      try { localStorage.setItem(GESTOPT, '1'); } catch { /* niets */ }
       stemWeg(); speler.stop(); opruimen?.(); naarHuis();
     }
     else if (!wasGepauzeerd && !speler.hervat() && !speler.gepauzeerd && !speler.speelt) hervat?.();
@@ -326,11 +341,12 @@ export async function speelLevel({ inhoud, profiel, gebruiker, levels, naarHuis,
   });
 
   // Een meerkeuzevraag. soort: basis | extra | herkansing
-  function vraag(code, soort, klaar, eigen = null) {
+  // naAntwoord(juist): meteen bij het controleren, nog voor de speler op Verder tikt.
+  function vraag(code, soort, klaar, eigen = null, naAntwoord = null) {
     const v = eigen || L.vragen[code];
     const volgorde = schud(v.opties.map((t, i) => ({ t, juist: i === v.juist })));
     const label = soort === 'extra' ? 'Extra' : soort === 'herkansing' ? 'Nog eens' : soort === 'terugblik' ? 'Terugblik' : null;
-    const bewaard = { gekozen: null }; // het antwoord blijft staan als je terugbladert
+    const bewaard = { gekozen: null, naAntwoord }; // het antwoord blijft staan als je terugbladert
     scherm((naVerder) => tekenVraag(v, code, soort, volgorde, label, bewaard, naVerder || ((juist) => klaar(juist))), () => klaar(true));
   }
   function tekenVraag(v, code, soort, volgorde, label, bewaard, klaar) {
@@ -359,6 +375,7 @@ export async function speelLevel({ inhoud, profiel, gebruiker, levels, naarHuis,
       if (soort === 'terugblik') { if (juist) st.terugblikJuist++; }
       if (soort === 'basis') { st.basisTotaal++; if (juist) { st.basisJuist++; st.reeks++; } else st.reeks = 0; }
       if (soort === 'extra') { st.extraTotaal++; if (juist) st.extraJuist++; }
+      bewaard.naAntwoord?.(juist);
       toonAntwoord(juist);
     }
     function toonAntwoord(juist) {
@@ -384,44 +401,64 @@ export async function speelLevel({ inhoud, profiel, gebruiker, levels, naarHuis,
     lesPagina(zinnenVan(B.kaarten, metVerdieping), klaar);
   }
 
-  function alleBlokjes(klaar, lijst = L.blokjes.map((_, i) => i)) {
-    let i = 0;
-    const volgende = () => { if (i >= lijst.length) return klaar(); blokje(lijst[i++], volgende); };
+  function alleBlokjes(klaar, lijst = L.blokjes.map((_, i) => i), vanaf = 0) {
+    let i = vanaf;
+    const volgende = () => {
+      if (i >= lijst.length) return klaar();
+      onthoud({ f: 'blok', lijst, i });
+      blokje(lijst[i++], volgende);
+    };
     volgende();
   }
 
   // De vragenronde op het einde: eerst alle basisvragen in de volgorde van de blokjes, dan de foute nog eens
   // (telt niet meer mee), en in de verdieping daarna de extra vragen. Bij een herhaling: enkel de vragen van
   // de blokjes met fouten, door elkaar, tot ze juist zijn.
-  function vragenRonde(lijst, klaar) {
+  // De stand van de ronde (R) wordt na elk antwoord onthouden, zodat je bij de eerste onbeantwoorde vraag kan verdergaan.
+  function vragenRonde(lijst, klaar, bewaard = null) {
     st.fase = 3 + L.blokjes.length;
     const telt = (b) => !L.blokjes[b].enkelVerdieping || verdiepingAan(b);
-    const basis = lijst.filter(telt).flatMap((b) => L.blokjes[b].vragen.map((code) => ({ b, code })));
-    const reeks = st.herhaling ? schud(basis) : basis;
-    const herkansen = [];
-    let i = 0;
+    const nieuw = () => {
+      const basis = lijst.filter(telt).flatMap((b) => L.blokjes[b].vragen.map((code) => ({ b, code })));
+      return { deel: 'basis', reeks: st.herhaling ? schud(basis) : basis, i: 0, herkansen: [], h: 0,
+        extra: st.herhaling ? [] : lijst.filter((b) => verdiepingAan(b)).flatMap((b) => L.blokjes[b].extra || []), k: 0 };
+    };
+    const R = bewaard || nieuw();
+    const bewaar = () => onthoud({ f: 'vragen', R });
     const vragen = () => {
-      if (i >= reeks.length) return herkansingen();
-      const { b, code } = reeks[i++];
-      vraag(code, st.herhaling ? 'herkansing' : 'basis', (juist) => {
-        if (!juist) { herkansen.push(code); if (!st.herhaling) st.foutBlokjes.add(b); }
-        vragen();
+      if (R.i >= R.reeks.length) return herkansingen();
+      const { b, code } = R.reeks[R.i];
+      bewaar();
+      R.i++;
+      vraag(code, st.herhaling ? 'herkansing' : 'basis', vragen, null, (juist) => {
+        if (!juist) { R.herkansen.push(code); if (!st.herhaling) st.foutBlokjes.add(b); }
+        bewaar();
       });
     };
-    let h = 0;
     const herkansingen = () => {
-      if (h >= herkansen.length) return extra();
-      const code = herkansen[h++];
-      vraag(code, 'herkansing', (juist) => { if (!juist && st.herhaling) herkansen.push(code); herkansingen(); });
+      R.deel = 'herkansing';
+      if (R.h >= R.herkansen.length) return extra();
+      const code = R.herkansen[R.h];
+      bewaar();
+      R.h++;
+      vraag(code, 'herkansing', herkansingen, null, (juist) => { if (!juist && st.herhaling) R.herkansen.push(code); bewaar(); });
     };
     const extra = () => {
-      if (st.herhaling) return klaar();
-      const lijstV = lijst.filter((b) => verdiepingAan(b)).flatMap((b) => L.blokjes[b].extra || []);
-      if (!lijstV.length) return klaar();
-      let k = 0;
-      const stel = () => { if (k >= lijstV.length) return klaar(); vraag(lijstV[k++], 'extra', stel); };
+      R.deel = 'extra';
+      if (!R.extra.length) return klaar();
+      if (R.k > 0) return stel();
+      bewaar();
       lesPagina([L.algemeen.extraIntro], stel);
     };
+    const stel = () => {
+      if (R.k >= R.extra.length) return klaar();
+      bewaar();
+      vraag(R.extra[R.k++], 'extra', stel, null, bewaar);
+    };
+    if (R.deel === 'herkansing') return herkansingen();
+    if (R.deel === 'extra') return extra();
+    if (R.i > 0) return vragen();
+    bewaar();
     lesPagina([st.herhaling ? null : L.algemeen.vragenIntro].filter(Boolean), vragen);
   }
 
@@ -502,9 +539,10 @@ export async function speelLevel({ inhoud, profiel, gebruiker, levels, naarHuis,
     // Opnieuw gespeeld: de datum van de eerste keer blijft staan (die telt voor de dagelimiet).
     if (vroeger?.afgewerkt && vroeger.afgewerkt_op) rij.afgewerkt_op = vroeger.afgewerkt_op;
     let bewaard = true;
-    if (L.bonus) { data.bewaarBonusAf(gebruiker.id, L.level, rij); afgesloten = true; meldAfgewerkt(); return afsluitingBonus(); }
+    if (L.bonus) { data.bewaarBonusAf(gebruiker.id, L.level, rij); bezig.wis(gebruiker.id, L.level); afgesloten = true; meldAfgewerkt(); return afsluitingBonus(); }
     try { await data.bewaarVoortgang(rij); } catch { bewaard = false; }
     afgesloten = bewaard;
+    if (bewaard) bezig.wis(gebruiker.id, L.level); // niet bewaard: dan kan je later nog verder vanaf hier
     meldAfgewerkt();
 
     if (profiel.ouder) return afsluitingOuder(bewaard, rij);
@@ -529,7 +567,7 @@ export async function speelLevel({ inhoud, profiel, gebruiker, levels, naarHuis,
         }))),
       bewaard ? null : foutTekst));
     P.zetKnoppen(knop('Naar het getal', async () => {
-      if (!bewaard) { try { await data.bewaarVoortgang(rij); bewaard = true; foutTekst.remove(); } catch { toast('Nog geen verbinding. Probeer zo meteen opnieuw.'); return; } }
+      if (!bewaard) { try { await data.bewaarVoortgang(rij); bewaard = true; bezig.wis(gebruiker.id, L.level); foutTekst.remove(); } catch { toast('Nog geen verbinding. Probeer zo meteen opnieuw.'); return; } }
       if (extraLaag) lesPagina([L.algemeen.extraLaag], kraken); else kraken();
     }));
     P.blok.zeg(L.afsluiting.coach);
@@ -559,7 +597,7 @@ export async function speelLevel({ inhoud, profiel, gebruiker, levels, naarHuis,
       h('p', { class: 'zacht', style: { margin: 0 } }, volgende ? `Volgende keer: ${volgende.titel.toLowerCase()}.` : 'Alle levels zijn afgewerkt. Nu wacht de eindtest.'),
       bewaard ? null : foutTekst));
     P.zetKnoppen(knop('Naar het leerpad', async () => {
-      if (!bewaard) { try { await data.bewaarVoortgang(rij); bewaard = true; } catch { toast('Nog geen verbinding. Probeer zo meteen opnieuw.'); return; } }
+      if (!bewaard) { try { await data.bewaarVoortgang(rij); bewaard = true; bezig.wis(gebruiker.id, L.level); } catch { toast('Nog geen verbinding. Probeer zo meteen opnieuw.'); return; } }
       naarHuis();
     }));
     // De slotzin van het level, zonder de zinnen over het getal of de kluis.
@@ -721,6 +759,7 @@ export async function speelLevel({ inhoud, profiel, gebruiker, levels, naarHuis,
 
   // Na de uitleg: de simulatie, dan de vragenronde. Te weinig juist: de blokjes met fouten nog eens, dan hun vragen.
   function naBlokjes() {
+    onthoud({ f: 'sim' });
     simulatie(() => vragenRonde(L.blokjes.map((_, b) => b), naVragen));
   }
   function naVragen() {
@@ -735,6 +774,7 @@ export async function speelLevel({ inhoud, profiel, gebruiker, levels, naarHuis,
   // De vragen voor de herhaling worden al geladen terwijl het startscherm openstaat, allemaal tegelijk,
   // zodat "Start" meteen reageert.
   const terugblikData = (async () => {
+    if (hervatStand) return { pool: [], historiek: [] }; // de herhaling is dan al voorbij
     const metV = profiel.niveau === 'verdieping';
     const levels = await Promise.all(Array.from({ length: L.bonus ? 16 : Math.max(0, L.level - 1) }, (_, k) =>
       fetch(`content/level${k + 1}.json`).then((r) => r.json()).catch(() => null))); // offline: dan minder keuze
@@ -746,5 +786,11 @@ export async function speelLevel({ inhoud, profiel, gebruiker, levels, naarHuis,
     const historiek = await data.laadAntwoorden(gebruiker.id).catch(() => []);
     return { pool, historiek };
   })();
-  startScherm();
+  // Verdergaan waar de speler zat, of van het begin.
+  function verdergaan({ punt }) {
+    if (punt.f === 'vragen') return vragenRonde([], naVragen, punt.R);
+    if (punt.f === 'sim') return naBlokjes();
+    alleBlokjes(st.herhaling ? () => vragenRonde(punt.lijst, afsluiting) : naBlokjes, punt.lijst, punt.i);
+  }
+  if (hervatStand) verdergaan(hervatStand); else startScherm();
 }

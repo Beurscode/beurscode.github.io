@@ -13,6 +13,7 @@ import * as data from './data.js';
 import * as meting from './meting.js';
 import * as feedback from './feedback.js';
 import * as rondleiding from './rondleiding.js';
+import { lees as leesBezig } from './bezig.js';
 import { VERSIE, ENQUETE_URL, NAAM, BASELINE } from './config.js';
 
 const THEMAS = [
@@ -245,12 +246,14 @@ function volgendLevel() {
 }
 
 function leerpad() { meting.scherm('leerpad'); meting.zetLevel(null);
+  const isBezig = (n) => !!leesBezig(st.gebruiker.id, n); // halverwege gestopt
   const nu = volgendLevel();
   const p = st.profiel;
   const etV = st.voortgang.find((x) => x.level === 17);
   const ouder = !!p.ouder;
   const tekst = !nu ? (etV?.afgewerkt ? (ouder ? 'Je hebt de eindtest gehaald. Nu kan je je startkapitaal beleggen.' : 'Je startkapitaal is vrij! Je hebt de code ontcijferd en de sleutel verdiend.')
     : (ouder ? 'Alle levels zijn afgewerkt. Nu wacht de eindtest.' : 'Alle levels zijn afgewerkt. Nu wacht de eindtest: de sleutel naar je startkapitaal.'))
+    : nu.beschikbaar && isBezig(nu.level) ? `${p.voornaam ? `Hoi ${p.voornaam}! ` : ''}Je was al bezig aan level ${nu.level}. Zullen we verdergaan?`
     : nu.beschikbaar ? (st.voortgang.length ? `${p.voornaam ? `Hoi ${p.voornaam}! ` : ''}Klaar voor level ${nu.level}? Vandaag: ${nu.titel.toLowerCase()}` : `${p.voornaam ? `Hoi ${p.voornaam}! ` : ''}Klaar voor je eerste level? We beginnen bij prijzen en je spaargeld.`)
       : nu.morgen ? `Drie levels vandaag: genoeg voor nu. Morgen gaat level ${nu.level} open.`
       : `Level ${nu.level} is nog in de maak. Je hoort het als het klaar is.`;
@@ -258,7 +261,7 @@ function leerpad() { meting.scherm('leerpad'); meting.zetLevel(null);
     h('img', { class: 'avatar', src: avatarSrc(p), alt: p.begeleider_naam || '' }),
     h('div', { style: { flex: 1, display: 'flex', flexDirection: 'column', gap: '8px' } },
       h('div', { class: 'ballon' }, tekst),
-      nu?.beschikbaar ? h('button', { class: 'knop klein-knop', style: { alignSelf: 'flex-start' }, onclick: () => openLevel(nu.level) }, `Start level ${nu.level} · 10 à 20 min`)
+      nu?.beschikbaar ? h('button', { class: 'knop klein-knop', style: { alignSelf: 'flex-start' }, onclick: () => openLevel(nu.level) }, isBezig(nu.level) ? `Verder met level ${nu.level}` : `Start level ${nu.level} · 10 à 20 min`)
         : !nu && !etV?.afgewerkt ? h('button', { class: 'knop klein-knop', style: { alignSelf: 'flex-start' }, onclick: () => openEindtest() }, 'Start de eindtest') : null));
   const aantal = gekraakt();
   const kluisKaart = h('button', { class: 'kaart', style: { display: 'flex', flexDirection: 'column', gap: '10px', textAlign: 'left', width: '100%' }, onclick: kluis },
@@ -273,7 +276,8 @@ function leerpad() { meting.scherm('leerpad'); meting.zetLevel(null);
     const beheerder = st.profiel?.rol === 'beheerder';
     // De beheerder kan elk level dat klaar is openen, om te testen; spelers volgen de volgorde.
     const open = l.afgewerkt || (isNu && l.beschikbaar) || (beheerder && l.klaar);
-    const sub = (l.afgewerkt ? (l.badge && !ouder ? `Badge behaald: ${l.badge}` : 'Afgewerkt') : isNu ? (l.beschikbaar ? 'Nu aan de beurt' : l.morgen ? 'Morgen weer open' : 'Binnenkort') : open ? 'Open om te testen' : 'Nog op slot')
+    const sub = (l.afgewerkt ? (l.badge && !ouder ? `Badge behaald: ${l.badge}` : 'Afgewerkt') : isNu ? (l.beschikbaar ? (isBezig(l.level) ? 'Bezig' : 'Nu aan de beurt') : l.morgen ? 'Morgen weer open' : 'Binnenkort') : open ? 'Open om te testen' : 'Nog op slot')
+      + (open && !(isNu && l.beschikbaar) && isBezig(l.level) ? ' · bezig' : '')
       + (beheerder && l.test ? ' · nog niet vrijgegeven, zonder stem' : '');
     return h('button', { class: `levelrij${isNu ? ' nu' : ''}${l.afgewerkt && !isNu ? ' af' : ''}${!open ? ' dicht' : ''}`, disabled: !open || undefined, onclick: () => openLevel(l.level) },
       h('span', { class: 'nr' }, open ? l.level : svg('slot', 16)),
@@ -301,7 +305,7 @@ function leerpad() { meting.scherm('leerpad'); meting.zetLevel(null);
     return h('button', { class: `levelrij${af ? ' af' : ''}${!bonusOpen ? ' dicht' : ''}`, disabled: !bonusOpen || undefined, onclick: () => openLevel(b.level) },
       h('span', { class: 'nr' }, bonusOpen ? toonIcoon(b.badgeIcoon) : svg('slot', 16)),
       h('span', { style: { display: 'flex', flexDirection: 'column' } }, h('span', { class: 'naam' }, `Bonus ${b.level - 100}: ${b.titel}`),
-        h('span', { class: 'sub' }, af ? (ouder ? 'Afgewerkt' : `Badge behaald: ${b.badge}`) : et.geslaagd ? `Extra achtergrond · ${b.duur.basis} à ${b.duur.verdieping} min` : bonusOpen ? 'Open om te testen' : 'Na de eindtest')));
+        h('span', { class: 'sub' }, bonusOpen && isBezig(b.level) ? 'Bezig' : af ? (ouder ? 'Afgewerkt' : `Badge behaald: ${b.badge}`) : et.geslaagd ? `Extra achtergrond · ${b.duur.basis} à ${b.duur.verdieping} min` : bonusOpen ? 'Open om te testen' : 'Na de eindtest')));
   });
   // Na het eerste level: vragen of de speler een seintje wil (na 3 dagen zonder level, en later bij elk maandrapport).
   const seintje = st.voortgang.some((v) => v.level >= 1 && v.level <= 16 && v.afgewerkt) && !et.geslaagd ? meldingVak(st.gebruiker.id, { vragen: true }) : null;

@@ -35,7 +35,7 @@ Elke rij heeft ook: `speler`, `level`, `bezoek`, `versie`, `toestel`, `os`, `bro
 | `link_geopend` | Een gezinslink wordt geopend (ook zonder account) | `code` (wordt na 12 maanden gewist) | 6 |
 | `account_gemaakt` | Een kind- of ouderaccount is aangemaakt | `rol` (kind of ouder) | 6 |
 | `beginscherm_eerst` | De app wordt voor het eerst vanaf het beginscherm geopend | – | 6 |
-| `level_gestart` | Een level start | `hervat` (na een eerdere stop) | 3 |
+| `level_gestart` | Een level start | `hervat` (verdergegaan waar de speler zat) | 3 |
 | `level_gestopt` | De speler stopt met het kruisje | `onderdeel`, `actief_s` (ook in kolom `stap`) | 3 |
 | `level_afgewerkt` | De badge verschijnt | `duur_s`, `actief_s`, `herhalingen`, `stem_aan`, `stem_wissels`, `terug`, `vooruit`, `overslaan`, `onderdelen` (seconden per onderdeel) | 3 |
 | `animatie` | Een beeld of animatie verdwijnt | `beeld` (soort beeld), `volledig` (minstens 4 s getoond), `duur_s` | 5 |

@@ -612,6 +612,8 @@ svg.grafiek.kaart-wereld { width: 100%; height: auto; max-height: none; }
 .dialoog p { margin: 0; font-size: 18px; line-height: 1.45; }
 .dialoog-knoppen { display: flex; gap: 10px; margin-top: 8px; }
 .dialoog-knoppen .knop { flex: 1 1 0; min-height: 50px; padding: 0 10px; white-space: nowrap; }
+.dialoog-knoppen.onder-elkaar { flex-direction: column; }
+.dialoog-knoppen.onder-elkaar .knop { flex: none; width: 100%; }
 @keyframes dialoog-in { from { opacity: 0; } to { opacity: 1; } }
 
 /* Bonus: kies je eigen vijf en wie zei het */
