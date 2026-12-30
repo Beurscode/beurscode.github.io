@@ -8,7 +8,12 @@ import * as meting from './meting.js';
 import { APP_URL, VERANTWOORDELIJKE, NAAM, BASELINE } from './config.js';
 
 const AANTAL_LEVELS = 16;
-const TOESTEMMING = 'Ik ben ouder of voogd van dit kind. Ik geef toestemming dat het Beurscode gebruikt en dat de gegevens bewaard worden zoals in de privacytekst staat.';
+const TOESTEMMING = 'Ik ben ouder of voogd van dit kind. Ik geef toestemming dat het Beurscode gebruikt en dat de gegevens bewaard en gebruikt worden zoals in de privacytekst staat.';
+// De tekst bij het vinkje, met 'privacytekst' als link (zoals in de meeste apps). Een tik op de link opent de tekst en vinkt niets aan.
+const metLink = (tekst) => {
+  const [voor, na] = tekst.split('privacytekst');
+  return h('span', {}, voor, h('a', { href: '#', onclick: (e) => { e.preventDefault(); e.stopPropagation(); privacyVenster(); } }, 'privacytekst'), na);
+};
 const link = (code) => `${APP_URL}?uitnodiging=${encodeURIComponent(code)}`;
 const kaart = (titel, ...inhoud) => h('div', { class: 'kaart', style: { display: 'flex', flexDirection: 'column', gap: '8px' } }, h('b', {}, titel), ...inhoud);
 const p = (tekst) => h('p', { style: { margin: 0 } }, tekst);
@@ -125,7 +130,7 @@ function kindToevoegen(code, info, opties, eerste) {
     h('div', { class: 'veld' }, h('label', { for: 'ww1' }, 'Wachtwoord voor dit kind (minstens 8 tekens)'), ww1),
     h('div', { class: 'veld' }, h('label', { for: 'ww2' }, 'Herhaal het wachtwoord'), ww2),
     h('p', { class: 'klein', style: { margin: 0 } }, 'Tip: kies hetzelfde wachtwoord voor al je kinderen. Je hebt het enkel nodig als je kind op een nieuwe telefoon begint.'),
-    h('label', { for: 'akkoord', style: { display: 'flex', gap: '10px', alignItems: 'flex-start', fontSize: '15px' } }, akkoord, TOESTEMMING),
+    h('label', { for: 'akkoord', style: { display: 'flex', gap: '10px', alignItems: 'flex-start', fontSize: '15px' } }, akkoord, metLink(TOESTEMMING)),
     opties.huidige ? h('p', { class: 'klein', style: { margin: 0 } }, 'Op deze telefoon is nu iemand anders ingelogd. Die wordt eerst uitgelogd.') : null,
     fout),
   h('div', { class: 'duw-onder' }, knop,
@@ -176,7 +181,7 @@ function ouderToevoegen(code, info, opties) {
     h('div', { class: 'veld' }, h('label', { for: 'ww1' }, 'Kies een wachtwoord (minstens 8 tekens)'), ww1),
     h('div', { class: 'veld' }, h('label', { for: 'ww2' }, 'Herhaal het wachtwoord'), ww2),
     h('label', { for: 'akkoord', style: { display: 'flex', gap: '10px', alignItems: 'flex-start', fontSize: '15px' } }, akkoord,
-      'Ik heb de privacytekst gelezen en ga akkoord dat mijn gegevens zo bewaard worden.'),
+      metLink('Ik heb de privacytekst gelezen en ga akkoord dat mijn gegevens zo bewaard en gebruikt worden.')),
     h('button', { class: 'linkknop', type: 'button', style: { alignSelf: 'flex-start', padding: '4px 0' }, onclick: () => privacyVenster() }, 'Lees de privacytekst'),
     opties.huidige ? h('p', { class: 'klein', style: { margin: 0 } }, 'Op deze telefoon is nu iemand anders ingelogd. Die wordt eerst uitgelogd.') : null,
     fout),
@@ -217,7 +222,8 @@ export function privacyInhoud() {
     blok('Waarvoor?',
       'Om de app te laten werken en de voortgang te bewaren, om het niveau aan te passen en uitleg te verbeteren, en om korte e-mails te sturen over het startkapitaal.',
       ...(meting.aan ? [
-        'We houden bij hoe de app gebruikt wordt, om ze te verbeteren: waar spelers vastlopen of stoppen, welke vragen moeilijk zijn, wat te lang duurt en waar fouten zitten. Die gegevens horen bij het account, zodat we zien hoe iemand door de app gaat. In onze overzichten staat geen naam, enkel een schuilnaam.',
+        'We houden bij hoe de app gebruikt wordt, om ze te verbeteren: waar spelers vastlopen of stoppen, welke vragen moeilijk zijn, wat te lang duurt en waar fouten zitten. Die gegevens horen bij het account, zodat we zien hoe iemand door de app gaat.',
+        'Beurscode is nog in een testfase. Zolang dat zo is, staat in onze overzichten de voornaam, zodat we feedback van een speler kunnen vergelijken met wat er in de app gebeurde. Enkel de beheerder ziet die overzichten. Bij de echte lancering vervangen we de voornaam door een schuilnaam.',
         'We bewaren geen IP-adres en geen locatie, maken geen schermopnames, bewaren geen toetsaanslagen of vrije tekst en gebruiken geen externe trackers. Van de e-mails houden we enkel bij of ze verstuurd zijn, niet of ze geopend worden.',
         'Na 12 maanden, of als het account gewist wordt, maken we de gebruiksgegevens anoniem: ze zijn dan niet meer aan een persoon gekoppeld.',
         'We gebruiken de gegevens niet voor reclame, nemen er geen automatische beslissingen mee over je kind, en verkopen of delen ze met niemand.']

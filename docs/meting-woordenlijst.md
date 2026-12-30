@@ -82,7 +82,9 @@ Geen IP-adres, locatie, advertentie-id, schermopnames, toetsaanslagen, vrije tek
   - in `gebeurtenissen` verdwijnen `speler`, `sessie`, `bezoek` en de code van een gezinslink;
   - in `bezoeken` verdwijnt `speler`.
 - Bij het wissen van een account gebeurt hetzelfde meteen: de databank maakt de koppeling leeg, en de bezoek-id in de gebeurtenissen verdwijnt ook. De antwoorden blijven, zonder speler.
-- In de overzichten staat enkel een schuilnaam. Die wordt berekend met een geheime waarde in de databank (`meting_intern.geheim`) en niet meer met een vaste tekst uit de openbare code.
+- Er wordt niets gewist, ook niet na 12 maanden: alleen de koppeling met de speler verdwijnt.
+- **Testfase:** de overzichten tonen de voornaam met 4 tekens erachter, bv. "Louise · 3fa2", zodat feedback van een speler met de cijfers te vergelijken is. Enkel de beheerder ziet de overzichten. Bij de echte lancering voer je dit uit in de SQL Editor: `update meting_intern.instellingen set namen_tonen = false;`. Daarna staat er enkel een schuilnaam, berekend met een geheime waarde in de databank (`meting_intern.geheim`) en niet met een vaste tekst uit de openbare code.
+- Fouten waar de app niets aan kan doen, zoals een opname of database-oproep die mislukt omdat er geen internet is, worden niet bewaard.
 
 ## Opslag (schatting)
 
@@ -101,4 +103,4 @@ Per speler in het eerste jaar:
 | 100 | ± 30 MB |
 | 1.000 | ± 300 MB |
 
-Indexen zijn meegerekend. De gratis versie van Supabase heeft 500 MB. Bij 1.000 spelers is het dus aangewezen om anonieme gegevens na 2 jaar samen te vatten of te wissen.
+Indexen zijn meegerekend. De gratis versie van Supabase heeft 500 MB. Voorlopig wissen we niets. Pas bij veel spelers moet je beslissen of oude, anonieme gegevens samengevat of gewist worden.

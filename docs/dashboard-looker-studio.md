@@ -6,7 +6,7 @@
 3. Maak een nieuwe query met je eigen sterk wachtwoord en klik Run. Bewaar het wachtwoord enkel in je wachtwoordbeheerder.
    `alter role dashboard_lezer with password 'jouw-sterk-wachtwoord';`
 4. Ga naar Supabase › Connect (bovenaan) › Session pooler. Noteer de host (bijvoorbeeld aws-0-eu-central-1.pooler.supabase.com) en de poort (5432).
-5. Zet in `app/js/config.js` `METING_UITGEBREID` op `true`, of vraag het aan Claude, pas als de ouders verwittigd zijn. Tot dan meet de app enkel wat ze al mat.
+5. Zet in `app/js/config.js` `METING_UITGEBREID` op `true`, of vraag het aan Claude. Tot dan meet de app enkel wat ze al mat. Nieuwe ouders gaan akkoord via het vinkje bij het aanmaken van het account, met een link naar de privacytekst.
 
 ## 2. Looker Studio koppelen
 1. Ga naar lookerstudio.google.com › Maken › Gegevensbron › PostgreSQL.
@@ -21,7 +21,7 @@
 4. Herhaal dat voor elk overzicht: één gegevensbron per overzicht.
 5. Zet bij elke gegevensbron Gegevensversheid op 1 uur.
 
-De leesaccount ziet enkel het schema `dashboard`, nooit de tabellen zelf. Overal staan schuilnamen, geen namen of e-mailadressen. De nieuwe overzichten laten de beheerder en testaccounts weg. Een testaccount vink je aan bij Ik › Beheer.
+De leesaccount ziet enkel het schema `dashboard`, nooit de tabellen zelf. Er staan nooit e-mailadressen in. Tijdens de testfase staat de voornaam erin, met 4 tekens erachter. Bij de lancering wordt dat een schuilnaam (zie de woordenlijst). De nieuwe overzichten laten de beheerder en testaccounts weg. Een testaccount vink je aan bij Ik › Beheer.
 
 ## 3. Overzichten
 
@@ -54,6 +54,6 @@ De leesaccount ziet enkel het schema `dashboard`, nooit de tabellen zelf. Overal
 ## 4. Bewaren
 Na 12 maanden maakt de dagelijkse taak de gebruiksgegevens anoniem. Ze worden niet gewist: de koppeling met de speler verdwijnt, de cijfers blijven. Bij het wissen van een account gebeurt dat meteen. Daarna staan die gegevens nog in de overzichten, zonder schuilnaam.
 
-Let op: sinds `meting.sql` gebruikt de schuilnaam een geheime waarde in de databank. Alle spelers kregen daardoor één keer een nieuwe schuilnaam.
+Let op: zodra je bij de lancering de namen uitzet, krijgt elke speler een schuilnaam die met een geheime waarde in de databank berekend wordt. Die is anders dan de schuilnaam van voor `meting.sql`.
 
 Meer uitleg over elke gebeurtenis: `docs/meting-woordenlijst.md`.

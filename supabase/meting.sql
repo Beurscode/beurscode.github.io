@@ -217,9 +217,24 @@ create table if not exists meting_intern.geheim (id int primary key default 1 ch
 insert into meting_intern.geheim (waarde) values (replace(gen_random_uuid()::text || gen_random_uuid()::text, '-', '')) on conflict (id) do nothing;
 revoke all on meting_intern.geheim from public, anon, authenticated;
 
+-- Testfase: zolang namen_tonen aan staat, tonen de overzichten de voornaam (met 4 tekens erachter, om gelijke namen
+-- uit elkaar te houden), zodat feedback van een speler met de cijfers te vergelijken is. Bij de echte lancering:
+--   update meting_intern.instellingen set namen_tonen = false;
+-- Na 12 maanden (of bij het wissen van een account) verdwijnt de koppeling met de speler sowieso.
+create table if not exists meting_intern.instellingen (id int primary key default 1 check (id = 1), namen_tonen boolean not null default true);
+insert into meting_intern.instellingen (namen_tonen) values (true) on conflict (id) do nothing;
+revoke all on meting_intern.instellingen from public, anon, authenticated;
+
 create or replace function dashboard.schuilnaam(id uuid) returns text
 language sql stable security definer set search_path = public, meting_intern as $$
-  select left(md5(id::text || (select waarde from meting_intern.geheim where geheim.id = 1)), 8);
+  select case
+    when id is null then null
+    when (select namen_tonen from meting_intern.instellingen where instellingen.id = 1) then
+      coalesce(nullif((select coalesce(p.weergavenaam, u.raw_user_meta_data ->> 'voornaam') from auth.users u
+                        left join public.profielen p on p.id = u.id where u.id = schuilnaam.id), ''), 'speler')
+        || ' · ' || left(md5(id::text || (select waarde from meting_intern.geheim where geheim.id = 1)), 4)
+    else left(md5(id::text || (select waarde from meting_intern.geheim where geheim.id = 1)), 8)
+  end;
 $$;
 revoke execute on function dashboard.schuilnaam(uuid) from public, anon, authenticated;
 
@@ -443,7 +458,10 @@ select coalesce(waarde ->> 'soort', 'js') as soort,
        count(*) filter (where online = false) as offline,
        mode() within group (order by waarde ->> 'scherm') as scherm,
        mode() within group (order by level) as level
-from meting_intern.g where soort = 'fout' group by 1, 2, 3;
+from meting_intern.g
+where soort = 'fout'
+  and not (online = false and coalesce(waarde ->> 'soort', 'js') in ('audio', 'db'))  -- geen internet: daar kan de app niets aan doen
+group by 1, 2, 3;
 
 -- 10. Techniek
 create or replace view dashboard.techniek as

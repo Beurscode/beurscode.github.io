@@ -120,7 +120,9 @@ export function meet(soort, { level = null, stap = null, waarde = null } = {}) {
 }
 let fouten = 0;
 export function fout(soort, info = {}) {
-  if (!aan || fouten++ >= 20) return;
+  if (!aan) return;
+  if (navigator.onLine === false && (soort === 'audio' || soort === 'db')) return; // geen internet: daar kan de app niets aan doen
+  if (fouten++ >= 20) return;
   const w = { soort };
   for (const k of ['bericht', 'bron', 'pagina', 'id']) if (info[k] != null) w[k] = String(info[k]).slice(0, k === 'bericht' ? 300 : 120);
   if (info.ms != null) w.ms = Math.round(info.ms);
