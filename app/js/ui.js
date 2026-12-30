@@ -208,7 +208,8 @@ export function begeleiderBlok(profiel, tekst, { audioIds = [], stemming = 'neut
     ballon.append(p);
     huidigePara = p; handmatig = false;
     if (vast) ballon.scrollTo({ top: Math.max(0, p.offsetTop - 10), behavior: 'smooth' });
-    spreek(z.ids || (z.id ? [z.id] : []), naZin);
+    // Zonder naZin uitdrukkelijk null: anders blijft het vervolg van de vorige zin gelden, en dat zegt deze zin telkens opnieuw.
+    spreek(z.ids || (z.id ? [z.id] : []), naZin || null);
   };
   // De hele ballon vervangen (bv. een vraag, of de reactie op een antwoord).
   blok.vervang = (t, { stemming: s = stem, label = null, audio = [] } = {}) => {
