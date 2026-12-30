@@ -145,11 +145,12 @@ h3 { font-size: 16px; font-weight: 800; }
 .knoppen:empty { display: none; }
 .knop.wenkt { animation: wenkt-groot 1.6s ease-in-out infinite; }
 .knoppen .knop.wenkt::after { content: '\00a0→'; content: '\00a0→' / ''; }
-.puntjes { display: inline-flex; gap: 4px; margin-left: 8px; vertical-align: 2px; }
-.puntjes i { width: 6px; height: 6px; border-radius: 50%; background: var(--accent-donker); animation: puntje 1.2s ease-in-out infinite; }
-.puntjes i:nth-child(2) { animation-delay: .2s; } .puntjes i:nth-child(3) { animation-delay: .4s; }
+/* Rustig: klein, grijs, op hun plaats; ze ademen enkel zacht na elkaar. */
+.puntjes { display: inline-flex; gap: 3px; margin-left: 6px; vertical-align: 1px; }
+.puntjes i { width: 4px; height: 4px; border-radius: 50%; background: var(--zachter); opacity: .3; animation: puntje 2.4s ease-in-out infinite; }
+.puntjes i:nth-child(2) { animation-delay: .3s; } .puntjes i:nth-child(3) { animation-delay: .6s; }
 .puntjes.klaar { visibility: hidden; }
-@keyframes puntje { 0%,60%,100% { transform: none; opacity: .4 } 30% { transform: translateY(-4px); opacity: 1 } }
+@keyframes puntje { 0%,70%,100% { opacity: .3 } 35% { opacity: .75 } }
 @keyframes wenkt { 0%,100% { box-shadow: 0 0 0 0 transparent } 50% { box-shadow: 0 0 0 6px var(--accent-zacht) } }
 .kaart.tikbaar { cursor: pointer; }
 .speelknop { align-self: center; padding: 4px 8px; }
