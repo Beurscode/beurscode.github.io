@@ -3,6 +3,11 @@ Draait in GitHub Actions (workflow 'Koersen ophalen'); de app zelf leest niets v
 Bron: MSCI End of Day Index Data (app2.msci.com), index 990100 = MSCI World, 664204 = MSCI ACWI IMI, netto (NETR), in euro."""
 import json, os, sys, urllib.request, datetime
 
+# Sinds 30 december 2026 staat het ophalen bij MSCI, Yahoo en Stooq STIL: hun voorwaarden laten automatisch ophalen of
+# doorgeven niet zomaar toe. De bestaande reeksen in tools/data blijven staan. Pas weer aanzetten met een bron (of een
+# toestemming) die hergebruik toelaat. De cijfers van de ECB (spaarrente, wisselkoers) worden wel nog opgehaald.
+STIL = True
+
 INDEXEN = {'msci_world_eur_netr': '990100', 'msci_acwi_imi_eur_netr': '664204'}
 EINDE = datetime.date.today().strftime('%Y%m%d')
 URL = ('https://app2.msci.com/products/service/index/indexmaster/getLevelDataForGraph?currency_symbol=EUR'
@@ -19,7 +24,7 @@ def haal(code, url=None):
 
 os.makedirs(MAP, exist_ok=True)
 fout = False
-for naam, code in INDEXEN.items():
+for naam, code in ({} if STIL else INDEXEN).items():
     try:
         url, reeks = haal(code)
     except Exception as e:  # geen geheimen in deze job; toon enkel het soort fout
@@ -36,6 +41,7 @@ for naam, code in INDEXEN.items():
 # met maandstanden zie je de laagste dag van maart 2020 niet.
 DAG = URL.replace('start_date=19991231', 'start_date=20190531').replace('end_date={einde}', 'end_date=20210630').replace('END_OF_MONTH', 'DAILY')
 try:
+    if STIL: raise InterruptedError('staat stil')
     url, reeks = haal('990100', DAG.format(code='990100'))
     if len(reeks) < 400:
         raise ValueError(f'te weinig punten ({len(reeks)})')
@@ -44,6 +50,8 @@ try:
                    'index': '990100', 'munt': 'EUR', 'variant': 'netto (NETR)', 'frequentie': 'elke beursdag', 'reeks': reeks},
                   f, ensure_ascii=False, indent=0)
     print(f'msci_world dagstanden: {len(reeks)}, van {reeks[0]["datum"]} tot {reeks[-1]["datum"]}')
+except InterruptedError:
+    print('MSCI, Yahoo en Stooq: ophalen staat stil, bestaande reeksen blijven staan')
 except Exception as e:
     print(f'dagstanden: ophalen mislukt ({type(e).__name__}: {e})'); fout = True
 # Spaarrente in België (ECB, MIR-statistiek): deposito's met opzegtermijn tot 3 maanden (= spaarrekeningen), gezinnen.
@@ -109,7 +117,7 @@ try:
 except Exception:
     vorig = {}
 bonus = {}
-for naam, tickers in BONUS.items():
+for naam, tickers in ({} if STIL else BONUS).items():
     oud = vorig.get(naam, {})
     if oud.get('ticker') in tickers and oud.get('munt') in ('EUR', None):
         tickers = [oud['ticker']] + [t for t in tickers if t != oud['ticker']]
