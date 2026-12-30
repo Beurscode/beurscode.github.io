@@ -176,8 +176,12 @@
         "tekst": "Nu mag jij spelen. Stel: een nieuwe gsm kost vandaag 750 euro, en je hebt precies 750 euro op je spaarrekening. Vandaag kan je hem dus kopen. Maar wat als je wacht? Je geld krijgt rente, en stel dat de gsm even snel duurder wordt als de prijzen gemiddeld. Zet de spaarrente en de inflatie zoals je wil. Kan je de gsm volgend jaar nog kopen? En als je langer wacht? Schuif dan met de jaren."
       },
       "uitleg": {
-        "id": "l1-sim-7",
-        "tekst": "Kijk bovenaan wat er gebeurt. Is de spaarrente lager dan de inflatie, dan kom je tekort: je spaargeld groeit, maar de prijs groeit sneller. Zijn ze even hoog, dan kan je de gsm net nog kopen. Alleen als de rente hoger is dan de inflatie, hou je geld over. Zet de inflatie ook eens op 10 procent: in 2022 stegen de prijzen in België bijna zo snel."
+        "id": "l1-sim-8",
+        "tekst": "Kijk bovenaan wat er gebeurt. Is de spaarrente lager dan de inflatie, dan kom je tekort: je spaargeld groeit, maar de prijs groeit sneller. Zijn ze even hoog, dan kan je de gsm net nog kopen. Alleen als de rente hoger is dan de inflatie, hou je geld over."
+      },
+      "uitleg2": {
+        "id": "l1-sim-9",
+        "tekst": "Zet de inflatie ook eens op 10 procent: in 2022 stegen de prijzen in België bijna zo snel."
       },
       "afronden": {
         "id": "l1-sim-5",

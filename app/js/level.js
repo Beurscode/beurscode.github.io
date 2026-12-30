@@ -511,20 +511,21 @@ export async function speelLevel({ inhoud, profiel, gebruiker, levels, naarHuis,
     const simBegin = meting.actiefMs();
     fb.sim = 'gsm';
     if (!simGemeld.has('gsm')) { simGemeld.add('gsm'); data.meld('sim_gestart', { level: L.level, waarde: { sim: 'gsm' } }); }
-    let afgerond = false;
-    const verder = knop('Verder', () => {
+    // Na de start komt het eerste stukje uitleg vanzelf; elk volgend stukje na 'Verder', zodat de tekst zonder schuiven past.
+    const stukjes = [C.uitleg, C.uitleg2, C.afronden].filter(Boolean); let volgende = 0;
+    const zegVolgende = () => {
       clearTimeout(wacht);
-      if (!afgerond) {
-        afgerond = true;
-        P.blok.zeg(C.afronden, (r) => { if (r !== 'gestopt') verder.classList.add('wenkt'); });
-        return;
-      }
+      verder.classList.remove('wenkt');
+      P.blok.zeg(stukjes[volgende++], (r) => { if (r !== 'gestopt') verder.classList.add('wenkt'); });
+    };
+    const verder = knop('Verder', () => {
+      if (volgende < stukjes.length) return zegVolgende();
       data.meld('sim_klaar', { level: L.level, waarde: { sim: 'gsm', keuzes: [], duur_s: Math.round((meting.actiefMs() - simBegin) / 1000) } });
       klaar();
     });
     P.zetKnoppen(verder);
     opruimen = () => clearTimeout(wacht);
-    P.blok.zeg(C.start, (r) => { if (r !== 'gestopt' && C.uitleg) wacht = setTimeout(() => { if (P.blok.isConnected && !afgerond) P.blok.zeg(C.uitleg); }, 400); });
+    P.blok.zeg(C.start, (r) => { if (r !== 'gestopt' && C.uitleg) wacht = setTimeout(() => { if (P.blok.isConnected && !volgende) zegVolgende(); }, 400); });
   }
 
   async function afsluiting() {
