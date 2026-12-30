@@ -98,11 +98,6 @@
               "tekst": "Het verschil tussen de rente en de inflatie heet de reële rente. Dat is wat je geld echt bijwint. Stel: je krijgt 1 procent rente en de inflatie is 3 procent. Dan is je reële rente ongeveer min 2 procent."
             },
             {
-              "id": "l1-b2-v1",
-              "verdieping": true,
-              "tekst": "De rente die de bank je belooft, heet de nominale rente. Rente min inflatie is een goede schatting van de reële rente. Precies gerekend deel je 1,02 door 1,03: dat geeft min 0,97 procent."
-            },
-            {
               "id": "l1-b2-3",
               "tekst": "Hoe ging dat vroeger? Sinds 1900 bleef spaargeld in België gemiddeld net onder de inflatie. Aandelen groeiden in die tijd veel sneller, maar die gingen ook vaak op en neer. Dat leggen we je later nog uit.",
               "wachtVoor": true

@@ -337,8 +337,6 @@ GETALLEN = [
     dict(level=1, tekst='bijna een kwart duurder', soort='berekening', bron=['statbel-cpi-2021-01', 'statbel-cpi-2025-12'],
          berekening='136,29 / 109,97 − 1 = 0,239 → 23,9% duurder, dus bijna een kwart (25%)',
          reken=lambda: (136.29 / 109.97 - 1) * 100, verwacht=24, afronding=1, status='ok'),
-    dict(level=1, tekst='Precies gerekend deel je 1,02 door 1,03: dat geeft min 0,97 procent', soort='berekening', bron='rekenvoorbeeld',
-         berekening='1,02 / 1,03 − 1 = −0,0097 → −0,97%', reken=lambda: (1.02 / 1.03 - 1) * 100, verwacht=-0.97, afronding=0.01, status='ok'),
     dict(level=1, tekst='nog ongeveer voor 82 euro kopen', soort='berekening', bron='rekenvoorbeeld',
          berekening='100 euro / 1,02¹⁰ = 100 / 1,219 = 82,03 euro → ongeveer 82 euro',
          reken=lambda: 100 / 1.02 ** 10, verwacht=82, afronding=1, status='ok'),
