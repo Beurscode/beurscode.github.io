@@ -502,6 +502,74 @@ select s.* from dashboard.spelers s
 where s.speler in (select dashboard.schuilnaam(id) from meting_intern.echt);
 
 -- ---------------------------------------------------------------------------
+-- Alles over een account op één rij: gezin, rol, leeftijd, keuzes en gebruik.
+-- Met 'speler' (en 'gezin') koppel je in Looker Studio aan elk ander overzicht.
+-- Bevat ook beheerder en testaccounts: filter op kolom 'telt_mee'.
+-- ---------------------------------------------------------------------------
+create or replace function dashboard.gezinsnaam(p_code text) returns text
+language sql stable security definer set search_path = public, meting_intern as $$
+  select case
+    when p_code is null then null
+    when (select namen_tonen from meting_intern.instellingen where instellingen.id = 1) then
+      coalesce(nullif((select u.voornaam_ouder from public.uitnodigingen u where u.code = p_code), ''), 'gezin')
+        || ' · ' || left(md5(p_code || (select waarde from meting_intern.geheim where geheim.id = 1)), 4)
+    else 'gezin ' || left(md5(p_code || (select waarde from meting_intern.geheim where geheim.id = 1)), 6)
+  end;
+$$;
+revoke execute on function dashboard.gezinsnaam(text) from public, anon, authenticated;
+
+create or replace view dashboard.spelersprofiel as
+select dashboard.schuilnaam(p.id) as speler,
+       dashboard.gezinsnaam(gl.code) as gezin,
+       case when p.rol = 'beheerder' then 'beheerder' when gl.ouder or (u.raw_user_meta_data ->> 'rol') = 'ouder' then 'ouder'
+            when gl.speler is not null then 'kind' else 'speler' end as rol,
+       (p.id in (select id from meting_intern.echt)) as telt_mee, p.test,
+       coalesce(gl.geboortejaar, nullif(u.raw_user_meta_data ->> 'geboortejaar', '')::int) as geboortejaar,
+       extract(year from now())::int - coalesce(gl.geboortejaar, nullif(u.raw_user_meta_data ->> 'geboortejaar', '')::int) as leeftijd,
+       p.niveau, p.begeleider, p.thema,
+       meting_intern.be(p.aangemaakt)::date as aangemaakt,
+       meting_intern.be(gl.toestemming_op)::date as toestemming_op,
+       -- het gezin
+       (select count(*) from public.gezin_leden k where k.code = gl.code and not k.ouder) as kinderen_in_gezin,
+       exists (select 1 from public.gezin_leden k where k.code = gl.code and k.ouder) as ouder_speelt_mee,
+       (select un.tweede_email is not null from public.uitnodigingen un where un.code = gl.code) as tweede_ouder_krijgt_rapport,
+       -- voortgang
+       (select count(*) from public.voortgang v where v.speler = p.id and v.afgewerkt and v.level <= 16) as levels_af,
+       (select coalesce(sum(v.sterren), 0) from public.voortgang v where v.speler = p.id and v.level <= 16) as sterren,
+       (select count(*) from public.voortgang v where v.speler = p.id and v.afgewerkt and v.level between 101 and 199) as bonuslevels_af,
+       (select count(*) from public.code c where c.speler = p.id and c.gekraakt) as getallen_ontcijferd,
+       coalesce((select v.afgewerkt from public.voortgang v where v.speler = p.id and v.level = 17), false) as eindtest_geslaagd,
+       (select max((e.waarde ->> 'score')::int) from public.gebeurtenissen e where e.speler = p.id and e.soort = 'eindtest_poging') as eindtest_beste_score,
+       (select count(*) from public.gebeurtenissen e where e.speler = p.id and e.soort = 'eindtest_poging') as eindtest_pogingen,
+       exists (select 1 from public.bonus_portefeuille b where b.speler = p.id) as startkapitaal_verdeeld,
+       -- gebruik
+       (select count(*) from public.bezoeken b where b.speler = p.id) as bezoeken,
+       (select round(sum(b.actief_s) / 60.0) from public.bezoeken b where b.speler = p.id) as actieve_minuten,
+       (select count(distinct meting_intern.be(b.begin_server)::date) from public.bezoeken b where b.speler = p.id) as actieve_dagen,
+       (select max(meting_intern.be(b.laatst_server))::date from public.bezoeken b where b.speler = p.id) as laatst_actief,
+       current_date - (select max(meting_intern.be(b.laatst_server))::date from public.bezoeken b where b.speler = p.id) as dagen_stil,
+       (select count(*) from public.antwoorden a where a.speler = p.id) as antwoorden,
+       (select round(100.0 * count(*) filter (where a.juist) / nullif(count(*), 0)) from public.antwoorden a where a.speler = p.id and a.soort in ('basis', 'extra')) as pct_juist,
+       exists (select 1 from public.push_toestellen t where t.speler = p.id) as seintjes_aan,
+       (select b.toestel from public.bezoeken b where b.speler = p.id order by b.laatst_server desc limit 1) as toestel,
+       (select b.os from public.bezoeken b where b.speler = p.id order by b.laatst_server desc limit 1) as os,
+       (select b.browser from public.bezoeken b where b.speler = p.id order by b.laatst_server desc limit 1) as browser,
+       (select bool_or(b.beginscherm) from public.bezoeken b where b.speler = p.id) as op_beginscherm
+from public.profielen p
+join auth.users u on u.id = p.id
+left join public.gezin_leden gl on gl.speler = p.id;
+
+-- Per gezin: hoe ver de kinderen staan, of de ouder meespeelt
+create or replace view dashboard.gezinnen as
+select gezin, count(*) filter (where rol = 'kind') as kinderen, bool_or(rol = 'ouder') as ouder_speelt_mee,
+       round(avg(levels_af) filter (where rol = 'kind'), 1) as gem_levels_af_kinderen,
+       count(*) filter (where rol = 'kind' and eindtest_geslaagd) as kinderen_eindtest_geslaagd,
+       sum(actieve_minuten) as actieve_minuten_samen, max(laatst_actief) as laatst_actief,
+       bool_or(tweede_ouder_krijgt_rapport) as tweede_ouder_krijgt_rapport
+from dashboard.spelersprofiel where gezin is not null and telt_mee
+group by gezin;
+
+-- ---------------------------------------------------------------------------
 -- 8. Leesaccount: ook de nieuwe overzichten, niets daarbuiten
 -- ---------------------------------------------------------------------------
 do $$ begin
@@ -510,5 +578,6 @@ end $$;
 grant usage on schema dashboard to dashboard_lezer;
 grant select on all tables in schema dashboard to dashboard_lezer;
 grant execute on function dashboard.schuilnaam(uuid) to dashboard_lezer;
+grant execute on function dashboard.gezinsnaam(text) to dashboard_lezer;
 revoke all on schema dashboard from anon, authenticated;
 revoke all on schema meting_intern from dashboard_lezer;

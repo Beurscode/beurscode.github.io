@@ -34,6 +34,14 @@ De leesaccount ziet enkel het schema `dashboard`, nooit de tabellen zelf. Er sta
 | `dashboard.levelgebruik` | Per level: gestart, hervat, gestopt, afgewerkt, mediane actieve duur, terugbladeren, overslaan, % stem uit | Staafdiagram en tabel |
 | `dashboard.foutgroepen` | Gelijke fouten samen: soort, bericht, bron, aantal, spelers, eerste en laatste keer, versie, besturingssysteem, browser, aantal offline | Tabel, aflopend op aantal |
 
+### Per account en per gezin
+| Overzicht | Wat erin staat |
+|---|---|
+| `dashboard.spelersprofiel` | Eén rij per account met gezin, rol (kind, ouder, beheerder), leeftijd, niveau, begeleider, kleur, aanmaakdatum, levels af, sterren, getallen, eindtest (geslaagd, beste score, pogingen), startkapitaal verdeeld, bezoeken, actieve minuten en dagen, laatst actief, dagen stil, % juist, seintjes aan, toestel, besturingssysteem en browser. Ook beheerder en testaccounts: filter op `telt_mee`. |
+| `dashboard.gezinnen` | Per gezin: aantal kinderen, of de ouder meespeelt, gemiddeld aantal levels af, eindtest geslaagd, actieve minuten samen en of een tweede ouder het rapport krijgt |
+
+Koppel in Looker Studio met de kolom `speler` (of `gezin`) aan elk ander overzicht, via "Gegevens samenvoegen". Zo kan je bijvoorbeeld de stopplaatsen per leeftijd of per gezin bekijken.
+
 ### Per vraag
 | Vraag | Overzichten |
 |---|---|
