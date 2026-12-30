@@ -1,0 +1,16 @@
+exec(open('s_speel.py').read())
+# Offline op het moment van bewaren
+netfout[0] = True; ctx.set_offline(True)
+b_ = p.get_by_role('button', name='Naar het getal')
+print('KNOP AANWEZIG:', b_.count())
+b_.click(); p.wait_for_timeout(2500)
+print('OFFLINE NA TIK:', p.inner_text('#app')[-200:].replace('\n', ' | '), '| toast:', p.locator('.toast').inner_text() if p.locator('.toast').count() else '-')
+b_.click(); p.wait_for_timeout(1500)
+ctx.set_offline(False); netfout[0] = False; p.wait_for_timeout(500)
+b_ = p.get_by_role('button', name='Naar het getal')
+if b_.count(): b_.click(); p.wait_for_timeout(1500)
+print('ONLINE:', 'wiel' if p.locator('svg.wiel').count() else p.inner_text('#app')[:120].replace('\n',' | '), '| bewaard:', [v_['level'] for v_ in db['voortgang'] if v_['level'] == N])
+# Herladen midden in een volgend scherm, en account weg
+p.reload(); p.wait_for_timeout(1500); print('NA HERLADEN:', p.inner_text('#app')[:80].replace('\n', ' | '))
+db['profielen'] = []; p.reload(); p.wait_for_timeout(2500); print('ZONDER PROFIEL:', p.inner_text('#app')[:160].replace('\n', ' | '))
+p.screenshot(path=f'{shots}/zonder-profiel.png')

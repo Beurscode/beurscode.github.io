@@ -1,0 +1,11 @@
+# Testscripts
+
+Lokale tests met een nagebootste Supabase (geen echte gegevens, geen sleutels). Verwachten de repo in `/home/claude/beleggingsapp`
+en Google Chrome in `/usr/bin/google-chrome` (Playwright).
+
+- `aap.py`: aaptest (willekeurig tikken) of een scenario. Bv. `START=level LEVEL=3 ACTIES=300 python3 aap.py`,
+  of `START=level LEVEL=3 SCENARIO=s_feedback.py PROFROL=beheerder python3 aap.py`. Screenshots in `aap/<naam>/`.
+  Opties: START (thuis|level|eindtest|ik), LEVEL, AF, NIVEAU, PROFROL, ROL, VW/VH, KLEUR, METING, RONDLEIDING, DUMP, NAAM.
+- `aap_reeks.sh lijst.txt`: meerdere aaptesten, 4 tegelijk (bv. `fb_reeks.txt`).
+- `run_level.py N`, `run_eindtest.py`, `run_uitnodiging.py`, `run_bonus.py`: één level, de eindtest, de gezinslink, het bonuslevel.
+- `stub.sql`, `rls.sql`: lokale Postgres-test van de SQL-bestanden (rollen en auth nagebootst).
