@@ -12,7 +12,7 @@ export const BOUW = 'kdk-BOUW';
 // Uitgebreide gebruiksmeting (supabase/meting.sql, docs/meting-woordenlijst.md). Pas op true zetten als meting.sql
 // uitgevoerd is en de ouders verwittigd zijn: dan meet de app ook bezoeken, schermen, antwoordtijden en fouten in detail,
 // en toont de privacytekst de nieuwe uitleg.
-export const METING_UITGEBREID = false;
+export const METING_UITGEBREID = true;
 // Het bedrag in de kluis, voor iedereen hetzelfde. Verschijnt pas als de kluis opengaat.
 export const KLUIS_BEDRAG = 1000;
 // Waar de app staat (voor de persoonlijke uitnodigingslinks).
