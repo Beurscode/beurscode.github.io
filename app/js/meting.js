@@ -119,6 +119,8 @@ export function meet(soort, { level = null, stap = null, waarde = null } = {}) {
     schrijf(WACHT, q);
   } catch { /* niets */ }
 }
+// Een tik op een knop zonder eigen gebeurtenis: altijd een vaste sleutel (zie de woordenlijst), nooit de tekst op de knop.
+export function knop(sleutel) { meet('knop', { level: huidigLevel, waarde: { knop: sleutel } }); }
 let fouten = 0;
 export function fout(soort, info = {}) {
   if (!aan) return;

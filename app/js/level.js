@@ -67,6 +67,9 @@ export async function speelLevel({ inhoud, profiel, gebruiker, levels, naarHuis,
   if (hervatStand && hervatStand.vorm !== vorm) { bezig.wis(gebruiker.id, L.level); hervatStand = null; }
   if (hervatStand) {
     const keuze = await bezig.vraagVerder(hervatStand);
+    const { punt, tijd } = hervatStand;
+    meting.meet('level_verder', { level: L.level, waarde: { keuze: keuze || 'weg', dagen: Math.floor((Date.now() - (tijd || Date.now())) / 864e5),
+      onderdeel: punt.f === 'blok' ? `blok${punt.lijst[punt.i] + 1}` : punt.f === 'sim' ? 'simulatie' : 'vragen' } });
     if (!keuze) return naarHuis();
     if (keuze === 'opnieuw') { bezig.wis(gebruiker.id, L.level); hervatStand = null; }
   }
@@ -653,12 +656,12 @@ export async function speelLevel({ inhoud, profiel, gebruiker, levels, naarHuis,
         return P.blok.zeg({ ids: [K.naKlik.id, 'alg-genoeg-1'], tekst: `${K.naKlik.tekst} ${VAST_ZIN.genoeg}` });
       }
       if (pauze && volgende?.beschikbaar) {
-        P.zetKnoppen(knop('Pauze nemen', naarHuis), knop('Toch verder', () => naarLevel(volgende.level), { class: 'knop tweede' }));
+        P.zetKnoppen(knop('Pauze nemen', () => { meting.knop('pauze_nemen'); return naarHuis(); }), knop('Toch verder', () => { meting.knop('toch_verder'); return naarLevel(volgende.level); }, { class: 'knop tweede' }));
         return P.blok.zeg({ ids: [K.naKlik.id, 'alg-pauze-1'], tekst: `${K.naKlik.tekst} ${VAST_ZIN.pauze}` });
       }
-      P.zetKnoppen(volgende?.beschikbaar ? knop('Volgend level', () => naarLevel(volgende.level))
+      P.zetKnoppen(volgende?.beschikbaar ? knop('Volgend level', () => { meting.knop('volgend_level'); return naarLevel(volgende.level); })
         : h('button', { class: 'knop', disabled: true }, `Level ${L.level + 1} komt binnenkort`),
-      knop('Pauze nemen', naarHuis, { class: 'knop tweede' }));
+      knop('Pauze nemen', () => { meting.knop('pauze_nemen'); return naarHuis(); }, { class: 'knop tweede' }));
     }
     P.blok.zeg(K.naKlik);
   }

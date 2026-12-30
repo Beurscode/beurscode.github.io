@@ -46,8 +46,8 @@ Koppel in Looker Studio met de kolom `speler` (of `gezin`) aan elk ander overzic
 | Vraag | Overzichten |
 |---|---|
 | 1. Bezoeken | `dashboard.bezoeken` (per bezoek: dag, uur en weekdag in Belgische tijd, actieve minuten, keer open, vertrokken op), `dashboard.bezoeken_per_uur` (heatmap weekdag × uur) |
-| 2. Schermen | `dashboard.schermen` (keer, mediane tijd, hoe vaak vertrekpunt), `dashboard.schermovergangen` (van → naar: de volgorde) |
-| 3. Levels | `dashboard.levelgebruik`, `dashboard.onderdelen` (mediane tijd per onderdeel), `dashboard.stopplaatsen_detail` (waar precies gestopt) |
+| 2. Schermen | `dashboard.schermen` (keer, mediane tijd, hoe vaak vertrekpunt), `dashboard.schermovergangen` (van → naar: de volgorde), `dashboard.rondleiding` (helemaal bekeken of overgeslagen, bij welke stap), `dashboard.knoppen` (hoe vaak elke knop gebruikt wordt, per level) |
+| 3. Levels | `dashboard.levelgebruik`, `dashboard.onderdelen` (mediane tijd per onderdeel), `dashboard.stopplaatsen_detail` (waar precies gestopt), `dashboard.verdergaan` (wie een level heropent: verdergegaan of opnieuw begonnen, per level en onderdeel) |
 | 4. Vragen | `dashboard.vraagdetail` (% juist bij de eerste poging, mediane antwoordtijd, pogingen, herkansingen), `dashboard.gekozen_antwoorden` (welk fout antwoord het vaakst gekozen wordt) |
 | 5. Animaties, simulaties, spelletjes | `dashboard.animaties`, `dashboard.simulaties`, `dashboard.simulatiekeuzes`, `dashboard.wiel` |
 | 6. Trechter | `dashboard.trechter` |

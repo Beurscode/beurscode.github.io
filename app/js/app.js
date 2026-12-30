@@ -220,6 +220,7 @@ function kennismaking() { meting.scherm('kennismaking');
 
 // ---------------------------------------------------------------------------
 // Tabbladen
+speler.opWissel((uit) => meting.knop(uit ? 'stem_uit' : 'stem_aan'));
 // ---------------------------------------------------------------------------
 // Rondleiding op het leerpad: pijlen naar de knoppen onderaan en de meldknop (één keer; opnieuw via Ik).
 function rondleidingThuis() {
@@ -403,18 +404,18 @@ function ik() { meting.scherm('ik');
       h('div', {}, h('b', {}, p.begeleider_naam || 'Je begeleider'), h('div', { class: 'klein' }, p.niveau === 'verdieping' ? 'Versie: verdieping' : 'Versie: basis'))),
     h('div', { class: 'kaart', style: { display: 'flex', flexDirection: 'column', gap: '10px' } },
       p.voornaam ? h('div', {}, h('b', {}, p.voornaam), h('div', { class: 'klein' }, p.geboortejaar ? `geboren in ${p.geboortejaar}` : '')) : null,
-      h('button', { class: 'knop tweede', onclick: () => overJou({ verder: ik }) }, 'Je naam of geboortejaar wijzigen'),
-      h('button', { class: 'knop tweede', onclick: () => { kiesThemaOpnieuw(); } }, 'Kleur, begeleider of naam wijzigen'),
+      h('button', { class: 'knop tweede', onclick: () => { meting.knop('ik_naam'); overJou({ verder: ik }); } }, 'Je naam of geboortejaar wijzigen'),
+      h('button', { class: 'knop tweede', onclick: () => { meting.knop('ik_uiterlijk'); kiesThemaOpnieuw(); } }, 'Kleur, begeleider of naam wijzigen'),
       h('label', { style: { display: 'flex', alignItems: 'center', gap: '10px', fontWeight: 700 } }, stil, 'Stem uitzetten')),
-    h('button', { class: 'knop tweede', onclick: () => { rondleiding.opnieuw(); ga('leerpad'); } }, 'Uitleg van de knoppen'),
+    h('button', { class: 'knop tweede', onclick: () => { meting.knop('ik_uitleg'); rondleiding.opnieuw(); ga('leerpad'); } }, 'Uitleg van de knoppen'),
     !opBeginscherm() ? h('div', { class: 'kaart', style: { display: 'flex', flexDirection: 'column', gap: '6px' } },
       h('b', {}, 'Zet de app op je beginscherm'),
       h('ol', { class: 'zacht', style: { margin: 0, paddingLeft: '22px' } }, stappen().map((t) => h('li', {}, t)))) : null,
     meldingVak(st.gebruiker.id),
-    p.kaartje?.kaart ? h('button', { class: 'knop tweede', onclick: () => toonKaartje(p.kaartje, st.gebruiker.id, ik, 'Terug') }, 'Je kaartje opnieuw lezen') : null,
+    p.kaartje?.kaart ? h('button', { class: 'knop tweede', onclick: () => { meting.knop('ik_kaartje'); toonKaartje(p.kaartje, st.gebruiker.id, ik, 'Terug'); } }, 'Je kaartje opnieuw lezen') : null,
     p.rol === 'beheerder' ? h('button', { class: 'knop tweede', onclick: beheer }, 'Beheer') : null,
-    h('button', { class: 'knop tweede', onclick: async () => { await data.uitloggen(); st.gebruiker = null; loginScherm(); } }, 'Uitloggen'),
-    h('button', { class: 'linkknop', onclick: privacyVenster }, 'Privacy'),
+    h('button', { class: 'knop tweede', onclick: async () => { meting.knop('uitloggen'); await data.uitloggen(); st.gebruiker = null; loginScherm(); } }, 'Uitloggen'),
+    h('button', { class: 'linkknop', onclick: () => { meting.knop('privacy'); privacyVenster(); } }, 'Privacy'),
     h('p', { class: 'klein', style: { textAlign: 'center' } }, `Versie ${VERSIE}`)), navBalk('ik', ga));
 }
 

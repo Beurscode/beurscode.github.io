@@ -218,7 +218,7 @@ export function privacyInhoud() {
       'De voornaam en het geboortejaar van het kind, en de keuzes in de app (kleur, begeleider).',
       'De voortgang in de app: welke levels af zijn, de antwoorden op de vragen en de getallen van de kluis. Bij het startkapitaal ook de gekozen verdeling.',
       'Meldingen via de feedbackknop: wat er aan de hand is, de korte uitleg als die geschreven wordt, de plaats in de app en het soort toestel.',
-      ...(meting.aan ? ['Hoe de app gebruikt wordt: wanneer en hoe lang ze openstaat, welke schermen bekeken worden, hoe lang een antwoord duurt, welke keuzes in de oefeningen gemaakt worden en welke fouten er in de app optreden. Daarbij ook het soort toestel, het besturingssysteem, de browser en de grootte van het scherm, in grove klassen.'] : [])),
+      ...(meting.aan ? ['Hoe de app gebruikt wordt: wanneer en hoe lang ze openstaat, welke schermen bekeken en welke knoppen gebruikt worden, hoe lang een antwoord duurt, welke keuzes in de oefeningen gemaakt worden en welke fouten er in de app optreden. Daarbij ook het soort toestel, het besturingssysteem, de browser en de grootte van het scherm, in grove klassen.'] : [])),
     blok('Meldingen op de gsm', 'Zet je kind zelf een seintje voor het maandrapport aan, dan bewaren we het technische adres van dat toestel. De melding loopt via de dienst van de browser of telefoon (bijvoorbeeld Google of Apple), versleuteld. Uitzetten kan altijd bij ‘Ik’; dan wissen we dat adres.'),
     blok('Waarvoor?',
       'Om de app te laten werken en de voortgang te bewaren, om het niveau aan te passen en uitleg te verbeteren, en om korte e-mails te sturen over het startkapitaal.',

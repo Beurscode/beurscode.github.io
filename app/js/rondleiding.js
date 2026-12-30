@@ -3,6 +3,7 @@
 // Wie al een level afwerkte, krijgt ze niet meer vanzelf. Opnieuw via Ik › Uitleg van de knoppen.
 import { h, avatarSrc } from './ui.js';
 import { speler } from './audio.js';
+import * as meting from './meting.js';
 
 const SLEUTEL = (naam) => `kdk-rondleiding-${naam}`;
 export const gezien = (naam) => { try { return localStorage.getItem(SLEUTEL(naam)) === '1'; } catch { return true; } };
@@ -71,16 +72,18 @@ export function start(naam, stappen, { intro = null, klaar = () => {} } = {}) {
     plaats();
     volgende.focus({ preventScroll: true });
   };
-  const einde = () => {
+  const zelfGevraagd = gevraagd(naam);
+  const einde = (hoe) => {
+    meting.meet('rondleiding', { waarde: { deel: naam, hoe, stap: i + 1, stappen: lijst.length, gevraagd: zelfGevraagd } }); // stap 0 = de aankondiging
     clearInterval(stilKlok); removeEventListener('resize', plaats); document.removeEventListener('keydown', toets);
     laag.remove(); document.documentElement.classList.remove('in-rondleiding');
     bezig = false; markeer(naam);
     if (stemWacht) speler.hervat();
     klaar();
   };
-  const toets = (e) => { if (e.key === 'Escape') einde(); };
-  volgende.onclick = () => { if (i < lijst.length - 1) { i++; toon(); } else einde(); };
-  overslaan.onclick = einde;
+  const toets = (e) => { if (e.key === 'Escape') einde('overgeslagen'); };
+  volgende.onclick = () => { if (i < lijst.length - 1) { i++; toon(); } else einde('klaar'); };
+  overslaan.onclick = () => einde('overgeslagen');
   addEventListener('resize', plaats);
   document.addEventListener('keydown', toets);
   document.body.append(laag);

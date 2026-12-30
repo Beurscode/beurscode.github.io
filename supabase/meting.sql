@@ -47,6 +47,9 @@ insert into public.meting_lijst (soort, velden) values
   ('melding_geweigerd',  '{}'),
   ('melding_uitgezet',   '{}'),
   ('melding_aangetikt',  '{}'),
+  ('rondleiding',        '{deel,hoe,stap,stappen,gevraagd}'),
+  ('level_verder',       '{keuze,dagen,onderdeel}'),
+  ('knop',               '{knop}'),
   ('fout',               '{soort,bericht,bron,pagina,scherm,id,ms}')
 on conflict (soort) do update set velden = excluded.velden;
 
@@ -318,6 +321,29 @@ create or replace view dashboard.stopplaatsen_detail as
 select level, waarde ->> 'onderdeel' as onderdeel, count(*) as aantal,
        round(avg((waarde ->> 'actief_s')::numeric) / 60, 1) as gem_actief_min_voor_stop
 from meting_intern.g where soort = 'level_gestopt' group by 1, 2;
+
+-- Verdergaan waar je zat: wat kiest wie een level heropent, en waar zat hij
+create or replace view dashboard.verdergaan as
+select level, waarde ->> 'onderdeel' as onderdeel, count(*) as keer_heropend, count(distinct speler) as spelers,
+       count(*) filter (where waarde ->> 'keuze' = 'verder') as verdergegaan,
+       count(*) filter (where waarde ->> 'keuze' = 'opnieuw') as opnieuw_begonnen,
+       count(*) filter (where waarde ->> 'keuze' = 'weg') as niet_gekozen,
+       round(avg((waarde ->> 'dagen')::numeric), 1) as gem_dagen_ertussen
+from meting_intern.g where soort = 'level_verder' group by 1, 2;
+
+-- Rondleiding: uitgekeken of overgeslagen, en bij welke stap (0 = de aankondiging)
+create or replace view dashboard.rondleiding as
+select case waarde ->> 'deel' when 'thuis' then 'leerpad' else 'eerste level' end as deel,
+       case when (waarde ->> 'gevraagd')::boolean then 'zelf gevraagd via Ik' else 'vanzelf' end as gestart,
+       case waarde ->> 'hoe' when 'klaar' then 'helemaal bekeken' else 'overgeslagen' end as afloop,
+       (waarde ->> 'stap')::int as laatste_stap, (waarde ->> 'stappen')::int as stappen,
+       count(*) as keer, count(distinct speler) as spelers
+from meting_intern.g where soort = 'rondleiding' group by 1, 2, 3, 4, 5;
+
+-- Knoppen zonder eigen gebeurtenis (sleutels: zie docs/meting-woordenlijst.md)
+create or replace view dashboard.knoppen as
+select waarde ->> 'knop' as knop, level, count(*) as keer, count(distinct speler) as spelers, max(meting_intern.be(tijd))::date as laatst
+from meting_intern.g where soort = 'knop' group by 1, 2;
 
 -- 4. Vragen: antwoordtijd, gekozen antwoord, juist of fout, pogingen (uit de tabel antwoorden)
 create or replace view dashboard.vraagdetail as

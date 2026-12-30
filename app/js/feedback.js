@@ -47,6 +47,7 @@ export function open() {
   const s = data.sessieNu?.();
   if (!s) return;
   openStaat = true;
+  meting.knop('melden_open');
   const p = plaatsNu();
   const wasBezig = speler.speelt && !speler.gepauzeerd;
   if (wasBezig) speler.pauzeer();
@@ -64,6 +65,7 @@ export function open() {
   });
   const sluit = (bedankt) => {
     venster.remove(); openStaat = false;
+    if (!bedankt) meting.knop('melden_gesloten'); // zonder iets te versturen
     document.removeEventListener('keydown', toets);
     if (bedankt) toast('Bedankt! Zo maken we Beurscode beter.');
     if (wasBezig) speler.hervat();
