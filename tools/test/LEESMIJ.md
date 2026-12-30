@@ -9,5 +9,6 @@ en Google Chrome in `/usr/bin/google-chrome` (Playwright).
 - `aap_reeks.sh lijst.txt`: meerdere aaptesten, 4 tegelijk (bv. `fb_reeks.txt`).
 - `run_level.py N`, `run_eindtest.py`, `run_uitnodiging.py`, `run_bonus.py`: één level, de eindtest, de gezinslink, het bonuslevel.
 - `s_puntjes.py`, `s_kijk.py`: de aandachtslogica in de lessen (puntjes, gouden randje, Verder).
-- `run_cijfers.py`: de cijferpagina (`app/cijfers`) met verzonnen gegevens uit een lokale Postgres.
+- `s_tevreden.py`: de smileyvraag.
+- `zaai30.py`, `run_cijfers.py`: het dashboard (`app/cijfers`) met 30 verzonnen spelers uit een lokale Postgres (zie docs/cijferpagina.md).
 - `stub.sql`, `rls.sql`: lokale Postgres-test van de SQL-bestanden (rollen en auth nagebootst).

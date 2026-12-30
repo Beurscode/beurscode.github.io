@@ -50,6 +50,7 @@ insert into public.meting_lijst (soort, velden) values
   ('rondleiding',        '{deel,hoe,stap,stappen,gevraagd}'),
   ('level_verder',       '{keuze,dagen,onderdeel}'),
   ('knop',               '{knop}'),
+  ('tevreden',           '{score}'),
   ('fout',               '{soort,bericht,bron,pagina,scherm,id,ms}')
 on conflict (soort) do update set velden = excluded.velden;
 

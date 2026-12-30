@@ -1,0 +1,45 @@
+{
+ "uitleg": "Aanpassingen die je in de cijfers wil volgen. tijd = wanneer ze online stond. Geen namen of teksten van spelers: dit bestand is openbaar.",
+ "lijst": [
+  {
+   "tijd": "2026-12-30T19:02:31+01:00",
+   "level": 1,
+   "onderdeel": "simulatie",
+   "wat": "Uitleg bij de simulatie herhaalt zich niet meer"
+  },
+  {
+   "tijd": "2026-12-30T20:36:00+01:00",
+   "level": 1,
+   "onderdeel": "blok2",
+   "wat": "Reële rente met dezelfde cijfers als de grafiek"
+  },
+  {
+   "tijd": "2026-12-30T20:47:00+01:00",
+   "level": 1,
+   "vraag": "V4",
+   "wat": "Antwoord over deflatie duidelijker"
+  },
+  {
+   "tijd": "2026-12-30T21:12:00+01:00",
+   "level": 2,
+   "onderdeel": "blok2",
+   "wat": "Percentages in de tekst"
+  },
+  {
+   "tijd": "2026-12-30T21:12:00+01:00",
+   "level": 8,
+   "onderdeel": "blok1",
+   "wat": "Uitleg bij de jaarlijkse kost"
+  },
+  {
+   "tijd": "2026-12-30T21:12:00+01:00",
+   "level": 15,
+   "onderdeel": "blok4",
+   "wat": "Kosten van Sam vooraf uitgelegd"
+  },
+  {
+   "tijd": "2026-12-30T21:32:00+01:00",
+   "wat": "Coach zwijgt tijdens een animatie, puntjes en gouden randje"
+  }
+ ]
+}

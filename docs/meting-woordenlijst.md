@@ -53,6 +53,7 @@ Elke rij heeft ook: `speler`, `level`, `bezoek`, `versie`, `toestel`, `os`, `bro
 | `level_verder` | Een speler heropent een level waar hij al aan bezig was | `keuze` (verder, opnieuw of weg: ernaast getikt), `dagen` sinds de vorige keer, `onderdeel` waar hij zat | 3 |
 | `rondleiding` | De rondleiding met pijlen sluit | `deel` (thuis of level), `hoe` (klaar of overgeslagen), `stap` (0 = de aankondiging), `stappen`, `gevraagd` (zelf gestart via Ik) | 2 |
 | `knop` | Een tik op een knop zonder eigen gebeurtenis | `knop`: `stem_aan`, `stem_uit`, `melden_open`, `melden_gesloten` (zonder te versturen), `volgend_level`, `pauze_nemen`, `toch_verder`, `ik_naam`, `ik_uiterlijk`, `ik_uitleg`, `ik_kaartje`, `privacy`, `over`, `uitloggen` | 2, 3 |
+| `tevreden` | Antwoord op de smileyvraag, na level 2, level 9 en de eindtest (`level` = 2, 9 of 17); overslaan meten we niet | `score` (1 = niet zo, 5 = super) | tevredenheid |
 | `fout` | Een fout in de app, een mislukte database-oproep, een ontbrekende opname of een trage start (meer dan 5 s) | `soort` (js, db, audio, traag), `bericht`, `bron` (bestand:regel), `pagina`, `scherm`, `id` (van de opname), `ms` | 9 |
 
 Verstuurde pushmeldingen en mails staan al in `bonus_meldingen`, met de soorten `herinnering`, `push_rapport`, `maandrapport` en `daling10`. Van mails meten we enkel of ze verstuurd zijn. Er zijn geen volgpixels.

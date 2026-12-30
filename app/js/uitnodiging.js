@@ -220,7 +220,7 @@ export function privacyInhoud() {
     blok('Wat bewaren we?',
       lijst('Het account: naam en e-mailadres van de ouder, voornaam en geboortejaar van het kind, een versleuteld wachtwoord.',
         'De voortgang: afgewerkte levels, antwoorden en de code.',
-        'Het gebruik: welke schermen en knoppen, hoe lang, op welk soort toestel, en meldingen via de feedbackknop.'),
+        'Het gebruik: welke schermen en knoppen, hoe lang, op welk soort toestel, hoe leuk je kind Beurscode vindt (drie keer gevraagd, niet verplicht) en meldingen via de feedbackknop.'),
       'Zonder het e-mailadres van een ouder en de voornaam van het kind kan er geen account gemaakt worden.'),
     blok('Waarvoor?', 'Om Beurscode te laten werken, de voortgang te bewaren, rapporten naar de ouders te sturen en de app te verbeteren. Nooit voor reclame. We verkopen niets en nemen geen automatische beslissingen over je kind.'),
     blok('Gemaakt met AI', 'De beelden en de stem van de begeleider zijn met AI gemaakt. Je kind praat niet met een AI: de begeleider zegt vaste, vooraf ingesproken teksten.'),
@@ -229,7 +229,7 @@ export function privacyInhoud() {
     blok('Je rechten', 'Je kan je gegevens inkijken, verbeteren, wissen, het gebruik ervan beperken, er bezwaar tegen maken of ze in een bestand krijgen. Stuur ons een mail. Niet tevreden? Dan kan je een klacht indienen bij de Gegevensbeschermingsautoriteit (gegevensbeschermingsautoriteit.be).'),
     h('details', {}, h('summary', { style: { fontWeight: 700, cursor: 'pointer' } }, 'Meer details'),
       h('div', { style: { marginTop: '8px' } }, lijst(
-        'Diensten: Supabase (databank, Zürich), GitHub (de app zelf), Google (e-mails), Google of Apple (seintjes op de gsm). GitHub en Google houden voor de veiligheid technische logboeken bij, met IP-adressen, ook in de VS onder het EU-VS-gegevensprivacykader. Wij gebruiken die gegevens niet.',
+        'Diensten: Supabase (databank, Zürich), GitHub (de app zelf en, zonder naam, de meldingen via de feedbackknop), Google (e-mails), Google of Apple (seintjes op de gsm). GitHub en Google houden voor de veiligheid technische logboeken bij, met IP-adressen, ook in de VS onder het EU-VS-gegevensprivacykader. Wij gebruiken die gegevens niet.',
         'Op het toestel bewaren we enkel wat nodig is om ingelogd te blijven en je instellingen te onthouden. Geen trackers, dus geen cookiemelding.',
         'Testfase: in de overzichten van de beheerder staat de voornaam. Bij de lancering wordt dat een schuilnaam.',
         'De enquête loopt via een aparte dienst, zonder naam.'))));

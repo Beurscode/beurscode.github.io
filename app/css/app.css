@@ -722,3 +722,12 @@ svg.grafiek.kaart-wereld { width: 100%; height: auto; max-height: none; }
 .rl-pijl.boven { top: -8px; }
 .rl-pijl.onder { bottom: -8px; }
 html.in-rondleiding .levelkop .terugknop.weg:not(.vooruitknop) { visibility: visible; }
+
+/* De smileyvraag (tevreden.js) */
+.tevreden { position: fixed; inset: 0; z-index: 60; background: rgba(0,0,0,.45); display: flex; align-items: flex-end; justify-content: center; }
+.tevreden .kaart { width: 100%; max-width: 560px; border-radius: 22px 22px 0 0; display: flex; flex-direction: column; gap: 14px; padding-bottom: calc(16px + env(safe-area-inset-bottom)); }
+.tevreden h2 { margin: 0; font-size: 20px; text-align: center; }
+.tv-rij { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+.tv-keuze { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 10px 2px; min-height: 76px; border: 1.5px solid var(--rand); border-radius: 14px; background: var(--card); color: var(--tekst); font: inherit; font-size: 12px; line-height: 1.2; cursor: pointer; }
+.tv-keuze span { font-size: 28px; line-height: 1; }
+.tv-tekst { width: 100%; border: 1.5px solid var(--rand); border-radius: 14px; padding: 10px 12px; font: inherit; background: var(--card); color: var(--tekst); resize: none; }

@@ -13,6 +13,7 @@ import * as meting from './meting.js';
 import * as feedback from './feedback.js';
 import * as rondleiding from './rondleiding.js';
 import * as bezig from './bezig.js';
+import * as tevreden from './tevreden.js';
 
 // Vaste zinnen van de coach over het dagritme (ingesproken via tools/make_audio.py, VAST).
 const VAST_ZIN = {
@@ -79,6 +80,7 @@ export function pasIn(slot) {
 }
 
 export async function speelLevel({ inhoud, profiel, gebruiker, levels, naarHuis, naarLevel, naarEindtest }) {
+  const terugNaarHuis = naarHuis; const openLevel = naarLevel;
   const L = inhoud;
   const begin = Date.now();
   // Was de speler al bezig aan dit level? Dan kiezen: verdergaan of opnieuw beginnen.
@@ -637,6 +639,7 @@ export async function speelLevel({ inhoud, profiel, gebruiker, levels, naarHuis,
       bewaard ? null : foutTekst));
     P.zetKnoppen(knop('Naar het leerpad', async () => {
       if (!bewaard) { try { await data.bewaarVoortgang(rij); bewaard = true; bezig.wis(gebruiker.id, L.level); } catch { toast('Nog geen verbinding. Probeer zo meteen opnieuw.'); return; } }
+      await tevreden.vraag(gebruiker.id, L.level);
       naarHuis();
     }));
     // De slotzin van het level, zonder de zinnen over het getal of de kluis.
@@ -671,6 +674,9 @@ export async function speelLevel({ inhoud, profiel, gebruiker, levels, naarHuis,
     st.fase = fasen;
     geenTerug();
     const K = L.kraken;
+    // Na level 2 en level 9 eerst de smileyvraag, dan pas verder.
+    const naarHuis = async () => { await tevreden.vraag(gebruiker.id, L.level); return terugNaarHuis(); };
+    const naarLevel = async (n) => { await tevreden.vraag(gebruiker.id, L.level); return openLevel(n); };
     const P = pagina({ stemming: 'blij' });
     const volgende = levels.find((l) => l.level === L.level + 1);
     if (navigator.vibrate) try { navigator.vibrate([40, 60, 120]); } catch { /* niet overal */ }

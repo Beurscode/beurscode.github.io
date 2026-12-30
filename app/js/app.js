@@ -12,6 +12,7 @@ import { moetInstalleren, installeerScherm, opBeginscherm, isIos, stappen, gezin
 import * as data from './data.js';
 import * as meting from './meting.js';
 import * as feedback from './feedback.js';
+import { vraag as vraagTevreden } from './tevreden.js';
 import * as rondleiding from './rondleiding.js';
 import { lees as leesBezig } from './bezig.js';
 import { VERSIE, ENQUETE_URL, NAAM, BASELINE } from './config.js';
@@ -316,6 +317,7 @@ function leerpad() { meting.scherm('leerpad'); meting.zetLevel(null);
     ENQUETE_URL && et.geslaagd ? h('a', { class: 'kaart', href: ENQUETE_URL, target: '_blank', rel: 'noopener', style: { display: 'flex', flexDirection: 'column', gap: '4px', textDecoration: 'none', color: 'inherit' } },
       h('b', {}, 'Help de app beter maken'), h('span', { class: 'zacht' }, ouder ? 'Vul de korte enquête in.' : 'Vul samen met je ouder de korte enquête in.')) : null), navBalk('leerpad', ga));
   rondleidingThuis();
+  if (etV?.afgewerkt) setTimeout(() => { if (document.querySelector('nav.nav') && !document.querySelector('.venster-achter')) vraagTevreden(st.gebruiker.id, 17); }, 900);
 }
 
 let bezigMetOpenen = false;
