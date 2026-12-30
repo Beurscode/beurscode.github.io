@@ -45,7 +45,9 @@ export async function uitnodigingScherm(code, opties) {
     plaats ? h('button', { class: 'linkknop', onclick: () => kindToevoegen(code, info, opties, false) }, `Nog een kind toevoegen (nog ${info.max_kinderen - aantalKinderen})`)
       : h('p', { class: 'klein', style: { margin: 0 } }, info.geldig ? `Met deze link spelen al ${info.max_kinderen} kinderen mee.` : 'Nieuwe kinderen toevoegen kan niet meer: deze link is verlopen. Inloggen blijft wel werken.'),
     info.geldig && !ouderSpeelt ? h('button', { class: 'linkknop', onclick: () => ouderToevoegen(code, info, opties) }, 'Zelf ook meespelen als ouder') : null,
-    h('div', { class: 'duw-onder' }, h('button', { class: 'linkknop', type: 'button', onclick: () => privacyVenster() }, 'Privacy'))));
+    h('div', { class: 'duw-onder', style: { display: 'flex', justifyContent: 'center', gap: '18px' } },
+      h('button', { class: 'linkknop', type: 'button', onclick: () => overVenster() }, 'Over Beurscode'),
+      h('button', { class: 'linkknop', type: 'button', onclick: () => privacyVenster() }, 'Privacy'))));
 }
 
 function kindInloggen(kind, opties) {
@@ -232,12 +234,20 @@ export function privacyInhoud() {
         'De enquête loopt via een aparte dienst, zonder naam.'))));
 }
 
-export function privacyVenster() {
-  const venster = h('div', { class: 'venster-achter', role: 'dialog', 'aria-modal': 'true', 'aria-label': 'Privacytekst',
+export const privacyVenster = () => leesVenster('Privacytekst', privacyInhoud());
+
+// Over Beurscode: wat het wel en niet is (geen beleggingsadvies).
+export const overVenster = () => leesVenster('Over Beurscode', h('div', { style: { display: 'flex', flexDirection: 'column', gap: '10px' } },
+  p('Beurscode legt uit hoe beleggen werkt. Het is geen beleggingsadvies: we zeggen niet wat je moet kopen of verkopen.'),
+  p('Voorbeelden en cijfers dienen om te leren. Productnamen staan er als voorbeeld, niet als aanbeveling.'),
+  p('Het verleden is geen garantie voor de toekomst.')));
+
+function leesVenster(titel, inhoud) {
+  const venster = h('div', { class: 'venster-achter', role: 'dialog', 'aria-modal': 'true', 'aria-label': titel,
     style: { position: 'fixed', inset: 0, background: 'rgba(0,0,0,.45)', zIndex: 50, display: 'flex', alignItems: 'flex-end', justifyContent: 'center' },
     onclick: (e) => { if (e.target === venster) venster.remove(); } },
   h('div', { class: 'kaart', style: { maxWidth: '560px', width: '100%', maxHeight: '85dvh', overflow: 'auto', borderRadius: '20px 20px 0 0', display: 'flex', flexDirection: 'column', gap: '14px' } },
-    h('h2', { style: { margin: 0 } }, 'Privacytekst'), privacyInhoud(),
+    h('h2', { style: { margin: 0 } }, titel), inhoud,
     h('button', { class: 'knop', type: 'button', onclick: () => venster.remove() }, 'Sluiten')));
   document.body.append(venster);
 }

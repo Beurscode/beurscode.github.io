@@ -5,7 +5,7 @@ import { maakWiel } from './wiel.js';
 import { speelLevel } from './level.js';
 import { speelEindtest } from './eindtest.js';
 import { speelBonus } from './bonus.js';
-import { uitnodigingScherm, uitnodigingenKaart, privacyVenster } from './uitnodiging.js';
+import { uitnodigingScherm, uitnodigingenKaart, privacyVenster, overVenster } from './uitnodiging.js';
 import { toonKaartje, kaartjeGezien, kaartjeBeheer, stopOpname, pauzeerOpname } from './kaartje.js';
 import { meldingVak } from './melding.js';
 import { moetInstalleren, installeerScherm, opBeginscherm, isIos, stappen, gezinscode, codeUit } from './installeren.js';
@@ -417,7 +417,9 @@ function ik() { meting.scherm('ik');
     p.rol === 'beheerder' ? h('button', { class: 'knop tweede', onclick: beheer }, 'Beheer') : null,
     h('button', { class: 'knop tweede', onclick: () => bevestig('Uitloggen?', 'Om weer verder te spelen, heb je je wachtwoord nodig. Je voortgang blijft bewaard.', 'Uitloggen',
       async () => { meting.knop('uitloggen'); await data.uitloggen(); st.gebruiker = null; loginScherm(); }) }, 'Uitloggen'),
-    h('button', { class: 'linkknop', onclick: () => { meting.knop('privacy'); privacyVenster(); } }, 'Privacy'),
+    h('div', { style: { display: 'flex', justifyContent: 'center', gap: '18px' } },
+      h('button', { class: 'linkknop', onclick: () => { meting.knop('over'); overVenster(); } }, 'Over Beurscode'),
+      h('button', { class: 'linkknop', onclick: () => { meting.knop('privacy'); privacyVenster(); } }, 'Privacy')),
     h('p', { class: 'klein', style: { textAlign: 'center' } }, 'De beelden en de stem van je begeleider zijn met AI gemaakt.', h('br'), `Versie ${VERSIE}`)), navBalk('ik', ga));
 }
 
