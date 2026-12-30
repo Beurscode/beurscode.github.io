@@ -164,12 +164,23 @@
      "coach": [
       {
        "id": "l5-b2-4",
-       "tekst": "Hoe langer je belegd bleef, hoe kleiner de kans op verlies. Wie sinds 1950 maar één jaar in de Amerikaanse beurs belegde, kon eindigen tussen min 39 en plus 47 procent. Wie twintig jaar bleef, haalde in de slechtste periode nog ongeveer 6 procent per jaar. Dat is geen garantie: in Japan duurde het 34 jaar voor de beurs terug op haar top stond. Wie over de hele wereld spreidde, kwam in het verleden wel sneller terug. En over lange periodes brachten aandelen meer op dan sparen. Een belofte voor de toekomst is dat niet."
+       "tekst": "Hoe langer je belegd bleef, hoe kleiner de kans op verlies. Wie sinds 1950 maar één jaar in de Amerikaanse beurs belegde, kon eindigen tussen min 39 en plus 47 procent. Wie twintig jaar bleef, haalde in de slechtste periode nog ongeveer 6 procent per jaar."
+      },
+      {
+       "id": "l5-b2-4-2",
+       "tekst": "Dat is geen garantie: in Japan duurde het 34 jaar voor de beurs terug op haar top stond. Wie over de hele wereld spreidde, kwam in het verleden wel sneller terug. En over lange periodes brachten aandelen meer op dan sparen. Een belofte voor de toekomst is dat niet.",
+       "wachtVoor": true
       },
       {
        "id": "l5-b2-5",
-       "tekst": "Hoeveel was dat? Volgens een jaarlijks onderzoek van de Zwitserse bank UBS groeiden aandelen wereldwijd sinds 1900 met ongeveer 5 procent per jaar bovenop de inflatie. Dat is een gemiddelde over meer dan 100 jaar, met grote verschillen tussen periodes. Een groot deel van het rendement komt ook van een klein aantal sterke dagen, vaak vlak na een grote daling. Wie in zo’n periode uitstapt en een paar van die dagen mist, haalt over de jaren een veel lager rendement.",
+       "tekst": "Hoeveel was dat? Volgens een jaarlijks onderzoek van de Zwitserse bank UBS groeiden aandelen wereldwijd sinds 1900 met ongeveer 5 procent per jaar bovenop de inflatie. Dat is een gemiddelde over meer dan 100 jaar, met grote verschillen tussen periodes.",
        "verdieping": true
+      },
+      {
+       "id": "l5-b2-5-2",
+       "tekst": "Een groot deel van het rendement komt ook van een klein aantal sterke dagen, vaak vlak na een grote daling. Wie in zo’n periode uitstapt en een paar van die dagen mist, haalt over de jaren een veel lager rendement.",
+       "verdieping": true,
+       "wachtVoor": true
       }
      ]
     },

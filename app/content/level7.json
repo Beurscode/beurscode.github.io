@@ -216,7 +216,17 @@
      "coach": [
       {
        "id": "l7-b2-3",
-       "tekst": "Dat gewicht ligt niet vast. Worden Amerikaanse bedrijven samen meer waard, dan weegt de VS zwaarder. Worden bedrijven uit Azië of Europa meer waard, dan wegen die zwaarder. De ETF volgt de markt zoals ze is. En waarom zoveel landen? De beurs van één land kan jaren tegenvallen. Met een wereldaandelen-ETF hang je niet af van één land. Maar ook met duizenden aandelen neem je een paar keuzes mee: veel VS, veel gewicht bij de grootste bedrijven, en veel dollar. Schommelt de dollar tegenover de euro, dan schommelt een wereldaandelen-ETF in euro mee."
+       "tekst": "Dat gewicht ligt niet vast. Worden Amerikaanse bedrijven samen meer waard, dan weegt de VS zwaarder. Worden bedrijven uit Azië of Europa meer waard, dan wegen die zwaarder. De ETF volgt de markt zoals ze is."
+      },
+      {
+       "id": "l7-b2-3-2",
+       "tekst": "En waarom zoveel landen? De beurs van één land kan jaren tegenvallen. Met een wereldaandelen-ETF hang je niet af van één land.",
+       "wachtVoor": true
+      },
+      {
+       "id": "l7-b2-3-3",
+       "tekst": "Maar ook met duizenden aandelen neem je een paar keuzes mee: veel VS, veel gewicht bij de grootste bedrijven, en veel dollar. Schommelt de dollar tegenover de euro, dan schommelt een wereldaandelen-ETF in euro mee.",
+       "wachtVoor": true
       }
      ]
     },
@@ -456,8 +466,14 @@
      "coach": [
       {
        "id": "l7-b3-3",
-       "tekst": "De meeste bedrijven in de wereldaandelen-ETF rekenen in dollar. Jij rekent in euro. Daalt de dollar tegenover de euro, dan is de ETF in euro minder waard, ook als de aandelen zelf niet bewegen. Stijgt de dollar, dan stijgt de ETF in euro mee. Dat effect zie je van jaar tot jaar. Een weetje: als de dollar goedkoop is, krijg je voor je euro’s meer Amerikaanse aandelen. Maar niemand weet of de dollar daarna terug stijgt of nog verder zakt. Wie elke maand een vast bedrag belegt, koopt vanzelf meer als de dollar goedkoop is en minder als hij duur is.",
+       "tekst": "De meeste bedrijven in de wereldaandelen-ETF rekenen in dollar. Jij rekent in euro. Daalt de dollar tegenover de euro, dan is de ETF in euro minder waard, ook als de aandelen zelf niet bewegen. Stijgt de dollar, dan stijgt de ETF in euro mee. Dat effect zie je van jaar tot jaar.",
        "verdieping": true
+      },
+      {
+       "id": "l7-b3-3-2",
+       "tekst": "Een weetje: als de dollar goedkoop is, krijg je voor je euro’s meer Amerikaanse aandelen. Maar niemand weet of de dollar daarna terug stijgt of nog verder zakt. Wie elke maand een vast bedrag belegt, koopt vanzelf meer als de dollar goedkoop is en minder als hij duur is.",
+       "verdieping": true,
+       "wachtVoor": true
       },
       {
        "id": "l7-b3-4",

@@ -82,7 +82,17 @@
       },
       {
        "id": "l16-b1-4",
-       "tekst": "Eén los aandeel heeft meer risico dan wereldaandelen. Een officiële score krijgt het niet, dus het staat niet op de ladder. Onderzoek bij 6.000 Amerikaanse aandelen toont wel het verschil: het middelste aandeel schommelde ongeveer drie keer zo veel als een index met 3.000 bedrijven. Gaat het slecht met dat ene bedrijf, dan is er geen ander bedrijf om dat op te vangen. Je kan zelfs alles verliezen. Bitcoin krijgt 6 op 7, de hoogste score op de ladder. Daar zijn de stijgingen en de dalingen het grootst. Hoe hoger de score, hoe meer je geld op en neer kan gaan."
+       "tekst": "Eén los aandeel heeft meer risico dan wereldaandelen. Een officiële score krijgt het niet, dus het staat niet op de ladder."
+      },
+      {
+       "id": "l16-b1-4-2",
+       "tekst": "Onderzoek bij 6.000 Amerikaanse aandelen toont wel het verschil: het middelste aandeel schommelde ongeveer drie keer zo veel als een index met 3.000 bedrijven. Gaat het slecht met dat ene bedrijf, dan is er geen ander bedrijf om dat op te vangen. Je kan zelfs alles verliezen.",
+       "wachtVoor": true
+      },
+      {
+       "id": "l16-b1-4-3",
+       "tekst": "Bitcoin krijgt 6 op 7, de hoogste score op de ladder. Daar zijn de stijgingen en de dalingen het grootst. Hoe hoger de score, hoe meer je geld op en neer kan gaan.",
+       "wachtVoor": true
       },
       {
        "id": "l16-b1-5",
@@ -235,8 +245,14 @@
       },
       {
        "id": "l16-b2-4",
-       "tekst": "Over één jaar kan alles gebeuren, van een grote daling tot een grote stijging. Pas over veel jaren komt het gemiddelde meestal dichterbij. Daarom zeggen deze gemiddelden weinig over volgend jaar. Heb je het geld op een vaste datum nodig, bijvoorbeeld over vijf jaar voor een studie of een huis? Dan schuif je het in de jaren ervoor geleidelijk naar veiliger plaatsen, zoals obligaties of een spaarrekening. Zo kan een daling vlak voor die datum je plan niet meer in de war sturen.",
+       "tekst": "Over één jaar kan alles gebeuren, van een grote daling tot een grote stijging. Pas over veel jaren komt het gemiddelde meestal dichterbij. Daarom zeggen deze gemiddelden weinig over volgend jaar.",
        "verdieping": true
+      },
+      {
+       "id": "l16-b2-4-2",
+       "tekst": "Heb je het geld op een vaste datum nodig, bijvoorbeeld over vijf jaar voor een studie of een huis? Dan schuif je het in de jaren ervoor geleidelijk naar veiliger plaatsen, zoals obligaties of een spaarrekening. Zo kan een daling vlak voor die datum je plan niet meer in de war sturen.",
+       "verdieping": true,
+       "wachtVoor": true
       }
      ]
     }

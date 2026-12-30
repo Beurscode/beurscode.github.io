@@ -102,11 +102,21 @@
       },
       {
        "id": "l6-b2-3",
-       "tekst": "Een ETF is een mandje dat je in één keer koopt via je broker. De meeste aandelen-ETF’s volgen zo’n lijst: ze kopen alle bedrijven van de index, in verhouding tot hun grootte. Een groot bedrijf neemt dus een groter stukje van het mandje in dan een klein. Dat heet passief. Er bestaan ook actieve ETF’s, waarbij een beheerder kiest welke aandelen erin zitten, en ETF’s op één thema, zoals robots of klimaat, met soms maar enkele tientallen bedrijven. Kijk dus altijd wat erin zit."
+       "tekst": "Een ETF is een mandje dat je in één keer koopt via je broker. De meeste aandelen-ETF’s volgen zo’n lijst: ze kopen alle bedrijven van de index, in verhouding tot hun grootte. Een groot bedrijf neemt dus een groter stukje van het mandje in dan een klein. Dat heet passief."
+      },
+      {
+       "id": "l6-b2-3-2",
+       "tekst": "Er bestaan ook actieve ETF’s, waarbij een beheerder kiest welke aandelen erin zitten, en ETF’s op één thema, zoals robots of klimaat, met soms maar enkele tientallen bedrijven. Kijk dus altijd wat erin zit.",
+       "wachtVoor": true
       },
       {
        "id": "l6-b2-4",
-       "tekst": "Een wereldaandelen-ETF volgt een veel bredere lijst. Neem IMIE, de ETF die je al bij de broker zocht: hij volgt de lijst MSCI ACWI IMI. MSCI is het bedrijf dat de lijst maakt, en ACWI IMI betekent ruwweg ‘alle landen, groot en klein’. Die lijst telt ongeveer 8.000 grote, middelgrote en kleine bedrijven uit landen over de hele wereld. Daarin zitten ook de bedrijven van de BEL20, de Euro Stoxx 50 en de S&P 500. Wat er precies in zit, bekijken we later."
+       "tekst": "Een wereldaandelen-ETF volgt een veel bredere lijst. Neem IMIE, de ETF die je al bij de broker zocht: hij volgt de lijst MSCI ACWI IMI. MSCI is het bedrijf dat de lijst maakt, en ACWI IMI betekent ruwweg ‘alle landen, groot en klein’."
+      },
+      {
+       "id": "l6-b2-4-2",
+       "tekst": "Die lijst telt ongeveer 8.000 grote, middelgrote en kleine bedrijven uit landen over de hele wereld. Daarin zitten ook de bedrijven van de BEL20, de Euro Stoxx 50 en de S&P 500. Wat er precies in zit, bekijken we later.",
+       "wachtVoor": true
       }
      ]
     }
@@ -171,8 +181,20 @@
      "coach": [
       {
        "id": "l6-b3-3",
-       "tekst": "Op de beurs waren er tot nu toe telkens een paar steraandelen: bedrijven waarvan het aandeel over de jaren veel meer opbrengt dan het gemiddelde van de markt. Een onderzoek naar alle Amerikaanse beursbedrijven van 1926 tot 2016, ongeveer 26.000, toonde dat ongeveer 4 op de 100 zo’n steraandeel waren. Samen zorgden ze voor alles wat de beurs méér opbracht dan spaargeld. De andere aandelen brachten samen ongeveer evenveel op als spaargeld. Daar zaten ook winnaars tussen, maar meer dan de helft van alle aandelen verloor over de hele tijd dat ze op de beurs stonden zelfs geld. Die winsten en verliezen vielen samen ongeveer tegen elkaar weg.",
+       "tekst": "Op de beurs waren er tot nu toe telkens een paar steraandelen: bedrijven waarvan het aandeel over de jaren veel meer opbrengt dan het gemiddelde van de markt.",
        "verdieping": true
+      },
+      {
+       "id": "l6-b3-3-2",
+       "tekst": "Een onderzoek naar alle Amerikaanse beursbedrijven van 1926 tot 2016, ongeveer 26.000, toonde dat ongeveer 4 op de 100 zo’n steraandeel waren. Samen zorgden ze voor alles wat de beurs méér opbracht dan spaargeld.",
+       "verdieping": true,
+       "wachtVoor": true
+      },
+      {
+       "id": "l6-b3-3-3",
+       "tekst": "De andere aandelen brachten samen ongeveer evenveel op als spaargeld. Daar zaten ook winnaars tussen, maar meer dan de helft van alle aandelen verloor over de hele tijd dat ze op de beurs stonden zelfs geld. Die winsten en verliezen vielen samen ongeveer tegen elkaar weg.",
+       "verdieping": true,
+       "wachtVoor": true
       },
       {
        "id": "l6-b3-4",

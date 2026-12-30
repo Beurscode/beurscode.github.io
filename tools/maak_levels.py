@@ -6,7 +6,7 @@ begrippen uitleggen voor ze in een vraag opduiken, ...).
 Gebruik: python3 tools/maak_levels.py /pad/naar/export.md
 Schrijft ook tools/tekstwijzigingen.json: welke zinnen veranderden, om het document mee bij te werken.
 """
-import json, os, sys, math
+import json, os, re, sys, math
 sys.path.insert(0, os.path.dirname(__file__))
 import lees_document as ld
 
@@ -340,7 +340,7 @@ CB = {
     beelden={1: {0: kaarten([('🇧🇪', 'BEL20', 'België'), ('🇳🇱', 'AEX', 'Nederland'), ('🇩🇪', 'DAX', 'Duitsland'), ('🇺🇸', 'S&P 500 · Dow Jones · Nasdaq', 'de VS'), ('🇯🇵', 'Nikkei', 'Japan')],
                              'Indexen in het nieuws', kolommen=2, opeenvolgend=True),
                  2: vergelijk(('📉', 'Dow Jones', ['−600 punten', 'van 50.000: −1,2%']), ('📉', 'BEL20', ['−60 punten', 'van 5.000: −1,2%']), 'Punten of procent?', 'Allebei even veel gezakt. Kijk altijd naar het procent.'),
-                 3: kaarten([('🏆', 'Record', 'de hoogste stand ooit'), ('↘️', 'Correctie', '10 tot 20% onder de top'), ('🐻', 'Berenmarkt', 'meer dan 20% onder de top')], 'Drie woorden uit het nieuws', opeenvolgend=True)},
+                 3: kaarten([('🏆', 'Record', 'de hoogste stand ooit'), ('↘️', 'Correctie', '10 tot 20% onder de top'), ('🐻', 'Berenmarkt', 'minstens 20% onder de top')], 'Drie woorden uit het nieuws', opeenvolgend=True)},
              2: {0: kaarten([('🇪🇺', 'ECB', 'waakt over de euro'), ('🇺🇸', 'Fed', 'waakt over de dollar'), ('🎯', 'Het doel', 'inflatie rond 2% per jaar')], 'De centrale banken'),
                  1: stroom('Als de rente stijgt', [('⬆️', 'Rente hoger', 'de centrale bank beslist'), ('🏦', 'Lenen duurder', 'sparen brengt meer op'), ('🛒', 'Minder uitgeven', 'mensen en bedrijven'), ('🏷️', 'Prijzen stijgen trager', 'de inflatie remt af', 1)]),
                  3: vergelijk(('✅', 'Zoals verwacht', ['zat al in de koers', 'de koersen bewegen weinig']), ('❗', 'Een verrassing', ['zat nog niet in de koers', 'de koersen bewegen meer']), 'Waarom reageert de beurs vooraf?')},
@@ -399,6 +399,26 @@ CB = {
     sim=dict(type='wieZeiHet', sleutels={'Coach bij de start': 'start', 'Coach na het spel': 'na'})),
 }
 
+# Lange stukken in delen, telkens met een rustpunt ('Verder'): bij welke zin een nieuw deel begint (0 = de eerste zin).
+# In het document blijft het één alinea; een stuk van meer dan 450 tekens zonder verdeling geeft een waarschuwing.
+DELEN = {'l5-b2-4': [3], 'l5-b2-5': [3], 'l6-b2-3': [4], 'l6-b2-4': [3], 'l6-b3-3': [1, 3], 'l7-b2-3': [4, 7], 'l7-b3-3': [5],
+         'l9-b2-4': [4, 7, 10], 'l11-b4-1': [2], 'l16-b1-4': [2, 5], 'l16-b2-4': [3], 'l101-b2-4': [4]}
+def verdeel(uit):
+    for b in uit['blokjes']:
+        for k in b['kaarten']:
+            nieuw = []
+            for r in k['coach']:
+                if r['id'] not in DELEN:
+                    if len(r['tekst']) > 450: print(f"!! {r['id']}: {len(r['tekst'])} tekens, verdeel dit stuk (DELEN)")
+                    nieuw.append(r); continue
+                zinnen = re.split(r'(?<=[.?!]) (?=[A-Z‘])', r['tekst']); grens = [0, *DELEN[r['id']], len(zinnen)]
+                for d in range(len(grens) - 1):
+                    deel = {**r, 'id': r['id'] + (f'-{d + 1}' if d else ''), 'tekst': ' '.join(zinnen[grens[d]:grens[d + 1]])}
+                    if d: deel['wachtVoor'] = True
+                    nieuw.append(deel)
+            k['coach'] = nieuw
+
+
 def maak_bonus(md):
     lessen, vragen = ld.lees_bonus_lessen(md), ld.lees_bonus_vragen(md)
     for titel, cfg in CB.items():
@@ -432,6 +452,7 @@ def maak_bonus(md):
                            'herkansing': {'id': 'alg-herk-1', 'tekst': 'Deze vraag kwam al eens. Probeer opnieuw.'}}
         for b in uit['blokjes']:
             for c in b['vragen'] + b['extra']: assert c in V, f'{titel}: vraag {c} ontbreekt in de vragenbank'
+        verdeel(uit)
         with open(os.path.join(UIT, f'level{n}.json'), 'w', encoding='utf-8') as f:
             json.dump(uit, f, ensure_ascii=False, indent=1); f.write('\n')
     with open(os.path.join(UIT, 'bonuslevels.json'), 'w', encoding='utf-8') as f:
@@ -491,6 +512,7 @@ def maak(md):
         # Controle: elke tekstverbetering moet ergens gebruikt zijn
         for oud, _ in cfg['fixes']:
             if not any(w['oud'] == oud and w['level'] == n for w in wijzigingen): print(f'!! level {n}: verbetering niet gevonden: {oud[:60]}')
+        verdeel(uit)
         with open(os.path.join(UIT, f'level{n}.json'), 'w', encoding='utf-8') as f:
             json.dump(uit, f, ensure_ascii=False, indent=1); f.write('\n')
     # unieke wijzigingen voor het document

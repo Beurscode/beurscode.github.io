@@ -474,7 +474,7 @@ svg.grafiek.kaart-wereld { width: 100%; height: auto; max-height: none; }
 .rl-nr { display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; color: var(--zacht); }
 .rl-veld { position: relative; flex: 1; }
 .rl-rij { position: absolute; left: 0; right: 0; top: 0; display: flex; align-items: center; gap: 7px; padding: 0 9px;
-  border-radius: 8px; background: var(--vlak, rgba(127,127,160,.12)); opacity: .55; font-size: 13.5px; border: 2px solid transparent; }
+  border-radius: 8px; background: var(--spoor); opacity: .8; font-size: 13.5px; border: 2px solid transparent; }
 .rl-rij.top { opacity: .8; }
 .rl-rij.volgt { opacity: 1; border-color: #f5c542; background: rgba(245,197,66,.14); z-index: 2; }
 .rl-icoon { font-size: 16px; }

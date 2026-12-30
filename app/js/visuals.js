@@ -102,9 +102,9 @@ function spaarpotTerug(ctx) {
     keuze ? h('div', { class: `melding ${juist ? 'goed' : ''}`, style: juist ? {} : { background: 'var(--spoor)' } },
       `Jij koos: ${keuze.toLowerCase()}`) : null,
     h('div', { class: 'staven', style: { height: '150px' } },
-      h('div', { class: 'staaf' }, h('div', { class: 'staaf-top' }, h('b', {}, '€ 100'), h('i', { style: { height: '110px' } })), h('span', {}, 'in je spaarpot')),
-      h('div', { class: 'staaf' }, h('div', { class: 'staaf-top' }, h('b', {}, '± € 82'), h('i', { class: 'accent', style: { height: '90px' } })), h('span', {}, 'wat je er na 10 jaar mee koopt'))),
-    h('p', { class: 'klein', style: { margin: 0 } }, 'Voorbeeld met 2% prijsstijging per jaar en geen rente.'));
+      h('div', { class: 'staaf' }, h('div', { class: 'staaf-top' }, h('b', {}, '€ 100'), h('i', { style: { height: '70px' } })), h('span', {}, 'in je spaarpot')),
+      h('div', { class: 'staaf' }, h('div', { class: 'staaf-top' }, h('b', {}, '± € 74'), h('i', { class: 'accent', style: { height: '52px' } })), h('span', {}, 'wat je er na 10 jaar mee koopt'))),
+    h('p', { class: 'klein', style: { margin: 0 } }, 'Voorbeeld met 3% inflatie per jaar en geen rente.'));
 }
 
 function buffer() {

@@ -210,8 +210,26 @@
       },
       {
        "id": "l9-b2-4",
-       "tekst": "Waarom lukt het zo weinig beheerders? Eerst het gemiddelde. Alle beleggers samen bezitten de hele markt. Samen halen ze dus precies het rendement van de markt, vóór kosten. Wie een index volgt, haalt ook dat marktrendement. Dan halen de actieve beleggers samen óók het marktrendement: wint de ene meer, dan wint een andere minder. Na hun hogere kosten komen ze samen onder de markt uit. En jaar na jaar boven de markt blijven, is nog moeilijker. Een beheerder moet elk jaar opnieuw meer winnen dan zijn kosten. Bij elke aankoop staat aan de andere kant vaak ook een expert, en nieuws zit snel in de koers. Op korte termijn speelt geluk een grote rol. En een klein aantal bedrijven zorgt voor het grootste deel van de beurswinst: wie die mist, blijft achter. Een index heeft ze altijd.",
+       "tekst": "Waarom lukt het zo weinig beheerders? Eerst het gemiddelde. Alle beleggers samen bezitten de hele markt. Samen halen ze dus precies het rendement van de markt, vóór kosten.",
        "verdieping": true
+      },
+      {
+       "id": "l9-b2-4-2",
+       "tekst": "Wie een index volgt, haalt ook dat marktrendement. Dan halen de actieve beleggers samen óók het marktrendement: wint de ene meer, dan wint een andere minder. Na hun hogere kosten komen ze samen onder de markt uit.",
+       "verdieping": true,
+       "wachtVoor": true
+      },
+      {
+       "id": "l9-b2-4-3",
+       "tekst": "En jaar na jaar boven de markt blijven, is nog moeilijker. Een beheerder moet elk jaar opnieuw meer winnen dan zijn kosten. Bij elke aankoop staat aan de andere kant vaak ook een expert, en nieuws zit snel in de koers.",
+       "verdieping": true,
+       "wachtVoor": true
+      },
+      {
+       "id": "l9-b2-4-4",
+       "tekst": "Op korte termijn speelt geluk een grote rol. En een klein aantal bedrijven zorgt voor het grootste deel van de beurswinst: wie die mist, blijft achter. Een index heeft ze altijd.",
+       "verdieping": true,
+       "wachtVoor": true
       },
       {
        "id": "l9-b2-5",

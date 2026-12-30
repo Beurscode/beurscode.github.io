@@ -123,7 +123,7 @@
        {
         "icoon": "🐻",
         "titel": "Berenmarkt",
-        "tekst": "meer dan 20% onder de top"
+        "tekst": "minstens 20% onder de top"
        }
       ],
       "titel": "Drie woorden uit het nieuws",
@@ -132,7 +132,7 @@
      "coach": [
       {
        "id": "l101-b1-4",
-       "tekst": "Nog twee woorden. Een record is de hoogste stand ooit. En zakt de beurs 10 tot 20 procent onder haar top, dan spreekt men van een correctie. Bij meer dan 20 procent heet het een berenmarkt, dat weet je al."
+       "tekst": "Nog twee woorden. Een record is de hoogste stand ooit. En zakt de beurs 10 tot 20 procent onder haar top, dan spreekt men van een correctie. Bij minstens 20 procent heet het een berenmarkt, dat weet je al."
       }
      ]
     }
@@ -238,8 +238,14 @@
      "coach": [
       {
        "id": "l101-b2-4",
-       "tekst": "Waarom reageert de beurs soms al vooraf? Beleggers proberen het besluit te voorspellen, en de koersen houden daar al rekening mee. Komt het besluit zoals verwacht, dan gebeurt er soms weinig. Een verrassing, in de ene of de andere richting, beweegt de koersen meer. Bij een rentestijging daalt de waarde van bestaande obligaties, dat zag je al. En een rentebesluit van de Fed beweegt ook de koers van de dollar, en dus de waarde van de Amerikaanse bedrijven in een wereldaandelen-ETF.",
+       "tekst": "Waarom reageert de beurs soms al vooraf? Beleggers proberen het besluit te voorspellen, en de koersen houden daar al rekening mee. Komt het besluit zoals verwacht, dan gebeurt er soms weinig. Een verrassing, in de ene of de andere richting, beweegt de koersen meer.",
        "verdieping": true
+      },
+      {
+       "id": "l101-b2-4-2",
+       "tekst": "Bij een rentestijging daalt de waarde van bestaande obligaties, dat zag je al. En een rentebesluit van de Fed beweegt ook de koers van de dollar, en dus de waarde van de Amerikaanse bedrijven in een wereldaandelen-ETF.",
+       "verdieping": true,
+       "wachtVoor": true
       }
      ]
     }
@@ -836,7 +842,7 @@
    "opties": [
     "Een periode waarin veel bedrijven tegelijk naar de beurs gaan",
     "Een prijs die veel sneller stijgt dan wat iets oplevert",
-    "Een daling van meer dan 20% onder de top"
+    "Een daling van minstens 20% onder de top"
    ],
    "juist": 1,
    "uitleg": "In een bubbel kopen mensen vooral omdat de prijs stijgt. Dat lokt nieuwe kopers, tot er geen meer zijn en de bel knapt. Een daling van meer dan 20% heet een berenmarkt."
