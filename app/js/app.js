@@ -219,7 +219,7 @@ function kennismaking() { meting.scherm('kennismaking');
 // ---------------------------------------------------------------------------
 function ga(tab) {
   speler.stop(); stopOpname();
-  ({ leerpad, kluis, spelletjes, ik })[tab]?.();
+  ({ leerpad, kluis, ik })[tab]?.();
 }
 
 function volgendLevel() {
@@ -369,11 +369,6 @@ function kluis() { meting.scherm('kluis');
         h('div', {}, h('b', {}, et.geslaagd ? 'Je startkapitaal is vrij' : 'Eindtest: de sleutel'),
           h('div', { class: 'klein' }, et.geslaagd ? `Geslaagd met ${et.beste} van 20` : et.open ? 'Tik om de eindtest te starten' : 'Gaat open als alle 16 schijven goed staan')));
     })()), navBalk('kluis', ga));
-}
-
-function spelletjes() { meting.scherm('spelletjes');
-  toon(h('main', { class: 'scherm met-nav' }, h('h2', {}, 'Spelletjes'),
-    h('div', { class: 'kaart' }, h('p', { style: { margin: 0 } }, 'Hier komen later kleine spelletjes om te herhalen wat je leerde. Ze worden nog uitgewerkt.'))), navBalk('spelletjes', ga));
 }
 
 function ik() { meting.scherm('ik');

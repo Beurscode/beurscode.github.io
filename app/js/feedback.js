@@ -98,7 +98,7 @@ export function open() {
   document.body.append(venster);
 }
 
-// Op schermen zonder eigen kop (leerpad, kluis, spelletjes, ik, kaartje …): één vaste knop rechtsboven.
+// Op schermen zonder eigen kop (leerpad, kluis, ik, kaartje …): één vaste knop rechtsboven.
 // Verborgen in een level of de eindtest (die hebben de knop in hun kop) en als er niemand ingelogd is.
 export function vasteKnop() {
   const k = knop(); k.classList.add('feedback-vast');

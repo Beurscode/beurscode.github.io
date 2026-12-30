@@ -270,7 +270,7 @@ export function zetKluisTab(aan) { metKluis = aan; }
 export function navBalk(actief, ga) {
   const knop = (id, label, ic) => h('button', { class: actief === id ? 'actief' : '', onclick: () => ga(id), 'aria-current': actief === id ? 'page' : null }, svg(ic), label);
   return h('nav', { class: 'nav' }, h('div', { class: 'binnen' },
-    knop('leerpad', 'Leerpad', 'leerpad'), metKluis ? knop('kluis', 'Kluis', 'kluis') : null, knop('spelletjes', 'Spelletjes', 'spel'), knop('ik', 'Ik', 'ik')));
+    knop('leerpad', 'Leerpad', 'leerpad'), metKluis ? knop('kluis', 'Kluis', 'kluis') : null, knop('ik', 'Ik', 'ik')));
 }
 
 export function kop() {
