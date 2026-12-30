@@ -324,10 +324,14 @@ export async function speelLevel({ inhoud, profiel, gebruiker, levels, naarHuis,
         }
       }
       P.blok.zeg(z, naZin);
-      // Drie bewegende puntjes achter de zin zolang de tekst nog loopt (vooral nuttig zonder stem); op een rustpunt verdwijnen ze.
-      puntjes?.remove();
-      puntjes = h('span', { class: 'puntjes', 'aria-hidden': 'true' }, h('i'), h('i'), h('i'));
-      P.blok.ballon.querySelector('.zin:last-child')?.append(puntjes);
+      // Drie rustige puntjes achter de zin als er vanzelf nog tekst volgt. Bij de laatste zin, of als je eerst op
+      // 'Verder' moet tikken, staan ze er niet: dan is dit voorlopig alle tekst.
+      puntjes?.remove(); puntjes = null;
+      const nz = lijst[i + 1];
+      if (nz && !nz.wachtVoor && !keuzeOpen && sindsRust + 1 < ALINEAS_PER_RUST) {
+        puntjes = h('span', { class: 'puntjes', 'aria-hidden': 'true' }, h('i'), h('i'), h('i'));
+        P.blok.ballon.querySelector('.zin:last-child')?.append(puntjes);
+      }
     }
     // Stem aan of uit tijdens het lezen: uit = verder op leestijd, aan = de huidige zin opnieuw.
     const weg = speler.opWissel((uit) => {
