@@ -36,8 +36,9 @@ export function plaatsNu() {
 }
 
 // De knop. In een level of de eindtest staat ze in de kop; elders vast rechtsboven (zie vasteKnop).
+export const icoon = (maat = 20) => svgVan(ICOON, maat);
 export function knop() {
-  return h('button', { class: 'sluit feedbackknop', type: 'button', 'aria-label': 'Iets melden', onclick: open }, svgVan(ICOON, 20));
+  return h('button', { class: 'sluit feedbackknop', type: 'button', 'aria-label': 'Iets melden', onclick: open }, icoon());
 }
 
 let openStaat = false;
