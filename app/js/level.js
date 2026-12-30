@@ -11,6 +11,7 @@ import { maakWiel } from './wiel.js';
 import * as data from './data.js';
 import * as meting from './meting.js';
 import * as feedback from './feedback.js';
+import * as rondleiding from './rondleiding.js';
 
 // Vaste zinnen van de coach over het dagritme (ingesproken via tools/make_audio.py, VAST).
 const VAST_ZIN = {
@@ -155,6 +156,18 @@ export async function speelLevel({ inhoud, profiel, gebruiker, levels, naarHuis,
       feedback.knop(), stemKnop()),
     h('span', { class: 'levelnaam' }, `${L.bonus ? `Bonus ${L.level - 100}` : `Level ${L.level}`} · ${L.titel}`));
 
+  // Rondleiding bij het eerste level: pijlen naar de knoppen bovenaan.
+  function rondleidingLevel() {
+    if (rondleiding.gezien('level') || !document.querySelector('.levelkop')) return;
+    const kop = (sel) => () => document.querySelector(`.levelkop ${sel}`);
+    rondleiding.start('level', [
+      { doel: kop('.sluit[aria-label="Level stoppen"]'), titel: 'Stoppen', tekst: 'Je begint later opnieuw.' },
+      { doel: kop('.terugknop:not(.vooruitknop)'), titel: 'Terug', tekst: 'Nog eens lezen wat er stond.' },
+      { doel: kop('.balkjes'), titel: 'Blokjes', tekst: 'Hoe ver je bent.' },
+      { doel: kop('.feedbackknop'), titel: 'Iets melden', tekst: 'Iets mis of een idee? Laat het weten.' },
+      { doel: kop('.stemknop'), titel: 'Stem', tekst: 'Stem aan of uit.' },
+    ]);
+  }
   let afgesloten = false; // na de afsluiting is het level bewaard: dan gewoon terug, zonder vraag
   let stopVraagOpen = false; // een tweede tik op het kruisje opent geen tweede vraag (anders blijft de stem daarna gepauzeerd)
   async function stoppen() {
@@ -179,6 +192,7 @@ export async function speelLevel({ inhoud, profiel, gebruiker, levels, naarHuis,
     opruimen?.(); opruimen = null; hervat = null;
     fb.zin = fb.vraag = fb.sim = null;
     volgOnderdeel();
+    if (!rondleiding.gezien('level')) setTimeout(rondleidingLevel, 400);
     const blok = begeleiderBlok(profiel, '', { stemming, vast: true });
     const slot = h('div', { class: 'slot' });
     const knoppen = h('div', { class: 'knoppen' });

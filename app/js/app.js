@@ -12,6 +12,7 @@ import { moetInstalleren, installeerScherm, opBeginscherm, isIos, stappen, gezin
 import * as data from './data.js';
 import * as meting from './meting.js';
 import * as feedback from './feedback.js';
+import * as rondleiding from './rondleiding.js';
 import { VERSIE, ENQUETE_URL, NAAM, BASELINE } from './config.js';
 
 const THEMAS = [
@@ -210,33 +211,26 @@ function kennismaking() { meting.scherm('kennismaking');
         h('li', {}, 'Probeer alles binnen een maand af te werken.'),
         h('li', {}, 'Een fout antwoord is niet erg: je krijgt uitleg en de vraag komt later terug.'),
         h('li', {}, 'Met minstens 80% juist krijg je het getal.'))),
-    h('div', { class: 'duw-onder' }, h('button', { class: 'knop', onclick: () => { speler.stop(); knoppenUitleg(leerpad); } }, 'Verder'))));
+    h('div', { class: 'duw-onder' }, h('button', { class: 'knop', onclick: () => leerpad() }, 'Naar het leerpad'))));
   ballon.spreek();
 }
 
 // ---------------------------------------------------------------------------
 // Tabbladen
 // ---------------------------------------------------------------------------
-// Uitleg van de knoppen: na de kennismaking, en later opnieuw via Ik.
-function knoppenUitleg(verder) { meting.scherm('knoppen');
-  const rij = (ic, naam, tekst) => h('li', { class: 'knopuitleg' },
-    h('span', { class: 'knopuitleg-icoon', 'aria-hidden': 'true' }, ic), h('div', {}, h('b', {}, naam), h('div', { class: 'klein' }, tekst)));
-  const balkjes = h('span', { class: 'balkjes', style: { width: '26px', flex: 'none' } }, h('i', { class: 'aan' }), h('i', {}), h('i', {}));
-  toon(h('main', { class: 'scherm' },
-    h('h2', { style: { margin: 0 } }, 'Zo vind je je weg'),
-    h('div', { class: 'kaart' }, h('h3', { style: { margin: '0 0 6px' } }, 'Onderaan'),
-      h('ul', { class: 'knopuitleg-lijst' },
-        rij(svg('leerpad', 22), 'Leerpad', 'Alle levels op een rij. Hier start je het volgende level.'),
-        st.profiel.ouder ? null : rij(svg('kluis', 22), 'Kluis', 'Jouw code en je badges. Staan alle 16 getallen goed, dan start je hier de eindtest.'),
-        rij(svg('ik', 22), 'Ik', 'Je naam, je kleur, je begeleider, de stem en de seintjes op je gsm.'))),
-    h('div', { class: 'kaart' }, h('h3', { style: { margin: '0 0 6px' } }, 'Bovenaan in een level'),
-      h('ul', { class: 'knopuitleg-lijst' },
-        rij(svg('sluit', 18), 'Stoppen', 'Je begint het level later opnieuw.'),
-        rij(svg('terug', 18), 'Terug', 'Nog eens lezen wat er net stond.'),
-        rij(balkjes, 'Blokjes', 'Hoe ver je in het level bent.'),
-        rij(feedback.icoon(20), 'Iets melden', 'Klopt er iets niet, is het te moeilijk of heb je een idee? Laat het weten. Deze knop staat ook rechtsboven op de andere schermen.'),
-        rij(svg('luister', 20), 'Stem', 'Zet de stem uit of weer aan.'))),
-    h('div', { class: 'duw-onder' }, h('button', { class: 'knop', onclick: () => verder() }, verder === leerpad ? 'Naar het leerpad' : 'Terug'))));
+// Rondleiding op het leerpad: pijlen naar de knoppen onderaan en de meldknop (één keer; opnieuw via Ik).
+function rondleidingThuis() {
+  if (rondleiding.gezien('thuis') || !st.profiel?.onboarding_klaar) return;
+  setTimeout(() => {
+    if (!document.querySelector('nav.nav') || document.querySelector('.levelkop')) return;
+    const nav = (n) => () => [...document.querySelectorAll('nav.nav button')].find((b) => b.textContent.trim() === n);
+    rondleiding.start('thuis', [
+      { doel: nav('Leerpad'), titel: 'Leerpad', tekst: 'Alle levels. Hier start je het volgende.' },
+      { doel: nav('Kluis'), titel: 'Kluis', tekst: 'Jouw code en je badges.' },
+      { doel: nav('Ik'), titel: 'Ik', tekst: 'Instellingen van de app.' },
+      { doel: () => document.querySelector('.feedback-vast:not([hidden])'), titel: 'Iets melden', tekst: 'Iets mis of een idee? Laat het weten.' },
+    ]);
+  }, 500);
 }
 
 function ga(tab) {
@@ -313,6 +307,7 @@ function leerpad() { meting.scherm('leerpad'); meting.zetLevel(null);
     h('div', { style: { display: 'flex', flexDirection: 'column', gap: '10px' } }, rijen, eindtestRij, bonusRij, bonusLevels),
     ENQUETE_URL && et.geslaagd ? h('a', { class: 'kaart', href: ENQUETE_URL, target: '_blank', rel: 'noopener', style: { display: 'flex', flexDirection: 'column', gap: '4px', textDecoration: 'none', color: 'inherit' } },
       h('b', {}, 'Help de app beter maken'), h('span', { class: 'zacht' }, ouder ? 'Vul de korte enquête in.' : 'Vul samen met je ouder de korte enquête in.')) : null), navBalk('leerpad', ga));
+  rondleidingThuis();
 }
 
 let bezigMetOpenen = false;
@@ -405,7 +400,7 @@ function ik() { meting.scherm('ik');
       h('button', { class: 'knop tweede', onclick: () => overJou({ verder: ik }) }, 'Je naam of geboortejaar wijzigen'),
       h('button', { class: 'knop tweede', onclick: () => { kiesThemaOpnieuw(); } }, 'Kleur, begeleider of naam wijzigen'),
       h('label', { style: { display: 'flex', alignItems: 'center', gap: '10px', fontWeight: 700 } }, stil, 'Stem uitzetten')),
-    h('button', { class: 'knop tweede', onclick: () => knoppenUitleg(ik) }, 'Uitleg van de knoppen'),
+    h('button', { class: 'knop tweede', onclick: () => { rondleiding.opnieuw(); ga('leerpad'); } }, 'Uitleg van de knoppen'),
     !opBeginscherm() ? h('div', { class: 'kaart', style: { display: 'flex', flexDirection: 'column', gap: '6px' } },
       h('b', {}, 'Zet de app op je beginscherm'),
       h('ol', { class: 'zacht', style: { margin: 0, paddingLeft: '22px' } }, stappen().map((t) => h('li', {}, t)))) : null,
