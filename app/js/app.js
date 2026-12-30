@@ -415,7 +415,8 @@ function ik() { meting.scherm('ik');
     meldingVak(st.gebruiker.id),
     p.kaartje?.kaart ? h('button', { class: 'knop tweede', onclick: () => { meting.knop('ik_kaartje'); toonKaartje(p.kaartje, st.gebruiker.id, ik, 'Terug'); } }, 'Je kaartje opnieuw lezen') : null,
     p.rol === 'beheerder' ? h('button', { class: 'knop tweede', onclick: beheer }, 'Beheer') : null,
-    h('button', { class: 'knop tweede', onclick: async () => { meting.knop('uitloggen'); await data.uitloggen(); st.gebruiker = null; loginScherm(); } }, 'Uitloggen'),
+    h('button', { class: 'knop tweede', onclick: () => bevestig('Uitloggen?', 'Om weer verder te spelen, heb je je wachtwoord nodig. Je voortgang blijft bewaard.', 'Uitloggen',
+      async () => { meting.knop('uitloggen'); await data.uitloggen(); st.gebruiker = null; loginScherm(); }) }, 'Uitloggen'),
     h('button', { class: 'linkknop', onclick: () => { meting.knop('privacy'); privacyVenster(); } }, 'Privacy'),
     h('p', { class: 'klein', style: { textAlign: 'center' } }, 'De beelden en de stem van je begeleider zijn met AI gemaakt.', h('br'), `Versie ${VERSIE}`)), navBalk('ik', ga));
 }
