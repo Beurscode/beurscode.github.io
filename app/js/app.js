@@ -200,6 +200,7 @@ function kiesNaam() { meting.scherm('onboarding-naam');
 }
 
 function kennismaking() { meting.scherm('kennismaking');
+  const metRondleiding = rondleiding.nodig('thuis', st.levels);
   const p = st.profiel;
   const tekst = `**Hoi, ik ben ${p.begeleider_naam}!** Ik help je stap voor stap om te leren beleggen. Elk level dat je afwerkt, geeft je een getal van de code. Op die manier speel je je startkapitaal vrij.`;
   const ballon = begeleiderBlok(p, tekst, { audioIds: ['alg-kennis-1'], groot: true });
@@ -211,7 +212,8 @@ function kennismaking() { meting.scherm('kennismaking');
         h('li', {}, 'Probeer alles binnen een maand af te werken.'),
         h('li', {}, 'Een fout antwoord is niet erg: je krijgt uitleg en de vraag komt later terug.'),
         h('li', {}, 'Met minstens 80% juist krijg je het getal.'))),
-    h('div', { class: 'duw-onder' }, h('button', { class: 'knop', onclick: () => leerpad() }, 'Naar het leerpad'))));
+    h('div', { class: 'duw-onder' }, metRondleiding ? h('p', { class: 'zacht', style: { margin: 0, textAlign: 'center' } }, 'Eerst toon ik je kort waar alles staat.') : null,
+      h('button', { class: 'knop', onclick: () => leerpad() }, metRondleiding ? 'Toon me de knoppen' : 'Naar het leerpad'))));
   ballon.spreek();
 }
 
@@ -220,7 +222,7 @@ function kennismaking() { meting.scherm('kennismaking');
 // ---------------------------------------------------------------------------
 // Rondleiding op het leerpad: pijlen naar de knoppen onderaan en de meldknop (één keer; opnieuw via Ik).
 function rondleidingThuis() {
-  if (rondleiding.gezien('thuis') || !st.profiel?.onboarding_klaar) return;
+  if (!st.profiel?.onboarding_klaar || !rondleiding.nodig('thuis', st.levels)) return;
   setTimeout(() => {
     if (!document.querySelector('nav.nav') || document.querySelector('.levelkop')) return;
     const nav = (n) => () => [...document.querySelectorAll('nav.nav button')].find((b) => b.textContent.trim() === n);
@@ -229,7 +231,7 @@ function rondleidingThuis() {
       { doel: nav('Kluis'), titel: 'Kluis', tekst: 'Jouw code en je badges.' },
       { doel: nav('Ik'), titel: 'Ik', tekst: 'Instellingen van de app.' },
       { doel: () => document.querySelector('.feedback-vast:not([hidden])'), titel: 'Iets melden', tekst: 'Iets mis of een idee? Laat het weten.' },
-    ]);
+    ], { intro: { profiel: st.profiel, titel: 'Dit is je leerpad', tekst: (n) => `Ik wijs je even de ${n} knoppen aan.` } });
   }, 500);
 }
 

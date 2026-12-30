@@ -676,6 +676,11 @@ svg.grafiek.kaart-wereld { width: 100%; height: auto; max-height: none; }
   transition: left .25s, top .25s, width .25s, height .25s; pointer-events: none; }
 .rl-ballon { position: fixed; background: var(--card); color: var(--tekst); border-radius: 18px; padding: 16px; box-shadow: 0 10px 30px rgba(0,0,0,.3); }
 .rl-pijl { position: absolute; width: 18px; height: 18px; background: var(--card); transform: rotate(45deg); }
+.rl-gezicht { display: none; width: 72px; height: 72px; border-radius: 50%; object-fit: cover; margin: 0 auto 8px; }
+.rl-laag.intro .rl-gezicht { display: block; }
+.rl-laag.intro .rl-ballon { text-align: center; }
+.rl-laag.intro .rl-pijl { display: none; }
+.rl-laag.intro .rl-licht { outline: none; }
 .rl-pijl.boven { top: -8px; }
 .rl-pijl.onder { bottom: -8px; }
 html.in-rondleiding .levelkop .terugknop.weg:not(.vooruitknop) { visibility: visible; }

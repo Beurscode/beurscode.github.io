@@ -1,16 +1,21 @@
 // Rondleiding: wijst de knoppen één voor één aan op het echte scherm, met een pijl en een korte uitleg.
-// Eén keer op het leerpad (na de kennismaking) en één keer bij het eerste level. Opnieuw via Ik › Uitleg van de knoppen.
-import { h } from './ui.js';
+// Eén keer op het leerpad (na de kennismaking) en één keer bij het eerste level, telkens met een aankondiging vooraf.
+// Wie al een level afwerkte, krijgt ze niet meer vanzelf. Opnieuw via Ik › Uitleg van de knoppen.
+import { h, avatarSrc } from './ui.js';
 import { speler } from './audio.js';
 
 const SLEUTEL = (naam) => `kdk-rondleiding-${naam}`;
 export const gezien = (naam) => { try { return localStorage.getItem(SLEUTEL(naam)) === '1'; } catch { return true; } };
 const markeer = (naam) => { try { localStorage.setItem(SLEUTEL(naam), '1'); } catch { /* niets */ } };
-export function opnieuw() { try { ['thuis', 'level'].forEach((n) => localStorage.removeItem(SLEUTEL(n))); } catch { /* niets */ } }
+// '0' = zelf opnieuw gevraagd via Ik: dan ook tonen aan wie al levels afwerkte.
+export function opnieuw() { try { ['thuis', 'level'].forEach((n) => localStorage.setItem(SLEUTEL(n), '0')); } catch { /* niets */ } }
+const gevraagd = (naam) => { try { return localStorage.getItem(SLEUTEL(naam)) === '0'; } catch { return false; } };
+export const nodig = (naam, levels = []) => !gezien(naam) && (gevraagd(naam) || !levels.some((l) => l.afgewerkt));
 
 let bezig = false;
 // stappen: [{ doel: () => element, titel, tekst }]. Stappen zonder zichtbaar doel vallen weg.
-export function start(naam, stappen, klaar = () => {}) {
+// intro: { titel, tekst: (aantal) => string, profiel }: een kaartje zonder pijl dat de rondleiding aankondigt.
+export function start(naam, stappen, { intro = null, klaar = () => {} } = {}) {
   if (bezig) return;
   const lijst = stappen.filter((s) => { const el = s.doel(); return el && el.getClientRects().length; });
   if (!lijst.length) { markeer(naam); klaar(); return; }
@@ -21,16 +26,23 @@ export function start(naam, stappen, klaar = () => {}) {
   const houStil = () => { if (speler.speelt) { speler.pauzeer(); stemWacht = true; } };
   houStil();
   const stilKlok = setInterval(houStil, 150);
-  let i = 0;
+  let i = intro ? -1 : 0;
   const licht = h('div', { class: 'rl-licht', 'aria-hidden': 'true' });
   const pijl = h('div', { class: 'rl-pijl', 'aria-hidden': 'true' });
   const titel = h('b', {}); const tekst = h('p', { style: { margin: '4px 0 0' } }); const teller = h('span', { class: 'klein' });
   const volgende = h('button', { class: 'knop', type: 'button', style: { minHeight: '44px', flex: 1 } });
   const overslaan = h('button', { class: 'linkknop', type: 'button' }, 'Overslaan');
-  const ballon = h('div', { class: 'rl-ballon', role: 'dialog', 'aria-live': 'polite' }, pijl, titel, tekst,
+  const gezicht = intro ? h('img', { class: 'rl-gezicht', src: avatarSrc(intro.profiel), alt: '' }) : null;
+  const ballon = h('div', { class: 'rl-ballon', role: 'dialog', 'aria-live': 'polite' }, pijl, gezicht, titel, tekst,
     h('div', { style: { display: 'flex', alignItems: 'center', gap: '12px', marginTop: '12px' } }, teller, overslaan, volgende));
   const laag = h('div', { class: 'rl-laag', onclick: (e) => { e.stopPropagation(); } }, licht, ballon);
   const plaats = () => {
+    if (i < 0) { // de aankondiging: midden op het scherm, zonder pijl
+      const b = Math.min(330, innerWidth - 24);
+      Object.assign(licht.style, { left: '50%', top: '50%', width: '0', height: '0' });
+      Object.assign(ballon.style, { width: `${b}px`, left: `${(innerWidth - b) / 2}px`, bottom: 'auto', top: `${Math.max(12, (innerHeight - ballon.offsetHeight) / 2)}px` });
+      return;
+    }
     const el = lijst[i].doel();
     if (!el) return;
     const r = el.getBoundingClientRect(); const m = 6;
@@ -45,6 +57,13 @@ export function start(naam, stappen, klaar = () => {}) {
     pijl.style.left = `${Math.max(18, Math.min(midden - links, w - 18)) - 9}px`;
   };
   const toon = () => {
+    laag.classList.toggle('intro', i < 0);
+    if (i < 0) {
+      titel.textContent = intro.titel; tekst.textContent = intro.tekst(lijst.length);
+      teller.textContent = ''; volgende.textContent = 'Toon maar';
+      plaats(); volgende.focus({ preventScroll: true });
+      return;
+    }
     const s = lijst[i];
     titel.textContent = s.titel; tekst.textContent = s.tekst;
     teller.textContent = `${i + 1}/${lijst.length}`;

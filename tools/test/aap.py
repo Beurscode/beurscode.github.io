@@ -27,7 +27,7 @@ ROL = os.environ.get('PROFROL', 'speler'); AF = int(os.environ.get('AF', str(N -
 UID = '11111111-1111-1111-1111-111111111111'; UID2 = '22222222-2222-2222-2222-222222222222'
 GET = [38,71,12,55,23,90,14,67,45,31,82,19,60,27,73,48]
 nu = datetime.datetime.now(datetime.timezone.utc).isoformat()
-db = {'profielen': [{'id': UID, 'rol': ROL, 'weergavenaam': None, 'niveau': os.environ.get('NIVEAU', 'basis'), 'thema': os.environ.get('THEMA', 'goud'), 'begeleider': 'vrouw', 'begeleider_naam': 'Noor', 'onboarding_klaar': True, 'aangemaakt': nu}],
+db = {'profielen': [{'id': UID, 'rol': ROL, 'weergavenaam': None, 'niveau': os.environ.get('NIVEAU', 'basis'), 'thema': os.environ.get('THEMA', 'goud'), 'begeleider': 'vrouw', 'begeleider_naam': 'Noor', 'onboarding_klaar': not os.environ.get('NIEUW'), 'aangemaakt': nu}],
   'voortgang': [{'speler': UID, 'level': k, 'sterren': 3, 'basis_juist': 5, 'basis_totaal': 5, 'extra_juist': 0, 'extra_totaal': 0, 'herhalingen': 0, 'afgewerkt': True, 'afgewerkt_op': '2026-12-01T10:00:00Z'} for k in range(1, AF + 1)],
   'antwoorden': [], 'gebeurtenissen': [], 'kaartjes': [], 'push_toestellen': [], 'gezin_leden': [], 'uitnodigingen': [], 'bonus_portefeuille': [], 'eindtest': [],
   'code': [{'speler': UID, 'level': k, 'getal': GET[k-1], 'gekraakt': k <= AF} for k in range(1, 17)]}

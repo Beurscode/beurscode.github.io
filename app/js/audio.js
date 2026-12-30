@@ -83,7 +83,8 @@ export const speler = {
       el.onended = () => { sessie.gespeeld++; volgende(); };
       el.onerror = () => { meting.fout('audio', { id, bericht: 'Opname ontbreekt of kon niet laden' }); volgende(); };
       el.play().then(() => { if (huidige === sessie && !sessie.gepauzeerd) start?.(); })
-        .catch(() => { if (huidige === sessie) { huidige = null; einde?.('fout'); } });
+        // Gepauzeerd voor het geluid begon (bv. door de rondleiding): geen fout, hervat() start het opnieuw.
+        .catch((e) => { if (huidige === sessie && !sessie.gepauzeerd && e?.name !== 'AbortError') { huidige = null; einde?.('fout'); } });
     };
     volgende();
   },
@@ -119,7 +120,7 @@ export const speler = {
     }
     s.gepauzeerd = false;
     el.play().then(() => { if (huidige === s && !s.gepauzeerd) s.start?.(); })
-      .catch(() => { if (huidige === s) { huidige = null; s.einde?.('fout'); } });
+      .catch((e) => { if (huidige === s && !s.gepauzeerd && e?.name !== 'AbortError') { huidige = null; s.einde?.('fout'); } });
     return true;
   },
   niveau() {

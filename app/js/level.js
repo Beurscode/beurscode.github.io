@@ -158,7 +158,7 @@ export async function speelLevel({ inhoud, profiel, gebruiker, levels, naarHuis,
 
   // Rondleiding bij het eerste level: pijlen naar de knoppen bovenaan.
   function rondleidingLevel() {
-    if (rondleiding.gezien('level') || !document.querySelector('.levelkop')) return;
+    if (!rondleiding.nodig('level', levels) || !document.querySelector('.levelkop')) return;
     const kop = (sel) => () => document.querySelector(`.levelkop ${sel}`);
     rondleiding.start('level', [
       { doel: kop('.sluit[aria-label="Level stoppen"]'), titel: 'Stoppen', tekst: 'Je begint later opnieuw.' },
@@ -166,7 +166,7 @@ export async function speelLevel({ inhoud, profiel, gebruiker, levels, naarHuis,
       { doel: kop('.balkjes'), titel: 'Blokjes', tekst: 'Hoe ver je bent.' },
       { doel: kop('.feedbackknop'), titel: 'Iets melden', tekst: 'Iets mis of een idee? Laat het weten.' },
       { doel: kop('.stemknop'), titel: 'Stem', tekst: 'Stem aan of uit.' },
-    ]);
+    ], { intro: { profiel, titel: 'Nog snel de knoppen van een level', tekst: () => 'Ik wijs ze je even aan. Daarna beginnen we eraan.' } });
   }
   let afgesloten = false; // na de afsluiting is het level bewaard: dan gewoon terug, zonder vraag
   let stopVraagOpen = false; // een tweede tik op het kruisje opent geen tweede vraag (anders blijft de stem daarna gepauzeerd)
@@ -192,7 +192,7 @@ export async function speelLevel({ inhoud, profiel, gebruiker, levels, naarHuis,
     opruimen?.(); opruimen = null; hervat = null;
     fb.zin = fb.vraag = fb.sim = null;
     volgOnderdeel();
-    if (!rondleiding.gezien('level')) setTimeout(rondleidingLevel, 400);
+    if (rondleiding.nodig('level', levels)) setTimeout(rondleidingLevel, 0); // meteen, vóór de begeleider begint te praten
     const blok = begeleiderBlok(profiel, '', { stemming, vast: true });
     const slot = h('div', { class: 'slot' });
     const knoppen = h('div', { class: 'knoppen' });
