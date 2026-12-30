@@ -1,7 +1,7 @@
 # Speelt één level volledig door als beheerder (vorige levels al afgewerkt). Gebruik: LEVEL=5 python3 run_level.py
 import json, re, sys, threading, http.server, socketserver, functools, os, time, glob
 from playwright.sync_api import sync_playwright
-APP = '/home/claude/beleggingsapp/app'; PORT = 8775
+APP = '/home/claude/beleggingsapp/app'; PORT = int(os.environ.get('POORT', '8775'))
 class Q(http.server.SimpleHTTPRequestHandler):
     def log_message(self, *a): pass
 socketserver.TCPServer.allow_reuse_address = True
@@ -33,7 +33,7 @@ def handle(route):
     if m == 'POST':
         for it in (body if isinstance(body, list) else [body]):
             if tbl == 'voortgang': db['voortgang'] = [v for v in db['voortgang'] if v['level'] != it['level']] + [it]
-            else: db[tbl].append(it)
+            else: db.setdefault(tbl, []).append(it)
         return route.fulfill(status=201, content_type='application/json', body='[]')
     if m == 'PATCH':
         if tbl == 'code':

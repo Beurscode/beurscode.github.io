@@ -1,7 +1,7 @@
 # Speelt één level volledig door als beheerder (vorige levels al afgewerkt). Gebruik: LEVEL=5 python3 run_level.py
 import json, re, sys, threading, http.server, socketserver, functools, os, time, glob
 from playwright.sync_api import sync_playwright
-APP = '/home/claude/beleggingsapp/app'; PORT = 8772
+APP = '/home/claude/beleggingsapp/app'; PORT = int(os.environ.get('POORT', '8772'))
 class Q(http.server.SimpleHTTPRequestHandler):
     def log_message(self, *a): pass
     def do_GET(self):  # met Range-ondersteuning voor video, zoals GitHub Pages
@@ -30,7 +30,7 @@ def handle(route):
     if '/auth/v1/' in url: return route.fulfill(status=200, content_type='application/json', body='{}')
     mm = re.search(r'/rest/v1/(rpc/)?(\w+)', url); tbl = mm.group(2)
     if mm.group(1): return route.fulfill(status=200, content_type='application/json', body='null')
-    rows = db[tbl]
+    rows = db.setdefault(tbl, [])
     if m == 'GET':
         out = rows
         if tbl == 'code': out = [r for r in rows if r['level'] in {v['level'] for v in db['voortgang'] if v.get('afgewerkt')}]
@@ -40,7 +40,7 @@ def handle(route):
     if m == 'POST':
         for it in (body if isinstance(body, list) else [body]):
             if tbl == 'voortgang': db['voortgang'] = [v for v in db['voortgang'] if v['level'] != it['level']] + [it]
-            else: db[tbl].append(it)
+            else: db.setdefault(tbl, []).append(it)
         return route.fulfill(status=201, content_type='application/json', body='[]')
     if m == 'PATCH':
         if tbl == 'code':
@@ -87,7 +87,7 @@ with sync_playwright() as pw:
         p.wait_for_timeout(500)
         codes = []
         for i in range(20):
-            ballon = p.inner_text('.ballon'); q = next((alleT[k] for k in alleT if k in ballon), None)
+            ballon = p.inner_text('.ballon').replace('\xa0', ' '); q = next((alleT[k] for k in alleT if k in ballon), None)
             if not q: print('niet gevonden', ballon); break
             codes.append(q['code'])
             goed = q['opties'][q['juist']]
@@ -97,7 +97,7 @@ with sync_playwright() as pw:
             if i in (0, 7): shot(f'vraag{i}')
             p.locator('.knoppen .knop').click(); p.wait_for_timeout(120)
         p.wait_for_timeout(900); shot(f'resultaat{ronde}')
-        print('ronde', ronde, 'themas', sorted(set(c.split('-')[0] for c in codes)).__len__(), 'uniek', len(set(codes)), 'ballon:', p.inner_text('.ballon')[:90].replace(chr(10),' '))
+        print('ronde', ronde, 'themas', sorted(set(c.split('-')[0] for c in codes)).__len__(), 'uniek', len(set(codes)), 'ballon:', p.inner_text('.ballon').replace('\xa0', ' ')[:90].replace(chr(10),' '))
         alle_codes = globals().setdefault('ALLE', []); overlap = len(set(codes) & set(alle_codes)); alle_codes += codes; print('   overlap met vorige rondes:', overlap)
         if p.get_by_role('button', name='Open de kluis').count():
             p.get_by_role('button', name='Open de kluis').click(); p.wait_for_timeout(1500); shot('kluis-start')

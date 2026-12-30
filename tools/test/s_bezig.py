@@ -18,7 +18,7 @@ def heropen(waar, foto=None):
     if na is None: print('heropend', waar, '| laatste vraag was beantwoord: level meteen afgerond'); return
     for t_ in range(2):  # de inleiding van de vragen of de extra vragen
         if waar == 'voor antwoord' and not p.get_by_role('button', name='Controleer').count(): p.get_by_role('button', name='Verder', exact=True).click(); p.wait_for_timeout(300)
-    print('heropend', waar, '|', voor['punt']['f'], voor['punt'].get('i', ''), '|', p.inner_text('.levelkop-blok').split('\n')[0], '|', p.inner_text('.ballon')[:60].replace('\n', ' '))
+    print('heropend', waar, '|', voor['punt']['f'], voor['punt'].get('i', ''), '|', p.inner_text('.levelkop-blok').split('\n')[0], '|', p.inner_text('.ballon').replace('\xa0', ' ')[:60].replace('\n', ' '))
     assert voor['st'] == na['st'], (voor['st'], na['st'])
 rij().click(); p.wait_for_timeout(500)
 p.locator('.levelkop .sluit').first.click(); p.wait_for_timeout(300); print('stoptekst voor de start:', p.inner_text('.dialoog p')); p.locator('.dialoog button', has_text='Doorgaan').click()
@@ -33,8 +33,8 @@ for stap in range(500):
         continue
     c = p.locator('.knoppen').get_by_role('button', name='Controleer')
     if c.count():
-        ballon = p.inner_text('.ballon'); v = next((alle[q] for q in alle if q in ballon), None); nv += 1
-        if v and nv % 3 == 0 and stand(): heropen('voor antwoord'); ballon = p.inner_text('.ballon'); assert v['vraag'] in ballon, ballon
+        ballon = p.inner_text('.ballon').replace('\xa0', ' '); v = next((alle[q] for q in alle if q in ballon), None); nv += 1
+        if v and nv % 3 == 0 and stand(): heropen('voor antwoord'); ballon = p.inner_text('.ballon').replace('\xa0', ' '); assert v['vraag'] in ballon, ballon
         if v:
             fout = (modus == 'fout' or nv % 2 == 1) and 'Nog eens' not in ballon
             i_ = [i for i in range(len(v['opties'])) if (i != v['juist']) == fout][0]

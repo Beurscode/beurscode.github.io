@@ -16,7 +16,7 @@ export function h(tag, attrs = {}, ...kinderen) {
   }
   for (const kind of kinderen.flat(Infinity)) {
     if (kind === null || kind === undefined || kind === false) continue;
-    el.append(kind instanceof Node ? kind : document.createTextNode(String(kind)));
+    el.append(kind instanceof Node ? kind : document.createTextNode(String(kind).replace(/€ (?=[\d.])/g, '€\u00a0'))); // een bedrag nooit over twee regels
   }
   return el;
 }

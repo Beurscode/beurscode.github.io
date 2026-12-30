@@ -9,7 +9,7 @@ p.get_by_role('button', name='Start', exact=True).click(); p.wait_for_timeout(70
 for stap in range(400):
     txt = p.inner_text('#app')
     if p.locator('.slot .opties .optie').count() and p.locator('.knoppen').get_by_role('button', name='Controleer').count():
-        ballon = p.inner_text('.ballon'); v = next((alle[q] for q in alle if q in ballon), None)
+        ballon = p.inner_text('.ballon').replace('\xa0', ' '); v = next((alle[q] for q in alle if q in ballon), None)
         if v:
             fout = (modus == 'fout' or (modus == 'half' and stap % 2)) and not ballon.startswith('Nog eens')
             keuze = [o for i, o in enumerate(v['opties']) if (i != v['juist']) == fout][0]
@@ -18,7 +18,7 @@ for stap in range(400):
             p.locator('.slot .optie').first.click()
         p.locator('.knoppen').get_by_role('button', name='Controleer').click(); p.wait_for_timeout(250)
         p.get_by_role('button', name='Verder', exact=True).click(); p.wait_for_timeout(250); continue
-    kop = p.inner_text('.ballon')[:90] if p.locator('.ballon').count() else txt[:90]
+    kop = p.inner_text('.ballon').replace('\xa0', ' ')[:90] if p.locator('.ballon').count() else txt[:90]
     if kop != vorige and re.search(r'opnieuw|nog eens|herhal|80|getal|Naar het|genoeg|pauze', kop, re.I): momenten.append(kop.replace('\n', ' ')); vorige = kop
     
     if p.get_by_role('button', name='Naar het getal').count() or p.locator('svg.wiel').count(): break

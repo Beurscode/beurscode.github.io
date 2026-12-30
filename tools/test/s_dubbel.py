@@ -9,13 +9,13 @@ def klik_verder_tot_vraag(max=60):
 p.get_by_role('button', name='Start', exact=True).click(); p.wait_for_timeout(800)
 ok = klik_verder_tot_vraag()
 print('VRAAG GEVONDEN', ok)
-v1 = p.inner_text('.ballon')[:60]
+v1 = p.inner_text('.ballon').replace('\xa0', ' ')[:60]
 p.locator('.slot .optie').first.click(); p.locator('.knoppen').get_by_role('button', name='Controleer').click(); p.wait_for_timeout(400)
 voor = len([a for a in db['antwoorden'] if a.get('soort') == 'terugblik'])
 p.evaluate("() => { const b = [...document.querySelectorAll('.knoppen button')].find(x => x.innerText.trim() === 'Verder'); b.click(); b.click(); }")
 p.wait_for_timeout(900)
 na = len([a for a in db['antwoorden'] if a.get('soort') == 'terugblik'])
-v2 = p.inner_text('.ballon')[:60]
+v2 = p.inner_text('.ballon').replace('\xa0', ' ')[:60]
 heeftOpties = p.locator('.slot .opties .optie').count()
 print('ANTWOORDEN TERUGBLIK voor/na:', voor, na, '| volgende scherm heeft opties:', heeftOpties, '| ballon:', v2)
 p.screenshot(path=f'{shots}/dubbel-verder.png')

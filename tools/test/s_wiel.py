@@ -16,7 +16,7 @@ for _ in range(6):
     try: p.locator('svg.wiel').click(timeout=300, force=True)
     except Exception: pass
 p.wait_for_timeout(2500)
-print('NA HET WIEL:', p.inner_text('.ballon')[:220].replace('\n', ' '))
+print('NA HET WIEL:', p.inner_text('.ballon').replace('\xa0', ' ')[:220].replace('\n', ' '))
 print('KNOPPEN:', [b_.inner_text() for b_ in p.locator('.knoppen button').all()])
 p.screenshot(path=f'{shots}/na-wiel.png')
 dub = p.get_by_role('button', name='Toch verder')

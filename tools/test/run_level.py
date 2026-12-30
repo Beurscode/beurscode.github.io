@@ -1,7 +1,7 @@
 # Speelt één level volledig door als beheerder (vorige levels al afgewerkt). Gebruik: LEVEL=5 python3 run_level.py
 import json, re, sys, threading, http.server, socketserver, functools, os, time, glob
 from playwright.sync_api import sync_playwright
-APP = '/home/claude/beleggingsapp/app'; PORT = 8772
+APP = '/home/claude/beleggingsapp/app'; PORT = int(os.environ.get('POORT', '8772'))
 class Q(http.server.SimpleHTTPRequestHandler):
     def log_message(self, *a): pass
 socketserver.TCPServer.allow_reuse_address = True
@@ -37,7 +37,7 @@ def handle(route):
     if '/auth/v1/' in url: return route.fulfill(status=200, content_type='application/json', body='{}')
     mm = re.search(r'/rest/v1/(rpc/)?(\w+)', url); tbl = mm.group(2)
     if mm.group(1): return route.fulfill(status=200, content_type='application/json', body='null')
-    rows = db[tbl]
+    rows = db.setdefault(tbl, [])
     if m == 'GET':
         out = rows
         if tbl == 'code': out = [r for r in rows if r['level'] in {v['level'] for v in db['voortgang'] if v.get('afgewerkt')}]
@@ -47,7 +47,7 @@ def handle(route):
     if m == 'POST':
         for it in (body if isinstance(body, list) else [body]):
             if tbl == 'voortgang': db['voortgang'] = [v for v in db['voortgang'] if v['level'] != it['level']] + [it]
-            else: db[tbl].append(it)
+            else: db.setdefault(tbl, []).append(it)
         return route.fulfill(status=201, content_type='application/json', body='[]')
     if m == 'PATCH':
         if tbl == 'code':
@@ -60,7 +60,7 @@ alle = {}
 for f in glob.glob(APP + '/content/level*.json'):
     if 'levels.json' in f or 'bonuslevels' in f: continue
     for c, v in json.load(open(f))['vragen'].items(): alle[v['vraag']] = v
-shots = f'/home/claude/test/shots{N}'; os.system(f'rm -rf {shots}'); os.makedirs(shots)
+shots = f'/home/claude/test/shots{N}' + os.environ.get('NAAM', ''); os.system(f'rm -rf {shots}'); os.makedirs(shots)
 errors, overloop = [], []
 with sync_playwright() as pw:
     b = pw.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--autoplay-policy=no-user-gesture-required'])
@@ -114,7 +114,7 @@ with sync_playwright() as pw:
         stappen += 1
         txt = p.inner_text('#app')
         if p.locator('.slot .opties .optie').count() and p.locator('.knoppen').get_by_role('button', name='Controleer').count():
-            ballon = p.inner_text('.ballon')
+            ballon = p.inner_text('.ballon').replace('\xa0', ' ')
             v = next((alle[q] for q in alle if q in ballon), None)
             if not v: print('vraag niet gevonden:', ballon[:100]); break
             p.locator('.optie', has_text=v['opties'][v['juist']]).first.click()
@@ -147,7 +147,7 @@ with sync_playwright() as pw:
         print('vast:', txt[:200]); break
     if N > 100: b.close(); print('FOUTEN:', errors[:8]); print('OVERLOOP:', overloop[:10]); httpd.shutdown(); sys.exit()
     txt = p.inner_text('#app'); shot('getal')
-    m = re.search(r'\*?\*?(\d+)\*?\*?\.', p.inner_text('.ballon')); print('ballon:', p.inner_text('.ballon')[:120])
+    m = re.search(r'\*?\*?(\d+)\*?\*?\.', p.inner_text('.ballon').replace('\xa0', ' ')); print('ballon:', p.inner_text('.ballon').replace('\xa0', ' ')[:120])
     doel = GET[N-1]
     p.locator('svg.wiel').focus()
     # Draai naar het getal uit de ballon; eerst 2 voorbij (er mag niets vastvallen), dan terug en 1,5 s blijven staan.

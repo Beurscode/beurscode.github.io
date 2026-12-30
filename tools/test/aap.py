@@ -166,7 +166,10 @@ with sync_playwright() as pw:
                 spoor.append('offline 2s'); netfout[0] = True; ctx.set_offline(True)
                 for _ in range(3):
                     els = p.locator(KLIKBAAR)
-                    if els.count(): els.nth(rnd.randrange(els.count())).click(timeout=800, force=True)
+                    if els.count():
+                        k_ = els.nth(rnd.randrange(els.count()))
+                        if (k_.text_content() or '').strip() == 'Uitloggen': continue  # telt niet als 'plots uitgelogd'
+                        k_.click(timeout=800, force=True)
                     p.wait_for_timeout(300)
                 ctx.set_offline(False); netfout[0] = False; p.wait_for_timeout(800); continue
             if r < CHAOS:
