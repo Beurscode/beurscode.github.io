@@ -174,6 +174,7 @@ function kiesFiguur() { meting.scherm('onboarding-begeleider');
     h('div', { class: 'figuren' }, kaarten),
     h('button', { class: 'linkknop', style: { display: 'flex', alignItems: 'center', gap: '8px', justifyContent: 'center' }, onclick: () => { speler.stem = keuze; speler.speel(['alg-stem-1']); } },
       svg('luister', 18), luister),
+    h('p', { class: 'klein', style: { margin: 0, textAlign: 'center' } }, 'De beelden en de stem van je begeleider zijn met AI gemaakt.'),
     h('div', { class: 'duw-onder' }, stipjes(3), h('button', { class: 'knop', onclick: () => { st.profiel.begeleider = keuze; speler.stem = keuze; kiesNaam(); } }, 'Volgende'))));
 }
 
@@ -416,7 +417,7 @@ function ik() { meting.scherm('ik');
     p.rol === 'beheerder' ? h('button', { class: 'knop tweede', onclick: beheer }, 'Beheer') : null,
     h('button', { class: 'knop tweede', onclick: async () => { meting.knop('uitloggen'); await data.uitloggen(); st.gebruiker = null; loginScherm(); } }, 'Uitloggen'),
     h('button', { class: 'linkknop', onclick: () => { meting.knop('privacy'); privacyVenster(); } }, 'Privacy'),
-    h('p', { class: 'klein', style: { textAlign: 'center' } }, `Versie ${VERSIE}`)), navBalk('ik', ga));
+    h('p', { class: 'klein', style: { textAlign: 'center' } }, 'De beelden en de stem van je begeleider zijn met AI gemaakt.', h('br'), `Versie ${VERSIE}`)), navBalk('ik', ga));
 }
 
 function kiesThemaOpnieuw() { kiesThema(); }

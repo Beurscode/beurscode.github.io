@@ -2,7 +2,7 @@
 // BOUW wordt bij elke publicatie vervangen, zodat telefoons de nieuwe versie ophalen.
 const CACHE = 'kdk-BOUW';
 const KERN = [
-  './', 'index.html', 'manifest.webmanifest', 'manifest-ios.webmanifest', 'css/app.css', 'vendor/supabase.js',
+  './', 'index.html', 'manifest.webmanifest', 'manifest-ios.webmanifest', 'css/app.css', 'fonts/plus-jakarta-sans-latin-wght-normal.woff2', 'vendor/supabase.js',
   'js/app.js', 'js/config.js', 'js/data.js', 'js/audio.js', 'js/ui.js', 'js/level.js', 'js/visuals.js', 'js/wiel.js',
   'js/bouwstenen.js', 'js/simulaties.js', 'js/koersen.js', 'js/wereldkaart.js', 'js/eindtest.js', 'js/bonus.js', 'js/uitnodiging.js', 'js/kaartje.js', 'js/melding.js', 'js/installeren.js', 'js/meting.js', 'js/feedback.js', 'js/rondleiding.js', 'js/bezig.js',
   'content/level1.json', 'content/levels.json',
