@@ -230,7 +230,7 @@ function rondleidingThuis() {
     if (!document.querySelector('nav.nav') || document.querySelector('.levelkop')) return;
     const nav = (n) => () => [...document.querySelectorAll('nav.nav button')].find((b) => b.textContent.trim() === n);
     rondleiding.start('thuis', [
-      { doel: nav('Leerpad'), titel: 'Leerpad', tekst: 'Alle levels. Hier start je het volgende.' },
+      { doel: nav('Leerpad'), titel: 'Leerpad', tekst: 'Hier vind je alle levels en start je het volgende level.' },
       { doel: nav('Kluis'), titel: 'Kluis', tekst: 'Jouw code en je badges.' },
       { doel: nav('Ik'), titel: 'Ik', tekst: 'Instellingen van de app.' },
       { doel: () => document.querySelector('.feedback-vast:not([hidden])'), titel: 'Iets melden', tekst: 'Iets mis of een idee? Laat het weten.' },

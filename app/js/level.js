@@ -266,7 +266,7 @@ export async function speelLevel({ inhoud, profiel, gebruiker, levels, naarHuis,
   function tekenLes(lijst, klaar, opties) {
     const P = pagina(opties);
     let i = -1; let beeldNaam = null; let teStarten = null; let wacht = null;
-    let sindsRust = 0; let beeldSinds = Date.now(); let keuzeOpen = null; // keuzeOpen: een beeld waarin je nog moet kiezen
+    let sindsRust = 0; let beeldSinds = Date.now(); let puntjes = null; let keuzeOpen = null; // keuzeOpen: een beeld waarin je nog moet kiezen
     let beeldMeting = null; // welk beeld (animatie) er staat, en sinds wanneer (actieve tijd)
     const sluitBeeld = () => {
       if (!beeldMeting) return;
@@ -288,7 +288,7 @@ export async function speelLevel({ inhoud, profiel, gebruiker, levels, naarHuis,
         teStarten = null;
         sindsRust++;
         const nz = lijst[i + 1];
-        const rust = () => verderKnop.classList.add('wenkt');
+        const rust = () => { verderKnop.classList.add('wenkt'); puntjes?.classList.add('klaar'); };
         // Rustpunt: op het einde, na ALINEAS_PER_RUST alinea's, of waar de inhoud dat vraagt (wachtVoor).
         if (!nz || nz.wachtVoor || sindsRust >= ALINEAS_PER_RUST) return rust();
         // Een beeld waarin je zelf kiest: de tekst gaat pas verder als je gekozen hebt.
@@ -324,6 +324,10 @@ export async function speelLevel({ inhoud, profiel, gebruiker, levels, naarHuis,
         }
       }
       P.blok.zeg(z, naZin);
+      // Drie bewegende puntjes achter de zin zolang de tekst nog loopt (vooral nuttig zonder stem); op een rustpunt verdwijnen ze.
+      puntjes?.remove();
+      puntjes = h('span', { class: 'puntjes', 'aria-hidden': 'true' }, h('i'), h('i'), h('i'));
+      P.blok.ballon.querySelector('.zin:last-child')?.append(puntjes);
     }
     // Stem aan of uit tijdens het lezen: uit = verder op leestijd, aan = de huidige zin opnieuw.
     const weg = speler.opWissel((uit) => {
