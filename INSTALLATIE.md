@@ -32,7 +32,7 @@ update public.profielen set rol = 'beheerder'
 where id = (select id from auth.users where email = 'jouw@email.be');
 ```
 
-In de app vind je daarna onder **Ik** de knop **Beheer**. Daar geef je elke speler een naam die jij herkent en kies je *basis* of *verdieping*.
+In de app vind je daarna onder **Ik** de knop **Beheer**. Daar geef je elke speler een naam die jij herkent.
 
 ## 5. De app online zetten (GitHub Pages)
 
