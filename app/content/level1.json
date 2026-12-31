@@ -177,6 +177,47 @@
               "tekst": "Voor geld dat je binnenkort nodig hebt, helpt een spaardoel. Een goed doel heeft drie dingen: een bedrag, een datum en een plan. ‘Ik wil 300 euro voor een fiets in juni, dus ik leg elke maand 50 euro opzij.’ Zo zie je meteen of je op schema zit."
             }
           ]
+        },
+        {
+          "visual": {
+            "type": "kaarten",
+            "titel": "Je krijgt € 100. Waar gaat het naartoe?",
+            "kolommen": 2,
+            "opeenvolgend": true,
+            "items": [
+              {
+                "icoon": "🍟",
+                "titel": "Uitgeven",
+                "tekst": "iets leuks, nu"
+              },
+              {
+                "icoon": "🚲",
+                "titel": "Spaardoel",
+                "tekst": "iets wat je binnenkort wil kopen"
+              },
+              {
+                "icoon": "🛟",
+                "titel": "Buffer",
+                "tekst": "voor onverwachte kosten"
+              },
+              {
+                "icoon": "🌱",
+                "titel": "Lang missen",
+                "tekst": "enkel dit deel kan je beleggen",
+                "accent": true
+              }
+            ]
+          },
+          "coach": [
+            {
+              "id": "l1-b3-6",
+              "tekst": "Nu kan je alles samenleggen. Stel: je krijgt 100 euro, van je zakgeld, je verjaardag of een studentenjob. Een deel geef je misschien uit. Een deel gaat naar een spaardoel, zoals die fiets. En een deel hou je als buffer, voor onverwachte kosten."
+            },
+            {
+              "id": "l1-b3-7",
+              "tekst": "Blijft er dan nog geld over dat je vele jaren kan missen? Enkel dat deel komt in aanmerking om te beleggen. Hoeveel dat is, verschilt voor iedereen. Het kan ook nul zijn."
+            }
+          ]
         }
       ],
       "vragen": [

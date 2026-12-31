@@ -568,19 +568,28 @@ function instap(sim, ctx) {
 
 // ---------- Level 13: in orde of verdacht? ----------
 const BERICHTEN = [
-  { soort: 'Advertentie', tekst: 'Met deze app maakte ik van € 300 al € 5.000. Schrijf je vandaag nog in, nog maar 12 plaatsen!', van: '⭐ bekend gezicht', juist: 'verdacht', signalen: ['winst', 'haast', 'gezicht'], na: 'na1' },
-  { soort: 'Groepschat', tekst: 'Onze beleggingsclub geeft 2% per week, gegarandeerd. Stort naar dit rekeningnummer.', van: '👥 beleggingsclub', juist: 'verdacht', signalen: ['winst', 'storten'], na: 'na2' },
-  { soort: 'Nieuwssite', tekst: 'Wat is een indexfonds en wat kost het?', van: '📰 artikel', juist: 'inorde', signalen: [], na: 'na3' },
+  { soort: 'Advertentie', tekst: 'Met deze app maakte ik van € 300 al € 5.000. Schrijf je vandaag nog in, nog maar 12 plaatsen!', van: '⭐ bekend gezicht', juist: 'verdacht', oplichting: true, signalen: ['winst', 'haast', 'gezicht'], kies: ['winst', 'haast', 'gezicht', 'gerucht'], na: 'na1' },
+  { soort: 'Filmpje', tekst: 'Kijk: € 2.340 winst in één week! Volg mij en doe gewoon wat ik doe.', van: '🎬 iemand van 19', juist: 'verdacht', signalen: ['winst', 'verlies'], kies: ['winst', 'verlies', 'haast', 'storten'], na: 'na2' },
+  { soort: 'Privébericht', tekst: 'Mijn neef zegt dat dit aandeel gaat ontploffen. Ik heb al € 100 ingezet. Doe je mee?', van: '💬 een vriend', juist: 'twijfel', signalen: ['gerucht'], kies: ['gerucht', 'winst', 'gezicht', 'storten'], na: 'na3' },
+  { soort: 'Groepschat', tekst: 'Onze beleggingsclub geeft 2% per week, gegarandeerd. Stort naar dit rekeningnummer.', van: '👥 beleggingsclub', juist: 'verdacht', oplichting: true, signalen: ['winst', 'storten'], kies: ['winst', 'storten', 'verdient', 'gezicht'], na: 'na4' },
+  { soort: 'Filmpje', tekst: 'Deze broker gebruik ik zelf. Met mijn code krijg je € 20 cadeau. Reclame.', van: '🎬 finfluencer', juist: 'twijfel', signalen: ['verdient'], kies: ['verdient', 'haast', 'gerucht', 'storten'], na: 'na5' },
+  { soort: 'Filmpje', tekst: 'Vorig jaar verloor ik 12% met dit fonds. Ik toon hoe dat kwam en welke kosten ik betaalde. Dit is geen advies.', van: '🎬 andere finfluencer', juist: 'inorde', signalen: [], kies: ['winst', 'verlies', 'haast', 'verdient'], na: 'na6' },
 ];
-const SIGNALEN = [['winst', 'Veel winst, geen risico'], ['haast', 'Haast'], ['gezicht', 'Een bekend gezicht'], ['storten', 'Geld storten naar een onbekende rekening']];
+const SIGNALEN = [['winst', 'Veel winst, geen risico'], ['haast', 'Haast'], ['gezicht', 'Een bekend gezicht'], ['storten', 'Geld storten naar een onbekende rekening'], ['verlies', 'Toont geen verliezen'], ['gerucht', 'Een gerucht'], ['verdient', 'Verdient er zelf aan']];
+// Eerst of de keuze klopt, dan wat voor bericht het is.
+function oordeelTekst(b, oordeel) {
+  const wat = { verdacht: `Dit is verdacht${b.oplichting ? ': zo werken oplichters vaak' : ''}.`, inorde: 'Dit is gewone informatie.', twijfel: 'Dit is geen duidelijke oplichting, maar je weet nog te weinig.' }[b.juist];
+  if (oordeel === b.juist) return `Juist! ${wat}`;
+  return `${oordeel === 'twijfel' ? 'Twijfelen mag altijd.' : 'Mis.'} ${b.juist === 'twijfel' ? 'Hier past twijfel het best. ' : ''}${wat}`;
+}
 function fraude(sim, ctx) {
   const vak2 = h('div', { class: 'verhaal' }); let k = 0;
   const toon = () => {
     if (k >= BERICHTEN.length) { vak2.replaceChildren(h('div', { class: 'melding goed' }, 'Alle berichten bekeken.'), h('button', { class: 'linkknop', onclick: () => { k = 0; toon(); } }, '↻ Nog eens')); return; }
     const b = BERICHTEN[k]; let oordeel = null; const aan = new Set();
-    const fb = h('div', { class: 'klein' });
+    const fb = h('div', { style: { fontWeight: 600 } });
     const oordelen = [['inorde', 'In orde'], ['twijfel', 'Twijfel'], ['verdacht', 'Verdacht']].map(([o, t]) => h('button', { class: 'knop tweede klein-knop', onclick: (e) => { oordeel = o; oordelen.forEach((x) => x.classList.toggle('gekozen', x === e.currentTarget)); } }, t));
-    const vinkjes = SIGNALEN.map(([id, t]) => h('button', { class: 'chip', onclick: (e) => { if (aan.has(id)) aan.delete(id); else aan.add(id); e.currentTarget.classList.toggle('gekozen', aan.has(id)); } }, t));
+    const vinkjes = SIGNALEN.filter(([id]) => b.kies.includes(id)).map(([id, t]) => h('button', { class: 'chip', onclick: (e) => { if (aan.has(id)) aan.delete(id); else aan.add(id); e.currentTarget.classList.toggle('gekozen', aan.has(id)); } }, t));
     vak2.replaceChildren(
       h('div', { class: 'bericht' }, h('small', {}, `${b.soort} · ${b.van}`), h('p', { style: { margin: '4px 0 0' } }, b.tekst)),
       h('div', { class: 'keuzeknoppen' }, oordelen),
@@ -588,7 +597,7 @@ function fraude(sim, ctx) {
       h('button', { class: 'knop klein-knop', onclick: (e) => {
         if (!oordeel) { fb.textContent = 'Kies eerst: in orde, twijfel of verdacht.'; return; }
         const gemist = b.signalen.filter((x) => !aan.has(x)).map((x) => SIGNALEN.find((y) => y[0] === x)[1]);
-        fb.textContent = `${b.juist === 'verdacht' ? 'Dit is verdacht: zo werken oplichters vaak.' : 'Dit is gewone informatie.'}${gemist.length ? ` Gemist: ${gemist.join(', ')}.` : b.signalen.length ? ' Je zag alle alarmsignalen.' : ''}`;
+        fb.textContent = `${oordeelTekst(b, oordeel)}${gemist.length ? ` Gemist: ${gemist.join(', ')}.` : b.signalen.length ? ' Je zag alle alarmsignalen.' : ''}`;
         ctx.zeg(b.na, true);
         [...oordelen, ...vinkjes].forEach((x) => { x.disabled = true; });
         e.currentTarget.replaceWith(h('button', { class: 'knop klein-knop wenkt', onclick: () => { k++; toon(); } }, k < BERICHTEN.length - 1 ? 'Volgend bericht' : 'Klaar'));

@@ -299,10 +299,12 @@ C[13] = dict(
     beelden={1: {0: kaarten([('🚨', 'Veel winst, geen risico'), ('⏰', 'Haast: beslis vandaag nog')], 'Twee alarmsignalen', kolommen=2, opeenvolgend=True)},
              2: {0: vergelijk(('✅', 'Goed teken', ['legt uit hoe iets werkt', 'vertelt ook over risico’s en kosten', 'toont ook verliezen', 'zegt wanneer hij betaald wordt']), ('🚩', 'Alarmsignaal', ['‘dit aandeel gaat zeker verdubbelen’', 'alleen winst en luxe', 'verzwijgt betalingen', '‘koop nu, samen met mij’']),
                               'Finfluencers: waar let je op?'),
-                 2: kaarten([('🗨️', '‘Ik won 40% met dat aandeel’'), ('🗨️', '‘Mijn crypto verdubbelde’'), ('🗨️', '‘Ik zat er net op tijd in’'),
+                 2: kaarten([('💶', 'Wie betaalt hem?', 'betaalde reclame moet hij duidelijk vermelden'), ('🙈', 'Wat laat hij niet zien?', 'risico’s, kosten en verliezen'), ('👉', 'Wat wil hij dat ik doe?', 'snel beslissen of via zijn link kopen')],
+                            'Drie vragen bij elke finfluencer', opeenvolgend=True) | {'rijen': True},
+                 4: kaarten([('🗨️', '‘Ik won 40% met dat aandeel’'), ('🗨️', '‘Mijn crypto verdubbelde’'), ('🗨️', '‘Ik zat er net op tijd in’'),
                              {'icoon': '💭', 'titel': '‘Op dat andere aandeel verloor ik 500 euro’', 'tekst': 'zegt niemand'}, {'icoon': '💭', 'titel': '‘Ik verkocht te laat’', 'tekst': 'zegt niemand'}],
                             'Op een feest', opeenvolgend=True) | {'rijen': True}}},
-    sim=dict(type='fraude', sleutels={'Coach bij de start': 'start', 'Coach na bericht 1': 'na1', 'Coach na bericht 2': 'na2', 'Coach na bericht 3': 'na3'}),
+    sim=dict(type='fraude', sleutels={'Coach bij de start': 'start', 'Coach na bericht 1': 'na1', 'Coach na bericht 2': 'na2', 'Coach na bericht 3': 'na3', 'Coach na bericht 4': 'na4', 'Coach na bericht 5': 'na5', 'Coach na bericht 6': 'na6'}),
     fixes=[])
 C[14] = dict(
     start=emoji('🧠', 'Verkopen! Kopen!', 'Wat gebeurt er in je hoofd?'), badge='🧘',
