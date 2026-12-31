@@ -40,6 +40,16 @@
   {
    "tijd": "2026-12-30T21:32:00+01:00",
    "wat": "Coach zwijgt tijdens een animatie, puntjes en gouden randje"
+  },
+  {
+   "tijd": "2026-12-31T11:25:00+01:00",
+   "wat": "Na elke animatie wachten op Verder; coach niet meer onderbroken in simulaties"
+  },
+  {
+   "tijd": "2026-12-31T11:25:00+01:00",
+   "level": 4,
+   "onderdeel": "blok2",
+   "wat": "Koersbord met kopers en verkopers"
   }
  ]
 }
