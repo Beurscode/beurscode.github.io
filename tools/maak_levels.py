@@ -220,12 +220,10 @@ C[8] = dict(
                      'xLabels': ['start', '30 jaar'], 'duur': 3000, 'voetnoot': 'Rekenvoorbeeld, geen voorspelling.'}},
              3: {0: vergelijk(('🏦', 'Fonds via de bank', ['instapkost, bv. 2%', 'jaarlijks meestal 1 à 2%']), ('💻', 'Brede ETF via een broker', ['€ 1 à € 3 per aankoop', 'beurstaks 0,12%', 'jaarlijks vaak 0,1 à 0,3%']),
                               'Twee manieren om te beleggen'),
-                 2: vergelijk(('📈', 'Vooral aandelen', ['schommelt meer', 'kans op meer opbrengst']), ('📄', 'Vooral obligaties', ['schommelt minder', 'meestal minder opbrengst']), 'Een gemengd fonds: wat zit erin?'),
-                 3: kaarten([('🏦', 'Via de bank', 'advies en service, meestal hogere kosten'), ('💻', 'Zelf via een broker', 'je doet het werk zelf, meestal lagere kosten')], 'Twee manieren om te beleggen'),
-                 5: kaarten([('🧮', '€ 3 op € 50', '6% gaat meteen naar kosten'), ('🧮', '€ 3 op € 300', '1% gaat naar kosten')], 'Vaste kosten bij kleine bedragen'),
-                 6: kaarten(BEGIN[:1], 'Beginnen met beleggen') | {'rijen': True},
-                 7: kaarten(BEGIN[:2], 'Beginnen met beleggen') | {'rijen': True},
-                 8: kaarten(BEGIN, 'Beginnen met beleggen') | {'rijen': True}}},
+                 2: kaarten([('🏦', 'Via de bank', 'advies en service, meestal hogere kosten'), ('💻', 'Zelf via een broker', 'je doet het werk zelf, meestal lagere kosten')], 'Twee manieren om te beleggen')},
+             4: {0: kaarten(BEGIN[:1], 'Beginnen met beleggen') | {'rijen': True},
+                 1: kaarten([('🧮', '€ 3 op € 50', '6% gaat meteen naar kosten'), ('🧮', '€ 3 op € 300', '1% gaat naar kosten')], 'Vaste kosten bij kleine bedragen'),
+                 2: kaarten(BEGIN, 'Beginnen met beleggen') | {'rijen': True}}},
     sim=dict(type='kostenschuif', sleutels={'Coach bij de start': 'start', 'Coach na de opdracht': 'na'}),
     fixes=[])
 C[9] = dict(
@@ -253,7 +251,8 @@ C[10] = dict(
              2: {0: kaarten([('🏛️', 'Sterk land', 'veilig · lage rente'), ('🏢', 'Stabiel bedrijf', 'iets meer risico · iets hogere rente'), ('🏚️', 'Bedrijf met veel schulden', 'meer risico · hogere rente')], 'Aan wie leen je?',
                             opeenvolgend=True, voetnoot='Meer kans dat je je geld niet terugkrijgt → meer rente.')},
              3: {0: {'type': 'lijnen', 'titel': '€ 100 over 10 jaar', 'yAs': '€', 'eindWaarde': True, 'series': [{'naam': 'wereldaandelen', 'punten': cum(WJ)}, {'naam': 'wereldobligaties', 'punten': cum(OJ), 'kleur': 'navy'}],
-                     'xLabels': ['2015', '2020', '2025'], 'voetnoot': 'In euro, met dividenden, op basis van de jaarcijfers van de indexen. Het verleden is geen garantie voor de toekomst.'}},
+                     'xLabels': ['2015', '2020', '2025'], 'voetnoot': 'In euro, met dividenden, op basis van de jaarcijfers van de indexen. Het verleden is geen garantie voor de toekomst.'},
+                 2: vergelijk(('📈', 'Vooral aandelen', ['schommelt meer', 'kans op meer opbrengst']), ('📄', 'Vooral obligaties', ['schommelt minder', 'meestal minder opbrengst']), 'Een gemengd fonds: wat zit erin?')},
              4: {0: kaarten([('⬆️', 'De rente stijgt', 'bestaande obligaties dalen in waarde'), ('⬇️', 'De rente daalt', 'bestaande obligaties stijgen in waarde')], '⚖️ De rentewip')}},
     sim=dict(type='rentewip', sleutels={'Coach bij de start': 'start', 'Coach na het schuiven': 'naSchuiven', 'Coach op het einde': 'einde'}),
     fixes=[])

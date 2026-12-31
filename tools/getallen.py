@@ -621,7 +621,7 @@ GETALLEN = [
     dict(level=8, tekst='Daarin staan de kosten en de risicoscore van 1 tot 7', soort='bron', bron='priips-sri', status='ok'),
     dict(level=8, tekst='Betaal je 3 euro om voor 50 euro te kopen, dan gaat 6 procent meteen naar kosten', soort='berekening', bron='rekenvoorbeeld', status='ok',
          berekening='3 / 50 = 0,06 → 6%.', reken=lambda: 3 / 50 * 100, verwacht=6, afronding=1),
-    dict(level=8, tekst='Bij een aankoop van 300 euro is diezelfde 3 euro 1 procent', soort='berekening', bron='rekenvoorbeeld', status='ok',
+    dict(level=8, tekst='Bij 300 euro is dat 1 procent', soort='berekening', bron='rekenvoorbeeld', status='ok',
          berekening='3 / 300 = 0,01 → 1%.', reken=lambda: 3 / 300 * 100, verwacht=1, afronding=1),
     dict(level=8, tekst='Zonder kosten groeit 1.000 euro in dit voorbeeld na 20 jaar tot ongeveer 3.870 euro', soort='berekening', bron='rekenvoorbeeld', status='ok',
          berekening='1.000 × 1,07²⁰ = 3.869,68 euro → ongeveer 3.870.', reken=lambda: 1000 * 1.07 ** 20, verwacht=3870, afronding=10),

@@ -208,6 +208,35 @@
        "tekst": "Obligaties schommelen meestal minder dan aandelen. Maar ze brachten op lange termijn ook minder op. Waarom zou je ze dan kopen? Omdat ze je hele belegging rustiger maken. Wie obligaties toevoegt, ruilt wat verwacht rendement in voor minder schommeling."
       }
      ]
+    },
+    {
+     "visual": {
+      "type": "vergelijk",
+      "links": {
+       "icoon": "📈",
+       "titel": "Vooral aandelen",
+       "regels": [
+        "schommelt meer",
+        "kans op meer opbrengst"
+       ]
+      },
+      "rechts": {
+       "icoon": "📄",
+       "titel": "Vooral obligaties",
+       "regels": [
+        "schommelt minder",
+        "meestal minder opbrengst"
+       ]
+      },
+      "titel": "Een gemengd fonds: wat zit erin?"
+     },
+     "coach": [
+      {
+       "id": "l10-b3-3",
+       "tekst": "Banken verkopen vaak gemengde fondsen: aandelen en obligaties samen in één mandje. Zo’n fonds spreidt het risico dus al in zichzelf: dalen de aandelen, dan dalen de obligaties niet altijd mee. Hoe meer aandelen erin zitten, hoe sterker de waarde op en neer kan gaan.",
+       "verdieping": true
+      }
+     ]
     }
    ],
    "vragen": [

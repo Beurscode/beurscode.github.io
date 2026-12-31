@@ -169,35 +169,6 @@
     },
     {
      "visual": {
-      "type": "vergelijk",
-      "links": {
-       "icoon": "📈",
-       "titel": "Vooral aandelen",
-       "regels": [
-        "schommelt meer",
-        "kans op meer opbrengst"
-       ]
-      },
-      "rechts": {
-       "icoon": "📄",
-       "titel": "Vooral obligaties",
-       "regels": [
-        "schommelt minder",
-        "meestal minder opbrengst"
-       ]
-      },
-      "titel": "Een gemengd fonds: wat zit erin?"
-     },
-     "coach": [
-      {
-       "id": "l8-b3-3",
-       "tekst": "Banken verkopen vaak gemengde fondsen: aandelen en obligaties samen in één mandje. Zo’n fonds spreidt het risico dus al in zichzelf: dalen de aandelen, dan dalen de obligaties niet altijd mee. Hoe meer aandelen erin zitten, hoe sterker de waarde op en neer kan gaan.",
-       "verdieping": true
-      }
-     ]
-    },
-    {
-     "visual": {
       "type": "kaarten",
       "items": [
        {
@@ -215,12 +186,40 @@
      },
      "coach": [
       {
-       "id": "l8-b3-4",
+       "id": "l8-b3-3",
        "tekst": "Zelf beleggen via een broker kost meestal minder. Maar dan doe je het werk zelf: je kiest, je koopt, en je houdt je aan je plan, ook als de beurs daalt. Zelf beleggen op de beurs kan vanaf 18 jaar. Ben je jonger, dan heb je een ouder nodig."
       },
       {
-       "id": "l8-b3-5",
+       "id": "l8-b3-4",
        "tekst": "Elk fonds en elke ETF heeft een essentiële-informatiedocument, kort EID (in het Engels KID). Daarin staan de kosten en de risicoscore van 1 tot 7. Vraag het op of zoek het op voor je koopt, of je nu via een bank of een broker belegt."
+      }
+     ]
+    }
+   ],
+   "vragen": [
+    "B4"
+   ]
+  },
+  {
+   "titel": "Beginnen met een klein bedrag",
+   "kaarten": [
+    {
+     "visual": {
+      "type": "kaarten",
+      "items": [
+       {
+        "icoon": "📅",
+        "titel": "Beleggingsplan",
+        "tekst": "elke maand een vast bedrag, vanaf 25 euro of minder"
+       }
+      ],
+      "titel": "Beginnen met beleggen",
+      "rijen": true
+     },
+     "coach": [
+      {
+       "id": "l8-b4-1",
+       "tekst": "Hoeveel geld heb je nodig om te beginnen? Minder dan veel mensen denken. Met een beleggingsplan kan je al starten met 25 euro per maand, en soms met minder. Er gaat dan elke maand automatisch een vast bedrag naar een fonds of een ETF."
       }
      ]
     },
@@ -243,53 +242,8 @@
      },
      "coach": [
       {
-       "id": "l8-b3-6",
-       "tekst": "Let ook op vaste kosten bij kleine bedragen. Betaal je 3 euro om voor 50 euro te kopen, dan gaat 6 procent meteen naar kosten. Bij een aankoop van 300 euro is diezelfde 3 euro 1 procent. Daarom kopen veel beleggers minder vaak, met grotere bedragen."
-      }
-     ]
-    },
-    {
-     "visual": {
-      "type": "kaarten",
-      "items": [
-       {
-        "icoon": "📅",
-        "titel": "Beleggingsplan",
-        "tekst": "elke maand een vast bedrag, vanaf 25 euro of minder"
-       }
-      ],
-      "titel": "Beginnen met beleggen",
-      "rijen": true
-     },
-     "coach": [
-      {
-       "id": "l8-b3-7",
-       "tekst": "Hoeveel geld heb je nodig om te beginnen? Minder dan veel mensen denken. Met een beleggingsplan kan je al starten met 25 euro per maand, en soms met minder. Er gaat dan elke maand automatisch een vast bedrag naar een fonds of een ETF. Bij losse aandelen is dat anders: daar hangt het af van de koers van het aandeel."
-      }
-     ]
-    },
-    {
-     "visual": {
-      "type": "kaarten",
-      "items": [
-       {
-        "icoon": "📅",
-        "titel": "Beleggingsplan",
-        "tekst": "elke maand een vast bedrag, vanaf 25 euro of minder"
-       },
-       {
-        "icoon": "🧾",
-        "titel": "Kosten",
-        "tekst": "per aankoop, per maand of verwerkt in het fonds"
-       }
-      ],
-      "titel": "Beginnen met beleggen",
-      "rijen": true
-     },
-     "coach": [
-      {
-       "id": "l8-b3-8",
-       "tekst": "Kosten zijn er altijd, maar niet overal op dezelfde manier: per aankoop, per maand, of verwerkt in het fonds. Een vaste kost weegt zwaarder op een klein bedrag. Daarom vergelijken veel beleggers eerst de kosten en de voorwaarden, en niet enkel het startbedrag."
+       "id": "l8-b4-2",
+       "tekst": "Kosten zijn er altijd, maar niet overal op dezelfde manier: per aankoop, per maand, of verwerkt in het fonds. Een vaste kost weegt zwaar op een klein bedrag. Betaal je 3 euro om voor 50 euro te kopen, dan gaat 6 procent meteen naar kosten. Bij 300 euro is dat 1 procent. Daarom is het zinvol om vooraf de kosten te vergelijken."
       }
      ]
     },
@@ -318,20 +272,15 @@
      },
      "coach": [
       {
-       "id": "l8-b3-9",
+       "id": "l8-b4-3",
        "tekst": "Belangrijker dan het startbedrag is welk geld je belegt: geld dat je op korte termijn niet nodig hebt. Dat kan een deel van je zakgeld zijn, of van wat je verdient met een studentenjob. Zorg eerst voor een spaarbuffer: spaargeld voor onverwachte kosten. Zo hoef je niet te verkopen op een moment dat de koers lager staat."
       }
      ]
     }
    ],
    "vragen": [
-    "B4",
     "V3",
-    "V5",
-    "V4"
-   ],
-   "verdieping": [
-    "V4"
+    "V5"
    ]
   }
  ],
@@ -352,7 +301,7 @@
  "afsluiting": {
   "coach": {
    "id": "l8-einde-1",
-   "tekst": "Level 8 is klaar. Er zijn drie soorten kosten, de jaarlijkse kost komt elk jaar terug, en bij dezelfde inhoud kies je de goedkoopste. Tijd voor het achtste getal."
+   "tekst": "Level 8 is klaar. Er zijn drie soorten kosten, de jaarlijkse kost komt elk jaar terug, en bij dezelfde inhoud is de kost het grootste verschil. Tijd voor het achtste getal."
   }
  },
  "kraken": {
@@ -426,16 +375,6 @@
    ],
    "juist": 1,
    "uitleg": "3 / 50 = 6%. Een vaste kost weegt zwaar op een klein bedrag. Bij een aankoop van €300 is dezelfde €3 maar 1%."
-  },
-  "V4": {
-   "vraag": "In fonds A zitten vooral aandelen, in fonds B vooral obligaties. Welk fonds schommelt meestal het meest?",
-   "opties": [
-    "Fonds A, met vooral aandelen",
-    "Fonds B, met vooral obligaties",
-    "Allebei evenveel, want het zijn allebei fondsen"
-   ],
-   "juist": 0,
-   "uitleg": "Aandelen gaan meestal sterker op en neer dan obligaties. Hoe meer aandelen in het mandje, hoe meer het dus kan schommelen."
   },
   "V5": {
    "vraag": "Wat is belangrijker dan het bedrag waarmee je begint?",

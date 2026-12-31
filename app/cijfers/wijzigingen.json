@@ -163,6 +163,17 @@
    "level": 16,
    "onderdeel": "blok1",
    "wat": "Hefboom uitgelegd bij de risicoladder, met vraag"
+  },
+  {
+   "tijd": "2026-12-31T17:55:00+01:00",
+   "level": 8,
+   "wat": "Korter; ‘Beginnen met een klein bedrag’ is een eigen blokje, vraag V4 weg"
+  },
+  {
+   "tijd": "2026-12-31T17:55:00+01:00",
+   "level": 10,
+   "onderdeel": "blok3",
+   "wat": "Gemengde fondsen erbij, verhuisd uit level 8"
   }
  ]
 }
