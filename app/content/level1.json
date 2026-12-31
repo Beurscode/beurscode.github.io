@@ -60,7 +60,7 @@
           "coach": [
             {
               "id": "l1-b1-3",
-              "tekst": "Kijk naar de laatste vijf jaar in België. In 2022 stegen de prijzen met bijna 10 procent, het hoogste sinds de jaren zeventig. Wie de energiefactuur betaalde, merkte dat meteen. Daarna ging het trager, maar het bleef stijgen. Alles samen werd het leven in vijf jaar bijna een kwart duurder: wat begin 2021 30 euro kostte, kostte eind 2025 ongeveer 37 euro."
+              "tekst": "Kijk naar de laatste vijf jaar in België. In 2022 stegen de prijzen met bijna 10 procent, het hoogste sinds de jaren zeventig. Daarna ging het trager, maar het bleef stijgen. Alles samen werd het leven in vijf jaar bijna een kwart duurder: wat begin 2021 30 euro kostte, kostte eind 2025 ongeveer 37 euro."
             },
             {
               "id": "l1-b1-4",
@@ -129,7 +129,7 @@
             },
             {
               "id": "l1-b3-4",
-              "tekst": "Naast de spaarrekening bestaan er nog spaarvormen. Met een termijnrekening zet je geld vast voor een afgesproken tijd. Een spaarverzekering heet ook tak 21. Je spreekt telkens een rente af met de bank of de verzekeraar, en je krijgt je inleg terug. Met pensioensparen leg je geld opzij voor later. Dat kan als spaarvorm, of via een fonds."
+              "tekst": "Naast de spaarrekening bestaan er nog spaarvormen, zoals een termijnrekening of een spaarverzekering (tak 21). Je krijgt je inleg terug, met een afgesproken rente. Met pensioensparen leg je geld opzij voor later: als spaarvorm, of via een fonds."
             }
           ]
         },
@@ -160,12 +160,8 @@
               "tekst": "Beleggen is anders. Je steekt je geld in bedrijven, in leningen of in fondsen, en niemand kan je beloven wat dat later waard is. Je hebt kans op een hogere opbrengst, maar ook kans op verlies. Daar ligt de grens: sparen geeft zekerheid, beleggen niet."
             },
             {
-              "id": "l1-b3-3",
-              "tekst": "Geld dat je pas over vele jaren nodig hebt, is een ander verhaal. Daar kan beleggen interessant worden. Dat leggen we je later nog uit."
-            },
-            {
               "id": "l1-b3-v1",
-              "tekst": "Hoe sneller je het geld nodig hebt, hoe minder het mag schommelen. Wie over zes maanden een laptop wil kopen, belegt dat geld beter niet. Beleggingen, zoals aandelen, kunnen net dalen wanneer je het geld nodig hebt."
+              "tekst": "Stel: je wil over zes maanden een laptop kopen. Een belegging kan net dan lager staan. Dat geld hoort dus op een spaarrekening."
             }
           ]
         },
@@ -303,11 +299,11 @@
       "uitleg": "Als de rente hoger is dan de inflatie, groeit je koopkracht. Spaargeld verliest dus niet altijd waarde, maar het groeit wel traag."
     },
     "B4": {
-      "vraag": "Waarom laat je geld dat je lang niet nodig hebt beter niet gewoon als cash staan?",
+      "vraag": "Wat gebeurt er meestal met geld dat je heel lang als cash laat staan?",
       "opties": [
-        "Op een bankrekening mag geld maar een paar jaar blijven staan",
-        "Door inflatie verlies je met cash op termijn koopkracht",
-        "Een spaarrekening brengt meestal meer op dan de inflatie"
+        "Je kan er meer mee kopen, door de rente",
+        "Je kan er minder mee kopen, door de inflatie",
+        "Je kan er evenveel mee kopen, want het bedrag blijft gelijk"
       ],
       "juist": 1,
       "uitleg": "Spaargeld groeit traag. In België bleef het sinds 1900 gemiddeld net onder de inflatie, terwijl aandelen veel sneller groeiden."
