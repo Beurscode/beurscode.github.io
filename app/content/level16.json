@@ -88,12 +88,44 @@
       },
       {
        "id": "l16-b1-4-3",
-       "tekst": "Bitcoin krijgt 6 op 7, de hoogste score op onze ladder. Daar zijn de stijgingen en de dalingen het grootst. Producten met een hefboom, zoals turbo’s en opties, staan nog hoger: 7 op 7. Daarmee kan je snel je hele inleg verliezen. Hoe hoger de score, hoe meer je geld op en neer kan gaan.",
+       "tekst": "Bitcoin krijgt 6 op 7, de hoogste score op onze ladder. Daar zijn de stijgingen en de dalingen het grootst. Hoe hoger de score, hoe meer je geld op en neer kan gaan.",
        "wachtVoor": true
       },
       {
        "id": "l16-b1-5",
        "tekst": "De score kijkt vooral naar hoe sterk de prijs de voorbije jaren schommelde, en of de uitgever je kan terugbetalen. Ze kan veranderen als een belegging rustiger of wilder wordt. Een lage score betekent niet zonder risico: ook bij 1 op 7 kan je verliezen. En de score zegt niets over hoeveel je zal verdienen.",
+       "verdieping": true
+      }
+     ]
+    },
+    {
+     "visual": {
+      "type": "vergelijk",
+      "links": {
+       "icoon": "💶",
+       "titel": "Zonder hefboom",
+       "regels": [
+        "je legt € 100 in",
+        "bij +20%: € 120",
+        "bij −20%: € 80"
+       ]
+      },
+      "rechts": {
+       "icoon": "⚡",
+       "titel": "Hefboom van 5",
+       "regels": [
+        "je legt € 100 in",
+        "bij +20%: € 200",
+        "bij −20%: € 0"
+       ]
+      },
+      "titel": "Dezelfde koers, een ander resultaat",
+      "voetnoot": "Rekenvoorbeeld, zonder kosten. In een Nederlands onderzoek verloren ongeveer 68 op de 100 beleggers in turbo’s geld (AFM, 35.000 beleggers, 2017–2018)."
+     },
+     "coach": [
+      {
+       "id": "l16-b1-6",
+       "tekst": "Nog hoger dan bitcoin, bij 7 op 7, staan producten met een hefboom, zoals turbo’s en opties. Winst en verlies tellen daar veel zwaarder. Stel: met een hefboom van 5 beweegt jouw 100 euro mee als 500 euro. Stijgt de koers 20 procent, dan verdubbelt je geld. Daalt de koers 20 procent, dan ben je alles kwijt.",
        "verdieping": true
       }
      ]
@@ -103,7 +135,11 @@
     "B2",
     "B5",
     "B3",
-    "V1"
+    "V1",
+    "V5"
+   ],
+   "verdieping": [
+    "V5"
    ]
   },
   {
@@ -397,6 +433,16 @@
    ],
    "juist": 1,
    "uitleg": "Wie het geld pas over jaren nodig heeft, heeft tijd om dalingen uit te zitten. Je risicobereidheid kan ook veranderen naarmate je ouder wordt."
+  },
+  "V5": {
+   "vraag": "Waarom schommelt een turbo veel meer dan een gewoon aandeel?",
+   "opties": [
+    "Omdat je een turbo enkel ’s avonds kan verkopen",
+    "Omdat de hefboom elke stijging en daling vergroot",
+    "Omdat een turbo over honderden bedrijven tegelijk gaat"
+   ],
+   "juist": 1,
+   "uitleg": "Met een hefboom van 5 wordt een stijging van 2% ongeveer 10%, en een daling van 2% ook ongeveer 10%. Je geld gaat dus veel sterker op en neer, in de twee richtingen."
   }
  },
  "algemeen": {

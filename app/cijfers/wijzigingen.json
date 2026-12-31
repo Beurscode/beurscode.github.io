@@ -152,6 +152,17 @@
    "level": 13,
    "onderdeel": "simulatie",
    "wat": "Zes berichten in plaats van drie, met uitslag"
+  },
+  {
+   "tijd": "2026-12-31T17:42:00+01:00",
+   "level": 12,
+   "wat": "Korter en in vier blokjes; turbo’s naar level 16, vraag B4 weg"
+  },
+  {
+   "tijd": "2026-12-31T17:42:00+01:00",
+   "level": 16,
+   "onderdeel": "blok1",
+   "wat": "Hefboom uitgelegd bij de risicoladder, met vraag"
   }
  ]
 }
