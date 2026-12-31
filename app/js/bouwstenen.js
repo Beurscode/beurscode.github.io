@@ -153,6 +153,7 @@ function lijnen(spec) {
     svg.append(pd);
     return pd;
   });
+  reeksen.forEach((r, k) => { if (r.boven) paden[k].parentNode.append(paden[k]); }); // deze lijn ligt bovenop waar lijnen samenvallen
   (spec.xLabels || []).forEach((t, k, arr) => { // een label is tekst (gelijk verdeeld) of { tekst, positie } (0 tot 1)
     const pos = typeof t === 'object' ? t.positie : arr.length === 1 ? 0.5 : k / (arr.length - 1);
     const tx = s('text', { x: ml + pos * (W - ml - mr), y: H - 6, 'font-size': 10, fill: 'var(--zacht)',
@@ -226,7 +227,7 @@ function lijnen(spec) {
           if (i < r.p.length - 1) zicht.push(r.p[i] + (r.p[i + 1] - r.p[i]) * rest);
           return { r, zicht, m };
         });
-        zetSchaal(Math.max(...stukken.flatMap((st) => st.zicht)));
+        zetSchaal(Math.max(spec.schaalMin || 0, ...stukken.flatMap((st) => st.zicht)));
         if (f >= 1) { lo = loEind; hi = hiEind; }
         tekenRaster();
         stukken.forEach(({ r, zicht, m }, k) => {

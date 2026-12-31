@@ -84,9 +84,12 @@ C[2] = dict(
                      {'naam': 'enkelvoudige rente', 'punten': [100 + 7 * j for j in range(31)], 'kleur': 'grijs', 'stippel': True, 'eindLabel': '€ 310'}],
                      'xLabels': ['start', '15 jaar', '30 jaar']}},
              2: {0: {'type': 'lijnen', 'titel': 'Anna en Ben: allebei € 100 aan 7%', 'yAs': '€', 'series': [
-                     {'naam': 'Anna (start op 15)', 'punten': [round(100 * 1.07 ** (a - 15), 1) for a in range(15, 66)], 'eindLabel': '± € 2.950'},
-                     {'naam': 'Ben (start op 35)', 'punten': [0 if a < 35 else round(100 * 1.07 ** (a - 35), 1) for a in range(15, 66)], 'kleur': 'navy', 'eindLabel': '± € 760'}],
-                     'xLabels': ['15 jaar', '35', '65 jaar'], 'duur': 3000},
+                     {'naam': 'Anna (start op 15)', 'punten': [0 if a < 15 else round(100 * 1.07 ** (a - 15), 1) for a in range(66)], 'boven': True, 'eindLabel': '± € 2.950'},
+                     {'naam': 'Ben (start op 35)', 'punten': [0 if a < 35 else round(100 * 1.07 ** (a - 35), 1) for a in range(66)], 'kleur': 'navy', 'eindLabel': '± € 760'}],
+                     # Vanaf de geboorte: zo zie je wanneer elk van de twee begint. De y-as groeit mee, zodat ook de start zichtbaar is.
+                     'xLabels': [{'tekst': '0', 'positie': 0}, {'tekst': '15: Anna start', 'positie': round(15 / 65, 4)}, {'tekst': '35: Ben start', 'positie': round(35 / 65, 4)}, {'tekst': '65 jaar', 'positie': 1}],
+                     'waarden': [{'reeks': 0, 'positie': round(15 / 65, 4), 'tekst': ''}, {'reeks': 1, 'positie': round(35 / 65, 4), 'tekst': ''}],
+                     'meeschalen': True, 'schaalMin': 200, 'duur': 5000},
                  3: {'type': 'lijnen', 'titel': 'Elke maand € 50, vanaf je 15de', 'yAs': '€', 'series': [
                      {'naam': 'aandelen (7%)', 'punten': maand50(7), 'eindLabel': '± € 124.000'},
                      {'naam': 'obligaties (3%)', 'punten': maand50(3), 'kleur': 'navy', 'eindLabel': '± € 46.000', 'eindOnder': True},

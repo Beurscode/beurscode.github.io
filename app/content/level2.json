@@ -226,6 +226,21 @@
        {
         "naam": "Anna (start op 15)",
         "punten": [
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
          100.0,
          107.0,
          114.5,
@@ -278,11 +293,27 @@
          2753.0,
          2945.7
         ],
+        "boven": true,
         "eindLabel": "± € 2.950"
        },
        {
         "naam": "Ben (start op 35)",
         "punten": [
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
          0,
          0,
          0,
@@ -340,11 +371,38 @@
        }
       ],
       "xLabels": [
-       "15 jaar",
-       "35",
-       "65 jaar"
+       {
+        "tekst": "0",
+        "positie": 0
+       },
+       {
+        "tekst": "15: Anna start",
+        "positie": 0.2308
+       },
+       {
+        "tekst": "35: Ben start",
+        "positie": 0.5385
+       },
+       {
+        "tekst": "65 jaar",
+        "positie": 1
+       }
       ],
-      "duur": 3000
+      "waarden": [
+       {
+        "reeks": 0,
+        "positie": 0.2308,
+        "tekst": ""
+       },
+       {
+        "reeks": 1,
+        "positie": 0.5385,
+        "tekst": ""
+       }
+      ],
+      "meeschalen": true,
+      "schaalMin": 200,
+      "duur": 5000
      },
      "coach": [
       {
