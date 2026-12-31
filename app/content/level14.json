@@ -331,7 +331,7 @@
       },
       {
        "id": "l14-b3-3",
-       "tekst": "Let wel op vaste kosten per aankoop: 1 euro op 50 euro is 2 procent. Kijk dus wat elke aankoop kost, of beleg om de paar maanden een iets groter bedrag. Historisch bracht beginnen meestal meer op dan wachten op het perfecte moment."
+       "tekst": "Ook hier tellen de kosten per aankoop mee: 1 euro op 50 euro is 2 procent. Historisch bracht beginnen meestal meer op dan wachten op het perfecte moment."
       }
      ]
     },
@@ -466,11 +466,11 @@
  },
  "vragen": {
   "B1": {
-   "vraag": "De beurs zakt 30%. Wat doen veel beleggers, en wat is meestal verstandig?",
+   "vraag": "De beurs zakt 30%. Wat doen veel beleggers, en wat gebeurt er dan vaak?",
    "opties": [
-    "Velen kopen bij; verstandig is alles verkopen",
-    "Velen verkopen in paniek; verstandig is je plan volgen",
-    "Velen doen niets; verstandig is snel verkopen voor het nog verder zakt"
+    "Ze kopen bij, en de koers stijgt meteen weer",
+    "Ze verkopen in paniek, en missen het herstel",
+    "Ze verkopen op tijd, en stappen op het laagste punt weer in"
    ],
    "juist": 1,
    "uitleg": "Wie in paniek verkoopt, maakt een tijdelijke daling definitief en mist vaak het herstel."

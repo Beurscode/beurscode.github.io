@@ -312,7 +312,6 @@
     }
    ],
    "vragen": [
-    "B1",
     "B4",
     "V4"
    ]
@@ -354,16 +353,6 @@
   }
  },
  "vragen": {
-  "B1": {
-   "vraag": "Wat is het verstandigste als je beleggingen kiest?",
-   "opties": [
-    "Alles in de belegging die het laatste jaar het meest steeg",
-    "Breed spreiden, en enkel kopen wat je begrijpt",
-    "Alles in de belegging met het minste risico"
-   ],
-   "juist": 1,
-   "uitleg": "Kies wat je begrijpt en kan volhouden als het daalt. Spreiden maakt je minder afhankelijk van één belegging."
-  },
   "B2": {
    "vraag": "Zet deze beleggingen van weinig naar veel schommeling, zoals het meestal is.",
    "opties": [
