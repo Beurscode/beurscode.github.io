@@ -110,6 +110,30 @@
    "level": 8,
    "vraag": "V3",
    "wat": "Uitleg zonder raad"
+  },
+  {
+   "tijd": "2026-12-31T16:13:00+01:00",
+   "level": 2,
+   "onderdeel": "blok2",
+   "wat": "Zakgeld en studentenjob bij 50 euro per maand; tekst in twee stukken"
+  },
+  {
+   "tijd": "2026-12-31T16:13:00+01:00",
+   "level": 12,
+   "onderdeel": "blok2",
+   "wat": "Verzamelkaarten, sneakers en skins als voorbeeld van speculeren"
+  },
+  {
+   "tijd": "2026-12-31T16:13:00+01:00",
+   "level": 13,
+   "onderdeel": "blok2",
+   "wat": "Sociale media en bevestigingsdrang"
+  },
+  {
+   "tijd": "2026-12-31T16:13:00+01:00",
+   "level": 14,
+   "onderdeel": "blok2",
+   "wat": "FOMO via sociale media en de klasgroep"
   }
  ]
 }

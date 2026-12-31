@@ -429,7 +429,7 @@ CB = {
 
 # Lange stukken in delen, telkens met een rustpunt ('Verder'): bij welke zin een nieuw deel begint (0 = de eerste zin).
 # In het document blijft het één alinea; een stuk van meer dan 450 tekens zonder verdeling geeft een waarschuwing.
-DELEN = {'l4-b2-3': [2, 7], 'l5-b2-4': [3], 'l6-b2-3': [4], 'l6-b2-4': [3], 'l7-b2-3': [4, 7],
+DELEN = {'l2-b2-4': [3], 'l4-b2-3': [2, 7], 'l5-b2-4': [3], 'l6-b2-3': [4], 'l6-b2-4': [3], 'l7-b2-3': [4, 7],
          'l9-b2-5': [3], 'l11-b4-1': [2], 'l16-b1-4': [2, 5], 'l16-b2-4': [3], 'l101-b2-4': [4]}
 def verdeel(uit):
     for b in uit['blokjes']:

@@ -149,8 +149,9 @@ def _vragen(inhoud):
 
 def lees_kraken(md):
     start = md.index('## Teksten bij het ontcijferen') if '## Teksten bij het ontcijferen' in md else md.index('## Teksten bij het kraken')
+    eind = re.search(r'\n#{1,2} ', md[start + 3:])  # enkel deze ene tabel: genummerde tabellen in andere tabs tellen niet mee
     uit = {}
-    for regel in md[start:].split('\n'):
+    for regel in md[start:start + 3 + eind.start() if eind else None].split('\n'):
         m = re.match(r'\|\s*(\d+)\s*\|(.+)\|(.+)\|(.+)\|\s*$', regel)
         if not m: continue
         n = int(m.group(1)); geeft = m.group(2).strip()
