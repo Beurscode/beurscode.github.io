@@ -1,7 +1,7 @@
 {
 "bron": "ECB Data Portal, EXR.M.USD.EUR.SP00.E (dollar per euro, einde maand)",
 "url": "https://data-api.ecb.europa.eu/service/data/EXR/M.USD.EUR.SP00.E?format=csvdata&startPeriod=2004-12",
-"opgehaald": "2026-12-30",
+"opgehaald": "2026-12-31",
 "punten": [
 [
 "2004-12",
