@@ -128,6 +128,38 @@
               "tekst": "Spaargeld heeft een duidelijke rol: het is je buffer. Geld dat je binnenkort nodig hebt, hoort op een spaarrekening, want daar daalt het bedrag niet."
             },
             {
+              "id": "l1-b3-4",
+              "tekst": "Naast de spaarrekening bestaan er nog spaarvormen. Met een termijnrekening zet je geld vast voor een afgesproken tijd. Een spaarverzekering heet ook tak 21. Je spreekt telkens een rente af met de bank of de verzekeraar, en je krijgt je inleg terug. Met pensioensparen leg je geld opzij voor later. Dat kan als spaarvorm, of via een fonds."
+            }
+          ]
+        },
+        {
+          "visual": {
+            "type": "vergelijk",
+            "titel": "Waar ligt de grens?",
+            "links": {
+              "icoon": "🏦",
+              "titel": "Sparen",
+              "regels": [
+                "een afgesproken rente",
+                "je krijgt je inleg terug"
+              ]
+            },
+            "rechts": {
+              "icoon": "📈",
+              "titel": "Beleggen",
+              "regels": [
+                "niemand belooft hoeveel",
+                "kans op meer, maar ook op verlies"
+              ]
+            }
+          },
+          "coach": [
+            {
+              "id": "l1-b3-5",
+              "tekst": "Beleggen is anders. Je steekt je geld in bedrijven, in leningen of in fondsen, en niemand kan je beloven wat dat later waard is. Je hebt kans op een hogere opbrengst, maar ook kans op verlies. Daar ligt de grens: sparen geeft zekerheid, beleggen niet."
+            },
+            {
               "id": "l1-b3-3",
               "tekst": "Geld dat je pas over vele jaren nodig hebt, is een ander verhaal. Daar kan beleggen interessant worden. Dat leggen we je later nog uit."
             },
@@ -148,6 +180,7 @@
         }
       ],
       "vragen": [
+        "V5",
         "B5",
         "V2"
       ]
@@ -287,6 +320,16 @@
       ],
       "juist": 1,
       "uitleg": "Bij deflatie dalen de prijzen gemiddeld. Stijgen ze gewoon trager dan vorig jaar, dan is er nog altijd inflatie, alleen minder."
+    },
+    "V5": {
+      "vraag": "Wat is het grote verschil tussen sparen en beleggen?",
+      "opties": [
+        "Met beleggen verdien je altijd meer dan met sparen",
+        "Bij beleggen weet je niet hoeveel je terugkrijgt",
+        "Sparen is voor kinderen, beleggen voor volwassenen"
+      ],
+      "juist": 1,
+      "uitleg": "Bij een spaarvorm krijg je je inleg terug, met de afgesproken rente. Bij beleggen kan je meer verdienen, maar ook geld verliezen."
     }
   },
   "algemeen": {

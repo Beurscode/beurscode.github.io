@@ -137,13 +137,77 @@
        "tekst": "Iets kopen vooral omdat je hoopt dat de prijs stijgt, zonder winst van een bedrijf of rente erachter, noemen we speculeren. Dat kan veel opbrengen, maar je moet ook een groot verlies kunnen dragen. Daarom houden veel beleggers het bij een klein deel van hun geld, een deel dat ze kunnen missen. Zo blijft het effect van één sterke daling op het geheel beperkt."
       }
      ]
+    },
+    {
+     "visual": {
+      "type": "vergelijk",
+      "links": {
+       "icoon": "💶",
+       "titel": "Zonder hefboom",
+       "regels": [
+        "je legt € 100 in",
+        "bij +20%: € 120",
+        "bij −20%: € 80"
+       ]
+      },
+      "rechts": {
+       "icoon": "⚡",
+       "titel": "Hefboom van 5",
+       "regels": [
+        "je legt € 100 in",
+        "bij +20%: € 200",
+        "bij −20%: € 0"
+       ]
+      },
+      "titel": "Dezelfde koers, een ander resultaat",
+      "voetnoot": "Rekenvoorbeeld, zonder kosten."
+     },
+     "coach": [
+      {
+       "id": "l12-b2-5",
+       "tekst": "Online zie je soms iemand opscheppen over snelle winst, bijvoorbeeld met turbo’s. Zo’n product heeft een hefboom: winst en verlies tellen veel zwaarder. Stel: met een hefboom van 5 beweegt jouw 100 euro mee als 500 euro. Stijgt de koers 20 procent, dan verdubbelt je geld. Daalt de koers 20 procent, dan ben je alles kwijt.",
+       "verdieping": true
+      }
+     ]
+    },
+    {
+     "visual": {
+      "type": "raster",
+      "titel": "Turbo’s: ongeveer 68 op de 100 beleggers verloren geld",
+      "totaal": 100,
+      "kolommen": 20,
+      "aan": 68,
+      "kleur": "fout",
+      "legende": [
+       {
+        "kleur": "fout",
+        "tekst": "verloor geld"
+       },
+       {
+        "kleur": "zacht",
+        "tekst": "verloor geen geld"
+       }
+      ],
+      "voetnoot": "Bron: de Nederlandse toezichthouder AFM, 35.000 beleggers, juni 2017 tot juli 2018. Risicoscore van een turbo: 7 op 7."
+     },
+     "coach": [
+      {
+       "id": "l12-b2-6",
+       "tekst": "Turbo’s krijgen daarom de hoogste risicoscore: 7 op 7. In een Nederlands onderzoek bij 35.000 beleggers in turbo’s verloren ongeveer 68 op de 100 geld. Ze zijn bedoeld voor wie de beurs goed kent, niet voor wie begint met beleggen.",
+       "verdieping": true
+      }
+     ]
     }
    ],
    "vragen": [
     "B1",
     "V3",
     "B4",
-    "V2"
+    "V2",
+    "V5"
+   ],
+   "verdieping": [
+    "V5"
    ]
   },
   {
@@ -261,6 +325,16 @@
    ],
    "juist": 2,
    "uitleg": "Je hoeft zelf geen bitcoin te bewaren. Je bezit een recht dat de prijs volgt, meestal gedekt door echte bitcoin bij een bewaarder, met de kosten en het risico van de uitgever."
+  },
+  "V5": {
+   "vraag": "Waarom schommelt een turbo veel meer dan een gewoon aandeel?",
+   "opties": [
+    "Omdat je een turbo enkel ’s avonds kan verkopen",
+    "Omdat de hefboom elke stijging en daling vergroot",
+    "Omdat een turbo over honderden bedrijven tegelijk gaat"
+   ],
+   "juist": 1,
+   "uitleg": "Met een hefboom van 5 wordt een stijging van 2% ongeveer 10%, en een daling van 2% ook ongeveer 10%. Je geld gaat dus veel sterker op en neer, in de twee richtingen."
   },
   "V2": {
    "vraag": "Bitcoin verdubbelde vorig jaar. Je vriend wil er al zijn spaargeld in steken. Wat is het grootste risico?",

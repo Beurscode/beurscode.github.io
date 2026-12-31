@@ -91,6 +91,38 @@
     },
     {
      "visual": {
+      "type": "kaarten",
+      "items": [
+       {
+        "icoon": "🏠",
+        "titel": "Huizen",
+        "tekst": "om in te wonen"
+       },
+       {
+        "icoon": "🏬",
+        "titel": "Winkels",
+        "tekst": "verhuurd aan een zaak"
+       },
+       {
+        "icoon": "🏢",
+        "titel": "Kantoren",
+        "tekst": "verhuurd aan bedrijven"
+       }
+      ],
+      "titel": "Vastgoed via de beurs",
+      "opeenvolgend": true,
+      "voetnoot": "Een bedrijf op de beurs koopt en verhuurt de gebouwen. Jij koopt een aandeel van dat bedrijf."
+     },
+     "coach": [
+      {
+       "id": "l3-b1-4",
+       "tekst": "Ook in vastgoed kan je beleggen via de beurs. Vastgoed zijn gebouwen, zoals huizen, winkels en kantoren. Sommige bedrijven op de beurs kopen gebouwen en verhuren ze. Koop je een aandeel van zo’n bedrijf, dan beleg je mee in vastgoed, zonder zelf een gebouw te kopen. Ook zo’n aandeel kan meer of minder waard worden.",
+       "verdieping": true
+      }
+     ]
+    },
+    {
+     "visual": {
       "type": "pizza",
       "titel": "Twee even grote pizza’s van € 16",
       "links": {
@@ -107,7 +139,7 @@
      },
      "coach": [
       {
-       "id": "l3-b1-4",
+       "id": "l3-b1-5",
        "tekst": "Let op: de prijs van één aandeel kan je niet vergelijken tussen bedrijven. Snij je een pizza in 8 stukken, dan is elk stuk groot. Snij je dezelfde pizza in 80 stukken, dan is elk stuk klein, en dus goedkoper. Toch krijg je voor je geld evenveel pizza. Bij aandelen is het net zo: je moet weten hoe groot jouw stuk van het hele bedrijf is."
       }
      ]
@@ -115,7 +147,11 @@
    ],
    "vragen": [
     "B1",
-    "B5"
+    "B5",
+    "V5"
+   ],
+   "verdieping": [
+    "V5"
    ]
   },
   {
@@ -396,6 +432,16 @@
    ],
    "juist": 2,
    "uitleg": "Bij sparen is je bedrag stabiel maar groeit het traag. Bij beleggen draag je risico in ruil voor een hoger verwacht rendement op lange termijn."
+  },
+  "V5": {
+   "vraag": "Kan je in vastgoed beleggen zonder zelf een huis te kopen?",
+   "opties": [
+    "Nee, je moet altijd zelf een gebouw kopen",
+    "Ja, met een aandeel van een bedrijf dat gebouwen verhuurt",
+    "Ja, door je geld op een spaarrekening te zetten"
+   ],
+   "juist": 1,
+   "uitleg": "Sommige bedrijven op de beurs kopen en verhuren gebouwen. Met een aandeel bezit je een klein stukje van zo’n bedrijf."
   }
  },
  "algemeen": {

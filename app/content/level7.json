@@ -124,7 +124,6 @@
    "vragen": [
     "B1",
     "B4",
-    "B5",
     "V4"
    ]
   },
@@ -439,6 +438,43 @@
     },
     {
      "visual": {
+      "type": "kaarten",
+      "items": [
+       {
+        "icoon": "🌱",
+        "titel": "Milieu",
+        "tekst": "hoeveel vervuilt het bedrijf?"
+       },
+       {
+        "icoon": "👥",
+        "titel": "Maatschappij",
+        "tekst": "hoe behandelt het zijn werknemers?"
+       },
+       {
+        "icoon": "⚖️",
+        "titel": "Goed bestuur",
+        "tekst": "wordt het eerlijk geleid?"
+       }
+      ],
+      "titel": "Waar kijkt ESG naar?",
+      "kolommen": 1,
+      "opeenvolgend": true
+     },
+     "coach": [
+      {
+       "id": "l7-b3-3",
+       "tekst": "Sommige fondsen en ETF’s letten ook op ESG. Dat zijn de eerste letters van de Engelse woorden voor milieu, maatschappij en goed bestuur. ESG bekijkt bijvoorbeeld hoeveel een bedrijf vervuilt, hoe het zijn werknemers behandelt en of het eerlijk bestuurd wordt.",
+       "verdieping": true
+      },
+      {
+       "id": "l7-b3-4",
+       "tekst": "Waarom bestaat dat? Veel beleggers willen niet alleen weten wat een bedrijf opbrengt, maar ook hoe het zijn geld verdient. In België vindt 60 procent van de beleggers duurzaamheid belangrijk. Wil je ethisch beleggen, dus volgens wat jij juist vindt, dan kan ESG een leidraad zijn.",
+       "verdieping": true
+      }
+     ]
+    },
+    {
+     "visual": {
       "type": "vergelijk",
       "links": {
        "icoon": "💵⬇️",
@@ -458,12 +494,12 @@
      },
      "coach": [
       {
-       "id": "l7-b3-3",
+       "id": "l7-b3-5",
        "tekst": "De meeste bedrijven in de wereldaandelen-ETF rekenen in dollar. Jij rekent in euro. Daalt de dollar tegenover de euro, dan is de ETF in euro minder waard, ook als de aandelen zelf niet bewegen. Stijgt de dollar, dan stijgt de ETF in euro mee. Dat effect zie je van jaar tot jaar.",
        "verdieping": true
       },
       {
-       "id": "l7-b3-4",
+       "id": "l7-b3-6",
        "tekst": "Bij de obligatie-ETF is dat anders. Die is ‘afgedekt naar de euro’: het effect van de wisselkoers wordt grotendeels weggewerkt, tegen een kleine kost. Obligaties schommelen weinig. Zonder afdekking zou de wisselkoers die kleine schommeling overstemmen.",
        "verdieping": true
       }
@@ -472,10 +508,12 @@
    ],
    "vragen": [
     "B6",
+    "V5",
     "V2",
     "V3"
    ],
    "verdieping": [
+    "V5",
     "V2",
     "V3"
    ]
@@ -557,16 +595,6 @@
    "juist": 2,
    "uitleg": "De wereldaandelen-ETF IMIE volgt bijna 50 landen, ontwikkelde landen en groeilanden, met grote, middelgrote en kleine bedrijven."
   },
-  "B5": {
-   "vraag": "Welke index volgt de wereldaandelen-ETF IMIE?",
-   "opties": [
-    "De Nasdaq-100-index",
-    "MSCI ACWI IMI: bedrijven van groot tot klein, uit ontwikkelde landen en groeilanden",
-    "MSCI World: enkel grote bedrijven uit ontwikkelde landen"
-   ],
-   "juist": 1,
-   "uitleg": "De meeste ETF’s volgen een index, een lijst van bedrijven of obligaties met hun gewicht. IMIE volgt de MSCI ACWI IMI, met ongeveer 8.000 bedrijven. IWDA volgt de MSCI World, zonder groeilanden en zonder kleine bedrijven."
-  },
   "B6": {
    "vraag": "Volgt een belegging in goud een index?",
    "opties": [
@@ -616,6 +644,16 @@
    ],
    "juist": 0,
    "uitleg": "Opkomende markten schommelden historisch meestal sterker en kenden grotere dalingen. Meer landen betekent dus niet automatisch minder schommeling."
+  },
+  "V5": {
+   "vraag": "Waarvoor kan ESG een belegger helpen?",
+   "opties": [
+    "Om te voorspellen welke koers het snelst stijgt",
+    "Om minder belasting te betalen op zijn winst",
+    "Om te zien hoe een bedrijf omgaat met milieu en mensen"
+   ],
+   "juist": 2,
+   "uitleg": "ESG kijkt naar milieu, maatschappij en goed bestuur. Het helpt je kiezen volgens wat jij belangrijk vindt. Het zegt niet of een koers zal stijgen."
   }
  },
  "algemeen": {

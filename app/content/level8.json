@@ -142,7 +142,7 @@
        "titel": "Fonds via de bank",
        "regels": [
         "instapkost, bv. 2%",
-        "jaarlijks vaak 1,5 à 2%"
+        "jaarlijks meestal 1 à 2%"
        ]
       },
       "rechts": {
@@ -159,20 +159,68 @@
      "coach": [
       {
        "id": "l8-b3-1",
-       "tekst": "Je kan op twee manieren beleggen. Via je bank koop je meestal fondsen van die bank. Daar betaal je vaak een instapkost bij elke aankoop, en elk jaar 1,5 tot 2 procent. Zelf via een broker koop je bijvoorbeeld een brede ETF. Die kost vaak 0,1 tot 0,3 procent per jaar, plus een kleine kost per aankoop. Het verschil is vaak 1 procent of meer, elk jaar opnieuw."
+       "tekst": "Je kan op twee manieren beleggen. Via je bank koop je meestal fondsen van die bank. Daar betaal je vaak een instapkost bij elke aankoop, en meestal 1 tot 2 procent per jaar. Zelf via een broker koop je bijvoorbeeld een brede ETF. Die kost vaak 0,1 tot 0,3 procent per jaar, plus een kleine kost per aankoop. Het verschil is vaak 1 procent of meer, elk jaar opnieuw."
       },
       {
        "id": "l8-b3-2",
        "tekst": "Waarom kost een bankfonds meer? Vaak kiest een beheerder zelf welke aandelen erin komen, en de bank geeft advies en service. Dat werk kost geld. Of dat extra werk zich gemiddeld terugbetaalt, bekijken we later."
+      }
+     ]
+    },
+    {
+     "visual": {
+      "type": "vergelijk",
+      "links": {
+       "icoon": "📈",
+       "titel": "Vooral aandelen",
+       "regels": [
+        "schommelt meer",
+        "kans op meer opbrengst"
+       ]
       },
+      "rechts": {
+       "icoon": "📄",
+       "titel": "Vooral obligaties",
+       "regels": [
+        "schommelt minder",
+        "meestal minder opbrengst"
+       ]
+      },
+      "titel": "Een gemengd fonds: wat zit erin?"
+     },
+     "coach": [
       {
        "id": "l8-b3-3",
+       "tekst": "Banken verkopen vaak gemengde fondsen: aandelen en obligaties samen in één mandje. Zo’n fonds spreidt het risico dus al in zichzelf: dalen de aandelen, dan dalen de obligaties niet altijd mee. Hoe meer aandelen erin zitten, hoe sterker de waarde op en neer kan gaan.",
+       "verdieping": true
+      }
+     ]
+    },
+    {
+     "visual": {
+      "type": "kaarten",
+      "items": [
+       {
+        "icoon": "🏦",
+        "titel": "Via de bank",
+        "tekst": "advies en service, meestal hogere kosten"
+       },
+       {
+        "icoon": "💻",
+        "titel": "Zelf via een broker",
+        "tekst": "je doet het werk zelf, meestal lagere kosten"
+       }
+      ],
+      "titel": "Twee manieren om te beleggen"
+     },
+     "coach": [
+      {
+       "id": "l8-b3-4",
        "tekst": "Zelf beleggen via een broker kost meestal minder. Maar dan doe je het werk zelf: je kiest, je koopt, en je houdt je aan je plan, ook als de beurs daalt."
       },
       {
-       "id": "l8-b3-4",
-       "tekst": "Elk fonds en elke ETF heeft een essentiële-informatiedocument, kort EID (in het Engels KID). Daarin staan de kosten en de risicoscore van 1 tot 7. Vraag het op of zoek het op voor je koopt, of je nu via een bank of een broker belegt.",
-       "verdieping": true
+       "id": "l8-b3-5",
+       "tekst": "Elk fonds en elke ETF heeft een essentiële-informatiedocument, kort EID (in het Engels KID). Daarin staan de kosten en de risicoscore van 1 tot 7. Vraag het op of zoek het op voor je koopt, of je nu via een bank of een broker belegt."
       }
      ]
     },
@@ -195,7 +243,7 @@
      },
      "coach": [
       {
-       "id": "l8-b3-5",
+       "id": "l8-b3-6",
        "tekst": "Let ook op vaste kosten bij kleine bedragen. Betaal je 3 euro om voor 50 euro te kopen, dan gaat 6 procent meteen naar kosten. Bij een aankoop van 300 euro is diezelfde 3 euro 1 procent. Daarom kopen veel beleggers minder vaak, met grotere bedragen."
       }
      ]
@@ -203,7 +251,11 @@
    ],
    "vragen": [
     "B4",
-    "V3"
+    "V3",
+    "V4"
+   ],
+   "verdieping": [
+    "V4"
    ]
   }
  ],
@@ -277,7 +329,7 @@
     "Bankfondsen beleggen vaak riskanter, en dat kost meer"
    ],
    "juist": 0,
-   "uitleg": "Bankfondsen kosten vaak 1,5 à 2% per jaar, soms met een instapkost. Een brede ETF kost vaak 0,1 à 0,3% per jaar. Zelf doen is goedkoper, als je weet wat je doet en je aan je plan houdt. Die discipline moet je dan wel zelf opbrengen."
+   "uitleg": "Bankfondsen kosten meestal 1 à 2% per jaar, soms met een instapkost. Een brede ETF kost vaak 0,1 à 0,3% per jaar. Zelf doen is goedkoper, als je weet wat je doet en je aan je plan houdt. Die discipline moet je dan wel zelf opbrengen."
   },
   "V1": {
    "vraag": "Je belegt €10.000 voor 30 jaar, aan 7% per jaar vóór kosten. Twee fondsen met dezelfde inhoud: het ene kost 0,2% per jaar, het andere 1,8%. Hoeveel scheelt het op het einde, ongeveer?",
@@ -298,6 +350,16 @@
    ],
    "juist": 1,
    "uitleg": "3 / 50 = 6%. Bij kleine bedragen wegen vaste kosten zwaar; beter minder vaak en grotere bedragen."
+  },
+  "V4": {
+   "vraag": "In fonds A zitten vooral aandelen, in fonds B vooral obligaties. Welk fonds schommelt meestal het meest?",
+   "opties": [
+    "Fonds A, met vooral aandelen",
+    "Fonds B, met vooral obligaties",
+    "Allebei evenveel, want het zijn allebei fondsen"
+   ],
+   "juist": 0,
+   "uitleg": "Aandelen gaan meestal sterker op en neer dan obligaties. Hoe meer aandelen in het mandje, hoe meer het dus kan schommelen."
   }
  },
  "algemeen": {

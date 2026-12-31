@@ -50,6 +50,42 @@
    "level": 4,
    "onderdeel": "blok2",
    "wat": "Koersbord met kopers en verkopers"
+  },
+  {
+   "tijd": "2026-12-31T14:50:00+01:00",
+   "level": 1,
+   "onderdeel": "blok3",
+   "wat": "Spaarvormen en het verschil tussen sparen en beleggen, met vraag"
+  },
+  {
+   "tijd": "2026-12-31T14:50:00+01:00",
+   "level": 3,
+   "onderdeel": "blok1",
+   "wat": "Vastgoed via de beurs, met vraag"
+  },
+  {
+   "tijd": "2026-12-31T14:50:00+01:00",
+   "level": 7,
+   "onderdeel": "blok3",
+   "wat": "ESG uitgelegd, met vraag; vraag over de index van IMIE weg"
+  },
+  {
+   "tijd": "2026-12-31T14:50:00+01:00",
+   "level": 8,
+   "onderdeel": "blok3",
+   "wat": "Gemengde fondsen, met vraag; kosten bankfonds 1 à 2%"
+  },
+  {
+   "tijd": "2026-12-31T14:50:00+01:00",
+   "level": 12,
+   "onderdeel": "blok2",
+   "wat": "Turbo’s en hefboom, met vraag"
+  },
+  {
+   "tijd": "2026-12-31T14:50:00+01:00",
+   "level": 16,
+   "onderdeel": "blok1",
+   "wat": "Turbo’s en opties 7 op 7 op de risicoladder"
   }
  ]
 }
