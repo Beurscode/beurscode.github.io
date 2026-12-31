@@ -207,6 +207,9 @@ C[7] = dict(
                  4: vergelijk(('💵⬇️', 'De dollar daalt', ['de ETF is in euro minder waard']), ('💵⬆️', 'De dollar stijgt', ['de ETF is in euro meer waard']), 'Dollar en euro')}},
     sim=dict(type='wereldkaart', sleutels={'Coach bij de start': 'start', 'Coach na de opdrachten': 'na'}),
     fixes=[])
+# Beginnen met beleggen: er komt telkens een kaartje bij als de begeleider erover vertelt
+BEGIN = [('📅', 'Beleggingsplan', 'elke maand een vast bedrag, vanaf 25 euro of minder'), ('🧾', 'Kosten', 'per aankoop, per maand of verwerkt in het fonds'),
+         ('🐷', 'Spaarbuffer', 'eerst spaargeld achter de hand')]
 C[8] = dict(
     start=emoji('🍰', 'Telkens een klein hapje', 'Kosten komen elk jaar terug.'), badge='🔍',
     beelden={1: {0: lijst('Aankoop van € 300 in een ETF', [('Transactiekost → broker', '€ 1,00'), ('Beurstaks → overheid', '€ 0,36'), ('Jaarlijkse kost (TER) → beheerder', '± € 0,60 per jaar')],
@@ -219,7 +222,10 @@ C[8] = dict(
                               'Twee manieren om te beleggen'),
                  2: vergelijk(('📈', 'Vooral aandelen', ['schommelt meer', 'kans op meer opbrengst']), ('📄', 'Vooral obligaties', ['schommelt minder', 'meestal minder opbrengst']), 'Een gemengd fonds: wat zit erin?'),
                  3: kaarten([('🏦', 'Via de bank', 'advies en service, meestal hogere kosten'), ('💻', 'Zelf via een broker', 'je doet het werk zelf, meestal lagere kosten')], 'Twee manieren om te beleggen'),
-                 5: kaarten([('🧮', '€ 3 op € 50', '6% gaat meteen naar kosten'), ('🧮', '€ 3 op € 300', '1% gaat naar kosten')], 'Vaste kosten bij kleine bedragen')}},
+                 5: kaarten([('🧮', '€ 3 op € 50', '6% gaat meteen naar kosten'), ('🧮', '€ 3 op € 300', '1% gaat naar kosten')], 'Vaste kosten bij kleine bedragen'),
+                 6: kaarten(BEGIN[:1], 'Beginnen met beleggen') | {'rijen': True},
+                 7: kaarten(BEGIN[:2], 'Beginnen met beleggen') | {'rijen': True},
+                 8: kaarten(BEGIN, 'Beginnen met beleggen') | {'rijen': True}}},
     sim=dict(type='kostenschuif', sleutels={'Coach bij de start': 'start', 'Coach na de opdracht': 'na'}),
     fixes=[])
 C[9] = dict(

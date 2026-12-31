@@ -247,11 +247,87 @@
        "tekst": "Let ook op vaste kosten bij kleine bedragen. Betaal je 3 euro om voor 50 euro te kopen, dan gaat 6 procent meteen naar kosten. Bij een aankoop van 300 euro is diezelfde 3 euro 1 procent. Daarom kopen veel beleggers minder vaak, met grotere bedragen."
       }
      ]
+    },
+    {
+     "visual": {
+      "type": "kaarten",
+      "items": [
+       {
+        "icoon": "📅",
+        "titel": "Beleggingsplan",
+        "tekst": "elke maand een vast bedrag, vanaf 25 euro of minder"
+       }
+      ],
+      "titel": "Beginnen met beleggen",
+      "rijen": true
+     },
+     "coach": [
+      {
+       "id": "l8-b3-7",
+       "tekst": "Hoeveel geld heb je nodig om te beginnen? Minder dan veel mensen denken. Met een beleggingsplan kan je al starten met 25 euro per maand, en soms met minder. Er gaat dan elke maand automatisch een vast bedrag naar een fonds of een ETF. Bij losse aandelen is dat anders: daar hangt het af van de koers van het aandeel."
+      }
+     ]
+    },
+    {
+     "visual": {
+      "type": "kaarten",
+      "items": [
+       {
+        "icoon": "📅",
+        "titel": "Beleggingsplan",
+        "tekst": "elke maand een vast bedrag, vanaf 25 euro of minder"
+       },
+       {
+        "icoon": "🧾",
+        "titel": "Kosten",
+        "tekst": "per aankoop, per maand of verwerkt in het fonds"
+       }
+      ],
+      "titel": "Beginnen met beleggen",
+      "rijen": true
+     },
+     "coach": [
+      {
+       "id": "l8-b3-8",
+       "tekst": "Kosten zijn er altijd, maar niet overal op dezelfde manier: per aankoop, per maand, of verwerkt in het fonds. Een vaste kost weegt zwaarder op een klein bedrag. Daarom vergelijken veel beleggers eerst de kosten en de voorwaarden, en niet enkel het startbedrag."
+      }
+     ]
+    },
+    {
+     "visual": {
+      "type": "kaarten",
+      "items": [
+       {
+        "icoon": "📅",
+        "titel": "Beleggingsplan",
+        "tekst": "elke maand een vast bedrag, vanaf 25 euro of minder"
+       },
+       {
+        "icoon": "🧾",
+        "titel": "Kosten",
+        "tekst": "per aankoop, per maand of verwerkt in het fonds"
+       },
+       {
+        "icoon": "🐷",
+        "titel": "Spaarbuffer",
+        "tekst": "eerst spaargeld achter de hand"
+       }
+      ],
+      "titel": "Beginnen met beleggen",
+      "rijen": true
+     },
+     "coach": [
+      {
+       "id": "l8-b3-9",
+       "tekst": "Belangrijker dan het startbedrag is welk geld je belegt: geld dat je op korte termijn niet nodig hebt. Daarom hou je eerst een spaarbuffer achter de hand, spaargeld voor onverwachte kosten. Zo hoef je niet te verkopen op een moment dat de koers lager staat."
+      }
+     ]
     }
    ],
    "vragen": [
     "B4",
     "V3",
+    "V5",
     "V4"
    ],
    "verdieping": [
@@ -349,7 +425,7 @@
     "Het maakt niet uit: kosten zijn altijd een vast percentage"
    ],
    "juist": 1,
-   "uitleg": "3 / 50 = 6%. Bij kleine bedragen wegen vaste kosten zwaar; beter minder vaak en grotere bedragen."
+   "uitleg": "3 / 50 = 6%. Een vaste kost weegt zwaar op een klein bedrag. Bij een aankoop van €300 is dezelfde €3 maar 1%."
   },
   "V4": {
    "vraag": "In fonds A zitten vooral aandelen, in fonds B vooral obligaties. Welk fonds schommelt meestal het meest?",
@@ -360,6 +436,16 @@
    ],
    "juist": 0,
    "uitleg": "Aandelen gaan meestal sterker op en neer dan obligaties. Hoe meer aandelen in het mandje, hoe meer het dus kan schommelen."
+  },
+  "V5": {
+   "vraag": "Wat is belangrijker dan het bedrag waarmee je begint?",
+   "opties": [
+    "Dat je elke maand een ander fonds kiest",
+    "Dat je het geld niet snel nodig hebt",
+    "Dat je begint op de dag met de laagste koers"
+   ],
+   "juist": 1,
+   "uitleg": "Heb je het geld snel nodig, dan moet je misschien verkopen op een moment dat de koers lager staat. Met een spaarbuffer kan je je belegging laten staan. De laagste koers kent niemand op voorhand."
   }
  },
  "algemeen": {
