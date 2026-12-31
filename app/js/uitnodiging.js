@@ -26,8 +26,15 @@ const contact = () => VERANTWOORDELIJKE.email
 export async function uitnodigingScherm(code, opties) {
   toon(h('main', { class: 'scherm' }, h('p', { class: 'zacht' }, 'Even geduld…')));
   let info = null;
-  try { info = await data.uitnodigingInfo(code); } catch { info = null; }
+  try { info = await data.uitnodigingInfo(code); } catch {
+    return toon(h('main', { class: 'scherm' }, logo(),
+      kaart('Geen verbinding', p('De namen konden niet geladen worden. Kijk of je internet hebt en probeer opnieuw.')),
+      h('div', { class: 'duw-onder' }, h('button', { class: 'knop', onclick: () => uitnodigingScherm(code, opties) }, 'Opnieuw proberen'),
+        h('button', { class: 'linkknop', type: 'button', onclick: opties.naarLogin }, 'Inloggen met e-mailadres'))));
+  }
   const kinderen = info?.kinderen || [];
+  // Vanzelf geopend op een toestel dat de link al kende: zonder namen heeft dit scherm geen zin.
+  if (opties.vanzelf && !kinderen.length) return opties.naarLogin();
   if (!info || (!info.geldig && !kinderen.length)) {
     return toon(h('main', { class: 'scherm' }, logo(),
       kaart('Deze link werkt niet (meer)', p(info ? 'Deze gezinslink is verlopen. Vraag een nieuwe link aan de beheerder.' : 'Deze gezinslink bestaat niet of is ingetrokken. Vraag een nieuwe link aan de beheerder.')),
@@ -45,6 +52,7 @@ export async function uitnodigingScherm(code, opties) {
     plaats ? h('button', { class: 'linkknop', onclick: () => kindToevoegen(code, info, opties, false) }, `Nog een kind toevoegen (nog ${info.max_kinderen - aantalKinderen})`)
       : h('p', { class: 'klein', style: { margin: 0 } }, info.geldig ? `Met deze link spelen al ${info.max_kinderen} kinderen mee.` : 'Nieuwe kinderen toevoegen kan niet meer: deze link is verlopen. Inloggen blijft wel werken.'),
     info.geldig && !ouderSpeelt ? h('button', { class: 'linkknop', onclick: () => ouderToevoegen(code, info, opties) }, 'Zelf ook meespelen als ouder') : null,
+    opties.huidige ? null : h('button', { class: 'linkknop', type: 'button', onclick: opties.naarLogin }, 'Inloggen met e-mailadres'),
     h('div', { class: 'duw-onder', style: { display: 'flex', justifyContent: 'center', gap: '18px' } },
       h('button', { class: 'linkknop', type: 'button', onclick: () => overVenster() }, 'Over Beurscode'),
       h('button', { class: 'linkknop', type: 'button', onclick: () => privacyVenster() }, 'Privacy'))));

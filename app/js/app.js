@@ -61,6 +61,18 @@ const gekraakt = () => st.code.filter((c) => c.gekraakt).length;
 // ---------------------------------------------------------------------------
 // Inloggen
 // ---------------------------------------------------------------------------
+// Kent dit toestel de gezinslink al, dan meteen de namen: een kind heeft een eigen login en kan niet met zijn gewone e-mailadres inloggen.
+const inlogStart = () => (gezinscode() ? openGezinslink(gezinscode(), true) : loginScherm());
+function geenVerbindingScherm() { meting.scherm('geen_verbinding');
+  const opnieuw = () => location.reload();
+  window.addEventListener('online', opnieuw, { once: true }); data.bijAangemeld(opnieuw);
+  toon(h('main', { class: 'scherm' },
+    h('div', { style: { display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '10px', paddingTop: '24px' } },
+      h('img', { src: 'img/logo.webp', alt: '', style: { width: '96px', height: '96px', borderRadius: '24px' } }), h('h1', {}, 'Geen verbinding')),
+    h('p', { style: { textAlign: 'center' } }, 'Je bent nog ingelogd, maar Beurscode krijgt geen verbinding. Kijk of je internet hebt en probeer opnieuw.'),
+    h('div', { class: 'duw-onder' }, h('button', { class: 'knop', onclick: opnieuw }, 'Opnieuw proberen'),
+      h('button', { class: 'linkknop', type: 'button', onclick: inlogStart }, 'Toch opnieuw inloggen'))));
+}
 function loginScherm(fout = '') { meting.scherm('login');
   const email = h('input', { id: 'email', type: 'email', autocomplete: 'username', inputmode: 'email', required: true });
   const ww = h('input', { id: 'ww', type: 'password', autocomplete: 'current-password', required: true });
@@ -73,7 +85,8 @@ function loginScherm(fout = '') { meting.scherm('login');
       st.gebruiker = await data.inloggen(email.value, ww.value);
       await start();
     } catch (err) {
-      melding.textContent = err.message; knop.disabled = false; knop.textContent = 'Inloggen';
+      melding.textContent = err.message + (/klopt niet/.test(err.message) ? ` Speel je met een gezinslink? Tik dan op ‘${gezinscode() ? 'Kies je naam' : 'Ik heb een gezinslink'}’.` : '');
+      knop.disabled = false; knop.textContent = 'Inloggen';
     }
   } },
   h('div', { style: { display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '10px', paddingTop: '24px' } },
@@ -90,9 +103,9 @@ function loginScherm(fout = '') { meting.scherm('login');
 }
 
 // Inloggen met de gezinslink: naam kiezen en wachtwoord invullen.
-function openGezinslink(code) { meting.scherm('uitnodiging');
+function openGezinslink(code, vanzelf = false) { meting.scherm('uitnodiging');
   return uitnodigingScherm(code, {
-    huidige: !!st.gebruiker,
+    huidige: !!st.gebruiker, vanzelf,
     naarLogin: () => { history.replaceState(null, '', location.pathname); st.gebruiker ? start() : loginScherm(); },
     naAccount: (u) => { st.gebruiker = u; start(); },
   });
@@ -418,7 +431,7 @@ function ik() { meting.scherm('ik');
     p.kaartje?.kaart ? h('button', { class: 'knop tweede', onclick: () => { meting.knop('ik_kaartje'); toonKaartje(p.kaartje, st.gebruiker.id, ik, 'Terug'); } }, 'Je kaartje opnieuw lezen') : null,
     p.rol === 'beheerder' ? h('button', { class: 'knop tweede', onclick: beheer }, 'Beheer') : null,
     h('button', { class: 'knop tweede', onclick: () => bevestig('Uitloggen?', 'Om weer verder te spelen, heb je je wachtwoord nodig. Je voortgang blijft bewaard.', 'Uitloggen',
-      async () => { meting.knop('uitloggen'); await data.uitloggen(); st.gebruiker = null; loginScherm(); }) }, 'Uitloggen'),
+      async () => { meting.knop('uitloggen'); await data.uitloggen(); st.gebruiker = null; inlogStart(); }) }, 'Uitloggen'),
     h('div', { style: { display: 'flex', justifyContent: 'center', gap: '18px' } },
       h('button', { class: 'linkknop', onclick: () => { meting.knop('over'); overVenster(); } }, 'Over Beurscode'),
       h('button', { class: 'linkknop', onclick: () => { meting.knop('privacy'); privacyVenster(); } }, 'Privacy')),
@@ -546,7 +559,7 @@ async function start() {
     meting.scherm('fout-profiel'); meting.fout('db', { bericht: `profiel laden: ${String(err?.message || err).slice(0, 160)}` });
     toon(h('main', { class: 'scherm' }, h('h2', {}, 'Er liep iets mis'), h('p', {}, err.message),
       h('div', { class: 'duw-onder' }, h('button', { class: 'knop', onclick: () => location.reload() }, 'Opnieuw proberen'),
-        h('button', { class: 'knop tweede', onclick: async () => { await data.uitloggen(); loginScherm(); } }, 'Uitloggen'))));
+        h('button', { class: 'knop tweede', onclick: async () => { await data.uitloggen(); st.gebruiker = null; inlogStart(); } }, 'Uitloggen'))));
     return;
   }
   data.wachtrijLegen();
@@ -633,9 +646,11 @@ async function opstart() {
   const meldFout = (bericht, bron) => { if (fouten++ < 5) data.meld('fout', { waarde: { bericht: String(bericht || '').slice(0, 300), bron: String(bron || '').slice(0, 120), pagina: location.pathname } }); };
   window.addEventListener('error', (e) => meldFout(e.message, `${(e.filename || '').split('/').pop()}:${e.lineno}`));
   window.addEventListener('unhandledrejection', (e) => meldFout(e.reason?.message || e.reason, 'promise'));
-  st.gebruiker = await data.huidigeGebruiker();
+  let verbroken = false;
+  try { st.gebruiker = await data.huidigeGebruiker(); } catch (e) { if (!(e instanceof data.GeenVerbinding)) throw e; verbroken = true; }
   meting.start({ laadtijdMs: performance.now() });
   feedback.vasteKnop();
+  if (verbroken) return geenVerbindingScherm();
   const uitnodiging = new URLSearchParams(location.search).get('uitnodiging');
   if (uitnodiging) {
     data.zetMeldSpeler(st.gebruiker?.id); data.meld('link_geopend', { waarde: { code: uitnodiging.slice(0, 40) } });
@@ -643,7 +658,7 @@ async function opstart() {
     if (st.gebruiker && isIos && opBeginscherm()) return start();
     return openGezinslink(uitnodiging);
   }
-  if (!st.gebruiker) loginScherm(); else start();
+  if (!st.gebruiker) inlogStart(); else start();
 }
 
 window.addEventListener('online', () => data.wachtrijLegen());

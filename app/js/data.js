@@ -8,10 +8,17 @@ export const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABL
 
 const WACHT = 'kdk-wachtrij'; // schrijfacties die nog niet bij Supabase raakten (bv. geen netwerk)
 
-export async function huidigeGebruiker() {
-  const { data } = await sb.auth.getSession();
-  return data.session?.user || null;
+// De aanmelding is er nog, maar kon niet vernieuwd worden (slecht internet): dat is iets anders dan uitgelogd zijn.
+export class GeenVerbinding extends Error {}
+export async function huidigeGebruiker(wachtMs = 8000) {
+  const traag = new Promise((klaar) => setTimeout(() => klaar({ data: {}, error: true }), wachtMs));
+  const { data, error } = await Promise.race([sb.auth.getSession(), traag]);
+  if (data.session) return data.session.user;
+  if (error && sessieNu()) throw new GeenVerbinding();
+  return null;
 }
+// Zodra de aanmelding toch nog vernieuwd raakt.
+export function bijAangemeld(doe) { sb.auth.onAuthStateChange((_, sessie) => { if (sessie) setTimeout(doe, 0); }); }
 
 export async function inloggen(email, wachtwoord) {
   const { data, error } = await sb.auth.signInWithPassword({ email: email.trim(), password: wachtwoord });
@@ -36,7 +43,7 @@ let voorUitloggen = null;
 export function bijUitloggen(doe) { voorUitloggen = doe; }
 export async function uitloggen() {
   try { await voorUitloggen?.(); } catch { /* uitloggen gaat altijd door */ }
-  await sb.auth.signOut();
+  await sb.auth.signOut({ scope: 'local' }); // enkel op dit toestel: op andere toestellen blijf je ingelogd
   localStorage.removeItem('kdk-profiel');
 }
 
