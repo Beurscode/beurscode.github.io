@@ -854,7 +854,7 @@
       "Dat is duur: 15% van elke aankoop gaat naar kosten"
      ],
      "juist": 2,
-     "uitleg": "Bij kleine bedragen weegt een vaste kost zwaar. Beter minder vaak grotere bedragen."
+     "uitleg": "Een vaste kost weegt zwaar op een klein bedrag."
     },
     {
      "code": "T6-B7",
