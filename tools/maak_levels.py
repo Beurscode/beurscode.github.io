@@ -266,6 +266,9 @@ C[11] = dict(
              4: {0: kaarten([('🪙', 'Goud-ETC', 'volgt de goudprijs · kleine jaarlijkse kost · schommelt ongeveer even sterk als aandelen'), ('🏦', 'Bij een bewaarder', 'echte goudstaven in een kluis')], 'Goud zonder goudstaaf')}},
     sim=dict(type='goudcrisis', sleutels={'Coach bij de start': 'start', 'Coach na een paar keer': 'naPaarKeer'}),
     fixes=[])
+# Beleggen, gokken, speculeren: er komt telkens een kaartje bij als de begeleider erover vertelt
+DRIE = [('🌱', 'Beleggen', 'een stukje van iets dat geld kan opbrengen, met een plan en met spreiding'), ('🎰', 'Gokken', 'het toeval beslist, meestal meteen'),
+        ('🎢', 'Speculeren', 'hopen dat de prijs stijgt, zonder winst of rente erachter')]
 C[12] = dict(
     start=emoji('img/bitcoin.svg', 'Bitcoin', 'Een munt die op en neer stuitert'), badge='img/bitcoin.svg',
     beelden={1: {0: kaarten([('🖥️', 'Duizenden computers', 'houden samen bij wie wat heeft'), ('🔢', 'Maximaal 21 miljoen', 'er kunnen er nooit meer bestaan'), ('🪙', 'Zoals goud', 'geen winst, geen rente')],
@@ -275,8 +278,11 @@ C[12] = dict(
                      {'positie': pos(16, 31), 'label': '2021', 'tekst': 'Eind 2018 tot eind 2021: ruim 20 keer hoger, in dollar. Een jaar later stond de prijs ongeveer driekwart lager dan die top.'},
                      {'positie': pos(27, 31), 'label': '2025', 'tekst': 'Eind 2022 tot oktober 2025: ongeveer 8 keer hoger, tot een record rond 126.000 dollar. In december 2026 stond de prijs meer dan 60% lager dan dat record.'}],
                      'voetnoot': 'In euro, benadering per kwartaal. Kijk naar de bedragen links: die schuiven mee omhoog naarmate de prijs stijgt.'},
-                 4: vergelijk(('💶', 'Zonder hefboom', ['je legt € 100 in', 'bij +20%: € 120', 'bij −20%: € 80']), ('⚡', 'Hefboom van 5', ['je legt € 100 in', 'bij +20%: € 200', 'bij −20%: € 0']), 'Dezelfde koers, een ander resultaat', 'Rekenvoorbeeld, zonder kosten.'),
-                 5: {'type': 'raster', 'titel': 'Turbo’s: ongeveer 68 op de 100 beleggers verloren geld', 'totaal': 100, 'kolommen': 20, 'aan': 68, 'kleur': 'fout',
+                 3: kaarten(DRIE[:1], 'Wat is het verschil?') | {'rijen': True},
+                 5: kaarten(DRIE[:2], 'Wat is het verschil?') | {'rijen': True},
+                 7: kaarten(DRIE, 'Wat is het verschil?') | {'rijen': True},
+                 9: vergelijk(('💶', 'Zonder hefboom', ['je legt € 100 in', 'bij +20%: € 120', 'bij −20%: € 80']), ('⚡', 'Hefboom van 5', ['je legt € 100 in', 'bij +20%: € 200', 'bij −20%: € 0']), 'Dezelfde koers, een ander resultaat', 'Rekenvoorbeeld, zonder kosten.'),
+                 10: {'type': 'raster', 'titel': 'Turbo’s: ongeveer 68 op de 100 beleggers verloren geld', 'totaal': 100, 'kolommen': 20, 'aan': 68, 'kleur': 'fout',
                      'legende': [{'kleur': 'fout', 'tekst': 'verloor geld'}, {'kleur': 'zacht', 'tekst': 'verloor geen geld'}],
                      'voetnoot': 'Bron: de Nederlandse toezichthouder AFM, 35.000 beleggers, juni 2017 tot juli 2018. Risicoscore van een turbo: 7 op 7.'}},
              3: {0: kaarten([('₿', 'Bitcoin-ETP', 'volgt de bitcoinprijs · kleine jaarlijkse kost · risicoscore meestal 6 op 7')], 'Bitcoin via de beurs', kolommen=1)}},

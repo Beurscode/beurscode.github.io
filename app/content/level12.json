@@ -131,10 +131,93 @@
       {
        "id": "l12-b2-3",
        "tekst": "Bitcoin schommelt veel meer dan aandelen. Wat de komende jaren gebeurt, weet niemand: na vorige dalingen steeg de prijs telkens weer, maar het verleden is geen garantie voor de toekomst."
-      },
+      }
+     ]
+    },
+    {
+     "visual": {
+      "type": "kaarten",
+      "items": [
+       {
+        "icoon": "🌱",
+        "titel": "Beleggen",
+        "tekst": "een stukje van iets dat geld kan opbrengen, met een plan en met spreiding"
+       }
+      ],
+      "titel": "Wat is het verschil?",
+      "rijen": true
+     },
+     "coach": [
       {
        "id": "l12-b2-4",
-       "tekst": "Iets kopen vooral omdat je hoopt dat de prijs stijgt, zonder winst van een bedrijf of rente erachter, noemen we speculeren. Dat kan veel opbrengen, maar je moet ook een groot verlies kunnen dragen. Daarom houden veel beleggers het bij een klein deel van hun geld, een deel dat ze kunnen missen. Zo blijft het effect van één sterke daling op het geheel beperkt."
+       "tekst": "Is beleggen dan gokken? Ongeveer 4 op de 10 Belgen vergelijken beleggen met een casino. Toch is er een groot verschil. Wie belegt, koopt een stukje van iets dat geld kan opbrengen: bedrijven die winst maken, of leningen die rente betalen."
+      },
+      {
+       "id": "l12-b2-5",
+       "tekst": "Beleggers volgen ook een strategie: een plan voor vele jaren. En ze beperken hun risico, bijvoorbeeld door hun geld te spreiden. Zo hangt het resultaat veel minder af van geluk alleen."
+      }
+     ]
+    },
+    {
+     "visual": {
+      "type": "kaarten",
+      "items": [
+       {
+        "icoon": "🌱",
+        "titel": "Beleggen",
+        "tekst": "een stukje van iets dat geld kan opbrengen, met een plan en met spreiding"
+       },
+       {
+        "icoon": "🎰",
+        "titel": "Gokken",
+        "tekst": "het toeval beslist, meestal meteen"
+       }
+      ],
+      "titel": "Wat is het verschil?",
+      "rijen": true
+     },
+     "coach": [
+      {
+       "id": "l12-b2-6",
+       "tekst": "Wie gokt, zet geld in op iets waar vooral het toeval beslist, zoals roulette of de loterij. Je weet meestal snel of je wint. En zo’n spel is zo gemaakt dat alle spelers samen meer inzetten dan ze terugkrijgen."
+      },
+      {
+       "id": "l12-b2-7",
+       "tekst": "Ook met aandelen kan je gokken. Stel: iemand hoort een gerucht, steekt al zijn geld in één aandeel en hoopt dat het morgen stijgt. Dan heeft hij geen plan en geen spreiding, en rekent hij vooral op geluk."
+      }
+     ]
+    },
+    {
+     "visual": {
+      "type": "kaarten",
+      "items": [
+       {
+        "icoon": "🌱",
+        "titel": "Beleggen",
+        "tekst": "een stukje van iets dat geld kan opbrengen, met een plan en met spreiding"
+       },
+       {
+        "icoon": "🎰",
+        "titel": "Gokken",
+        "tekst": "het toeval beslist, meestal meteen"
+       },
+       {
+        "icoon": "🎢",
+        "titel": "Speculeren",
+        "tekst": "hopen dat de prijs stijgt, zonder winst of rente erachter"
+       }
+      ],
+      "titel": "Wat is het verschil?",
+      "rijen": true
+     },
+     "coach": [
+      {
+       "id": "l12-b2-8",
+       "tekst": "En wat is speculeren dan? Dat zit ertussenin. Je koopt iets vooral omdat je hoopt dat de prijs stijgt, zonder winst van een bedrijf of rente erachter. Je verdient dus alleen als iemand anders later meer wil betalen. Bitcoin is daar een voorbeeld van."
+      },
+      {
+       "id": "l12-b2-9",
+       "tekst": "Speculeren kan veel opbrengen, maar je moet ook een groot verlies kunnen dragen. Daarom houden veel beleggers het bij een klein deel van hun geld, een deel dat ze kunnen missen. Zo blijft het effect van één sterke daling op het geheel beperkt."
       }
      ]
     },
@@ -164,7 +247,7 @@
      },
      "coach": [
       {
-       "id": "l12-b2-5",
+       "id": "l12-b2-10",
        "tekst": "Online zie je soms iemand opscheppen over snelle winst, bijvoorbeeld met turbo’s. Zo’n product heeft een hefboom: winst en verlies tellen veel zwaarder. Stel: met een hefboom van 5 beweegt jouw 100 euro mee als 500 euro. Stijgt de koers 20 procent, dan verdubbelt je geld. Daalt de koers 20 procent, dan ben je alles kwijt.",
        "verdieping": true
       }
@@ -192,7 +275,7 @@
      },
      "coach": [
       {
-       "id": "l12-b2-6",
+       "id": "l12-b2-11",
        "tekst": "Turbo’s krijgen daarom de hoogste risicoscore: 7 op 7. In een Nederlands onderzoek bij 35.000 beleggers in turbo’s verloren ongeveer 68 op de 100 geld. Ze zijn bedoeld voor wie de beurs goed kent, niet voor wie begint met beleggen.",
        "verdieping": true
       }
@@ -201,6 +284,7 @@
    ],
    "vragen": [
     "B1",
+    "V6",
     "V3",
     "B4",
     "V2",
@@ -335,6 +419,16 @@
    ],
    "juist": 1,
    "uitleg": "Met een hefboom van 5 wordt een stijging van 2% ongeveer 10%, en een daling van 2% ook ongeveer 10%. Je geld gaat dus veel sterker op en neer, in de twee richtingen."
+  },
+  "V6": {
+   "vraag": "Wat is typisch voor gokken?",
+   "opties": [
+    "Je geeft je geld jaren de tijd om te groeien",
+    "Vooral het toeval beslist of je wint of verliest",
+    "Je koopt een stukje van een bedrijf dat winst maakt"
+   ],
+   "juist": 1,
+   "uitleg": "Bij gokken, zoals roulette of de loterij, beslist vooral het toeval. Wie belegt, koopt een stukje van iets dat geld kan opbrengen, en geeft het meestal jaren de tijd. Ook dan kan je geld verliezen."
   },
   "V2": {
    "vraag": "Bitcoin verdubbelde vorig jaar. Je vriend wil er al zijn spaargeld in steken. Wat is het grootste risico?",
