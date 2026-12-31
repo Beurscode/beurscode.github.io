@@ -54,7 +54,7 @@
    "vragen": [
     {
      "code": "T1-B1",
-     "vraag": "De prijzen stijgen 4%, je spaarrente is 1%. Wat gebeurt er met wat je kan kopen?",
+     "vraag": "De inflatie is 4%, je spaarrente is 1%. Wat gebeurt er met wat je kan kopen?",
      "opties": [
       "Het blijft gelijk, want je krijgt rente",
       "Het daalt, want de prijzen stijgen sneller dan je geld",
@@ -98,7 +98,7 @@
     },
     {
      "code": "T1-B5",
-     "vraag": "Je bewaart €100 thuis, 10 jaar lang. De prijzen stijgen elk jaar 2%. Hoeveel koopkracht ben je na 10 jaar ongeveer kwijt?",
+     "vraag": "Je bewaart €100 thuis, 10 jaar lang. De inflatie is elk jaar 2%. Hoeveel koopkracht ben je na 10 jaar ongeveer kwijt?",
      "opties": [
       "Ongeveer €2",
       "Ongeveer €20",
@@ -1091,7 +1091,7 @@
   {
    "nr": 8,
    "naam": "De markt niet timen",
-   "kern": "Veel kopen en verkopen loont niet; beginnen was historisch meestal beter dan wachten.",
+   "kern": "Vaak kopen en verkopen kost telkens geld; beginnen was historisch meestal beter dan wachten.",
    "levels": [
     14,
     15
@@ -1121,7 +1121,7 @@
     },
     {
      "code": "T8-B3",
-     "vraag": "Waarom is veel kopen en verkopen meestal niet slim?",
+     "vraag": "Waarom kopen en verkopen veel beleggers liever niet te vaak?",
      "opties": [
       "Elke keer betaal je kosten, en timen lukt bijna niemand",
       "Omdat koersen trager stijgen als je vaak handelt",

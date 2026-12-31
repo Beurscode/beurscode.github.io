@@ -9,6 +9,7 @@ en Google Chrome in `/usr/bin/google-chrome` (Playwright).
 - `aap_reeks.sh lijst.txt`: meerdere aaptesten, 4 tegelijk (bv. `fb_reeks.txt`).
 - `run_level.py N`, `run_eindtest.py`, `run_uitnodiging.py`, `run_bonus.py`: één level, de eindtest, de gezinslink, het bonuslevel.
 - `s_puntjes.py`, `s_kijk.py`: de aandachtslogica in de lessen (puntjes, gouden randje, Verder).
+- `s_simstem.py`: een filmpje in een simulatie wacht op de begeleider en onderbreekt hem niet (level 5 en 9). `s_wielstart.py`: het wiel begint nooit vlak bij het nieuwe getal.
 - `s_tevreden.py`: de smileyvraag.
 - `run_inloggen.py`: inloggen met naam of e-mail, uitloggen op één toestel, geen verbinding.
 - `zaai30.py`, `run_cijfers.py`: het dashboard (`app/cijfers`) met 30 verzonnen spelers uit een lokale Postgres (zie docs/cijferpagina.md).

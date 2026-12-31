@@ -1,6 +1,7 @@
 // De simulaties en interactieve beelden van level 2 tot 16.
 // Elke simulatie krijgt ctx: { zeg(sleutel) } om de begeleider te laten reageren (één keer per sleutel,
-// tenzij opnieuw: true), en { geboortejaar }.
+// tenzij opnieuw: true), en { geboortejaar }. zeg() onderbreekt de vorige zin: enkel na een tik van de speler.
+// Voor alles wat vanzelf gebeurt: zegStraks(sleutel) en zodraStil(functie), die wachten tot de begeleider uitgesproken is.
 import { LANDEN as KAART, PUNTEN as KAART_PUNTEN, KAART_W, KAART_H } from './wereldkaart.js';
 import { h, euro } from './ui.js';
 import { KOERSEN } from './koersen.js';
@@ -169,15 +170,15 @@ function broker(sim, ctx) {
     const lim = h('b', {}, euro(limiet));
     const status = h('div', { class: 'melding', style: { background: 'var(--spoor)' } }, 'Limietorder · 45 stuks');
     const pas = (d) => { limiet = Math.round((limiet + d) * 100) / 100; lim.textContent = euro(limiet); };
-    zet(5, h('div', { class: 'rij' }, vak('Soort order', h('b', {}, 'Limiet')), vak('Aantal', h('b', {}, '45'))),
-      h('div', { class: 'wiel-knoppen', style: { justifyContent: 'center' } },
+    const bij = h('div', { class: 'wiel-knoppen', style: { justifyContent: 'center' } },
         h('button', { class: 'rond', 'aria-label': 'Limiet lager', onclick: () => pas(-0.01) }, '−'), lim,
-        h('button', { class: 'rond', 'aria-label': 'Limiet hoger', onclick: () => pas(0.01) }, '+')),
-      wijs(h('button', { class: 'knop klein-knop', onclick: () => {
+        h('button', { class: 'rond', 'aria-label': 'Limiet hoger', onclick: () => pas(0.01) }, '+'));
+    const plaats = wijs(h('button', { class: 'knop klein-knop', onclick: () => {
         if (limiet < 11.02) { status.textContent = `Order wacht: niemand wil verkopen voor ${euro(limiet)}. Probeer een limiet van € 11,05.`; ctx.zeg('limietLaag'); return; }
         status.className = 'melding goed'; status.textContent = `Uitgevoerd aan € 11,02, ook al wilde je tot ${euro(limiet)} betalen.`;
-        ctx.zeg('limietHoog'); setTimeout(() => { if (scherm.isConnected) stap6(); }, 2200);
-      } }, 'Plaats de order')), status);
+        ctx.zeg('limietHoog'); bij.querySelectorAll('button').forEach((b) => { b.disabled = true; }); plaats.replaceWith(wijs(h('button', { class: 'knop klein-knop', onclick: stap6 }, 'Bekijk het overzicht')));
+      } }, 'Plaats de order'));
+    zet(5, h('div', { class: 'rij' }, vak('Soort order', h('b', {}, 'Limiet')), vak('Aantal', h('b', {}, '45'))), bij, plaats, status);
   };
   const stap6 = () => { zet(6, h('div', { class: 'bon' },
     ...[['45 × € 11,02', '€ 495,90'], ['Kost broker', '€ 1,00'], ['Beurstaks (0,12%)', '€ 0,60']].map(([a, b]) => h('div', { class: 'bonregel' }, h('span', {}, a), h('b', {}, b))),
@@ -192,6 +193,14 @@ function broker(sim, ctx) {
 const W = KOERSEN.wereldMaand.waarden;
 const [J0, M0] = KOERSEN.wereldMaand.start.split('-').map(Number);
 const mi = (j, m) => (j - J0) * 12 + (m - M0);
+
+// Een filmpje dat vanzelf loopt, begint pas als de begeleider uitgesproken is. Wie niet wil wachten, tikt op Start.
+function startZodraStil(ctx, plek, start) {
+  let begonnen = false;
+  const begin = () => { if (begonnen) return; begonnen = true; start(); };
+  plek.replaceChildren(h('button', { class: 'knop tweede klein-knop', onclick: begin }, '▶ Start'));
+  ctx.zodraStil(begin);
+}
 
 // ---------- Level 5: blijven of verkopen? ----------
 function blijven(sim, ctx) {
@@ -237,7 +246,7 @@ function blijven(sim, ctx) {
     const top = Math.max(...W.slice(van, st.i + 1));
     daling.textContent = `De beurs sinds haar top: −${Math.round((1 - W[st.i] / top) * 100)}%`;
     daling.className = 'melding tekort'; daling.style.textAlign = 'center';
-    ctx.zeg('pauze', true);
+    ctx.zegStraks('pauze', true);
     const verder = () => { daling.classList.add('verborgen'); keuzes.replaceChildren(); st.i++; speel(); };
     keuzes.replaceChildren(
       h('button', { class: 'knop klein-knop', onclick: () => { ctx.zeg('blijft', true); verder(); } }, 'Blijven'),
@@ -255,12 +264,12 @@ function blijven(sim, ctx) {
       h('div', { class: `melding ${Math.abs(d) < 5 ? 'goed' : d < 0 ? 'tekort' : 'goed'}`, style: { width: '100%', textAlign: 'center' } },
         Math.abs(d) < 5 ? 'Je bleef altijd belegd: evenveel als de grijze lijn.' : d < 0 ? `Door te verkopen had je ${e0(-d)} minder.` : `Deze keer had je ${e0(d)} meer. Dat was geluk: op voorhand wist niemand het.`),
       h('button', { class: 'linkknop', onclick: start }, '↻ Speel opnieuw'));
-    ctx.zeg('einde', true);
+    ctx.zegStraks('einde', true);
   };
   const el = h('div', { class: 'kaart visual sim' }, h('div', { class: 'klein', style: { textAlign: 'center' } }, 'Wereldaandelen 2006–2025 in euro, met dividenden · start € 1.000'),
     graf, h('div', { class: 'vakje', style: { textAlign: 'center' } }, h('span', { class: 'klein' }, 'Jij'), jij, verschil), daling, keuzes,
     h('p', { class: 'klein', style: { margin: 0 } }, 'Grijze lijn: wie altijd bleef. Het verleden is geen garantie voor de toekomst.'));
-  setTimeout(start, 300);
+  startZodraStil(ctx, keuzes, start);
   return el;
 }
 
@@ -433,7 +442,7 @@ function beheerders(sim, ctx) {
       st.index *= 1 + r - 0.002;
       st.ben = st.ben.map((v) => v * (1 + r + 0.05 * randn() - 0.015));
       teken();
-      if (st.jaar === 3 && st.keuze === null) { clearInterval(timer); ctx.zeg('pauze'); kiesBeheerder(); }
+      if (st.jaar === 3 && st.keuze === null) { clearInterval(timer); ctx.zegStraks('pauze'); kiesBeheerder(); }
       else if (st.jaar >= 10) { clearInterval(timer); einde(); }
     }, 700);
   };
@@ -444,10 +453,10 @@ function beheerders(sim, ctx) {
     keuzes.replaceChildren(h('div', { class: 'melding', style: { background: 'var(--spoor)', width: '100%' } },
       `${boven} van de 10 beheerders ${boven === 1 ? 'eindigde' : 'eindigden'} boven de index. Jouw keuze (${BEHEERDERS[st.keuze]}) ${st.ben[st.keuze] > st.index ? 'deed beter' : 'deed minder goed'} dan de index.`),
     h('button', { class: 'linkknop', onclick: start }, '↻ Nog eens'));
-    ctx.zeg('einde', beurten < 2);
+    ctx.zegStraks('einde', beurten < 2);
   };
   const el = h('div', { class: 'kaart visual sim' }, melding, tabel, keuzes);
-  setTimeout(start, 300);
+  startZodraStil(ctx, keuzes, start);
   return el;
 }
 
@@ -576,12 +585,13 @@ function fraude(sim, ctx) {
       h('div', { class: 'bericht' }, h('small', {}, `${b.soort} · ${b.van}`), h('p', { style: { margin: '4px 0 0' } }, b.tekst)),
       h('div', { class: 'keuzeknoppen' }, oordelen),
       h('span', { class: 'klein' }, 'Welke alarmsignalen zie je?'), h('div', { class: 'chips' }, vinkjes), fb,
-      h('button', { class: 'knop klein-knop', onclick: () => {
+      h('button', { class: 'knop klein-knop', onclick: (e) => {
         if (!oordeel) { fb.textContent = 'Kies eerst: in orde, twijfel of verdacht.'; return; }
         const gemist = b.signalen.filter((x) => !aan.has(x)).map((x) => SIGNALEN.find((y) => y[0] === x)[1]);
         fb.textContent = `${b.juist === 'verdacht' ? 'Dit is verdacht: zo werken oplichters vaak.' : 'Dit is gewone informatie.'}${gemist.length ? ` Gemist: ${gemist.join(', ')}.` : b.signalen.length ? ' Je zag alle alarmsignalen.' : ''}`;
         ctx.zeg(b.na, true);
-        setTimeout(() => { if (vak2.isConnected) { k++; toon(); } }, 4500);
+        [...oordelen, ...vinkjes].forEach((x) => { x.disabled = true; });
+        e.currentTarget.replaceWith(h('button', { class: 'knop klein-knop wenkt', onclick: () => { k++; toon(); } }, k < BERICHTEN.length - 1 ? 'Volgend bericht' : 'Klaar'));
       } }, 'Controleer'));
   };
   toon();
@@ -807,7 +817,7 @@ function rentehendel(sim, ctx) {
   };
   const el = h('div', { class: 'kaart visual sim' },
     h('div', { class: 'klein', style: { textAlign: 'center' } }, 'Rekenvoorbeeld, geen voorspelling'),
-    schuif({ label: 'Rente van de ECB', min: 0, max: 5, stap: 0.25, waarde: rente, toon: (v) => pct(v, 2), opWijzig: (v) => { rente = v; reken(); if (!bewogen && v !== START) { bewogen = true; setTimeout(() => ctx.zeg('na'), 900); } } }),
+    schuif({ label: 'Rente van de ECB', min: 0, max: 5, stap: 0.25, waarde: rente, toon: (v) => pct(v, 2), opWijzig: (v) => { rente = v; reken(); if (!bewogen && v !== START) { bewogen = true; setTimeout(() => ctx.zegStraks('na'), 900); } } }),
     vak('Lening van € 10.000 over 5 jaar', leen, leenSub),
     h('div', { class: 'rij' }, vak('Spaarrente bij de bank', spaar), vak('Rente op een nieuwe obligatie', oblig)),
     h('div', { class: 'melding', style: { background: 'var(--spoor)' } }, 'En de beurs? Die reageert vooral op wat beleggers niet verwachtten.'));
@@ -842,7 +852,7 @@ function kiesVijf(sim, ctx) {
       h('div', { class: `melding ${wint ? 'goed' : ''}`, style: wint ? {} : { background: 'var(--spoor)' } }, wint ? 'Deze keer won jij: je had het steraandeel gekozen.' : 'Deze keer won "alle twintig samen".'),
       h('button', { class: 'knop tweede klein-knop', onclick: () => { gekozen = new Set(); uitslag.replaceChildren(); teken(); knopSpeel.hidden = false; } }, 'Opnieuw kiezen'));
     knopSpeel.hidden = true; telling.textContent = '';
-    if (rondes >= 2) setTimeout(() => ctx.zeg('naPaarKeer'), 800);
+    if (rondes >= 2) setTimeout(() => ctx.zegStraks('naPaarKeer'), 800);
   };
   teken();
   return h('div', { class: 'kaart visual sim' }, h('div', { class: 'klein', style: { textAlign: 'center' } }, 'Rekenvoorbeeld: je belegt € 500 voor 20 jaar. Een paar bedrijfjes groeien heel sterk, veel weinig, sommige gaan failliet.'),

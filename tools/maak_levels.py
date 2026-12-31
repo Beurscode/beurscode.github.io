@@ -78,7 +78,7 @@ C[2] = dict(
     beelden={1: {0: staven('Winst per jaar op € 100 aan 7%', [{'label': f'j{k}', 'waarde': round(7 * 1.07 ** (k - 1), 2), 'deel': 7, 'tekst': f'{7 * 1.07 ** (k - 1):.0f}'} for k in range(1, 11)],
                           eenheid='€', opeenvolgend=True, tempo=300, hoogte=110, onder=[{'label': 'start', 'waarde': '€ 100'}, {'label': 'na 10 jaar', 'waarde': '± € 197'}],
                           legende=[{'kleur': 'grijs', 'tekst': 'de vaste € 7'}, {'kleur': 'accent', 'tekst': 'winst op winst'}],
-                          voetnoot='Winst in euro, jaar 1 tot 10. Het gouden stuk wordt elk jaar groter.'),
+                          voetnoot='Winst in euro, jaar 1 tot 10. Het gekleurde stuk wordt elk jaar groter.'),
                  5: {'type': 'lijnen', 'titel': '€ 100 aan 7% over 30 jaar', 'yAs': '€', 'series': [
                      {'naam': 'rente op rente', 'groei': 7, 'start': 100, 'jaren': 30, 'eindLabel': '€ 761'},
                      {'naam': 'enkelvoudige rente', 'punten': [100 + 7 * j for j in range(31)], 'kleur': 'grijs', 'stippel': True, 'eindLabel': '€ 310'}],
@@ -92,7 +92,7 @@ C[2] = dict(
                      {'naam': 'obligaties (3%)', 'punten': maand50(3), 'kleur': 'navy', 'eindLabel': '± € 46.000', 'eindOnder': True},
                      {'naam': 'spaarrekening (1%)', 'punten': maand50(1), 'kleur': 'grijs'},
                      {'naam': 'zelf ingelegd', 'punten': [600 * j for j in range(41)], 'kleur': 'grijs', 'stippel': True, 'dik': 1.6}],
-                     'xLabels': ['15', '35 jaar', '45', '55 jaar'], 'duur': 3200, 'markers': [
+                     'xLabels': ['15', '25', '35', '45', '55 jaar'], 'duur': 3200, 'markers': [
                          {'reeks': 0, 'positie': 0.5, 'label': '20 jaar', 'tekst': 'Na 20 jaar (12.000 ingelegd): spaarrekening ± € 13.000, obligaties ± € 16.000, aandelen ± € 25.000.'},
                          {'reeks': 0, 'positie': 0.75, 'label': '30 jaar', 'tekst': 'Na 30 jaar (18.000 ingelegd): spaarrekening ± € 21.000, obligaties ± € 29.000, aandelen ± € 58.000.'},
                          {'reeks': 0, 'positie': 1, 'label': '40 jaar', 'tekst': 'Na 40 jaar (24.000 ingelegd): spaarrekening ± € 29.000, obligaties ± € 46.000, aandelen ± € 124.000.'}],
@@ -125,11 +125,14 @@ C[4] = dict(
                             opeenvolgend=True, voetnoot='Andere beurzen: Amsterdam, Parijs, Frankfurt, New York.')},
              2: {0: vergelijk(('🛒', 'Kopers bieden', ['€ 980', '€ 990', '€ 1.000']), ('🙋', 'Verkopers vragen', ['€ 1.000', '€ 1.010', '€ 1.020']), 'Een veiling van het aandeel',
                               'Ze raken elkaar bij € 1.000: dat is de koers.'),
-                 2: teller('De koers van De Gouden Friet', [{'label': 'Kopers en verkopers zijn het eens', 'waarde': 1000}, {'label': 'Er komen kopers bij', 'waarde': 1010},
-                                                           {'label': 'Nog meer kopers', 'waarde': 1020}, {'label': 'Meer kopers dan verkopers', 'waarde': 1030, 'sub': 'Aan de frituur veranderde niets.'}],
-                           eenheid='€', tempo=1100)},
+                 2: {'type': 'koersbord', 'titel': 'Zo stijgt een koers', 'naam': 'De Gouden Friet', 'tempo': 1700, 'stappen': [
+                     {'koers': 1000, 'kopers': '1 koper', 'tekst': 'Elke verkoper vraagt een eigen prijs. De koper neemt de laagste.'},
+                     {'koers': 1010, 'kopers': '3 nieuwe kopers', 'nieuw': True, 'tekst': 'Het goedkoopste aandeel is weg. De volgende koper betaalt meer.'},
+                     {'koers': 1020, 'kopers': 'nog 2 kopers', 'tekst': 'Weer een aandeel weg. De volgende koper betaalt opnieuw meer.'},
+                     {'koers': 1030, 'kopers': 'nog 1 koper', 'tekst': 'De koers steeg. Aan de frituur zelf veranderde niets.'}]}},
              3: {0: kaarten([('🧑', 'Jij', 'geeft een opdracht'), ('🚪', 'De broker', 'brengt ze naar de beurs'), ('🏛️', 'De beurs', 'koper en verkoper vinden elkaar')], 'Zo koop je', opeenvolgend=True),
-                 1: lijst('Kassabon van een aankoop (voorbeeld)', [('Aankoop', '€ 300,00'), ('Transactiekost broker', '€ 1,00'), ('Beurstaks 0,12%', '€ 0,36')], ('Samen', '€ 301,36'))}},
+                 1: lijst('Voorbeeld: je koopt voor € 300 van een ETF', [('Aankoop', '€ 300,00'), ('Transactiekost broker', '€ 1,00'), ('Beurstaks 0,12%', '€ 0,36')], ('Samen', '€ 301,36'),
+                          voetnoot='De kost van € 1 is een voorbeeld: elke broker rekent zijn eigen kosten. Beurstaks: 0,12% voor de meeste ETF’s, 0,35% voor losse aandelen.')}},
     sim=dict(type='broker', start='Nu koop je zelf een wereldaandelen-ETF in een broker-app: IMIE. Dat is zijn ticker, zijn korte beursnaam. Met één aankoop krijg je een stukje van duizenden bedrijven. Volg telkens het knipperende knopje.',
              sleutels={'Coach bij stap 2': 'beurs', 'Coach bij stap 3': 'biedLaat', 'Coach bij de marktorder': 'markt', 'Coach bij de limiet van €10,95': 'limietLaag', 'Coach bij de limiet van €11,05': 'limietHoog',
                        'Coach bij stap 6': 'overzicht', 'Coach na stap 6': 'na'}),
@@ -200,7 +203,8 @@ C[7] = dict(
     fixes=[])
 C[8] = dict(
     start=emoji('🍰', 'Telkens een klein hapje', 'Kosten komen elk jaar terug.'), badge='🔍',
-    beelden={1: {0: lijst('Aankoop van € 300 in een ETF', [('Transactiekost → broker', '€ 1,00'), ('Beurstaks → overheid', '€ 0,36'), ('Jaarlijkse kost (TER) → beheerder', '± € 0,60 per jaar')])},
+    beelden={1: {0: lijst('Aankoop van € 300 in een ETF', [('Transactiekost → broker', '€ 1,00'), ('Beurstaks → overheid', '€ 0,36'), ('Jaarlijkse kost (TER) → beheerder', '± € 0,60 per jaar')],
+                          voetnoot='Voorbeeld: de kosten verschillen per broker en per ETF.')},
              2: {0: {'type': 'lijnen', 'titel': '€ 10.000, 30 jaar, 7% per jaar vóór kosten', 'yAs': '€', 'series': [
                      {'naam': 'brede ETF (0,2% per jaar)', 'groei': 7, 'kost': 0.2, 'start': 10000, 'jaren': 30, 'eindLabel': '± € 72.000'},
                      {'naam': 'fonds via de bank (1,8% per jaar en 2% instap)', 'groei': 7, 'kost': 1.8, 'instap': 2, 'start': 10000, 'jaren': 30, 'kleur': 'fout', 'eindLabel': '± € 45.000'}],

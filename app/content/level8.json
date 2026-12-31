@@ -43,7 +43,8 @@
         "label": "Jaarlijkse kost (TER) → beheerder",
         "waarde": "± € 0,60 per jaar"
        }
-      ]
+      ],
+      "voetnoot": "Voorbeeld: de kosten verschillen per broker en per ETF."
      },
      "coach": [
       {

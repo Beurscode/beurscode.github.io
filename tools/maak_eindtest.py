@@ -14,7 +14,7 @@ KERN = {
     5: ('Aandelen, obligaties, goud en bitcoin hebben elk een ander risico: de risicoladder.', [10, 11, 12, 16]),
     6: ('Kleine kosten worden over jaren groot; beurstaks bij elke aankoop en verkoop; roerende voorheffing op dividend.', [8, 15]),
     7: ('Actief beheer doet het op lange termijn meestal slechter dan de markt.', [9]),
-    8: ('Veel kopen en verkopen loont niet; beginnen was historisch meestal beter dan wachten.', [14, 15]),
+    8: ('Vaak kopen en verkopen kost telkens geld; beginnen was historisch meestal beter dan wachten.', [14, 15]),
     9: ('Te mooi om waar te zijn is meestal oplichting; tips op sociale media zijn geen advies.', [13]),
     10: ('Niet in paniek verkopen, FOMO en de kudde herkennen, elke maand beleggen, verkopen als je het geld nodig hebt.', [14]),
 }

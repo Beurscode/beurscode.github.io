@@ -400,8 +400,15 @@ input[type=range] { width: 100%; height: 32px; accent-color: var(--accent); }
 .welkom video, .welkom img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .tabel { width: 100%; border-collapse: collapse; font-size: 14px; }
 .tabel td, .tabel th { padding: 8px 4px; border-bottom: 1px solid var(--rand); text-align: left; }
-.toast { position: fixed; left: 50%; bottom: 100px; transform: translateX(-50%); background: var(--navy); color: var(--bg);
-  padding: 10px 16px; border-radius: 12px; font-weight: 700; z-index: 20; max-width: 90vw; }
+.toast { position: fixed; left: 16px; right: 16px; bottom: 100px; margin: 0 auto; width: fit-content; background: var(--navy); color: var(--bg);
+  padding: 13px 18px; border-radius: 14px; font-size: 16px; line-height: 1.35; font-weight: 700; text-align: center; z-index: 90; max-width: 480px; box-shadow: 0 6px 20px rgba(0,0,0,.25); }
+/* Het bedankje na een melding: groot en in het midden, zodat je het niet kan missen. */
+.bedankt-achter { position: fixed; inset: 0; z-index: 95; display: flex; align-items: center; justify-content: center; padding: 24px; background: rgba(0,0,0,.45); }
+.bedankt { background: var(--card); color: var(--tekst); border-radius: 24px; padding: 26px 24px; max-width: 320px; text-align: center; font-size: 18px; line-height: 1.35;
+  box-shadow: 0 12px 36px rgba(0,0,0,.35); animation: bedankt .35s cubic-bezier(.3,1.5,.5,1); }
+.bedankt span { display: block; font-size: 46px; line-height: 1.1; }
+.bedankt b { display: block; font-size: 24px; margin: 6px 0 2px; }
+@keyframes bedankt { from { transform: scale(.8); opacity: 0; } }
 .verborgen { display: none !important; }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } .sprankel { display: none; } }
 
@@ -731,3 +738,20 @@ html.in-rondleiding .levelkop .terugknop.weg:not(.vooruitknop) { visibility: vis
 .tv-keuze { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 10px 2px; min-height: 76px; border: 1.5px solid var(--rand); border-radius: 14px; background: var(--card); color: var(--tekst); font: inherit; font-size: 12px; line-height: 1.2; cursor: pointer; }
 .tv-keuze span { font-size: 28px; line-height: 1; }
 .tv-tekst { width: 100%; border: 1.5px solid var(--rand); border-radius: 14px; padding: 10px 12px; font: inherit; background: var(--card); color: var(--tekst); resize: none; }
+
+/* Koersbord (level 4): een beursscherm met de koers, en eronder de kopers en de verkopers. */
+.kb-bord { background: #14122a; color: #fff; border-radius: 14px; padding: 9px 14px; display: flex; flex-direction: column; }
+.kb-naam { font-size: 12.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #b9b3dc; }
+.kb-stand { display: flex; align-items: center; gap: 8px; }
+.kb-koers { font-size: 28px; line-height: 1.15; font-variant-numeric: tabular-nums; }
+.kb-pijl { color: #4fd08a; font-size: 20px; }
+.kb-lijn { flex: 0 1 120px; min-width: 0; height: 40px; margin-left: auto; color: #6cb8ff; }
+.kb-markt { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 8px; }
+.kb-kolom { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+.kb-koper, .kb-verkoper { background: var(--spoor); border: 2px solid transparent; border-radius: 10px; padding: 5px 9px; font-size: 14px; font-weight: 700; transition: opacity .4s, border-color .4s; }
+.kb-koper.nieuw { border-color: var(--juist); }
+.kb-verkoper { display: flex; justify-content: space-between; gap: 6px; white-space: nowrap; }
+.kb-verkoper b { font-variant-numeric: tabular-nums; }
+.kb-verkoper.nu { border-color: var(--accent); }
+.kb-verkoper.weg { opacity: .5; text-decoration: line-through; }
+.kb-uitleg { margin: 0; min-height: 2.7em; }

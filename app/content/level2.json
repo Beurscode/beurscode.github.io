@@ -116,7 +116,7 @@
         "tekst": "winst op winst"
        }
       ],
-      "voetnoot": "Winst in euro, jaar 1 tot 10. Het gouden stuk wordt elk jaar groter."
+      "voetnoot": "Winst in euro, jaar 1 tot 10. Het gekleurde stuk wordt elk jaar groter."
      },
      "coach": [
       {
@@ -129,11 +129,11 @@
       },
       {
        "id": "l2-b1-3",
-       "tekst": "Kijk naar de rentesneeuwbal. Hoe dikker hij wordt, hoe meer sneeuw er elke keer aan blijft plakken. Na 10 jaar is je winst per jaar al bijna het dubbele van in het begin. Het gouden stuk bovenaan elke balk is winst op je winst."
+       "tekst": "Kijk naar de rentesneeuwbal. Hoe dikker hij wordt, hoe meer sneeuw er elke keer aan blijft plakken. Na 10 jaar is je winst per jaar al bijna het dubbele van in het begin. Het gekleurde stuk bovenaan elke balk is winst op je winst."
       },
       {
        "id": "l2-b1-4",
-       "tekst": "Eerlijk is eerlijk: die 7 procent is een voorbeeld. Echte beleggingen stijgen niet elk jaar even hard, en soms dalen ze. Dat leggen we je later nog uit. Ook dan krijg je rendement op je rendement."
+       "tekst": "Eerlijk is eerlijk: die 7 procent is een voorbeeld. Echte beleggingen stijgen niet elk jaar even hard, en soms dalen ze. Ook dan werkt rente op rente, maar minder regelmatig. Dat leggen we je later nog uit."
       },
       {
        "id": "l2-b1-5",
@@ -562,7 +562,8 @@
       ],
       "xLabels": [
        "15",
-       "35 jaar",
+       "25",
+       "35",
        "45",
        "55 jaar"
       ],

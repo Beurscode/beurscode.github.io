@@ -31,7 +31,7 @@ const MIN_BEELD_MS = 4000;
 // Kijkmoment: tijdens een animatie zwijgt de begeleider en krijgt het beeld een gouden randje. Hooguit zo lang.
 const MAX_KIJK_MS = 8000;
 // Tijd tussen twee stappen van een animatie, als het beeld er zelf geen opgeeft (om een pauze niet voor het einde te houden).
-const STAP_MS = { teller: 1000, verloop: 2200, honderd: 3200, ranglijst: 2600, periodes: 2600, 'mandje-teller': 1100 };
+const STAP_MS = { teller: 1000, verloop: 2200, honderd: 3200, ranglijst: 2600, periodes: 2600, 'mandje-teller': 1100, koersbord: 1700 };
 const beweegt = (el) => !!el?.start && !!el.querySelector?.('.speelknop');
 // Wacht tot er in het beeld niets meer verandert (of tot MAX_KIJK_MS). Geeft een functie terug om ermee te stoppen.
 function kijkMoment(el, beeld, klaar) {
@@ -287,6 +287,7 @@ export async function speelLevel({ inhoud, profiel, gebruiker, levels, naarHuis,
     const P = pagina(opties);
     let i = -1; let beeldNaam = null; let teStarten = null; let wacht = null;
     let sindsRust = 0; let beeldSinds = Date.now(); let puntjes = null; let stopKijk = null; let keuzeOpen = null; // keuzeOpen: een beeld waarin je nog moet kiezen
+    let inRust = false; // de tekst wacht op 'Verder' (of op een keuze)
     let beeldMeting = null; // welk beeld (animatie) er staat, en sinds wanneer (actieve tijd)
     const sluitBeeld = () => {
       if (!beeldMeting) return;
@@ -303,20 +304,23 @@ export async function speelLevel({ inhoud, profiel, gebruiker, levels, naarHuis,
     P.zetKnoppen(verderKnop);
     const naZin = (reden) => {
       if (reden === 'gestopt' || !P.blok.isConnected) return;
+      if (inRust) return; // deze zin was al uit (opnieuw beluisterd, of de stem aan- of uitgezet): het blijft jouw beurt
       const door = () => {
         const el = teStarten; teStarten = null;
         sindsRust++;
         if (el?.start) { el.start(); beeldSinds = Date.now(); }
         // Eerst kijken, dan pas verder praten (of de beurt aan de speler geven).
-        if (beweegt(el)) stopKijk = kijkMoment(el, beeldNaam, () => { stopKijk = null; naBeeld(); }); else naBeeld();
+        if (beweegt(el)) stopKijk = kijkMoment(el, beeldNaam, () => { stopKijk = null; naBeeld(true); }); else naBeeld();
       };
-      const naBeeld = () => {
+      const naBeeld = (naAnimatie = false) => {
         const nz = lijst[i + 1];
-        const rust = () => { verderKnop.classList.add('wenkt'); puntjes?.classList.add('klaar'); };
+        const rust = () => { inRust = true; verderKnop.classList.add('wenkt'); puntjes?.classList.add('klaar'); };
         // Rustpunt: op het einde, na ALINEAS_PER_RUST alinea's, of waar de inhoud dat vraagt (wachtVoor).
         if (!nz || nz.wachtVoor || sindsRust >= ALINEAS_PER_RUST) return rust();
         // Een beeld waarin je zelf kiest: de tekst gaat pas verder als je gekozen hebt.
         if (keuzeOpen) { keuzeOpen.wachter = () => { wacht = setTimeout(volgende, 1800); }; return rust(); }
+        // Na een animatie altijd wachten: zo kan je op je gemak kijken, of ze nog eens afspelen.
+        if (naAnimatie) return rust();
         const nieuwBeeld = nz.visual && nz.visual !== beeldNaam;
         const pauze = reden === 'klaar' ? 600 : 0;
         wacht = setTimeout(volgende, nieuwBeeld ? Math.max(pauze, MIN_BEELD_MS - (Date.now() - beeldSinds)) : pauze);
@@ -328,7 +332,7 @@ export async function speelLevel({ inhoud, profiel, gebruiker, levels, naarHuis,
       clearTimeout(wacht);
       stopKijk?.(); stopKijk = null;
       if (!P.blok.isConnected) return;
-      verderKnop.classList.remove('wenkt');
+      verderKnop.classList.remove('wenkt'); inRust = false;
       teStarten?.start?.(); // wie doorspringt, ziet het vorige beeld toch nog bewegen
       teStarten = null;
       i++;
@@ -343,7 +347,7 @@ export async function speelLevel({ inhoud, profiel, gebruiker, levels, naarHuis,
         keuzeOpen = null;
         if (['keuze', 'manden'].includes(z.visual?.type) || teStarten?.wachtOpKeuze) { // wacht op een keuze; een tik op een knop (of een gelukte opdracht) zet de tekst weer in gang
           const k = { wachter: null }; keuzeOpen = k;
-          const verderNaKeuze = () => { if (keuzeOpen !== k) return; keuzeOpen = null; sindsRust = 0; verderKnop.classList.remove('wenkt'); k.wachter?.(); };
+          const verderNaKeuze = () => { if (keuzeOpen !== k) return; keuzeOpen = null; sindsRust = 0; inRust = false; verderKnop.classList.remove('wenkt'); k.wachter?.(); };
           if (teStarten.wachtOpKeuze) teStarten.addEventListener('gekozen', verderNaKeuze);
           else teStarten.addEventListener('click', (e) => { if (e.target.closest('button')) verderNaKeuze(); });
         }
@@ -494,20 +498,51 @@ export async function speelLevel({ inhoud, profiel, gebruiker, levels, naarHuis,
     const gezegd = new Set();
     const keuzes = []; const simBegin = meting.actiefMs(); // meting: welke afloop of reactie de speler kreeg (vaste sleutels)
     if (!simGemeld.has(S.type)) { simGemeld.add(S.type); data.meld('sim_gestart', { level: L.level, waarde: { sim: S.type } }); }
+    // Wat vanzelf gebeurt, onderbreekt de begeleider nooit: het wacht in de rij tot hij uitgesproken is (of tot de leestijd
+    // om is als de stem uit staat). Wat de speler zelf doet, krijgt wel meteen een reactie.
+    let praat = false, beurt = 0, leest = null, rij = [], uitgesproken = null;
+    const zegNu = (z, na) => {
+      clearTimeout(leest); rij = []; praat = true;
+      const mijn = ++beurt;
+      uitgesproken = () => {
+        clearTimeout(leest);
+        if (mijn !== beurt || !P.blok.isConnected) return;
+        const eerst = praat; praat = false;
+        if (eerst) na?.(); // niet nog eens als je de zin opnieuw beluistert
+        while (!praat && rij.length) rij.shift()();
+      };
+      const klaarMet = uitgesproken; const naLezen = () => { if (!speler.speelt) klaarMet(); }; // stem intussen aangezet: dan telt het einde van de zin
+      P.blok.zeg(z, (r) => {
+        if (mijn !== beurt || r === 'gestopt') return;
+        if (r === 'klaar') klaarMet(); else { clearTimeout(leest); leest = setTimeout(naLezen, leesTijd(z.tekst)); }
+      });
+      leestijdNu = leesTijd(z.tekst);
+    };
+    let leestijdNu = 0;
+    // Stem uitgezet terwijl hij sprak: dan geldt de leestijd.
+    const weg = speler.opWissel((uit) => {
+      if (!P.blok.isConnected) { weg(); return; }
+      if (uit && (praat || rij.length)) { clearTimeout(leest); leest = setTimeout(uitgesproken, leestijdNu); }
+    });
+    opruimen = () => { clearTimeout(leest); rij = []; weg(); };
     const ctx = { geboortejaar: profiel.geboortejaar, zeg: (k, opnieuw = false) => {
       if (!C[k] || !P.blok.isConnected || (!opnieuw && gezegd.has(k))) return;
       if (k !== 'start' && k !== 'afronden' && keuzes.length < 20) keuzes.push(String(k).slice(0, 30));
-      gezegd.add(k); P.blok.zeg(C[k]);
+      gezegd.add(k); zegNu(C[k]);
     } };
+    ctx.zodraStil = (doe) => { if (praat || speler.speelt) rij.push(doe); else doe(); };
+    ctx.zegStraks = (k, opnieuw) => ctx.zodraStil(() => ctx.zeg(k, opnieuw));
+    praat = true; // de begeleider begint zo: wat vanzelf start, wacht daarop
     P.zetSlot(SIMULATIES[S.type](S, ctx));
+    const wachtend = rij;
     let afgerond = !C.afronden;
     const verder = knop('Verder', () => {
-      if (!afgerond) { afgerond = true; P.blok.zeg(C.afronden, (r) => { if (r !== 'gestopt') verder.classList.add('wenkt'); }); return; }
+      if (!afgerond) { afgerond = true; zegNu(C.afronden, () => verder.classList.add('wenkt')); return; }
       data.meld('sim_klaar', { level: L.level, waarde: { sim: S.type, keuzes, duur_s: Math.round((meting.actiefMs() - simBegin) / 1000) } });
       klaar();
     });
     P.zetKnoppen(verder);
-    P.blok.zeg(C.start);
+    zegNu(C.start); rij.push(...wachtend);
   }
 
   function simulatieLevel1(klaar) {
@@ -629,10 +664,14 @@ export async function speelLevel({ inhoud, profiel, gebruiker, levels, naarHuis,
     const K = L.kraken;
     const P = pagina();
     const aantalVoor = code.filter((c) => c.gekraakt && c.level !== L.level).length;
-    const vorig = code.find((c) => c.level === L.level - 1 && c.gekraakt)?.getal ?? 0; // het wiel staat nog op het vorige getal
+    const vorig = code.find((c) => c.level === L.level - 1 && c.gekraakt)?.getal ?? 0;
+    // Het wiel staat nog op het vorige getal. Ligt dat te dicht bij het nieuwe, dan begint het aan de overkant:
+    // zo valt er altijd iets te draaien.
+    const afstand = Math.min(Math.abs(vorig - rij.getal), 100 - Math.abs(vorig - rij.getal));
+    const wielStart = afstand < 25 ? (rij.getal + 50) % 100 : vorig;
     // Draai het wiel; zodra het op het juiste getal staat, valt de schijf meteen vast.
     const wielBegin = meting.actiefMs();
-    const wiel = maakWiel({ start: vorig, aan: aantalVoor, knoppen: false, doel: rij.getal, onJuist: () => {
+    const wiel = maakWiel({ start: wielStart, aan: aantalVoor, knoppen: false, doel: rij.getal, onJuist: () => {
       wiel.vergrendel(aantalVoor); // klik, het volgende lampje gaat aan, sprankels
       data.markeerGekraakt(gebruiker.id, L.level);
       data.meld('getal_ontcijferd', { level: L.level, waarde: { duur_s: Math.round((meting.actiefMs() - wielBegin) / 1000) } });

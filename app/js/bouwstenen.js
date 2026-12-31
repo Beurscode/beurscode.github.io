@@ -263,6 +263,38 @@ function teller(spec) {
     h('div', { style: { textAlign: 'center' } }, lab), waarde, sub, voet(spec)), speel);
 }
 
+// Een koersbord van één aandeel. Links de kopers, rechts de verkopers met elk hun prijs. Elke koper neemt het
+// goedkoopste aandeel dat nog te koop is, en de laatste prijs is de koers.
+function koersbord(spec) {
+  const n = spec.stappen.length, B = 120, H = 40;
+  const lijn = s('polyline', { fill: 'none', stroke: 'currentColor', 'stroke-width': 3, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' });
+  const koers = h('b', { class: 'kb-koers' }), pijl = h('span', { class: 'kb-pijl', 'aria-hidden': 'true' }, '▲');
+  const svg = s('svg', { viewBox: `0 0 ${B} ${H}`, class: 'kb-lijn', 'aria-hidden': 'true' }); svg.append(lijn);
+  const bord = h('div', { class: 'kb-bord' }, h('span', { class: 'kb-naam' }, spec.naam), h('div', { class: 'kb-stand' }, koers, pijl, svg));
+  const koper = h('span', { class: 'kb-koper' });
+  const verkopers = spec.stappen.map((st) => { const staat = h('span', {}, '1 aandeel'); return { staat, el: h('div', { class: 'kb-verkoper' }, staat, h('b', {}, opmaak(st.koers, '€'))) }; });
+  const uitleg = h('p', { class: 'klein kb-uitleg' });
+  const min = spec.stappen[0].koers, max = spec.stappen[n - 1].koers;
+  const punt = (k) => `${6 + k * ((B - 12) / n)},${H - 6 - (spec.stappen[Math.max(0, k - 1)].koers - min) / (max - min) * (H - 12)}`;
+  const zet = (i) => {
+    const st = spec.stappen[i];
+    koers.textContent = opmaak(st.koers, '€'); pijl.style.visibility = i ? 'visible' : 'hidden';
+    lijn.setAttribute('points', Array.from({ length: i + 2 }, (_, k) => punt(k)).join(' '));
+    koper.textContent = `🧑 ${st.kopers}`; koper.classList.toggle('nieuw', !!st.nieuw);
+    verkopers.forEach((v, k) => { v.el.classList.toggle('weg', k < i); v.el.classList.toggle('nu', k === i); v.staat.textContent = k < i ? 'verkocht' : '1 aandeel'; });
+    uitleg.textContent = st.tekst;
+  };
+  let timer;
+  const speel = () => {
+    clearInterval(timer); let i = 0; zet(0);
+    timer = setInterval(() => { if (!bord.isConnected || ++i >= n) { clearInterval(timer); return; } zet(i); }, spec.tempo || 1700);
+  };
+  zet(0);
+  return bewegend(h('div', { class: 'kaart visual koersbord' }, kop(spec), bord,
+    h('div', { class: 'kb-markt' }, h('div', { class: 'kb-kolom' }, h('span', { class: 'klein' }, 'Kopers'), koper),
+      h('div', { class: 'kb-kolom' }, h('span', { class: 'klein' }, 'Verkopers vragen'), verkopers.map((v) => v.el))), uitleg, voet(spec)), speel);
+}
+
 // Een raster van bolletjes, waarvan er een aantal oplichten (bv. 200 stukjes, 4 op 100).
 function raster(spec) {
   const bol = Array.from({ length: spec.totaal }, (_, i) => h('i', { class: i === spec.jij ? 'jij' : '' }));
@@ -851,7 +883,7 @@ function records(spec) {
   });
 }
 
-const BOUWSTENEN = { honderd, fomo, records, jaarrekening, periodes, ranglijst, plusmin, manden, wereld, emoji, kaarten, staven, lijnen, teller, raster, lijst, vergelijk, keuze, stroom, bereik, puntenwolk, verloop, pizza };
+const BOUWSTENEN = { koersbord, honderd, fomo, records, jaarrekening, periodes, ranglijst, plusmin, manden, wereld, emoji, kaarten, staven, lijnen, teller, raster, lijst, vergelijk, keuze, stroom, bereik, puntenwolk, verloop, pizza };
 
 // Extra beelden die een eigen tekening nodig hebben, worden door visuals.js en simulaties.js aangevuld.
 export function bouwBeeld(spec, ctx = {}, extra = {}) {

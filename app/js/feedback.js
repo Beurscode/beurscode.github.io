@@ -41,6 +41,15 @@ export function knop() {
   return h('button', { class: 'sluit feedbackknop', type: 'button', 'aria-label': 'Iets melden', onclick: open }, icoon());
 }
 
+// Groot in het midden, even maar: tikken of 2 seconden wachten, dan is het weg.
+function bedank() {
+  document.querySelector('.bedankt-achter')?.remove();
+  const el = h('div', { class: 'bedankt-achter', role: 'status', onclick: () => el.remove() },
+    h('div', { class: 'bedankt' }, h('span', { 'aria-hidden': 'true' }, '✅'), h('b', {}, 'Bedankt!'), 'Zo maken we Beurscode beter.'));
+  document.body.append(el);
+  setTimeout(() => el.remove(), 2000);
+}
+
 let openStaat = false;
 export function open() {
   if (openStaat) return;
@@ -67,7 +76,7 @@ export function open() {
     venster.remove(); openStaat = false;
     if (!bedankt) meting.knop('melden_gesloten'); // zonder iets te versturen
     document.removeEventListener('keydown', toets);
-    if (bedankt) toast('Bedankt! Zo maken we Beurscode beter.');
+    if (bedankt) bedank();
     if (wasBezig) speler.hervat();
   };
   const toets = (e) => { if (e.key === 'Escape') sluit(false); };

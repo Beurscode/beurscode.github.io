@@ -159,7 +159,7 @@
     "coach": {
       "start": {
         "id": "l1-sim-1",
-        "tekst": "Nu mag jij spelen. Stel: een nieuwe gsm kost vandaag 750 euro, en je hebt precies 750 euro op je spaarrekening. Vandaag kan je hem dus kopen. Maar wat als je wacht? Je geld krijgt rente, en stel dat de gsm even snel duurder wordt als de prijzen gemiddeld. Zet de spaarrente en de inflatie zoals je wil. Kan je de gsm volgend jaar nog kopen? En als je langer wacht? Schuif dan met de jaren."
+        "tekst": "Nu mag jij spelen. Stel: een nieuwe gsm kost vandaag 750 euro, en je hebt precies 750 euro op je spaarrekening. Vandaag kan je hem dus kopen. Maar wat als je wacht? Je spaargeld groeit door de rente. De gsm wordt duurder door de inflatie. Zet de spaarrente en de inflatie zoals je wil. Kan je de gsm volgend jaar nog kopen? En als je langer wacht? Schuif dan met de jaren."
       },
       "uitleg": {
         "id": "l1-sim-8",
@@ -171,7 +171,7 @@
       },
       "afronden": {
         "id": "l1-sim-5",
-        "tekst": "Onthoud vooral dit: er kunnen meer euro’s op je spaarrekening staan, en toch kan je er minder mee kopen. Dat gebeurt als de prijzen sneller stijgen dan je rente."
+        "tekst": "Onthoud vooral dit: er kunnen meer euro’s op je spaarrekening staan, en toch kan je er minder mee kopen. Dat gebeurt als de inflatie hoger is dan je spaarrente. De prijzen stijgen dan sneller dan je spaargeld groeit."
       }
     },
     "type": "gsm"

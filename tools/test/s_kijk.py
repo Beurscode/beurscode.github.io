@@ -17,6 +17,7 @@ while time.time() < eind:
     p.wait_for_timeout(150)
 log = p.evaluate('L')
 fout_ = [r for r in log if r[3] and (r[4] or r[5])]
-duur_ = [(r[1][:32], round((log[j + 1][0] - r[0]) / 1000, 1)) for j, r in enumerate(log[:-1]) if r[3]]
-print('level', N, 'stem', 'uit' if stil else 'aan', '| kijkmomenten', duur_, '| fouten', fout_)
-assert not fout_
+# Na elke animatie licht 'Verder' op en komt er geen nieuwe zin zonder tik.
+rust_ = [any(v[5] for v in log[j + 1:j + 4] if v[2] == r[2]) for j, r in enumerate(log[:-1]) if r[3] and not log[j + 1][3]]
+print('level', N, 'stem', 'uit' if stil else 'aan', '| animaties', len(rust_), '| rust erna', sum(rust_), '| fouten', fout_)
+assert not fout_ and all(rust_), log

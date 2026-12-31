@@ -53,15 +53,15 @@
      "coach": [
       {
        "id": "l4-b1-1",
-       "tekst": "De beurs is een markt, net als de markt op zaterdag. Alleen verkoop je hier geen groenten, maar aandelen en ETF’s. Een ETF, een exchange traded fund, is een fonds dat je op de beurs koopt: een mandje met aandelen van veel bedrijven tegelijk. Daarover later meer. En alles gebeurt via computers."
+       "tekst": "De beurs is een markt, net als de markt op zaterdag. Alleen koop en verkoop je hier geen groenten, maar aandelen en ETF’s. En alles gebeurt via computers. Een ETF, een exchange traded fund, is een fonds dat je op de beurs koopt: een mandje met aandelen van veel bedrijven tegelijk. Daarover later meer."
       },
       {
        "id": "l4-b1-2",
-       "tekst": "In Brussel heet die markt Euronext Brussel. De meeste landen hebben er een, en de grootste staan in New York."
+       "tekst": "In Brussel heet die markt Euronext Brussel. De meeste landen hebben zo’n beurs. De twee grootste, de New York Stock Exchange en de Nasdaq, staan allebei in New York."
       },
       {
        "id": "l4-b1-3",
-       "tekst": "Op een markt hoort bij elke verkoop een koper. Wil jij een aandeel verkopen, dan moet iemand anders het op dat moment willen kopen. Kopers en verkopers hebben elk hun eigen redenen. De een verkoopt omdat hij geld nodig heeft voor een huis, de ander omdat hij verwacht dat de koers zakt. De koper belegt misschien zijn spaargeld voor later, of verwacht net een stijging. Allebei kunnen ze een goede reden hebben."
+       "tekst": "Op een markt hoort bij elke verkoop een koper. Wil jij een aandeel verkopen, dan moet iemand anders het op dat moment willen kopen. Kopers en verkopers hebben elk hun eigen redenen. De ene verkoopt omdat hij geld nodig heeft voor een huis, de andere omdat hij verwacht dat de koers zakt. De koper belegt misschien zijn spaargeld voor later, of verwacht net een stijging. Allebei kunnen ze een goede reden hebben."
       }
      ]
     }
@@ -111,29 +111,33 @@
     },
     {
      "visual": {
-      "type": "teller",
-      "titel": "De koers van De Gouden Friet",
+      "type": "koersbord",
+      "titel": "Zo stijgt een koers",
+      "naam": "De Gouden Friet",
+      "tempo": 1700,
       "stappen": [
        {
-        "label": "Kopers en verkopers zijn het eens",
-        "waarde": 1000
+        "koers": 1000,
+        "kopers": "1 koper",
+        "tekst": "Elke verkoper vraagt een eigen prijs. De koper neemt de laagste."
        },
        {
-        "label": "Er komen kopers bij",
-        "waarde": 1010
+        "koers": 1010,
+        "kopers": "3 nieuwe kopers",
+        "nieuw": true,
+        "tekst": "Het goedkoopste aandeel is weg. De volgende koper betaalt meer."
        },
        {
-        "label": "Nog meer kopers",
-        "waarde": 1020
+        "koers": 1020,
+        "kopers": "nog 2 kopers",
+        "tekst": "Weer een aandeel weg. De volgende koper betaalt opnieuw meer."
        },
        {
-        "label": "Meer kopers dan verkopers",
-        "waarde": 1030,
-        "sub": "Aan de frituur veranderde niets."
+        "koers": 1030,
+        "kopers": "nog 1 koper",
+        "tekst": "De koers steeg. Aan de frituur zelf veranderde niets."
        }
-      ],
-      "eenheid": "€",
-      "tempo": 1100
+      ]
      },
      "coach": [
       {
@@ -200,7 +204,7 @@
     {
      "visual": {
       "type": "lijst",
-      "titel": "Kassabon van een aankoop (voorbeeld)",
+      "titel": "Voorbeeld: je koopt voor € 300 van een ETF",
       "regels": [
        {
         "label": "Aankoop",
@@ -218,12 +222,13 @@
       "totaal": {
        "label": "Samen",
        "waarde": "€ 301,36"
-      }
+      },
+      "voetnoot": "De kost van € 1 is een voorbeeld: elke broker rekent zijn eigen kosten. Beurstaks: 0,12% voor de meeste ETF’s, 0,35% voor losse aandelen."
      },
      "coach": [
       {
        "id": "l4-b3-2",
-       "tekst": "Elke keer dat je koopt of verkoopt, betaal je twee dingen. Een kleine kost aan de broker, en beurstaks aan de Belgische staat. Daarom loont het niet om vaak te kopen en te verkopen."
+       "tekst": "Elke keer dat je koopt of verkoopt, betaal je twee dingen. Een kleine kost aan de broker, en beurstaks aan de Belgische staat. Hoe vaker je koopt en verkoopt, hoe meer kosten je in totaal betaalt."
       },
       {
        "id": "l4-b3-3",
@@ -333,7 +338,7 @@
     "Enkel beurstaks, want brokers zijn gratis"
    ],
    "juist": 1,
-   "uitleg": "Bij elke aankoop én verkoop betaal je die twee. Daarom loont veel handelen niet."
+   "uitleg": "Bij elke aankoop én verkoop betaal je die twee. Hoe vaker je koopt en verkoopt, hoe meer kosten je in totaal betaalt."
   },
   "B5": {
    "vraag": "Een aandeel stijgt vandaag 4%, maar er is geen enkel nieuws over het bedrijf. Kan dat?",
@@ -383,7 +388,7 @@
     "De koper, want op lange termijn stijgen koersen meestal"
    ],
    "juist": 0,
-   "uitleg": "Op korte termijn kan niemand dat betrouwbaar voorspellen. Op lange termijn telt vooral dat je belegd blijft."
+   "uitleg": "Op korte termijn kan niemand dat betrouwbaar voorspellen. Ze kunnen allebei een goede reden hebben: de ene heeft zijn geld misschien binnenkort nodig, de andere pas over vele jaren."
   }
  },
  "algemeen": {

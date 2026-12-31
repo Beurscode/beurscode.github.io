@@ -452,6 +452,8 @@ GETALLEN = [
          status='ok'),
     dict(level=4, tekst='Beurstaks 0,12%', soort='bron', bron='wikifin-tob',
          berekening='Een wereldaandelen-ETF zoals IMIE is een Ierse kapitalisatie-ETF: beurstaks 0,12%.', status='ok'),
+    dict(level=4, tekst='Beurstaks: 0,12% voor de meeste ETF’s, 0,35% voor losse aandelen.', soort='bron', bron='wikifin-tob',
+         berekening='Beurstaks op de aankoop van ETF’s (0,12% voor de meeste) en van losse aandelen (0,35%), stand 2026.', status='ok'),
     dict(level=4, tekst='Dus koop je aan €11,02, zelfs al wilde je tot €11,05 betalen', soort='bron', bron='rekenvoorbeeld',
          berekening='Marktorder: je koopt aan de laagste vraagprijs van een verkoper (11,02 < 11,03 < 11,05).', status='ok'),
     dict(level=4, bestand='js/simulaties.js', tekst="['45 × € 11,02', '€ 495,90']", toon='45 × € 11,02 = € 495,90 (bon in de broker)', soort='berekening', bron='rekenvoorbeeld',
