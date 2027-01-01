@@ -88,8 +88,6 @@ function kindInloggen(kind, opties) {
   h('div', { class: 'duw-onder' }, knop)));
 }
 
-const mailUitleg = (email) => `Mails van Beurscode gaan naar ${email}. Klopt dat niet? Laat het de beheerder weten voor je verdergaat.`;
-
 // Eerst de ouder: wie geeft toestemming? De naam komt uit de uitnodiging; een andere ouder of voogd vult zijn eigen naam in.
 // Wat hier staat (TOESTEMMING), wordt samen met de naam en het tijdstip bewaard zodra het account gemaakt is.
 function toestemmingScherm(code, info, opties, vorige = {}) {
@@ -209,7 +207,6 @@ function ouderToevoegen(code, info, opties) {
     h('div', { class: 'veld' }, h('label', { for: 'ww1' }, 'Kies een wachtwoord (minstens 8 tekens)'), ww1),
     h('div', { class: 'veld' }, h('label', { for: 'ww2' }, 'Herhaal het wachtwoord'), ww2),
     h('p', { class: 'klein', style: { margin: 0 } }, 'Bewaar het goed. Op een iPhone vul je het straks nog één keer in, en later ook op een nieuwe telefoon.'),
-    h('p', { class: 'klein', style: { margin: 0 } }, mailUitleg(info.email)),
     h('label', { for: 'akkoord', style: { display: 'flex', gap: '10px', alignItems: 'flex-start', fontSize: '15px' } }, akkoord,
       metLink('Ik heb de privacytekst gelezen en ga akkoord dat mijn gegevens zo bewaard en gebruikt worden.')),
     opties.huidige ? h('p', { class: 'klein', style: { margin: 0 } }, 'Op deze telefoon is nu iemand anders ingelogd. Die wordt eerst uitgelogd.') : null,
