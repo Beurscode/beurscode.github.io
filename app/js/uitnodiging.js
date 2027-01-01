@@ -8,7 +8,7 @@ import * as meting from './meting.js';
 import { APP_URL, VERANTWOORDELIJKE, NAAM, BASELINE } from './config.js';
 
 const AANTAL_LEVELS = 16;
-const TOESTEMMING = 'Ik ben ouder of voogd van dit kind. Ik geef toestemming dat het Beurscode gebruikt en dat de gegevens bewaard en gebruikt worden zoals in de privacytekst staat.';
+const TOESTEMMING = 'Ik ben ouder of voogd van dit kind. Ik geef toestemming dat mijn kind Beurscode gebruikt en dat de gegevens bewaard en gebruikt worden zoals in de privacytekst staat.';
 // De tekst bij het vinkje, met 'privacytekst' als link (zoals in de meeste apps). Een tik op de link opent de tekst en vinkt niets aan.
 const metLink = (tekst) => {
   const [voor, na] = tekst.split('privacytekst');
@@ -141,7 +141,7 @@ function kindToevoegen(code, info, opties, eerste) {
     h('div', { class: 'veld' }, h('label', { for: 'jaar-kind' }, 'Geboortejaar van je kind'), jaar),
     h('div', { class: 'veld' }, h('label', { for: 'ww1' }, 'Wachtwoord voor dit kind (minstens 8 tekens)'), ww1),
     h('div', { class: 'veld' }, h('label', { for: 'ww2' }, 'Herhaal het wachtwoord'), ww2),
-    h('p', { class: 'klein', style: { margin: 0 } }, 'Tip: kies hetzelfde wachtwoord voor al je kinderen. Je hebt het enkel nodig als je kind op een nieuwe telefoon begint.'),
+    h('p', { class: 'klein', style: { margin: 0 } }, 'Tip: kies hetzelfde wachtwoord voor al je kinderen. Bewaar het goed. Op een iPhone vul je het straks nog één keer in, en later ook op een nieuwe telefoon.'),
     h('label', { for: 'akkoord', style: { display: 'flex', gap: '10px', alignItems: 'flex-start', fontSize: '15px' } }, akkoord, metLink(TOESTEMMING)),
     opties.huidige ? h('p', { class: 'klein', style: { margin: 0 } }, 'Op deze telefoon is nu iemand anders ingelogd. Die wordt eerst uitgelogd.') : null,
     fout),
