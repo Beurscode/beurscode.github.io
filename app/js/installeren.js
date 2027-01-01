@@ -10,7 +10,7 @@ const isSamsung = /samsungbrowser/i.test(navigator.userAgent);
 export const opBeginscherm = () => window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
 const LATER = 'kdk-installeren-later', CODE = 'kdk-gezinscode';
 
-if (isIos) document.querySelector('link[rel="manifest"]')?.setAttribute('href', 'manifest-ios.webmanifest');
+// Het manifest zelf (met of zonder startadres) wordt in index.html gekozen, voor de rest van de pagina laadt.
 
 // Chrome en Samsung Internet geven zelf een seintje als installeren met één tik kan. Bewaren tot het nodig is.
 let aanbod = null, bijAanbod = null;
