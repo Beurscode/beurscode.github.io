@@ -30,7 +30,7 @@ export function stappen() {
   if (isChromeIos) return ['Tik naast de adresbalk op Deel: het vierkantje met een pijl omhoog.', 'Tik op ‘Toon meer’ als dat er staat. Scrol naar beneden en kies ‘Zet op beginscherm’.', 'Laat ‘Open als webapp’ aan staan en tik op ‘Voeg toe’.'];
   if (isIos) return ['Tik onderaan op de streepjes en kies ‘Deel’ of ‘Delen’. Zie je geen streepjes? Tik dan op het vierkantje met een pijl omhoog, of eerst op de drie puntjes.', 'Tik op ‘Toon meer’ als dat er staat. Scrol naar beneden en kies ‘Zet op beginscherm’.', 'Laat ‘Open als webapp’ aan staan en tik op ‘Voeg toe’. Staat ‘Zet op beginscherm’ er niet bij? Open de pagina dan in Safari.'];
   if (isSamsung) return ['Tik onderaan op het menu met de drie streepjes.', 'Kies ‘Toevoegen aan’ en dan ‘Startscherm’ of ‘Apps-scherm’.', 'Bevestig met ‘Toevoegen’ of ‘Installeren’.'];
-  return ['Tik naast de adresbalk op de drie puntjes.', 'Kies ‘App installeren’. Soms heet het ‘Installeren en snelkoppeling maken’ of ‘Toevoegen aan startscherm’.', 'Kies de app, niet ‘Snelkoppeling maken’, en bevestig met ‘Installeren’.'];
+  return ['Tik naast de adresbalk op de drie puntjes.', 'Scrol naar beneden en kies ‘Installeren en snelkoppeling maken’. Soms heet het ‘App installeren’ of ‘Toevoegen aan startscherm’.', 'Kies ‘Installeren’, niet ‘Snelle link maken’. Tik daarna nog eens op ‘Installeren’.'];
 }
 
 export function installeerScherm({ naam = '', verder }) {
