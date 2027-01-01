@@ -123,7 +123,7 @@ function vraagGezinslink() { meting.scherm('gezinslink');
 // ---------------------------------------------------------------------------
 // Kennismaking (eerste keer)
 // ---------------------------------------------------------------------------
-function stipjes(n) { return h('div', { class: 'stipjes', 'aria-hidden': 'true' }, [0, 1, 2, 3, 4].map((i) => h('i', { class: i === n ? 'aan' : '' }))); }
+function stipjes(n) { return h('div', { class: 'stipjes', 'aria-hidden': 'true' }, (vraagOverJou ? [0, 1, 2, 3, 4] : [0, 2, 3, 4]).map((i) => h('i', { class: i === n ? 'aan' : '' }))); }
 
 // Een stap van de kennismaking: bovenaan het pijltje terug zoals in een level; naar rechts vegen gaat ook terug.
 function toonStap(tekst, terug, ...inhoud) {
@@ -134,9 +134,17 @@ function toonStap(tekst, terug, ...inhoud) {
   toon(main);
 }
 // Stap 1, met de weg terug naar het welkomstscherm.
-const stapOverJou = () => overJou({ stap: 'Stap 1 van 4', stip: 1, verder: kiesThema, terug: welkom });
+// Zijn voornaam en geboortejaar al bekend van de gezinslink, dan valt die stap weg en zijn er 3 stappen in plaats van 4.
+let vraagOverJou = true;
+let vanIk = null; // via de tab Ik geopend: het thema van voor de wijziging, om bij 'terug' te herstellen
+const stapNr = (n) => (vraagOverJou ? n : n - 1);
+const stapTekst = (n) => `Stap ${stapNr(n)} van ${vraagOverJou ? 4 : 3}`;
+const stapOverJou = () => overJou({ stap: stapTekst(1), stip: 1, verder: kiesThema, terug: welkom });
+const beginKennismaking = () => (vraagOverJou ? stapOverJou() : kiesThema());
 
 function welkom() { meting.scherm('onboarding-welkom');
+  vanIk = null;
+  vraagOverJou = !(st.profiel.voornaam && st.profiel.geboortejaar);
   const video = h('video', { src: 'img/welkom.mp4', poster: 'img/welkom.webp', autoplay: true, muted: true, playsinline: true, loop: true, 'aria-hidden': 'true' });
   toon(h('main', { class: 'scherm' },
     h('div', { class: 'welkom' }, video),
@@ -145,7 +153,7 @@ function welkom() { meting.scherm('onboarding-welkom');
       h('p', { class: 'zacht', style: { margin: 0 } }, st.profiel.ouder // een ouder die meespeelt, heeft geen kluis
         ? 'Ontdek spelend hoe beleggen werkt, level per level. Na de eindtest beleg je een virtueel startkapitaal en volg je het een jaar op, samen met je kinderen.'
         : 'Ontdek spelend hoe beleggen werkt en ontcijfer getal per getal de code van de kluis. Daarin ligt jouw virtuele startkapitaal. Hoeveel dat is, zie je pas als ze opengaat. Daarna beleg je het en volg je het een jaar op, samen met je ouders.')),
-    h('div', { class: 'duw-onder' }, stipjes(0), h('button', { class: 'knop', onclick: stapOverJou }, 'Aan de slag'))));
+    h('div', { class: 'duw-onder' }, stipjes(0), h('button', { class: 'knop', onclick: beginKennismaking }, 'Aan de slag'))));
 }
 
 // Over jou: voornaam en geboortejaar. De naam komt hier en daar terug in geschreven tekst (nooit in wat de stem zegt),
@@ -182,7 +190,10 @@ function kiesThema() { meting.scherm('onboarding-kleur');
   const knoppen = THEMAS.map(([id, naam, kleur]) => h('button', { class: `kleur${id === keuze ? ' gekozen' : ''}`, 'aria-pressed': String(id === keuze),
     onclick: () => { keuze = id; zetThema(id); knoppen.forEach((k, i) => { k.classList.toggle('gekozen', THEMAS[i][0] === id); k.setAttribute('aria-pressed', String(THEMAS[i][0] === id)); }); } },
   h('span', { class: 'stip', style: { background: kleur } }), naam));
-  toonStap('Stap 2 van 4', () => { st.profiel.thema = keuze; stapOverJou(); }, h('h1', {}, 'Kies je kleur'),
+  toonStap(stapTekst(2), () => {
+    if (vanIk) { st.profiel.thema = vanIk; zetThema(vanIk); vanIk = null; ik(); return; }
+    st.profiel.thema = keuze; if (vraagOverJou) stapOverJou(); else welkom();
+  }, h('h1', {}, 'Kies je kleur'),
     h('p', { class: 'zacht', style: { margin: 0 } }, 'Overdag licht, ’s avonds donker. Dat volgt je telefoon vanzelf.'),
     h('div', { style: { display: 'flex', flexDirection: 'column', gap: '10px' } }, knoppen),
     h('div', { class: 'duw-onder' }, stipjes(2), h('button', { class: 'knop', onclick: () => { st.profiel.thema = keuze; kiesFiguur(); } }, 'Volgende')));
@@ -198,7 +209,7 @@ function kiesFiguur() { meting.scherm('onboarding-begeleider');
   const kaarten = [kaart('vrouw', 'Vrouw'), kaart('man', 'Man')];
   kaarten[0].dataset.id = 'vrouw'; kaarten[1].dataset.id = 'man';
   const luister = h('span', {}, keuze === 'man' ? 'Luister naar zijn stem' : 'Luister naar haar stem');
-  toonStap('Stap 3 van 4', () => { kies(); kiesThema(); }, h('h1', {}, 'Kies wie je helpt'),
+  toonStap(stapTekst(3), () => { kies(); kiesThema(); }, h('h1', {}, 'Kies wie je helpt'),
     h('p', { class: 'zacht', style: { margin: 0 } }, 'Zij of hij legt alles uit, stelt de vragen en juicht als het lukt.'),
     h('div', { class: 'figuren' }, kaarten),
     h('button', { class: 'linkknop', style: { display: 'flex', alignItems: 'center', gap: '8px', justifyContent: 'center' }, onclick: () => { speler.stem = keuze; speler.speel(['alg-stem-1']); } },
@@ -212,7 +223,7 @@ function kiesNaam() { meting.scherm('onboarding-naam');
   const inp = h('input', { id: 'naam', type: 'text', maxlength: 20, autocomplete: 'off', value: p.begeleider_naam || '' });
   const fout = h('p', { class: 'fout-tekst', role: 'alert' });
   const ballon = begeleiderBlok(p, 'Geef me een naam. Je mag hem later nog veranderen.', { klein: true, metKnop: false });
-  toonStap('Stap 4 van 4', () => { p.begeleider_naam = inp.value.trim() || null; kiesFiguur(); }, h('h1', {}, 'Hoe wil je me noemen?'), ballon,
+  toonStap(stapTekst(4), () => { p.begeleider_naam = inp.value.trim() || null; kiesFiguur(); }, h('h1', {}, 'Hoe wil je me noemen?'), ballon,
     h('div', { class: 'veld' }, h('label', { for: 'naam' }, 'Naam'), inp),
     h('span', { class: 'klein' }, 'Of kies een voorstel'),
     h('div', { class: 'chips' }, NAMEN[p.begeleider === 'man' ? 'man' : 'vrouw'].map((n) => h('button', { class: 'chip', onclick: () => { inp.value = n; } }, n))),
@@ -452,7 +463,7 @@ function ik() { meting.scherm('ik');
     h('p', { class: 'klein', style: { textAlign: 'center' } }, 'De beelden en de stem van je begeleider zijn met AI gemaakt.', h('br'), `Versie ${VERSIE}`)), navBalk('ik', ga));
 }
 
-function kiesThemaOpnieuw() { kiesThema(); }
+function kiesThemaOpnieuw() { vraagOverJou = false; vanIk = st.profiel.thema || 'goud'; kiesThema(); }
 
 // ---------------------------------------------------------------------------
 // Beheer (enkel voor de beheerder)

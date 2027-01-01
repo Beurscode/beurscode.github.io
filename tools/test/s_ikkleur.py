@@ -1,0 +1,8 @@
+p.wait_for_timeout(1500)
+p.evaluate("document.querySelector('.tevreden')?.remove()")
+p.locator('nav button').last.click(); p.wait_for_timeout(700)
+p.get_by_role('button', name='Kleur, begeleider of naam wijzigen').click(); p.wait_for_timeout(500)
+print('IK1', p.text_content('h1'), p.text_content('.label'))
+p.get_by_role('button', name='Violet').click(); p.wait_for_timeout(200); print('THEMA', p.evaluate("document.documentElement.dataset.thema"))
+p.get_by_role('button', name='Vorige stap').click(); p.wait_for_timeout(600)
+print('IK2', p.locator('nav button').count(), p.get_by_role('button', name='Kleur, begeleider of naam wijzigen').count(), 'thema', p.evaluate("document.documentElement.dataset.thema"))

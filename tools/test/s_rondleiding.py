@@ -11,8 +11,10 @@ def via_ik():
     p.locator('nav button', has_text='Ik').first.click(); p.wait_for_timeout(500)
     p.get_by_role('button', name='Uitleg van de knoppen').click()
 if os.environ.get('NIEUW'):
-    for k in ['Aan de slag', 'Volgende', 'Volgende', 'Volgende', 'Klaar']:
-        p.get_by_role('button', name=k, exact=True).click(); p.wait_for_timeout(600)
+    p.get_by_role('button', name='Aan de slag', exact=True).click(); p.wait_for_timeout(600)
+    while p.get_by_role('button', name='Volgende', exact=True).count():  # 2 of 3 keer: de naam kan al bekend zijn
+        p.get_by_role('button', name='Volgende', exact=True).click(); p.wait_for_timeout(600)
+    p.get_by_role('button', name='Klaar', exact=True).click(); p.wait_for_timeout(600)
     p.screenshot(path=f'{shots}/kennis.png', full_page=True)
     p.get_by_role('button', name='Toon me de knoppen').click()
     assert doorloop('thuis') == 5

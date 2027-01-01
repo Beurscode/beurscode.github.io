@@ -216,6 +216,10 @@
   {
    "tijd": "2027-01-01T17:50:00+01:00",
    "wat": "Gezinslink: eerst de toestemming van de ouder, dan het account van het kind"
+  },
+  {
+   "tijd": "2027-01-01T19:20:00+01:00",
+   "wat": "Kennismaking: naam en geboortejaar niet opnieuw vragen als ze al bekend zijn"
   }
  ]
 }
