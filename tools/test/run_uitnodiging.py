@@ -93,14 +93,14 @@ with sync_playwright() as pw:
             p.get_by_role('button', name='Account maken').click(); p.wait_for_timeout(1200); shot('ouder-klaar')
             sg = db.get('signup') or {}; print('SIGNUP', sg.get('email'), json.dumps(sg.get('data'))[:200])
         if code == 'een' and os.environ.get('NIEUW'):
-            p.get_by_text('Nog een kind').click(); p.wait_for_timeout(500); shot('toevoegen')
+            p.get_by_text('Nog een kind').click(); p.wait_for_timeout(500); shot('toevoegen'); p.get_by_role('button', name='Ja, ik geef toestemming').click(); p.wait_for_timeout(400)
         if code == 'een' and not os.environ.get('NIEUW'):
             p.get_by_role('button', name='Mila').click(); p.wait_for_timeout(400); shot('kies-mila')
             p.fill('#ww-kind', 'geheim12'); p.get_by_role('button', name='Start voor Mila').click(); p.wait_for_timeout(1500); shot('na-login')
-        if code == 'leeg' and not os.environ.get('OUDER'): p.get_by_role('button', name='Mijn kind').click(); p.wait_for_timeout(500); shot('kind-form')
+        if code == 'leeg' and not os.environ.get('OUDER'): p.get_by_role('button', name='Mijn kind').click(); p.wait_for_timeout(500); p.get_by_role('button', name='Ja, ik geef toestemming').click(); p.wait_for_timeout(400); shot('kind-form')
         if p.locator('#naam-kind').count():
             p.fill('#naam-kind', 'Tom'); p.select_option('#jaar-kind', '2011'); p.fill('#ww1', 'geheim12'); p.fill('#ww2', 'geheim12')
             p.get_by_role('button', name='Account maken').click(); p.wait_for_timeout(400); shot('zonder-toestemming')
-            p.check('#akkoord'); p.get_by_role('button', name='Account maken').click(); p.wait_for_timeout(1200); shot('klaar')
+            p.get_by_role('button', name='Account maken').click(); p.wait_for_timeout(1200); shot('klaar')
             sg = db.get('signup') or {}; print('SIGNUP', sg.get('email'), json.dumps(sg.get('data'))[:300]); print('URL', p.url)
     print('FOUTEN', errors)
