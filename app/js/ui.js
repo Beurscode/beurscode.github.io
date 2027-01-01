@@ -310,3 +310,19 @@ export function metBegrippen(tekst) {
   const z = extra.join('; ');
   return `${tekst} (${z[0].toUpperCase()}${z.slice(1)}.)`;
 }
+
+// Van links naar rechts vegen = een scherm terug. Niet op schuifbalken, het wiel of een simulatie.
+export function veegTerug(el, terug) {
+  let x0 = null, y0 = 0, t0 = 0;
+  el.addEventListener('touchstart', (e) => {
+    const t = e.touches[0];
+    if (e.touches.length !== 1 || e.target.closest('input, .wiel, .sim, .met-sim .slot, [data-geen-veeg]')) { x0 = null; return; }
+    x0 = t.clientX; y0 = t.clientY; t0 = Date.now();
+  }, { passive: true });
+  el.addEventListener('touchend', (e) => {
+    if (x0 === null) return;
+    const t = e.changedTouches[0], dx = t.clientX - x0, dy = Math.abs(t.clientY - y0);
+    x0 = null;
+    if (dx > 70 && dy < dx * 0.6 && Date.now() - t0 < 800) terug();
+  }, { passive: true });
+}

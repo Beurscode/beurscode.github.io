@@ -1,5 +1,5 @@
 // Alles wat met Supabase te maken heeft: inloggen, profiel, voortgang, code.
-import { SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY } from './config.js';
+import { SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, MAX_PER_DAG } from './config.js';
 import * as meting from './meting.js';
 
 export const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
@@ -345,8 +345,9 @@ export function meld(soort, { level = null, stap = null, waarde = null } = {}) {
   } catch { /* niets */ }
 }
 
-// Dagelimiet: hoogstens 3 nieuwe levels (1 tot 16) per kalenderdag. Opnieuw spelen, de eindtest en de bonuslevels tellen niet.
-export const MAX_PER_DAG = 3;
+// Nieuwe levels (1 tot 16) per kalenderdag, voor de pauzetip en de daggrens (MAX_PER_DAG in config.js, 0 = geen).
+// Opnieuw spelen, de eindtest en de bonuslevels tellen niet.
+export const dagVol = (aantal) => MAX_PER_DAG > 0 && aantal >= MAX_PER_DAG;
 const dag = (d) => { const x = new Date(d); return `${x.getFullYear()}-${x.getMonth() + 1}-${x.getDate()}`; };
 export function vandaagAf(voortgang = [], behalve = null) {
   const vandaag = dag(Date.now());

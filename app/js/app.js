@@ -1,5 +1,5 @@
 // Beurscode – de app: inloggen, kennismaking, leerpad, kluis, ik en beheer.
-import { h, toon, toast, kop, navBalk, begeleiderBlok, svg, sterren, avatarSrc, laadBeeldenVoor, toonIcoon, zetKluisTab } from './ui.js';
+import { h, toon, veegTerug, toast, kop, navBalk, begeleiderBlok, svg, sterren, avatarSrc, laadBeeldenVoor, toonIcoon, zetKluisTab } from './ui.js';
 import { speler } from './audio.js';
 import { maakWiel } from './wiel.js';
 import { speelLevel } from './level.js';
@@ -50,9 +50,9 @@ async function laadAlles() {
   const beheerder = st.profiel?.rol === 'beheerder';
   st.levels = lijst.map((l) => ({ ...l, beschikbaar: l.klaar && (l.vrijgegeven !== false || beheerder), test: l.klaar && l.vrijgegeven === false,
     ...(st.voortgang.find((v) => v.level === l.level) || {}) }));
-  // Dagelimiet: na 3 nieuwe levels vandaag gaat het volgende pas morgen open (niet voor de beheerder).
+  // Staat er een daggrens (config.js), dan gaat het volgende level pas morgen open (niet voor de beheerder).
   const volgende = st.levels.find((l) => !l.afgewerkt);
-  if (volgende && !beheerder && data.vandaagAf(st.voortgang) >= data.MAX_PER_DAG) Object.assign(volgende, { beschikbaar: false, morgen: true });
+  if (volgende && !beheerder && data.dagVol(data.vandaagAf(st.voortgang))) Object.assign(volgende, { beschikbaar: false, morgen: true });
   st.bonuslevels = await fetch('content/bonuslevels.json').then((r) => r.json()).catch(() => []);
 }
 
@@ -125,6 +125,19 @@ function vraagGezinslink() { meting.scherm('gezinslink');
 // ---------------------------------------------------------------------------
 function stipjes(n) { return h('div', { class: 'stipjes', 'aria-hidden': 'true' }, [0, 1, 2, 3, 4].map((i) => h('i', { class: i === n ? 'aan' : '' }))); }
 
+// Een stap van de kennismaking: bovenaan het pijltje terug zoals in een level; naar rechts vegen gaat ook terug.
+function toonStap(tekst, terug, ...inhoud) {
+  const naarVorige = () => { speler.stop(); meting.knop('kennis_terug'); terug(); };
+  const main = h('main', { class: 'scherm' }, terug
+    ? h('div', { style: { display: 'flex', alignItems: 'center', gap: '10px', margin: '-12px 0' } },
+      h('button', { class: 'terugknop', type: 'button', 'aria-label': 'Vorige stap', onclick: naarVorige }, svg('terug', 18)), tekst ? h('span', { class: 'label' }, tekst) : null)
+    : tekst ? h('span', { class: 'label' }, tekst) : null, ...inhoud);
+  if (terug) veegTerug(main, naarVorige);
+  toon(main);
+}
+// Stap 1, met de weg terug naar het welkomstscherm.
+const stapOverJou = () => overJou({ stap: 'Stap 1 van 4', stip: 1, verder: kiesThema, terug: welkom });
+
 function welkom() { meting.scherm('onboarding-welkom');
   const video = h('video', { src: 'img/welkom.mp4', poster: 'img/welkom.webp', autoplay: true, muted: true, playsinline: true, loop: true, 'aria-hidden': 'true' });
   toon(h('main', { class: 'scherm' },
@@ -134,12 +147,12 @@ function welkom() { meting.scherm('onboarding-welkom');
       h('p', { class: 'zacht', style: { margin: 0 } }, st.profiel.ouder // een ouder die meespeelt, heeft geen kluis
         ? 'Ontdek spelend hoe beleggen werkt, level per level. Na de eindtest beleg je een virtueel startkapitaal en volg je het een jaar op, samen met je kinderen.'
         : 'Ontdek spelend hoe beleggen werkt en ontcijfer getal per getal de code van de kluis. Daarin ligt jouw virtuele startkapitaal. Hoeveel dat is, zie je pas als ze opengaat. Daarna beleg je het en volg je het een jaar op, samen met je ouders.')),
-    h('div', { class: 'duw-onder' }, stipjes(0), h('button', { class: 'knop', onclick: () => overJou({ stap: 'Stap 1 van 4', stip: 1, verder: kiesThema }) }, 'Aan de slag'))));
+    h('div', { class: 'duw-onder' }, stipjes(0), h('button', { class: 'knop', onclick: stapOverJou }, 'Aan de slag'))));
 }
 
 // Over jou: voornaam en geboortejaar. De naam komt hier en daar terug in geschreven tekst (nooit in wat de stem zegt),
 // het geboortejaar gebruiken we voor rekenvoorbeelden 'sinds je geboorte'.
-function overJou({ stap = null, stip = null, verder }) { meting.scherm('over-jou');
+function overJou({ stap = null, stip = null, verder, terug = null }) { meting.scherm('over-jou');
   const p = st.profiel;
   const nu = new Date().getFullYear();
   const naam = h('input', { id: 'voornaam', type: 'text', maxlength: 20, autocomplete: 'given-name', value: p.voornaam || '' });
@@ -147,7 +160,7 @@ function overJou({ stap = null, stip = null, verder }) { meting.scherm('over-jou
     h('option', { value: '' }, 'Kies je geboortejaar'),
     Array.from({ length: nu - 6 - 1930 + 1 }, (_, k) => nu - 6 - k).map((j) => h('option', { value: j, selected: p.geboortejaar === j || undefined }, String(j))));
   const fout = h('p', { class: 'fout-tekst', role: 'alert' });
-  toon(h('main', { class: 'scherm' }, stap ? h('span', { class: 'label' }, stap) : null, h('h1', {}, 'Even kennismaken'),
+  toonStap(stap, terug, h('h1', {}, 'Even kennismaken'),
     h('p', { class: 'zacht', style: { margin: 0 } }, 'Zo kan de app je bij je naam noemen, en rekenen we sommige voorbeelden uit vanaf je geboortejaar.'),
     h('div', { class: 'veld' }, h('label', { for: 'voornaam' }, 'Je voornaam'), naam),
     h('div', { class: 'veld' }, h('label', { for: 'geboortejaar' }, 'Je geboortejaar'), jaar),
@@ -163,7 +176,7 @@ function overJou({ stap = null, stip = null, verder }) { meting.scherm('over-jou
         Object.assign(p, { voornaam: v, geboortejaar: j });
         verder();
       } catch (err) { fout.textContent = err.message; e.target.disabled = false; }
-    } }, 'Volgende'))));
+    } }, 'Volgende')));
 }
 
 function kiesThema() { meting.scherm('onboarding-kleur');
@@ -171,27 +184,29 @@ function kiesThema() { meting.scherm('onboarding-kleur');
   const knoppen = THEMAS.map(([id, naam, kleur]) => h('button', { class: `kleur${id === keuze ? ' gekozen' : ''}`, 'aria-pressed': String(id === keuze),
     onclick: () => { keuze = id; zetThema(id); knoppen.forEach((k, i) => { k.classList.toggle('gekozen', THEMAS[i][0] === id); k.setAttribute('aria-pressed', String(THEMAS[i][0] === id)); }); } },
   h('span', { class: 'stip', style: { background: kleur } }), naam));
-  toon(h('main', { class: 'scherm' }, h('span', { class: 'label' }, 'Stap 2 van 4'), h('h1', {}, 'Kies je kleur'),
+  toonStap('Stap 2 van 4', () => { st.profiel.thema = keuze; stapOverJou(); }, h('h1', {}, 'Kies je kleur'),
     h('p', { class: 'zacht', style: { margin: 0 } }, 'Overdag licht, ’s avonds donker. Dat volgt je telefoon vanzelf.'),
     h('div', { style: { display: 'flex', flexDirection: 'column', gap: '10px' } }, knoppen),
-    h('div', { class: 'duw-onder' }, stipjes(2), h('button', { class: 'knop', onclick: () => { st.profiel.thema = keuze; kiesFiguur(); } }, 'Volgende'))));
+    h('div', { class: 'duw-onder' }, stipjes(2), h('button', { class: 'knop', onclick: () => { st.profiel.thema = keuze; kiesFiguur(); } }, 'Volgende')));
 }
 
 function kiesFiguur() { meting.scherm('onboarding-begeleider');
   let keuze = st.profiel.begeleider || 'vrouw';
+  // Andere begeleider dan daarnet: de naam die erbij hoorde, vervalt.
+  const kies = () => { if (st.profiel.begeleider !== keuze) st.profiel.begeleider_naam = null; st.profiel.begeleider = keuze; speler.stem = keuze; };
   const kaart = (id, alt) => h('button', { class: `figuur${id === keuze ? ' gekozen' : ''}`, 'aria-pressed': String(id === keuze), 'aria-label': alt,
     onclick: () => { keuze = id; speler.stem = id; kaarten.forEach((k) => k.classList.toggle('gekozen', k.dataset.id === id)); luister.textContent = id === 'man' ? 'Luister naar zijn stem' : 'Luister naar haar stem'; } },
   h('img', { src: avatarSrc({ begeleider: id }), alt: '' }));
   const kaarten = [kaart('vrouw', 'Vrouw'), kaart('man', 'Man')];
   kaarten[0].dataset.id = 'vrouw'; kaarten[1].dataset.id = 'man';
   const luister = h('span', {}, keuze === 'man' ? 'Luister naar zijn stem' : 'Luister naar haar stem');
-  toon(h('main', { class: 'scherm' }, h('span', { class: 'label' }, 'Stap 3 van 4'), h('h1', {}, 'Kies wie je helpt'),
+  toonStap('Stap 3 van 4', () => { kies(); kiesThema(); }, h('h1', {}, 'Kies wie je helpt'),
     h('p', { class: 'zacht', style: { margin: 0 } }, 'Zij of hij legt alles uit, stelt de vragen en juicht als het lukt.'),
     h('div', { class: 'figuren' }, kaarten),
     h('button', { class: 'linkknop', style: { display: 'flex', alignItems: 'center', gap: '8px', justifyContent: 'center' }, onclick: () => { speler.stem = keuze; speler.speel(['alg-stem-1']); } },
       svg('luister', 18), luister),
     h('p', { class: 'klein', style: { margin: 0, textAlign: 'center' } }, 'De beelden en de stem van je begeleider zijn met AI gemaakt.'),
-    h('div', { class: 'duw-onder' }, stipjes(3), h('button', { class: 'knop', onclick: () => { st.profiel.begeleider = keuze; speler.stem = keuze; kiesNaam(); } }, 'Volgende'))));
+    h('div', { class: 'duw-onder' }, stipjes(3), h('button', { class: 'knop', onclick: () => { kies(); kiesNaam(); } }, 'Volgende')));
 }
 
 function kiesNaam() { meting.scherm('onboarding-naam');
@@ -199,7 +214,7 @@ function kiesNaam() { meting.scherm('onboarding-naam');
   const inp = h('input', { id: 'naam', type: 'text', maxlength: 20, autocomplete: 'off', value: p.begeleider_naam || '' });
   const fout = h('p', { class: 'fout-tekst', role: 'alert' });
   const ballon = begeleiderBlok(p, 'Geef me een naam. Je mag hem later nog veranderen.', { klein: true, metKnop: false });
-  toon(h('main', { class: 'scherm' }, h('span', { class: 'label' }, 'Stap 4 van 4'), h('h1', {}, 'Hoe wil je me noemen?'), ballon,
+  toonStap('Stap 4 van 4', () => { p.begeleider_naam = inp.value.trim() || null; kiesFiguur(); }, h('h1', {}, 'Hoe wil je me noemen?'), ballon,
     h('div', { class: 'veld' }, h('label', { for: 'naam' }, 'Naam'), inp),
     h('span', { class: 'klein' }, 'Of kies een voorstel'),
     h('div', { class: 'chips' }, NAMEN[p.begeleider === 'man' ? 'man' : 'vrouw'].map((n) => h('button', { class: 'chip', onclick: () => { inp.value = n; } }, n))),
@@ -214,22 +229,21 @@ function kiesNaam() { meting.scherm('onboarding-naam');
         localStorage.setItem('kdk-profiel', JSON.stringify(p));
         kennismaking();
       } catch (err) { fout.textContent = err.message; e.target.disabled = false; }
-    } }, 'Klaar'))));
+    } }, 'Klaar')));
 }
 
 function kennismaking() { meting.scherm('kennismaking');
   const metRondleiding = rondleiding.nodig('thuis', st.levels);
   const p = st.profiel;
-  const tekst = `**Hoi, ik ben ${p.begeleider_naam}!** Ik help je stap voor stap om te leren beleggen. Elk level dat je afwerkt, geeft je een getal van de code. Op die manier speel je je startkapitaal vrij.`;
-  const ballon = begeleiderBlok(p, tekst, { audioIds: ['alg-kennis-1'], groot: true });
+  const tekst = `**Hoi, ik ben ${p.begeleider_naam}!** Ik help je stap voor stap om te leren beleggen.${p.ouder ? '' : ' Elk level dat je afwerkt, geeft je een getal van de code.'}`; // een ouder speelt zonder code en kluis
+  const ballon = begeleiderBlok(p, tekst, { audioIds: p.ouder ? ['alg-kennis-1'] : ['alg-kennis-1', 'alg-kennis-2'], groot: true });
   toon(h('main', { class: 'scherm' }, ballon,
     h('div', { class: 'kaart', style: { background: 'var(--accent-zacht)', border: 0, display: 'flex', flexDirection: 'column', gap: '8px' } },
-      h('div', {}, h('b', {}, '16 getallen'), ' in de code. Heb je ze allemaal en slaag je voor de eindtest, dan gaat de kluis met je startkapitaal open.'),
       h('ul', { class: 'spelregels' },
-        h('li', {}, 'Een level duurt 10 à 20 minuten. Je speelt er hoogstens 3 per dag.'),
-        h('li', {}, 'Probeer alles binnen een maand af te werken.'),
+        h('li', {}, 'Een level duurt 10 à 20 minuten. Je kiest zelf wanneer je speelt.'),
         h('li', {}, 'Een fout antwoord is niet erg: je krijgt uitleg en de vraag komt later terug.'),
-        h('li', {}, 'Met minstens 80% juist krijg je het getal.'))),
+        p.ouder ? null : h('li', {}, 'Met minstens 80% juist krijg je het getal.'),
+        h('li', {}, p.ouder ? 'Na 16 levels en de eindtest beleg je een virtueel startkapitaal.' : 'Heb je alle 16 getallen en slaag je voor de eindtest? Dan gaat de kluis open.'))),
     h('div', { class: 'duw-onder' }, metRondleiding ? h('p', { class: 'zacht', style: { margin: 0, textAlign: 'center' } }, 'Eerst toon ik je kort waar alles staat.') : null,
       h('button', { class: 'knop', onclick: () => leerpad() }, metRondleiding ? 'Toon me de knoppen' : 'Naar het leerpad'))));
   ballon.spreek();
@@ -273,7 +287,7 @@ function leerpad() { meting.scherm('leerpad'); meting.zetLevel(null);
     : (ouder ? 'Alle levels zijn afgewerkt. Nu wacht de eindtest.' : 'Alle levels zijn afgewerkt. Nu wacht de eindtest: de sleutel naar je startkapitaal.'))
     : nu.beschikbaar && isBezig(nu.level) ? `${p.voornaam ? `Hoi ${p.voornaam}! ` : ''}Je was al bezig aan level ${nu.level}. Zullen we verdergaan?`
     : nu.beschikbaar ? (st.voortgang.length ? `${p.voornaam ? `Hoi ${p.voornaam}! ` : ''}Klaar voor level ${nu.level}? Vandaag: ${nu.titel.toLowerCase()}` : `${p.voornaam ? `Hoi ${p.voornaam}! ` : ''}Klaar voor je eerste level? We beginnen bij prijzen en je spaargeld.`)
-      : nu.morgen ? `Drie levels vandaag: genoeg voor nu. Morgen gaat level ${nu.level} open.`
+      : nu.morgen ? `Genoeg levels voor vandaag. Morgen gaat level ${nu.level} open.`
       : `Level ${nu.level} is nog in de maak. Je hoort het als het klaar is.`;
   const coach = h('div', { class: 'paneel', style: { display: 'flex', gap: '12px', alignItems: 'flex-end' } },
     h('img', { class: 'avatar', src: avatarSrc(p), alt: p.begeleider_naam || '' }),
@@ -422,7 +436,7 @@ function ik() { meting.scherm('ik');
       h('div', {}, h('b', {}, p.begeleider_naam || 'Je begeleider'), h('div', { class: 'klein' }, 'Je begeleider'))),
     h('div', { class: 'kaart', style: { display: 'flex', flexDirection: 'column', gap: '10px' } },
       p.voornaam ? h('div', {}, h('b', {}, p.voornaam), h('div', { class: 'klein' }, p.geboortejaar ? `geboren in ${p.geboortejaar}` : '')) : null,
-      h('button', { class: 'knop tweede', onclick: () => { meting.knop('ik_naam'); overJou({ verder: ik }); } }, 'Je naam of geboortejaar wijzigen'),
+      h('button', { class: 'knop tweede', onclick: () => { meting.knop('ik_naam'); overJou({ verder: ik, terug: ik }); } }, 'Je naam of geboortejaar wijzigen'),
       h('button', { class: 'knop tweede', onclick: () => { meting.knop('ik_uiterlijk'); kiesThemaOpnieuw(); } }, 'Kleur, begeleider of naam wijzigen'),
       h('label', { style: { display: 'flex', alignItems: 'center', gap: '10px', fontWeight: 700 } }, stil, 'Stem uitzetten')),
     h('button', { class: 'knop tweede', onclick: () => { meting.knop('ik_uitleg'); rondleiding.opnieuw(); ga('leerpad'); } }, 'Uitleg van de knoppen'),

@@ -208,6 +208,10 @@
   {
    "tijd": "2027-01-01T12:35:00+01:00",
    "wat": "Gezinslink: één startscherm met ‘Mijn kind’ en ‘Ikzelf, als ouder’, kortere formulieren"
+  },
+  {
+   "tijd": "2027-01-01T14:55:00+01:00",
+   "wat": "Geen grens van 3 levels per dag meer in de testperiode; pauzetip na elke 2 levels"
   }
  ]
 }

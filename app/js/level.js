@@ -2,7 +2,7 @@
 // Elk scherm heeft dezelfde opbouw, zodat niets verspringt: bovenaan de voortgang, dan de begeleider met een
 // tekstballon van vaste grootte, dan een vak voor het beeld of de vraag (dat krimpt mee tot alles op één scherm past),
 // en onderaan de knop.
-import { h, toon, begeleiderBlok, stemKnop, svg, sterren, schud, toast, vraag as bevestigVraag, toonIcoon, metBegrippen } from './ui.js';
+import { h, toon, veegTerug, begeleiderBlok, stemKnop, svg, sterren, schud, toast, vraag as bevestigVraag, toonIcoon, metBegrippen } from './ui.js';
 import { beeld, simulatieGsm } from './visuals.js';
 import { bouwBeeld } from './bouwstenen.js';
 import { SIMULATIES, EXTRA_BEELDEN } from './simulaties.js';
@@ -17,8 +17,8 @@ import * as tevreden from './tevreden.js';
 
 // Vaste zinnen van de coach over het dagritme (ingesproken via tools/make_audio.py, VAST).
 const VAST_ZIN = {
-  pauze: 'Twee levels vandaag, goed bezig. Een pauze helpt om te onthouden wat je leerde. Wil je toch verder, dan kan dat.',
-  genoeg: 'Drie levels vandaag: genoeg voor nu. Wat je leerde, blijft beter hangen als je er een nacht over slaapt. Morgen gaat het volgende level open.',
+  pauze: 'Goed bezig, je bent alweer twee levels verder. Een pauze helpt om te onthouden wat je leerde. Wil je toch verder, dan kan dat.',
+  genoeg: 'Genoeg levels voor vandaag. Wat je leerde, blijft beter hangen als je er een nacht over slaapt. Morgen gaat het volgende level open.',
 };
 
 const geslaagd = (juist, totaal) => totaal === 0 || juist / totaal >= 0.8 || (totaal === 4 && juist >= 3);
@@ -235,7 +235,7 @@ export async function speelLevel({ inhoud, profiel, gebruiker, levels, naarHuis,
     const slot = h('div', { class: 'slot' });
     const knoppen = h('div', { class: 'knoppen' });
     const main = h('main', { class: `scherm les ${klasse}` }, levelKop(), blok, slot, knoppen);
-    veegTerug(main);
+    veegTerug(main, terug);
     toon(main);
     hervat = () => blok.spreek();
     // Stem weer aan: verdergaan waar ze gepauzeerd werd.
@@ -257,22 +257,6 @@ export async function speelLevel({ inhoud, profiel, gebruiker, levels, naarHuis,
       try { await Promise.race([onclick(e), new Promise((ok) => setTimeout(ok, 8000))]); } finally { bezig = false; } // nooit langer dan 8 s geblokkeerd
     } }, tekst);
   };
-
-  // Van links naar rechts vegen = een scherm terug. Niet op schuifbalken, het wiel of een simulatie.
-  function veegTerug(el) {
-    let x0 = null, y0 = 0, t0 = 0;
-    el.addEventListener('touchstart', (e) => {
-      const t = e.touches[0];
-      if (e.touches.length !== 1 || e.target.closest('input, .wiel, .sim, .met-sim .slot, [data-geen-veeg]')) { x0 = null; return; }
-      x0 = t.clientX; y0 = t.clientY; t0 = Date.now();
-    }, { passive: true });
-    el.addEventListener('touchend', (e) => {
-      if (x0 === null) return;
-      const t = e.changedTouches[0], dx = t.clientX - x0, dy = Math.abs(t.clientY - y0);
-      x0 = null;
-      if (dx > 70 && dy < dx * 0.6 && Date.now() - t0 < 800) terug();
-    }, { passive: true });
-  }
 
   // Uitleg: de zinnen lopen door in dezelfde ballon. Met de stem aan gaat de volgende zin vanzelf verder
   // als de vorige uit is; met de stem uit na de leestijd. Op rustpunten wacht de tekst op "Verder".
@@ -703,8 +687,8 @@ export async function speelLevel({ inhoud, profiel, gebruiker, levels, naarHuis,
       const dit = levels.find((l) => l.level === L.level);
       const vandaag = data.vandaagAf(levels, L.level) + (!dit?.afgewerkt || data.opDag(dit.afgewerkt_op) ? 1 : 0);
       const beheerder = profiel.rol === 'beheerder';
-      const genoeg = !beheerder && vandaag >= data.MAX_PER_DAG;
-      const pauze = !beheerder && vandaag === data.MAX_PER_DAG - 1;
+      const genoeg = !beheerder && data.dagVol(vandaag);
+      const pauze = !beheerder && vandaag > 0 && vandaag % 2 === 0; // na elke twee nieuwe levels op een dag
       if (genoeg) {
         P.zetKnoppen(knop('Naar het leerpad', naarHuis));
         return P.blok.zeg({ ids: [K.naKlik.id, 'alg-genoeg-1'], tekst: `${K.naKlik.tekst} ${VAST_ZIN.genoeg}` });

@@ -2,6 +2,9 @@
 // geheime sleutels staan NOOIT hier, alleen in GitHub › Settings › Secrets.
 export const SUPABASE_URL = 'https://hijzhdwcoybapwswkvws.supabase.co';
 export const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_MS90vllrEn3B7QB3tkAIiw_uNNSxe6B';
+// Hoogstens zoveel nieuwe levels per dag. 0 = geen grens: zo staat het in de testperiode (sinds 1 januari 2027),
+// om te zien hoe lang spelers er zelf over doen. Voor de echte lancering opnieuw beslissen (vroeger 3).
+export const MAX_PER_DAG = 0;
 // Naam en baseline van de app, op één plaats (de korte naam onder het icoon staat in manifest.webmanifest).
 export const NAAM = 'Beurscode';
 // Het bedrag blijft geheim tot de kluis opengaat: noem het nergens in wat een speler daarvoor te zien krijgt.
