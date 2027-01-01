@@ -322,7 +322,7 @@ export async function uitnodigingenKaart(naWissen, afzender = '') {
     return h('button', { class: 'knop klein-knop', type: 'button', onclick: async () => {
       // De volledige mail, precies zoals ze vertrekt.
       if (!await vraag(`Deze mail ${u.verstuurd_op ? 'opnieuw ' : ''}versturen?\n\nVan: ${VERANTWOORDELIJKE.email}\nAan: ${u.email}\nOnderwerp: ${m.onderwerp}\n\n${m.tekst}`, { ja: 'Versturen', lang: true })) return;
-      await doe(m, 'De mail staat klaar en vertrekt zo');
+      await doe(m, 'De mail staat klaar');
     } }, u.verstuurd_op ? 'Opnieuw versturen' : 'Mail versturen');
   }
 
@@ -335,7 +335,7 @@ export async function uitnodigingenKaart(naWissen, afzender = '') {
       h('b', {}, `${u.voornaam_ouder || 'Gezin'} · ${u.email}`),
       h('span', { class: 'klein' }, leden.some((k) => !k.ouder) ? `Kinderen (${leden.filter((k) => !k.ouder).length} van ${u.max_kinderen}): ${leden.filter((k) => !k.ouder).map((k) => `${k.voornaam}${k.geboortejaar ? ` (${k.geboortejaar})` : ''}`).join(', ')}` : 'Nog geen kinderen toegevoegd'),
       leden.some((k) => k.ouder) ? h('span', { class: 'klein' }, 'De ouder speelt zelf ook mee.') : null,
-      h('span', { class: 'klein' }, `${u.mail_gevraagd_op && geldig ? 'Mail staat klaar, vertrekt meestal binnen het kwartier · ' : u.verstuurd_op ? `Verstuurd op ${datum(u.verstuurd_op)} · ` : 'Nog niet verstuurd · '}${geldig ? `geldig tot ${datum(u.geldig_tot)}` : 'verlopen'}`),
+      h('span', { class: 'klein' }, `${u.mail_gevraagd_op && geldig ? 'Mail staat klaar, vertrekt soms pas na enkele uren · ' : u.verstuurd_op ? `Verstuurd op ${datum(u.verstuurd_op)} · ` : 'Nog niet verstuurd · '}${geldig ? `geldig tot ${datum(u.geldig_tot)}` : 'verlopen'}`),
       u.mail_fout ? h('span', { class: 'klein' }, `Het versturen liep mis. Kijk eerst in ‘Verzonden’ van ${VERANTWOORDELIJKE.email} of de mail toch vertrokken is.`) : null,
       u.tweede_email === undefined ? null : h('div', { class: 'veld' }, h('label', { class: 'klein', for: `tweede-${u.code}` }, 'Rapporten ook naar (tweede ouder)'),
         h('input', { id: `tweede-${u.code}`, type: 'email', autocomplete: 'off', placeholder: 'optioneel', value: u.tweede_email || '', onchange: async (e) => {

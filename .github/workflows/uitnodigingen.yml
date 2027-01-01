@@ -1,7 +1,7 @@
 name: Uitnodigingsmails
 on:
   schedule:
-    - cron: '3-59/10 * * * *'   # elke 10 minuten (GitHub start soms later)
+    - cron: '3-59/10 * * * *'   # gevraagd: elke 10 minuten; GitHub start ze in de praktijk pas om de paar uren
   workflow_dispatch:
 permissions:
   contents: read
