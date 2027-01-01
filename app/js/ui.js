@@ -326,3 +326,7 @@ export function veegTerug(el, terug) {
     if (dx > 70 && dy < dx * 0.6 && Date.now() - t0 < 800) terug();
   }, { passive: true });
 }
+
+// Bovenaan een stap: het pijltje terug (zoals in een level) en welke stap het is.
+export const stapKop = (tekst, terug) => h('div', { style: { display: 'flex', alignItems: 'center', gap: '10px', margin: '-12px 0' } },
+  h('button', { class: 'terugknop', type: 'button', 'aria-label': 'Vorige stap', onclick: terug }, svg('terug', 18)), tekst ? h('span', { class: 'label' }, tekst) : null);

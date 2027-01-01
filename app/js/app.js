@@ -1,5 +1,5 @@
 // Beurscode – de app: inloggen, kennismaking, leerpad, kluis, ik en beheer.
-import { h, toon, veegTerug, toast, kop, navBalk, begeleiderBlok, svg, sterren, avatarSrc, laadBeeldenVoor, toonIcoon, zetKluisTab } from './ui.js';
+import { h, toon, veegTerug, stapKop, toast, kop, navBalk, begeleiderBlok, svg, sterren, avatarSrc, laadBeeldenVoor, toonIcoon, zetKluisTab } from './ui.js';
 import { speler } from './audio.js';
 import { maakWiel } from './wiel.js';
 import { speelLevel } from './level.js';
@@ -128,9 +128,7 @@ function stipjes(n) { return h('div', { class: 'stipjes', 'aria-hidden': 'true' 
 // Een stap van de kennismaking: bovenaan het pijltje terug zoals in een level; naar rechts vegen gaat ook terug.
 function toonStap(tekst, terug, ...inhoud) {
   const naarVorige = () => { speler.stop(); meting.knop('kennis_terug'); terug(); };
-  const main = h('main', { class: 'scherm' }, terug
-    ? h('div', { style: { display: 'flex', alignItems: 'center', gap: '10px', margin: '-12px 0' } },
-      h('button', { class: 'terugknop', type: 'button', 'aria-label': 'Vorige stap', onclick: naarVorige }, svg('terug', 18)), tekst ? h('span', { class: 'label' }, tekst) : null)
+  const main = h('main', { class: 'scherm' }, terug ? stapKop(tekst, naarVorige)
     : tekst ? h('span', { class: 'label' }, tekst) : null, ...inhoud);
   if (terug) veegTerug(main, naarVorige);
   toon(main);

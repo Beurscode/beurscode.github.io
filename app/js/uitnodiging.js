@@ -1,7 +1,7 @@
 // Uitnodigingen: de beheerder maakt per gezin een persoonlijke link; de ouder opent een welkomstpagina,
 // leest de uitleg en de privacytekst, geeft toestemming en kiest een wachtwoord. Daarna speelt het kind.
 // Later kan hier een betaalstap tussen komen (na de toestemming, vóór het account).
-import { h, toon, toast, vraag } from './ui.js';
+import { h, toon, toast, vraag, stapKop, veegTerug } from './ui.js';
 import { bewaarCode, isIos, moetInstalleren, installeerScherm } from './installeren.js';
 import * as data from './data.js';
 import * as meting from './meting.js';
@@ -45,7 +45,7 @@ export async function uitnodigingScherm(code, opties) {
   const plaats = info.geldig && aantalKinderen < info.max_kinderen;
   const ouderSpeelt = kinderen.some((k) => k.ouder);
   // Altijd hetzelfde startscherm: wie op dit toestel speelt, kiest zijn naam of maakt een account. De app komt daarna op dit toestel.
-  const nieuwKind = () => { meting.knop('start_kind'); kindToevoegen(code, info, opties); };
+  const nieuwKind = () => { meting.knop('start_kind'); toestemmingScherm(code, info, opties); };
   const nieuweOuder = () => { meting.knop('start_ouder'); ouderToevoegen(code, info, opties); };
   const eerste = !kinderen.length;
   toon(h('main', { class: 'scherm' }, logo(),
@@ -90,46 +90,74 @@ function kindInloggen(kind, opties) {
 
 const mailUitleg = (email) => `Mails van Beurscode gaan naar ${email}. Klopt dat niet? Laat het de beheerder weten voor je verdergaat.`;
 
-function kindToevoegen(code, info, opties) {
-  const nu = new Date().getFullYear();
-  const naam = h('input', { id: 'naam-ouder', type: 'text', autocomplete: 'name', value: info.voornaam_ouder || '', maxlength: 60 });
+// Eerst de ouder: wie geeft toestemming? De naam komt uit de uitnodiging; een andere ouder of voogd vult zijn eigen naam in.
+// Wat hier staat (TOESTEMMING), wordt samen met de naam en het tijdstip bewaard zodra het account gemaakt is.
+function toestemmingScherm(code, info, opties, vorige = {}) {
+  const terug = () => uitnodigingScherm(code, opties);
+  const bekend = (info.voornaam_ouder || '').trim();
+  const naam = h('input', { id: 'naam-ouder', type: 'text', autocomplete: 'name', value: '', maxlength: 60 });
+  const naamVak = h('div', { class: 'veld', style: { display: bekend ? 'none' : '' } }, h('label', { for: 'naam-ouder' }, 'Jouw naam (ouder of voogd)'), naam);
+  const nietIk = bekend ? h('button', { class: 'linkknop', type: 'button', style: { alignSelf: 'flex-start', padding: '4px 0' },
+    onclick: () => { naamVak.style.display = ''; nietIk.remove(); kop.textContent = 'Hallo'; naam.focus(); } }, `Ik ben niet ${bekend}`) : null;
+  const kop = h('h1', {}, bekend ? `Hallo ${bekend}` : 'Hallo');
   // Enkel zolang er nog geen tweede ouder is (undefined: de databank kent het veld nog niet).
   const tweede = info.tweede_ouder === false ? h('input', { id: 'mail-tweede', type: 'email', autocomplete: 'off', maxlength: 200 }) : null;
   const tweedeVak = tweede ? h('div', { class: 'veld', style: { display: 'none' } }, h('label', { for: 'mail-tweede' }, 'E-mailadres van de tweede ouder'), tweede,
     h('p', { class: 'klein', style: { margin: 0 } }, 'Enkel voor de rapporten van de kinderen. Vraag eerst of dat mag.')) : null;
   const tweedeKnop = tweede ? h('button', { class: 'linkknop', type: 'button', style: { alignSelf: 'flex-start', padding: '4px 0' },
     onclick: () => { tweedeVak.style.display = ''; tweedeKnop.remove(); tweede.focus(); } }, 'Tweede ouder toevoegen') : null;
+  // Terug van het volgende scherm: wat al ingevuld was, blijft staan.
+  if (vorige.wie && vorige.wie !== bekend) { naam.value = vorige.wie; naamVak.style.display = ''; nietIk?.remove(); kop.textContent = 'Hallo'; }
+  if (vorige.mail2 && tweede) { tweede.value = vorige.mail2; tweedeVak.style.display = ''; tweedeKnop.remove(); }
+  const fout = h('p', { class: 'fout-tekst', role: 'alert', style: { margin: 0, minHeight: 0 } });
+  const form = h('form', { class: 'scherm', onsubmit: (e) => {
+    e.preventDefault(); fout.textContent = '';
+    const wie = naamVak.style.display === 'none' ? bekend : naam.value.trim();
+    if (!wie) { fout.textContent = 'Vul je eigen naam in.'; naam.focus(); return; }
+    const mail2 = tweede?.value.trim().toLowerCase() || '';
+    if (mail2 && !/^[^\s@,;<>]+@[^\s@,;<>]+\.[^\s@,;<>]+$/.test(mail2)) { fout.textContent = 'Het e-mailadres van de tweede ouder klopt niet.'; return; }
+    kindToevoegen(code, info, opties, { wie, mail2 });
+  } },
+  stapKop('Stap 1 van 2', terug), kop,
+  p('Voor je kind begint, hebben we jouw toestemming nodig.'),
+  h('div', { class: 'kaart', style: { display: 'flex', flexDirection: 'column', gap: '12px' } },
+    h('p', { style: { margin: 0 } }, metLink(TOESTEMMING)),
+    h('p', { class: 'klein', style: { margin: 0 } }, 'We bewaren enkel wat nodig is, we verkopen of delen niets, en je kan alles laten wissen.'),
+    nietIk, naamVak, tweedeKnop, tweedeVak, fout),
+  h('div', { class: 'duw-onder' }, h('button', { class: 'knop', type: 'submit' }, 'Ja, ik geef toestemming')));
+  veegTerug(form, terug);
+  toon(form);
+}
+
+function kindToevoegen(code, info, opties, { wie, mail2 }) {
+  const terug = () => toestemmingScherm(code, info, opties, { wie, mail2 });
+  const nu = new Date().getFullYear();
   const kind = h('input', { id: 'naam-kind', type: 'text', autocomplete: 'off', maxlength: 20 });
   const jaar = h('select', { id: 'jaar-kind', style: { minHeight: '48px', borderRadius: '12px', border: '1.5px solid var(--rand)', background: 'var(--card)', padding: '0 10px', fontSize: '17px' } },
     h('option', { value: '' }, 'Kies het geboortejaar'), Array.from({ length: 13 }, (_, k) => nu - 8 - k).map((j) => h('option', { value: j }, String(j))));
   const ww1 = h('input', { id: 'ww1', type: 'password', autocomplete: 'new-password', minlength: 8 });
   const ww2 = h('input', { id: 'ww2', type: 'password', autocomplete: 'new-password', minlength: 8 });
-  const akkoord = h('input', { id: 'akkoord', type: 'checkbox', style: { width: '22px', height: '22px', flex: 'none', marginTop: '2px' } });
   const fout = h('p', { class: 'fout-tekst', role: 'alert' });
   const knop = h('button', { class: 'knop', type: 'submit' }, 'Account maken');
   const form = h('form', { class: 'scherm', onsubmit: async (e) => {
     e.preventDefault(); fout.textContent = '';
     const v = kind.value.trim().replace(/\s+/g, ' ');
-    if (!naam.value.trim()) { fout.textContent = 'Vul je eigen naam in.'; return; }
-    const mail2 = tweede?.value.trim().toLowerCase() || '';
-    if (mail2 && !/^[^\s@,;<>]+@[^\s@,;<>]+\.[^\s@,;<>]+$/.test(mail2)) { fout.textContent = 'Het e-mailadres van de tweede ouder klopt niet.'; return; }
     if (!v) { fout.textContent = 'Vul de voornaam van je kind in.'; return; }
     if (!jaar.value) { fout.textContent = 'Kies het geboortejaar van je kind.'; return; }
     if (ww1.value.length < 8) { fout.textContent = 'Kies een wachtwoord van minstens 8 tekens.'; return; }
     if (ww1.value !== ww2.value) { fout.textContent = 'De twee wachtwoorden zijn niet gelijk.'; return; }
-    if (!akkoord.checked) { fout.textContent = 'Zonder toestemming van een ouder of voogd kan je geen account maken.'; return; }
     knop.disabled = true; knop.textContent = 'Even geduld…';
     try {
       if (opties.huidige) await data.uitloggen();
       const u = await data.maakKind({ code, ouderEmail: info.email, voornaam: v, geboortejaar: Number(jaar.value), wachtwoord: ww1.value,
-        naamOuder: naam.value.trim(), toestemmingTekst: TOESTEMMING });
+        naamOuder: wie, toestemmingTekst: TOESTEMMING });
       meting.wisselSpeler(); data.meld('account_gemaakt', { waarde: { rol: 'kind' } });
       if (mail2 && mail2 !== info.email.toLowerCase() && !await data.zetTweedeOuder(mail2)) toast('Het adres van de tweede ouder is niet bewaard. Geef het door aan de beheerder.');
       history.replaceState(null, '', location.pathname);
       opties.naAccount(u); // daarna zet de app zichzelf op het beginscherm
     } catch (err) { fout.textContent = err.message; knop.disabled = false; knop.textContent = 'Account maken'; }
   } },
-  logo(),
+  stapKop('Stap 2 van 2', terug),
   h('h1', {}, 'Account voor je kind'),
   h('div', { class: 'kaart', style: { display: 'flex', flexDirection: 'column', gap: '14px' } },
     h('div', { class: 'veld' }, h('label', { for: 'naam-kind' }, 'Voornaam van je kind'), kind),
@@ -137,16 +165,11 @@ function kindToevoegen(code, info, opties) {
     h('div', { class: 'veld' }, h('label', { for: 'ww1' }, 'Wachtwoord voor dit kind (minstens 8 tekens)'), ww1),
     h('div', { class: 'veld' }, h('label', { for: 'ww2' }, 'Herhaal het wachtwoord'), ww2),
     h('p', { class: 'klein', style: { margin: 0 } }, 'Tip: kies hetzelfde wachtwoord voor al je kinderen. Bewaar het goed. Op een iPhone vul je het straks nog één keer in, en later ook op een nieuwe telefoon.'),
-    h('div', { class: 'veld' }, h('label', { for: 'naam-ouder' }, 'Jouw naam (ouder of voogd)'), naam),
-    h('p', { class: 'klein', style: { margin: 0 } }, mailUitleg(info.email)),
-    tweedeKnop, tweedeVak,
-    h('p', { class: 'klein', style: { margin: 0 } }, 'We bewaren enkel wat nodig is, we verkopen of delen niets, en je kan alles laten wissen.'),
-    h('label', { for: 'akkoord', style: { display: 'flex', gap: '10px', alignItems: 'flex-start', fontSize: '15px' } }, akkoord, metLink(TOESTEMMING)),
     opties.huidige ? h('p', { class: 'klein', style: { margin: 0 } }, 'Op deze telefoon is nu iemand anders ingelogd. Die wordt eerst uitgelogd.') : null,
     fout),
   h('div', { class: 'duw-onder' }, knop,
-    h('button', { class: 'linkknop', type: 'button', onclick: () => uitnodigingScherm(code, opties) }, 'Terug'),
     h('p', { class: 'klein', style: { textAlign: 'center', margin: 0 } }, `Vragen? Neem contact op via ${VERANTWOORDELIJKE.email || 'een antwoord op de uitnodigingsmail'}.`)));
+  veegTerug(form, terug);
   toon(form);
 }
 
@@ -160,7 +183,8 @@ function ouderToevoegen(code, info, opties) {
   const akkoord = h('input', { id: 'akkoord', type: 'checkbox', style: { width: '22px', height: '22px', flex: 'none', marginTop: '2px' } });
   const fout = h('p', { class: 'fout-tekst', role: 'alert' });
   const knop = h('button', { class: 'knop', type: 'submit' }, 'Account maken');
-  toon(h('form', { class: 'scherm', onsubmit: async (e) => {
+  const terug = () => uitnodigingScherm(code, opties);
+  const form = h('form', { class: 'scherm', onsubmit: async (e) => {
     e.preventDefault(); fout.textContent = '';
     const v = naam.value.trim().replace(/\s+/g, ' ');
     if (!v) { fout.textContent = 'Vul je voornaam in.'; return; }
@@ -176,7 +200,7 @@ function ouderToevoegen(code, info, opties) {
       history.replaceState(null, '', location.pathname);
       opties.naAccount(u);
     } catch (err) { fout.textContent = err.message; knop.disabled = false; knop.textContent = 'Account maken'; }
-  } }, logo(),
+  } }, stapKop('', terug),
   h('h1', {}, 'Jouw account'),
   p('Je speelt dezelfde levels als je kinderen, met je eigen voortgang.'),
   h('div', { class: 'kaart', style: { display: 'flex', flexDirection: 'column', gap: '14px' } },
@@ -190,7 +214,9 @@ function ouderToevoegen(code, info, opties) {
       metLink('Ik heb de privacytekst gelezen en ga akkoord dat mijn gegevens zo bewaard en gebruikt worden.')),
     opties.huidige ? h('p', { class: 'klein', style: { margin: 0 } }, 'Op deze telefoon is nu iemand anders ingelogd. Die wordt eerst uitgelogd.') : null,
     fout),
-  h('div', { class: 'duw-onder' }, knop, h('button', { class: 'linkknop', type: 'button', onclick: () => uitnodigingScherm(code, opties) }, 'Terug'))));
+  h('div', { class: 'duw-onder' }, knop));
+  veegTerug(form, terug);
+  toon(form);
 }
 
 function logo() {
@@ -281,6 +307,7 @@ export async function uitnodigingenKaart(naWissen, afzender = '') {
   const form = h('form', { style: { display: 'flex', flexDirection: 'column', gap: '12px' }, onsubmit: async (e) => {
     e.preventDefault(); fout.textContent = '';
     if (!/^\S+@\S+\.\S+$/.test(email.value.trim())) { fout.textContent = 'Vul een geldig e-mailadres in.'; return; }
+    if (!ouder.value.trim()) { fout.textContent = 'Vul de voornaam van de ouder in: die staat bij de toestemming.'; return; }
     knop.disabled = true;
     try {
       const u = await data.maakUitnodiging({ email: email.value.trim().toLowerCase(), voornaam_ouder: ouder.value.trim() || null });
