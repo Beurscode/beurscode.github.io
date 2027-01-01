@@ -22,6 +22,8 @@ export const gezinscode = () => { try { return localStorage.getItem(CODE) || '';
 // Uit een geplakte gezinslink (of enkel de code) de code halen.
 export function codeUit(tekst) { const m = String(tekst).trim().match(/(?:[?&]uitnodiging=|^)([a-z0-9]{6,40})(?:[&#\s]|$)/i); return m ? m[1] : ''; }
 
+// Een nieuw account begint opnieuw met deze stap, ook als iemand op dit toestel vroeger 'Nu niet' koos.
+export const vraagOpnieuw = () => { try { localStorage.removeItem(LATER); } catch { /* mag niet: dan zonder */ } };
 export const moetInstalleren = () => (isIos || isAndroid) && !opBeginscherm() && !localStorage.getItem(LATER);
 
 export function stappen() {

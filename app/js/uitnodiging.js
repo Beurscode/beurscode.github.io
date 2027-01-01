@@ -2,7 +2,7 @@
 // leest de uitleg en de privacytekst, geeft toestemming en kiest een wachtwoord. Daarna speelt het kind.
 // Later kan hier een betaalstap tussen komen (na de toestemming, vóór het account).
 import { h, toon, toast, vraag, stapKop, veegTerug } from './ui.js';
-import { bewaarCode, isIos, moetInstalleren, installeerScherm } from './installeren.js';
+import { bewaarCode, isIos, moetInstalleren, installeerScherm, vraagOpnieuw } from './installeren.js';
 import * as data from './data.js';
 import * as meting from './meting.js';
 import { APP_URL, HANDLEIDING_URL, VERANTWOORDELIJKE, NAAM, BASELINE } from './config.js';
@@ -152,7 +152,7 @@ function kindToevoegen(code, info, opties, { wie, mail2 }) {
       meting.wisselSpeler(); data.meld('account_gemaakt', { waarde: { rol: 'kind' } });
       if (mail2 && mail2 !== info.email.toLowerCase() && !await data.zetTweedeOuder(mail2)) toast('Het adres van de tweede ouder is niet bewaard. Geef het door aan de beheerder.');
       history.replaceState(null, '', location.pathname);
-      opties.naAccount(u); // daarna zet de app zichzelf op het beginscherm
+      vraagOpnieuw(); opties.naAccount(u); // daarna zet de app zichzelf op het beginscherm
     } catch (err) { fout.textContent = err.message; knop.disabled = false; knop.textContent = 'Account maken'; }
   } },
   stapKop('Stap 2 van 2', terug),
@@ -196,7 +196,7 @@ function ouderToevoegen(code, info, opties) {
       const u = await data.maakOuder({ code, email: info.email, voornaam: v, geboortejaar: Number(jaar.value), wachtwoord: ww1.value });
       meting.wisselSpeler(); data.meld('account_gemaakt', { waarde: { rol: 'ouder' } });
       history.replaceState(null, '', location.pathname);
-      opties.naAccount(u);
+      vraagOpnieuw(); opties.naAccount(u);
     } catch (err) { fout.textContent = err.message; knop.disabled = false; knop.textContent = 'Account maken'; }
   } }, stapKop('', terug),
   h('h1', {}, 'Jouw account'),
