@@ -100,7 +100,6 @@ with sync_playwright() as pw:
         if code == 'leeg' and not os.environ.get('OUDER'): p.get_by_role('button', name='Mijn kind').click(); p.wait_for_timeout(500); p.get_by_role('button', name='Ja, ik geef toestemming').click(); p.wait_for_timeout(400); shot('kind-form')
         if p.locator('#naam-kind').count():
             p.fill('#naam-kind', 'Tom'); p.select_option('#jaar-kind', '2011'); p.fill('#ww1', 'geheim12'); p.fill('#ww2', 'geheim12')
-            p.get_by_role('button', name='Account maken').click(); p.wait_for_timeout(400); shot('zonder-toestemming')
             p.get_by_role('button', name='Account maken').click(); p.wait_for_timeout(1200); shot('klaar')
             sg = db.get('signup') or {}; print('SIGNUP', sg.get('email'), json.dumps(sg.get('data'))[:300]); print('URL', p.url)
     print('FOUTEN', errors)
