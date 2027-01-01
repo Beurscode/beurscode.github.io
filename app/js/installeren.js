@@ -24,7 +24,7 @@ export function codeUit(tekst) { const m = String(tekst).trim().match(/(?:[?&]ui
 export const moetInstalleren = () => (isIos || isAndroid) && !opBeginscherm() && !localStorage.getItem(LATER);
 
 export function stappen() {
-  if (isIos) return ['Tik op Deel: het vierkantje met een pijl omhoog. Zie je dat niet, tik dan eerst op de drie puntjes.', 'Scrol naar beneden en kies ‘Zet op beginscherm’.', 'Laat ‘Open als webapp’ aan staan en tik op ‘Voeg toe’. Staat ‘Zet op beginscherm’ er niet bij? Open de pagina dan in Safari.'];
+  if (isIos) return ['Tik onderaan op de streepjes en kies ‘Deel’ of ‘Delen’. Zie je geen streepjes? Tik dan op het vierkantje met een pijl omhoog, of eerst op de drie puntjes.', 'Tik op ‘Toon meer’ als dat er staat. Scrol naar beneden en kies ‘Zet op beginscherm’.', 'Laat ‘Open als webapp’ aan staan en tik op ‘Voeg toe’. Staat ‘Zet op beginscherm’ er niet bij? Open de pagina dan in Safari.'];
   if (isSamsung) return ['Tik onderaan op het menu met de drie streepjes.', 'Kies ‘Toevoegen aan’ en dan ‘Startscherm’ of ‘Apps-scherm’.', 'Bevestig met ‘Toevoegen’ of ‘Installeren’.'];
   return ['Tik rechtsboven op de drie puntjes.', 'Kies ‘App installeren’. Soms heet het ‘Installeren en snelkoppeling maken’ of ‘Toevoegen aan startscherm’.', 'Kies de app, niet ‘Snelkoppeling maken’, en bevestig met ‘Installeren’.'];
 }
@@ -50,7 +50,8 @@ export function installeerScherm({ naam = '', verder }) {
   bijAanbod = teken;
   window.addEventListener('appinstalled', klaar, { once: true });
   teken();
-  toon(h('main', { class: 'scherm' },
+  // iPhone: de zwevende adresbalk ligt over de onderkant van de pagina, dus daar extra ruimte laten.
+  toon(h('main', { class: 'scherm', style: isIos ? { paddingBottom: '96px' } : {} },
     h('div', { style: { display: 'flex', justifyContent: 'center', paddingTop: '16px' } }, h('img', { src: 'img/icon-192.png', alt: '', style: { width: '88px', height: '88px', borderRadius: '20px' } })),
     h('h1', { style: { textAlign: 'center' } }, 'Zet de app eerst op je beginscherm'),
     h('p', { class: 'zacht', style: { margin: 0, textAlign: 'center' } }, 'Dan vind je ze altijd terug, en kan je later een seintje krijgen als er iets klaarstaat.'),
