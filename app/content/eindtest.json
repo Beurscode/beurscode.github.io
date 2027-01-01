@@ -164,11 +164,11 @@
     },
     {
      "code": "T1-V5",
-     "vraag": "Hoe deed spaargeld het op lange termijn tegenover de inflatie?",
+     "vraag": "Hoe snel groeide spaargeld op lange termijn, met de rente erbij?",
      "opties": [
-      "Het groeide ongeveer even snel als aandelen",
-      "Het hield ongeveer gelijke tred, maar bleef ver achter op aandelen",
-      "Het groeide elk jaar ruim sneller dan de prijzen, zonder risico op verlies"
+      "Ongeveer even snel als aandelen",
+      "Ongeveer even snel als de prijzen, maar veel trager dan aandelen",
+      "Elk jaar veel sneller dan de prijzen"
      ],
      "juist": 1,
      "uitleg": "In België bleef het net onder de inflatie, wereldwijd net erboven. Aandelen deden het veel beter."
