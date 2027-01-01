@@ -90,17 +90,17 @@ with sync_playwright() as pw:
         if os.environ.get('OUDER'):
             p.get_by_text(os.environ['OUDER']).first.click(); p.wait_for_timeout(500); shot('ouder-form')
             p.select_option('#jaar-ouder', '1980'); p.fill('#ww1', 'geheim12'); p.fill('#ww2', 'geheim12'); p.check('#akkoord')
-            p.get_by_role('button', name='Mijn account maken').click(); p.wait_for_timeout(1200); shot('ouder-klaar')
+            p.get_by_role('button', name='Account maken').click(); p.wait_for_timeout(1200); shot('ouder-klaar')
             sg = db.get('signup') or {}; print('SIGNUP', sg.get('email'), json.dumps(sg.get('data'))[:200])
         if code == 'een' and os.environ.get('NIEUW'):
-            p.get_by_text('Nog een kind toevoegen').click(); p.wait_for_timeout(500); shot('toevoegen')
+            p.get_by_text('Nog een kind').click(); p.wait_for_timeout(500); shot('toevoegen')
         if code == 'een' and not os.environ.get('NIEUW'):
             p.get_by_role('button', name='Mila').click(); p.wait_for_timeout(400); shot('kies-mila')
             p.fill('#ww-kind', 'geheim12'); p.get_by_role('button', name='Start voor Mila').click(); p.wait_for_timeout(1500); shot('na-login')
+        if code == 'leeg' and not os.environ.get('OUDER'): p.get_by_role('button', name='Mijn kind').click(); p.wait_for_timeout(500); shot('kind-form')
         if p.locator('#naam-kind').count():
             p.fill('#naam-kind', 'Tom'); p.select_option('#jaar-kind', '2011'); p.fill('#ww1', 'geheim12'); p.fill('#ww2', 'geheim12')
-            p.get_by_role('button', name='Kind toevoegen').click(); p.wait_for_timeout(400); shot('zonder-toestemming')
-            p.check('#akkoord'); p.get_by_role('button', name='Kind toevoegen').click(); p.wait_for_timeout(1200); shot('klaar')
+            p.get_by_role('button', name='Account maken').click(); p.wait_for_timeout(400); shot('zonder-toestemming')
+            p.check('#akkoord'); p.get_by_role('button', name='Account maken').click(); p.wait_for_timeout(1200); shot('klaar')
             sg = db.get('signup') or {}; print('SIGNUP', sg.get('email'), json.dumps(sg.get('data'))[:300]); print('URL', p.url)
-            p.get_by_role('button', name='Start voor Tom').click(); p.wait_for_timeout(1500); shot('na-start')
     print('FOUTEN', errors)
