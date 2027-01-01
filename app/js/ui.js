@@ -265,13 +265,10 @@ export function sterren(n, van = 3) {
   return h('span', { class: 'ster', 'aria-label': `${n} van ${van} sterren` }, '★'.repeat(n) + '☆'.repeat(Math.max(0, van - n)));
 }
 
-// Ouders spelen zonder kluis: dan valt die tab weg.
-let metKluis = true;
-export function zetKluisTab(aan) { metKluis = aan; }
 export function navBalk(actief, ga) {
   const knop = (id, label, ic) => h('button', { class: actief === id ? 'actief' : '', onclick: () => ga(id), 'aria-current': actief === id ? 'page' : null }, svg(ic), label);
   return h('nav', { class: 'nav' }, h('div', { class: 'binnen' },
-    knop('leerpad', 'Leerpad', 'leerpad'), metKluis ? knop('kluis', 'Kluis', 'kluis') : null, knop('ik', 'Ik', 'ik')));
+    knop('leerpad', 'Leerpad', 'leerpad'), knop('kluis', 'Kluis', 'kluis'), knop('ik', 'Ik', 'ik')));
 }
 
 export function kop() {

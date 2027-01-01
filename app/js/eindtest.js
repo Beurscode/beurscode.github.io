@@ -78,15 +78,14 @@ export async function speelEindtest({ profiel, gebruiker, levels, naarHuis, naar
     P.zetSlot(
       h('div', { class: 'kaart', style: { textAlign: 'center', display: 'flex', flexDirection: 'column', gap: '8px', alignItems: 'center' } },
         h('div', { style: { fontSize: '48px' }, 'aria-hidden': 'true' }, '🔑'),
-        h('h2', { style: { margin: 0 } }, profiel.ouder ? 'De eindtest' : 'De sleutel naar je startkapitaal'),
+        h('h2', { style: { margin: 0 } }, 'De sleutel naar je startkapitaal'),
         h('div', { class: 'rij', style: { width: '100%' } },
           h('div', { class: 'vakje' }, h('span', {}, 'vragen'), h('b', {}, '20')),
           h('div', { class: 'vakje' }, h('span', {}, 'thema’s'), h('b', {}, '10')),
           h('div', { class: 'vakje' }, h('span', {}, 'nodig'), h('b', {}, '16 juist')))),
       pogingen ? h('p', { class: 'zacht', style: { margin: 0, textAlign: 'center' } }, `Poging ${pogingen + 1} · je beste score tot nu toe: ${beste} van 20`) : null);
     P.zetKnoppen(knop('Start de eindtest', poging), tweede('Eerst de thema’s herhalen', herhaling));
-    const introOuder = { tekst: 'Dit is de eindtest. Je krijgt 20 vragen over tien thema’s uit alle levels. Heb je er minstens 16 juist, kan je daarna je startkapitaal beleggen. Lukt het niet, dan mag je opnieuw, zo vaak je wil.' };
-    const zinnen = [profiel.ouder ? introOuder : T.intro, zwak ? T.herhalingTip : null].filter(Boolean);
+    const zinnen = [T.intro, zwak ? T.herhalingTip : null].filter(Boolean);
     let i = 0;
     const volgende = (r) => { if (r === 'gestopt' || !P.blok.isConnected || i >= zinnen.length) return; P.blok.zeg(zinnen[i++], volgende); };
     volgende();
@@ -179,12 +178,6 @@ export async function speelEindtest({ profiel, gebruiker, levels, naarHuis, naar
       h('div', { class: 'chips' }, v.thema.levels.map((n) => h('button', { class: 'chip', onclick: () => naarLevel(n) }, `Herhaal level ${n}`)))));
     const zin = { ids: [T[geslaagd ? 'geslaagdVoor' : 'nietVoor'].id, getalId(score), T[geslaagd ? 'geslaagdNa' : 'nietNa'].id],
       tekst: `${T[geslaagd ? 'geslaagdVoor' : 'nietVoor'].tekst} **${score}** ${T[geslaagd ? 'geslaagdNa' : 'nietNa'].tekst}` };
-    if (geslaagd && profiel.ouder) {
-      P.zetSlot(themaKaart);
-      P.zetKnoppen(knop('Naar het leerpad', naarHuis));
-      P.blok.zeg({ tekst: `Gelukt! Je had er **${score}** van de 20 juist. Nu kan je je startkapitaal beleggen: je verdeelt je eigen € 1.000.` });
-      return;
-    }
     if (geslaagd) {
       P.zetSlot(themaKaart);
       P.zetKnoppen(knop('Open de kluis', kluisOpen));
@@ -260,7 +253,9 @@ export async function speelEindtest({ profiel, gebruiker, levels, naarHuis, naar
       bedrag.classList.add('zichtbaar');
       geluid.vast();
       sprankelOver(vak);
-      P.zetSlot(h('h1', { class: 'feest', style: { textAlign: 'center' } }, profiel.voornaam ? `Proficiat, ${profiel.voornaam}!` : 'Je startkapitaal is vrij!'), vak);
+      P.zetSlot(h('h1', { class: 'feest', style: { textAlign: 'center' } }, profiel.voornaam ? `Proficiat, ${profiel.voornaam}!` : 'Je startkapitaal is vrij!'), vak,
+        // Het bedrag is voor iedereen hetzelfde: een ouder die eerst klaar is, kan het anders verklappen.
+        profiel.ouder ? h('p', { class: 'klein', style: { textAlign: 'center', margin: '6px 0 0' } }, 'Speelt je kind ook mee? Verklap het bedrag dan nog niet.') : null);
       const eigen = profiel.kaartje; // persoonlijk kaartje van de ouders, op een eigen scherm na de kluis
       P.zetKnoppen(eigen?.kluis
         ? knop('Een woordje van mama en papa', () => { speler.stop(); toonKaartje(eigen, gebruiker.id, naarHuis, 'Naar het leerpad', 'kluis'); })

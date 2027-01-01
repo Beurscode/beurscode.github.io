@@ -1,5 +1,5 @@
 // Beurscode – de app: inloggen, kennismaking, leerpad, kluis, ik en beheer.
-import { h, toon, veegTerug, stapKop, toast, kop, navBalk, begeleiderBlok, svg, sterren, avatarSrc, laadBeeldenVoor, toonIcoon, zetKluisTab } from './ui.js';
+import { h, toon, veegTerug, stapKop, toast, kop, navBalk, begeleiderBlok, svg, sterren, avatarSrc, laadBeeldenVoor, toonIcoon } from './ui.js';
 import { speler } from './audio.js';
 import { maakWiel } from './wiel.js';
 import { speelLevel } from './level.js';
@@ -33,9 +33,8 @@ async function laadAlles() {
   st.profiel = await data.laadProfiel(st.gebruiker.id);
   const md = st.gebruiker.user_metadata || {};
   st.profiel.voornaam = md.voornaam || ''; st.profiel.geboortejaar = Number(md.geboortejaar) || null;
-  // Een ouder die via de gezinslink meespeelt: dezelfde levels en vragen, maar zonder score, badges en kluis.
+  // Een ouder die via de gezinslink meespeelt: alles werkt zoals bij een kind, enkel enkele teksten zijn anders.
   st.profiel.ouder = md.rol === 'ouder';
-  zetKluisTab(!st.profiel.ouder);
   zetThema(st.profiel.thema);
   speler.stem = st.profiel.begeleider === 'man' ? 'man' : 'vrouw';
   laadBeeldenVoor(st.profiel);
@@ -43,7 +42,7 @@ async function laadAlles() {
   // Een afgewerkt level waarvan het getal nooit ingedraaid werd (app gesloten na de badge, of geen internet op dat moment):
   // het getal alsnog op zijn plaats zetten, anders blijft er een schijf open die je enkel met het hele level opnieuw krijgt.
   const afgewerkt = new Set(st.voortgang.filter((v) => v.afgewerkt && v.level <= 16).map((v) => v.level));
-  for (const c of st.code) if (!c.gekraakt && afgewerkt.has(c.level) && !st.profiel.ouder) { c.gekraakt = true; data.markeerGekraakt(st.gebruiker.id, c.level); }
+  for (const c of st.code) if (!c.gekraakt && afgewerkt.has(c.level)) { c.gekraakt = true; data.markeerGekraakt(st.gebruiker.id, c.level); }
   st.profiel.kaartje = await data.laadKaartje(st.gebruiker.id);
   const lijst = (await fetch('content/levels.json').then((r) => r.json())).levels;
   // Een level is speelbaar als het klaar is. Is het nog niet vrijgegeven, dan kan enkel de beheerder het al testen.
@@ -150,8 +149,8 @@ function welkom() { meting.scherm('onboarding-welkom');
     h('div', { class: 'welkom' }, video),
     h('div', { style: { textAlign: 'center', display: 'flex', flexDirection: 'column', gap: '6px' } },
       h('h1', {}, NAAM), h('b', { style: { color: 'var(--accent-donker)' } }, BASELINE),
-      h('p', { class: 'zacht', style: { margin: 0 } }, st.profiel.ouder // een ouder die meespeelt, heeft geen kluis
-        ? 'Ontdek spelend hoe beleggen werkt, level per level. Na de eindtest beleg je een virtueel startkapitaal en volg je het een jaar op, samen met je kinderen.'
+      h('p', { class: 'zacht', style: { margin: 0 } }, st.profiel.ouder
+        ? 'Ontdek spelend hoe beleggen werkt en ontcijfer getal per getal de code van de kluis. Daarin ligt jouw virtuele startkapitaal. Daarna beleg je het en volg je het een jaar op, samen met je kinderen.'
         : 'Ontdek spelend hoe beleggen werkt en ontcijfer getal per getal de code van de kluis. Daarin ligt jouw virtuele startkapitaal. Hoeveel dat is, zie je pas als ze opengaat. Daarna beleg je het en volg je het een jaar op, samen met je ouders.')),
     h('div', { class: 'duw-onder' }, stipjes(0), h('button', { class: 'knop', onclick: beginKennismaking }, 'Aan de slag'))));
 }
@@ -244,15 +243,15 @@ function kiesNaam() { meting.scherm('onboarding-naam');
 function kennismaking() { meting.scherm('kennismaking');
   const metRondleiding = rondleiding.nodig('thuis', st.levels);
   const p = st.profiel;
-  const tekst = `**Hoi, ik ben ${p.begeleider_naam}!** Ik help je stap voor stap om te leren beleggen.${p.ouder ? '' : ' Elk level dat je afwerkt, geeft je een getal van de code.'}`; // een ouder speelt zonder code en kluis
-  const ballon = begeleiderBlok(p, tekst, { audioIds: p.ouder ? ['alg-kennis-1'] : ['alg-kennis-1', 'alg-kennis-2'], groot: true });
+  const tekst = `**Hoi, ik ben ${p.begeleider_naam}!** Ik help je stap voor stap om te leren beleggen. Elk level dat je afwerkt, geeft je een getal van de code.`;
+  const ballon = begeleiderBlok(p, tekst, { audioIds: ['alg-kennis-1', 'alg-kennis-2'], groot: true });
   toon(h('main', { class: 'scherm' }, ballon,
     h('div', { class: 'kaart', style: { background: 'var(--accent-zacht)', border: 0, display: 'flex', flexDirection: 'column', gap: '8px' } },
       h('ul', { class: 'spelregels' },
         h('li', {}, 'Een level duurt 10 à 20 minuten. Je kiest zelf wanneer je speelt.'),
         h('li', {}, 'Een fout antwoord is niet erg: je krijgt uitleg en de vraag komt later terug.'),
-        p.ouder ? null : h('li', {}, 'Met minstens 80% juist krijg je het getal.'),
-        h('li', {}, p.ouder ? 'Na 16 levels en de eindtest beleg je een virtueel startkapitaal.' : 'Heb je alle 16 getallen en slaag je voor de eindtest? Dan gaat de kluis open.'))),
+        h('li', {}, 'Met minstens 80% juist krijg je het getal.'),
+        h('li', {}, 'Heb je alle 16 getallen en slaag je voor de eindtest? Dan gaat de kluis open.'))),
     h('div', { class: 'duw-onder' }, metRondleiding ? h('p', { class: 'zacht', style: { margin: 0, textAlign: 'center' } }, 'Eerst toon ik je kort waar alles staat.') : null,
       h('button', { class: 'knop', onclick: () => leerpad() }, metRondleiding ? 'Toon me de knoppen' : 'Naar het leerpad'))));
   ballon.spreek();
@@ -292,8 +291,8 @@ function leerpad() { meting.scherm('leerpad'); meting.zetLevel(null);
   const p = st.profiel;
   const etV = st.voortgang.find((x) => x.level === 17);
   const ouder = !!p.ouder;
-  const tekst = !nu ? (etV?.afgewerkt ? (ouder ? 'Je hebt de eindtest gehaald. Nu kan je je startkapitaal beleggen.' : 'Je startkapitaal is vrij! Je hebt de code ontcijferd en de sleutel verdiend.')
-    : (ouder ? 'Alle levels zijn afgewerkt. Nu wacht de eindtest.' : 'Alle levels zijn afgewerkt. Nu wacht de eindtest: de sleutel naar je startkapitaal.'))
+  const tekst = !nu ? (etV?.afgewerkt ? 'Je startkapitaal is vrij! Je hebt de code ontcijferd en de sleutel verdiend.'
+    : 'Alle levels zijn afgewerkt. Nu wacht de eindtest: de sleutel naar je startkapitaal.')
     : nu.beschikbaar && isBezig(nu.level) ? `${p.voornaam ? `Hoi ${p.voornaam}! ` : ''}Je was al bezig aan level ${nu.level}. Zullen we verdergaan?`
     : nu.beschikbaar ? (st.voortgang.length ? `${p.voornaam ? `Hoi ${p.voornaam}! ` : ''}Klaar voor level ${nu.level}? Vandaag: ${nu.titel.toLowerCase()}` : `${p.voornaam ? `Hoi ${p.voornaam}! ` : ''}Klaar voor je eerste level? We beginnen bij prijzen en je spaargeld.`)
       : nu.morgen ? `Genoeg levels voor vandaag. Morgen gaat level ${nu.level} open.`
@@ -317,20 +316,20 @@ function leerpad() { meting.scherm('leerpad'); meting.zetLevel(null);
     const beheerder = st.profiel?.rol === 'beheerder';
     // De beheerder kan elk level dat klaar is openen, om te testen; spelers volgen de volgorde.
     const open = l.afgewerkt || (isNu && l.beschikbaar) || (beheerder && l.klaar);
-    const sub = (l.afgewerkt ? (l.badge && !ouder ? `Badge behaald: ${l.badge}` : 'Afgewerkt') : isNu ? (l.beschikbaar ? (isBezig(l.level) ? 'Bezig' : 'Nu aan de beurt') : l.morgen ? 'Morgen weer open' : 'Binnenkort') : open ? 'Open om te testen' : 'Nog op slot')
+    const sub = (l.afgewerkt ? (l.badge ? `Badge behaald: ${l.badge}` : 'Afgewerkt') : isNu ? (l.beschikbaar ? (isBezig(l.level) ? 'Bezig' : 'Nu aan de beurt') : l.morgen ? 'Morgen weer open' : 'Binnenkort') : open ? 'Open om te testen' : 'Nog op slot')
       + (open && !(isNu && l.beschikbaar) && isBezig(l.level) ? ' · bezig' : '')
       + (beheerder && l.test ? ' · nog niet vrijgegeven, zonder stem' : '');
     return h('button', { class: `levelrij${isNu ? ' nu' : ''}${l.afgewerkt && !isNu ? ' af' : ''}${!open ? ' dicht' : ''}`, disabled: !open || undefined, onclick: () => openLevel(l.level) },
       h('span', { class: 'nr' }, open ? l.level : svg('slot', 16)),
       h('span', { style: { display: 'flex', flexDirection: 'column' } }, h('span', { class: 'naam' }, l.titel), h('span', { class: 'sub' }, sub)),
-      l.afgewerkt && !ouder ? h('span', { class: 'rechts' }, h('span', { class: 'rij-badge', title: l.badge || '', 'aria-hidden': 'true' }, toonIcoon(l.badgeIcoon || '🏅'))) : null);
+      l.afgewerkt ? h('span', { class: 'rechts' }, h('span', { class: 'rij-badge', title: l.badge || '', 'aria-hidden': 'true' }, toonIcoon(l.badgeIcoon || '🏅'))) : null);
   });
   // De eindtest: open als alle 16 levels afgewerkt zijn (de beheerder kan hem altijd testen).
   const et = eindtestStand();
   // Pas 'aan de beurt' (gele rand) na level 16; daarvoor ziet de beheerder hem als 'open om te testen'.
   const eindtestRij = h('button', { class: `levelrij${et.open && et.alleLevels && !et.geslaagd ? ' nu' : ''}${!et.open ? ' dicht' : ''}`, disabled: !et.open || undefined, onclick: openEindtest },
     h('span', { class: 'nr' }, et.open ? '🔑' : svg('slot', 16)),
-    h('span', { style: { display: 'flex', flexDirection: 'column' } }, h('span', { class: 'naam' }, ouder ? 'Eindtest' : 'Eindtest: de sleutel naar je startkapitaal'),
+    h('span', { style: { display: 'flex', flexDirection: 'column' } }, h('span', { class: 'naam' }, 'Eindtest: de sleutel naar je startkapitaal'),
       h('span', { class: 'sub' }, et.geslaagd ? `Geslaagd · beste score ${et.beste} van 20` : et.pogingen ? `${et.pogingen} ${et.pogingen === 1 ? 'poging' : 'pogingen'} · beste score ${et.beste} van 20`
         : et.open ? (et.alleLevels ? 'Klaar om te starten' : 'Open om te testen · zonder stem') : 'Na level 16')));
   // Beleg je startkapitaal: na de eindtest de € 1.000 zelf beleggen en een jaar opvolgen (de beheerder kan het altijd testen).
@@ -346,11 +345,11 @@ function leerpad() { meting.scherm('leerpad'); meting.zetLevel(null);
     return h('button', { class: `levelrij${af ? ' af' : ''}${!bonusOpen ? ' dicht' : ''}`, disabled: !bonusOpen || undefined, onclick: () => openLevel(b.level) },
       h('span', { class: 'nr' }, bonusOpen ? toonIcoon(b.badgeIcoon) : svg('slot', 16)),
       h('span', { style: { display: 'flex', flexDirection: 'column' } }, h('span', { class: 'naam' }, `Bonus ${b.level - 100}: ${b.titel}`),
-        h('span', { class: 'sub' }, bonusOpen && isBezig(b.level) ? 'Bezig' : af ? (ouder ? 'Afgewerkt' : `Badge behaald: ${b.badge}`) : et.geslaagd ? `Extra achtergrond · ± ${b.duur} min` : bonusOpen ? 'Open om te testen' : 'Na de eindtest')));
+        h('span', { class: 'sub' }, bonusOpen && isBezig(b.level) ? 'Bezig' : af ? `Badge behaald: ${b.badge}` : et.geslaagd ? `Extra achtergrond · ± ${b.duur} min` : bonusOpen ? 'Open om te testen' : 'Na de eindtest')));
   });
   // Na het eerste level: vragen of de speler een seintje wil (na 3 dagen zonder level, en later bij elk maandrapport).
   const seintje = st.voortgang.some((v) => v.level >= 1 && v.level <= 16 && v.afgewerkt) && !et.geslaagd ? meldingVak(st.gebruiker.id, { vragen: true }) : null;
-  toon(h('main', { class: 'scherm met-nav' }, kop(), coach, ouder ? null : kluisKaart, seintje, h('h3', {}, 'Leerpad'),
+  toon(h('main', { class: 'scherm met-nav' }, kop(), coach, kluisKaart, seintje, h('h3', {}, 'Leerpad'),
     h('div', { style: { display: 'flex', flexDirection: 'column', gap: '10px' } }, rijen, eindtestRij, bonusRij, bonusLevels),
     ENQUETE_URL && et.geslaagd ? h('a', { class: 'kaart', href: ENQUETE_URL, target: '_blank', rel: 'noopener', style: { display: 'flex', flexDirection: 'column', gap: '4px', textDecoration: 'none', color: 'inherit' } },
       h('b', {}, 'Help de app beter maken'), h('span', { class: 'zacht' }, ouder ? 'Vul de korte enquête in.' : 'Vul samen met je ouder de korte enquête in.')) : null), navBalk('leerpad', ga));
