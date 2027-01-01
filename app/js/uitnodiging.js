@@ -5,7 +5,7 @@ import { h, toon, toast, vraag } from './ui.js';
 import { bewaarCode, isIos, moetInstalleren, installeerScherm } from './installeren.js';
 import * as data from './data.js';
 import * as meting from './meting.js';
-import { APP_URL, VERANTWOORDELIJKE, NAAM, BASELINE } from './config.js';
+import { APP_URL, HANDLEIDING_URL, VERANTWOORDELIJKE, NAAM, BASELINE } from './config.js';
 
 const AANTAL_LEVELS = 16;
 const TOESTEMMING = 'Ik ben ouder of voogd van dit kind. Ik geef toestemming dat mijn kind Beurscode gebruikt en dat de gegevens bewaard en gebruikt worden zoals in de privacytekst staat.';
@@ -265,14 +265,15 @@ function leesVenster(titel, inhoud) {
 // ---------------------------------------------------------------------------
 // Beheer: gezinnen uitnodigen
 // ---------------------------------------------------------------------------
-export function mailVoor(u) {
+// afzender: de voornaam van de ingelogde beheerder (nooit hier invullen: de repo is openbaar).
+export function mailVoor(u, afzender = '') {
   const onderwerp = 'Je kind leren beleggen? Probeer gratis Beurscode';
   const tot = u.geldig_tot ? new Date(u.geldig_tot).toLocaleDateString('nl-BE', { day: 'numeric', month: 'long' }) : null;
   const tekst = [
     `Hallo${u.voornaam_ouder ? ` ${u.voornaam_ouder}` : ''},`, '',
     'Als ouder wil je je kinderen meegeven wat ze later echt nodig hebben. Leren omgaan met geld hoort daar voor mij zeker bij. Op school leren jongeren wel iets over budget en sparen, maar hoe beleggen werkt, blijft voor veel tieners een ver-van-mijn-bedshow. Terwijl net zij de tijd aan hun kant hebben.', '',
     'Daarom maakte ik Beurscode: een leer-app die tieners spelend de basis van sparen en beleggen uitlegt. Daarna verdelen ze een virtueel startkapitaal en volgen ze dat een jaar op, samen met jou. Eerlijk en rustig, zonder hype. Ik zou het fijn vinden als jouw kinderen willen meetesten. Meespelen is gratis.', '',
-    'Voor wie is het? Vooral voor de tweede en derde graad van het secundair, ongeveer 14 tot 18 jaar. Zit je kind nog in de eerste graad en is het gemotiveerd? Dan kan het ook, het liefst als jij meespeelt.', '',
+    'Voor wie is het? Vooral voor de tweede en derde graad van het secundair, ongeveer 14 tot 18 jaar. Maar zeker ook voor elke jongere die wil leren over beleggen en de beurs. Zit je kind nog in de eerste graad en is het gemotiveerd? Dan kan het ook, het liefst als jij meespeelt.', '',
     'Wat leren ze?',
     '• Waarom geld op een spaarrekening minder waard kan worden, en hoe de rentesneeuwbal werkt.',
     '• Wat aandelen, obligaties en ETF’s zijn, en waarom spreiden belangrijk is.',
@@ -287,17 +288,18 @@ export function mailVoor(u) {
     '2. Geef toestemming als ouder en vul de voornaam en het geboortejaar van je kind in.',
     '3. Zet de app op het beginscherm van die telefoon, nog voor je kind begint. De app toont hoe het moet. Op een iPhone kies je daarna in de app op het beginscherm nog één keer de naam en vul je het wachtwoord in.',
     '4. Geef de telefoon aan je kind. Nog een kind? Open dezelfde link op zijn of haar telefoon.', '',
+    `Lukt het niet meteen? In de handleiding staat alles stap voor stap, met beelden: ${HANDLEIDING_URL}`, '',
     `De link blijft ${tot ? `tot ${tot}` : '30 dagen'} geldig om kinderen toe te voegen. Op het einde vraag ik je om een korte online enquête in te vullen, zodat ik de app kan verbeteren.`, '',
     'Wil je zelf ook bijleren? Met dezelfde link kan je ook een account voor jezelf maken.', '',
-    'Na de laatste test mag je kind een startkapitaal (geen echt geld) verdelen over verschillende beleggingen en volgt het die een jaar lang met echte koersen. Jij krijgt dan elke maand een korte mail met een idee om er samen over te praten. Zo blijft het gesprek over geld thuis levendig.', '',
+    'Na de laatste test mag je kind een virtueel startkapitaal verdelen over verschillende beleggingen en volgt het die een jaar lang met echte koersen. Jij krijgt dan elke maand een korte mail met een idee om er samen over te praten. Zo blijft het gesprek over geld thuis levendig.', '',
     'Vragen? Antwoord gewoon op deze mail.', '',
-    'Vriendelijke groeten,',
+    'Vriendelijke groeten,', ...(afzender ? [afzender] : []),
   ].join('\n');
   return { onderwerp, tekst, href: `mailto:${encodeURIComponent(u.email)}?subject=${encodeURIComponent(onderwerp)}&body=${encodeURIComponent(tekst)}` };
 }
 
 // naWissen: het hele beheerscherm opnieuw laden, zodat het gezin ook uit de keuzelijsten bij de spelers verdwijnt.
-export async function uitnodigingenKaart(naWissen) {
+export async function uitnodigingenKaart(naWissen, afzender = '') {
   const lijst = h('div', { style: { display: 'flex', flexDirection: 'column', gap: '10px' } });
   const veld = (id, label, extra = {}) => { const i = h('input', { id, ...extra }); return [i, h('div', { class: 'veld' }, h('label', { for: id }, label), i)]; };
   const [email, emailVeld] = veld('ui-email', 'E-mailadres van de ouder', { type: 'email', autocomplete: 'off' });
@@ -317,7 +319,7 @@ export async function uitnodigingenKaart(naWissen) {
   } }, emailVeld, ouderVeld, fout, knop);
 
   function rij(u) {
-    const m = mailVoor(u);
+    const m = mailVoor(u, afzender);
     const leden = u.gezin_leden || [];
     const geldig = new Date(u.geldig_tot) > new Date();
     const datum = (d) => new Date(d).toLocaleDateString('nl-BE', { day: 'numeric', month: 'long', year: 'numeric' });

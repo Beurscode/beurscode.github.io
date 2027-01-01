@@ -495,7 +495,7 @@ async function beheer() { meting.scherm('beheer');
     await feedbackKaart(spelers),
     h('a', { class: 'kaart', href: 'cijfers/', target: '_blank', rel: 'noopener', style: { display: 'block', color: 'inherit', textDecoration: 'none' } },
       h('strong', {}, 'Cijfers'), h('div', { class: 'klein' }, 'Wie waar zit, speeltijd, moeilijke vragen en fouten')),
-    await uitnodigingenKaart(beheer),
+    await uitnodigingenKaart(beheer, st.profiel.voornaam),
     h('h3', { style: { margin: '6px 0 0' } }, 'Spelers'),
     h('p', { class: 'klein', style: { margin: 0 } }, 'Geef elke speler een naam die jij herkent. Koppel bestaande accounts aan een gezin, zodat ze hun startkapitaal kunnen vergelijken. Wie je als ouder koppelt, krijgt ook de rapporten van de kinderen per e-mail. ‘Juist’ toont de score bij de eerste poging.'),
     rijen), navBalk('ik', ga));

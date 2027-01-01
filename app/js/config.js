@@ -17,6 +17,8 @@ export const METING_UITGEBREID = true;
 export const KLUIS_BEDRAG = 1000;
 // Waar de app staat (voor de persoonlijke uitnodigingslinks).
 export const APP_URL = 'https://beurscode.github.io/';
+// Handleiding voor ouders: de eerste keer inloggen (link in de uitnodigingsmail).
+export const HANDLEIDING_URL = 'https://claude.ai/artifact/B51DxV8EJj4wRJxqwRJSoD';
 // Wie verantwoordelijk is voor de gegevens (privacytekst en uitnodiging). In te vullen door de beheerder.
 export const VERANTWOORDELIJKE = { naam: 'de beheerder', email: 'beurscode@gmail.com' }; // naam: nog in te vullen
 // Link naar de online enquête voor de testgroep. Leeg = geen knop.
