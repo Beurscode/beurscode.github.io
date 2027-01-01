@@ -398,6 +398,11 @@ input[type=range] { width: 100%; height: 32px; accent-color: var(--accent); }
 .welkom { position: relative; border-radius: 28px; overflow: hidden; background: #0f1a33; aspect-ratio: 9 / 13;
   max-height: 50dvh; align-self: center; width: auto; max-width: 100%; }
 .welkom video, .welkom img { width: 100%; height: 100%; object-fit: cover; display: block; }
+/* Kleine telefoon: een lagere video, op de kluis gericht, zodat tekst en knop samen in beeld passen. */
+@media (max-height: 700px) {
+  .welkom { aspect-ratio: auto; height: max(130px, calc(100dvh - 410px)); max-height: none; width: calc(100% - 84px); } /* de feedbackknop blijft vrij */
+  .welkom video, .welkom img { object-position: 50% 38%; }
+}
 .tabel { width: 100%; border-collapse: collapse; font-size: 14px; }
 .tabel td, .tabel th { padding: 8px 4px; border-bottom: 1px solid var(--rand); text-align: left; }
 .toast { position: fixed; left: 16px; right: 16px; bottom: 100px; margin: 0 auto; width: fit-content; background: var(--navy); color: var(--bg);

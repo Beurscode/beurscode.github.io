@@ -131,7 +131,9 @@ function welkom() { meting.scherm('onboarding-welkom');
     h('div', { class: 'welkom' }, video),
     h('div', { style: { textAlign: 'center', display: 'flex', flexDirection: 'column', gap: '6px' } },
       h('h1', {}, NAAM), h('b', { style: { color: 'var(--accent-donker)' } }, BASELINE),
-      h('p', { class: 'zacht', style: { margin: 0 } }, 'In de kluis ligt jouw startkapitaal. Hoeveel dat is, zie je pas als ze opengaat. Leer stap voor stap hoe beleggen werkt, en ontcijfer getal per getal de code.')),
+      h('p', { class: 'zacht', style: { margin: 0 } }, st.profiel.ouder // een ouder die meespeelt, heeft geen kluis
+        ? 'Ontdek spelend hoe beleggen werkt, level per level. Na de eindtest beleg je een virtueel startkapitaal en volg je het een jaar op, samen met je kinderen.'
+        : 'Ontdek spelend hoe beleggen werkt en ontcijfer getal per getal de code van de kluis. Daarin ligt jouw virtuele startkapitaal. Hoeveel dat is, zie je pas als ze opengaat. Daarna beleg je het en volg je het een jaar op, samen met je ouders.')),
     h('div', { class: 'duw-onder' }, stipjes(0), h('button', { class: 'knop', onclick: () => overJou({ stap: 'Stap 1 van 4', stip: 1, verder: kiesThema }) }, 'Aan de slag'))));
 }
 
