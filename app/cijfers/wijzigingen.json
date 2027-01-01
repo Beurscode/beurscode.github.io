@@ -230,6 +230,10 @@
    "level": 16,
    "onderdeel": "blok1",
    "wat": "Turbo’s en opties als zevende trede op de risicoladder; score uitgelegd als risico op verlies"
+  },
+  {
+   "tijd": "2027-01-01T20:40:00+01:00",
+   "wat": "Uitnodigingsmails vertrekken na bevestiging vanzelf vanaf het adres van Beurscode"
   }
  ]
 }

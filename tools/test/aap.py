@@ -86,6 +86,9 @@ def handle(route):
             lv = int(re.search(r'level=eq\.(\d+)', url).group(1))
             for r in db['code']:
                 if r['level'] == lv: r.update(body)
+        if tbl == 'uitnodigingen':
+            for r in db['uitnodigingen']:
+                if f"code=eq.{r['code']}" in url: r.update(body)
         if tbl == 'profielen' and isinstance(body, dict):
             for r in db['profielen']:
                 if r['id'] == UID: r.update(body)

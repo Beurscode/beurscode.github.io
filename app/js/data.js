@@ -288,6 +288,13 @@ export async function maakUitnodiging(rij) {
 export async function markeerVerstuurd(code) {
   await sb.from('uitnodigingen').update({ verstuurd_op: new Date().toISOString() }).eq('code', code);
 }
+// Uitnodigingsmail in de wachtrij zetten (supabase/uitnodigingsmail.sql): de taak 'Uitnodigingsmails' in GitHub verstuurt ze
+// vanaf het adres van Beurscode. Zonder mail: uit de wachtrij halen.
+export async function zetMailKlaar(code, mail) {
+  const { error } = await sb.from('uitnodigingen').update({ mail_gevraagd_op: mail ? new Date().toISOString() : null,
+    mail_onderwerp: mail?.onderwerp ?? null, mail_tekst: mail?.tekst ?? null, mail_fout: null }).eq('code', code);
+  if (error) throw new Error(mail ? 'De mail klaarzetten lukte niet.' : 'Annuleren lukte niet.');
+}
 // Tweede ouder: krijgt enkel de rapporten. Lukt het niet, dan is het kind wel al toegevoegd.
 export async function zetTweedeOuder(email) {
   try { const { data, error } = await sb.rpc('zet_tweede_ouder', { p_email: email }); return !error && data === true; } catch { return false; }

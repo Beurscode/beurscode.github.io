@@ -658,6 +658,8 @@ svg.grafiek.kaart-wereld { width: 100%; height: auto; max-height: none; }
 .dialoog { width: 100%; max-width: 420px; background: var(--card); color: var(--tekst); border: 1px solid var(--rand); border-radius: 24px;
   padding: 22px 20px 18px; display: flex; flex-direction: column; gap: 10px; box-shadow: 0 18px 50px rgba(0, 0, 0, .35); }
 .dialoog p { margin: 0; font-size: 18px; line-height: 1.45; }
+.dialoog-lang { display: flex; flex-direction: column; gap: 12px; max-height: 60vh; overflow-y: auto; overscroll-behavior: contain; }
+.dialoog-lang p { font-size: 15px; white-space: pre-line; overflow-wrap: anywhere; }
 .dialoog-knoppen { display: flex; gap: 10px; margin-top: 8px; }
 .dialoog-knoppen .knop { flex: 1 1 0; min-height: 50px; padding: 0 10px; white-space: nowrap; }
 .dialoog-knoppen.onder-elkaar { flex-direction: column; }

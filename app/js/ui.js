@@ -42,7 +42,7 @@ export function toast(tekst) {
 // Een vraag in de stijl van de app, in plaats van het grijze venster van de browser.
 // Geeft true (ja) of false (nee, tik naast het venster of Escape).
 let sluitVorigeVraag = null;
-export function vraag(tekst, { ja = 'OK', nee = 'Annuleren' } = {}) {
+export function vraag(tekst, { ja = 'OK', nee = 'Annuleren', lang = false } = {}) {
   return new Promise((klaar) => {
     sluitVorigeVraag?.(false); // een vraag die nog openstaat, krijgt eerst 'nee' als antwoord
     document.querySelector('.dialoog-achter:not(.melding-venster)')?.remove();
@@ -52,8 +52,10 @@ export function vraag(tekst, { ja = 'OK', nee = 'Annuleren' } = {}) {
     sluitVorigeVraag = sluit;
     const toets = (e) => { if (e.key === 'Escape') sluit(false); };
     const jaKnop = h('button', { class: 'knop', onclick: () => sluit(true) }, ja);
+    const alineas = String(tekst).replace(/€ /g, '€\u00a0').split('\n\n').map((d) => h('p', {}, d));
     const venster = h('div', { class: 'dialoog', role: 'alertdialog', 'aria-modal': 'true' },
-      ...String(tekst).replace(/€ /g, '€\u00a0').split('\n\n').map((d) => h('p', {}, d)),
+      // lang: een lange tekst (zoals een mail) scrolt, de knoppen blijven in beeld.
+      ...(lang ? [h('div', { class: 'dialoog-lang', tabindex: '0' }, ...alineas)] : alineas),
       h('div', { class: 'dialoog-knoppen' }, h('button', { class: 'knop tweede', onclick: () => sluit(false) }, nee), jaKnop));
     const achter = h('div', { class: 'dialoog-achter', onclick: (e) => { if (e.target === achter) sluit(false); } }, venster);
     document.body.append(achter);

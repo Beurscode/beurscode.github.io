@@ -314,6 +314,18 @@ export async function uitnodigingenKaart(naWissen, afzender = '') {
     knop.disabled = false;
   } }, emailVeld, ouderVeld, fout, knop);
 
+  // De mail vertrekt vanzelf vanaf het adres van Beurscode. Zolang uitnodigingsmail.sql niet uitgevoerd is, opent de knop het mailprogramma.
+  function mailKnop(u, m) {
+    if (u.mail_gevraagd_op === undefined) return h('a', { class: 'knop klein-knop', href: m.href, onclick: () => { data.markeerVerstuurd(u.code).then(vul); } }, 'Mail versturen');
+    const doe = async (mail, klaar) => { try { await data.zetMailKlaar(u.code, mail); toast(klaar); } catch (err) { toast(err.message); } vul(); };
+    if (u.mail_gevraagd_op) return h('button', { class: 'knop tweede klein-knop', type: 'button', onclick: () => doe(null, 'De mail wordt niet verstuurd') }, 'Niet versturen');
+    return h('button', { class: 'knop klein-knop', type: 'button', onclick: async () => {
+      // De volledige mail, precies zoals ze vertrekt.
+      if (!await vraag(`Deze mail ${u.verstuurd_op ? 'opnieuw ' : ''}versturen?\n\nVan: ${VERANTWOORDELIJKE.email}\nAan: ${u.email}\nOnderwerp: ${m.onderwerp}\n\n${m.tekst}`, { ja: 'Versturen', lang: true })) return;
+      await doe(m, 'De mail staat klaar en vertrekt zo');
+    } }, u.verstuurd_op ? 'Opnieuw versturen' : 'Mail versturen');
+  }
+
   function rij(u) {
     const m = mailVoor(u, afzender);
     const leden = u.gezin_leden || [];
@@ -323,7 +335,8 @@ export async function uitnodigingenKaart(naWissen, afzender = '') {
       h('b', {}, `${u.voornaam_ouder || 'Gezin'} · ${u.email}`),
       h('span', { class: 'klein' }, leden.some((k) => !k.ouder) ? `Kinderen (${leden.filter((k) => !k.ouder).length} van ${u.max_kinderen}): ${leden.filter((k) => !k.ouder).map((k) => `${k.voornaam}${k.geboortejaar ? ` (${k.geboortejaar})` : ''}`).join(', ')}` : 'Nog geen kinderen toegevoegd'),
       leden.some((k) => k.ouder) ? h('span', { class: 'klein' }, 'De ouder speelt zelf ook mee.') : null,
-      h('span', { class: 'klein' }, `${u.verstuurd_op ? `Verstuurd op ${datum(u.verstuurd_op)} · ` : 'Nog niet verstuurd · '}${geldig ? `geldig tot ${datum(u.geldig_tot)}` : 'verlopen'}`),
+      h('span', { class: 'klein' }, `${u.mail_gevraagd_op && geldig ? 'Mail staat klaar, vertrekt meestal binnen het kwartier · ' : u.verstuurd_op ? `Verstuurd op ${datum(u.verstuurd_op)} · ` : 'Nog niet verstuurd · '}${geldig ? `geldig tot ${datum(u.geldig_tot)}` : 'verlopen'}`),
+      u.mail_fout ? h('span', { class: 'klein' }, `Het versturen liep mis. Kijk eerst in ‘Verzonden’ van ${VERANTWOORDELIJKE.email} of de mail toch vertrokken is.`) : null,
       u.tweede_email === undefined ? null : h('div', { class: 'veld' }, h('label', { class: 'klein', for: `tweede-${u.code}` }, 'Rapporten ook naar (tweede ouder)'),
         h('input', { id: `tweede-${u.code}`, type: 'email', autocomplete: 'off', placeholder: 'optioneel', value: u.tweede_email || '', onchange: async (e) => {
           const v = e.target.value.trim().toLowerCase();
@@ -331,7 +344,7 @@ export async function uitnodigingenKaart(naWissen, afzender = '') {
           try { await data.wijzigTweedeOuder(u.code, v || null); toast(v ? 'Tweede ouder bewaard' : 'Tweede ouder gewist'); } catch (err) { toast(err.message); }
         } })),
       h('div', { style: { display: 'flex', gap: '8px', flexWrap: 'wrap' } },
-        geldig ? h('a', { class: 'knop klein-knop', href: m.href, onclick: () => { data.markeerVerstuurd(u.code).then(vul); } }, 'Mail versturen') : null,
+        geldig ? mailKnop(u, m) : null,
         h('button', { class: 'knop tweede klein-knop', type: 'button', onclick: async () => {
           try { await navigator.clipboard.writeText(link(u.code)); toast('Link gekopieerd'); } catch { window.prompt('Kopieer de link:', link(u.code)); }
         } }, 'Link kopiëren'),
@@ -358,6 +371,6 @@ export async function uitnodigingenKaart(naWissen, afzender = '') {
   vul();
   return h('div', { class: 'kaart', style: { display: 'flex', flexDirection: 'column', gap: '12px' } },
     h('h3', { style: { margin: 0 } }, 'Gezinnen uitnodigen'),
-    h('p', { class: 'klein', style: { margin: 0 } }, 'Maak per gezin één persoonlijke link, voor tot 3 kinderen en 30 dagen geldig om kinderen toe te voegen. ‘Mail versturen’ opent je eigen mailprogramma met een kant-en-klare tekst. De ouder geeft per kind toestemming; het niveau volgt uit de leeftijd (vanaf 15 jaar verdieping) en kan je hieronder aanpassen.'),
+    h('p', { class: 'klein', style: { margin: 0 } }, 'Maak per gezin één persoonlijke link, voor tot 3 kinderen en 30 dagen geldig om kinderen toe te voegen. ‘Mail versturen’ stuurt een kant-en-klare tekst vanaf het adres van Beurscode. De ouder geeft per kind toestemming; het niveau volgt uit de leeftijd (vanaf 15 jaar verdieping) en kan je hieronder aanpassen.'),
     form, h('h3', { style: { margin: '6px 0 0' } }, 'Gezinslinks'), lijst);
 }

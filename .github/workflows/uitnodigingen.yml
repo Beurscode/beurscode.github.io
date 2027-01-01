@@ -1,0 +1,27 @@
+name: Uitnodigingsmails
+on:
+  schedule:
+    - cron: '3-59/10 * * * *'   # elke 10 minuten (GitHub start soms later)
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: uitnodigingsmails   # nooit twee tegelijk: anders kan een mail dubbel vertrekken
+jobs:
+  versturen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: check-accounts
+      - name: Uitnodigingen in de wachtrij versturen
+        env:
+          SUPABASE_URL: https://hijzhdwcoybapwswkvws.supabase.co
+          SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+          MAIL_SMTP_HOST: ${{ secrets.MAIL_SMTP_HOST }}
+          MAIL_SMTP_PORT: ${{ secrets.MAIL_SMTP_PORT }}
+          MAIL_SMTP_USER: ${{ secrets.MAIL_SMTP_USER }}
+          MAIL_SMTP_PASS: ${{ secrets.MAIL_SMTP_PASS }}
+          MAIL_VAN: ${{ secrets.MAIL_VAN }}
+        run: cd tools && python3 uitnodiging_mail.py
