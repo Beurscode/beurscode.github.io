@@ -333,11 +333,12 @@ C[15] = dict(
     sim=None,
     fixes=[])
 C[16] = dict(
-    start=emoji('🪜', 'De risicoladder', 'Van sparen tot bitcoin'), badge='⚖️',
+    start=emoji('🪜', 'De risicoladder', 'Van weinig naar veel risico'), badge='⚖️',
     beelden={1: {0: {'type': 'ladder', 'titel': 'De risicoladder', 'treden': [
                      {'icoon': '🏦', 'naam': 'Spaarrekening', 'score': 0}, {'icoon': '📄', 'naam': 'Wereldobligaties', 'score': 2},
                      {'icoon': '🌍', 'naam': 'Wereldaandelen', 'score': 4}, {'icoon': '🪙', 'naam': 'Goud', 'score': 4},
-                     {'icoon': '💻', 'naam': 'Nasdaq-100', 'score': 5}, {'icoon': '₿', 'naam': 'Bitcoin', 'score': 6}],
+                     {'icoon': '💻', 'naam': 'Nasdaq-100', 'score': 5}, {'icoon': '₿', 'naam': 'Bitcoin', 'score': 6},
+                     {'icoon': '⚡', 'naam': 'Turbo’s en opties', 'score': 7}],
                      'voetnoot': 'Bron: het essentiële-informatiedocument (EID) van elke belegging.'},
                  5: vergelijk(('💶', 'Zonder hefboom', ['je legt € 100 in', 'bij +20%: € 120', 'bij −20%: € 80']), ('⚡', 'Hefboom van 5', ['je legt € 100 in', 'bij +20%: € 200', 'bij −20%: € 0']), 'Dezelfde koers, een ander resultaat',
                               'Rekenvoorbeeld, zonder kosten. In een Nederlands onderzoek verloren ongeveer 68 op de 100 beleggers in turbo’s geld (AFM, 35.000 beleggers, 2017–2018).')},
