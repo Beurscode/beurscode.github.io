@@ -52,7 +52,12 @@
      "coach": [
       {
        "id": "l12-b1-1",
-       "tekst": "Bitcoin is een digitale munt die niet van een bank of een overheid is. Het is geen officieel betaalmiddel zoals de euro. Duizenden computers over de hele wereld houden samen bij wie hoeveel bitcoin heeft. Er kunnen er nooit meer dan 21 miljoen bestaan."
+       "tekst": "Bitcoin is een cryptomunt: een digitale munt die niet door een bank of een overheid wordt uitgegeven. Bitcoin is decentraal. Dat betekent dat niemand alleen de baas is: duizenden computers over de hele wereld houden samen bij wie hoeveel bitcoin heeft. Er kunnen er nooit meer dan 21 miljoen bestaan."
+      },
+      {
+       "id": "l12-b1-1-2",
+       "tekst": "Kan je ermee betalen? Soms. Sommige winkels aanvaarden bitcoin, maar ze zijn dat niet verplicht. In de meeste landen is bitcoin geen wettig betaalmiddel. De euro is dat bij ons wel.",
+       "wachtVoor": true
       },
       {
        "id": "l12-b1-2",

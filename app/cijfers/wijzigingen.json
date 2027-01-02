@@ -264,6 +264,12 @@
    "tijd": "2027-01-02T12:45:00+01:00",
    "level": 16,
    "wat": "Nasdaq-100: bijna allemaal uit de VS"
+  },
+  {
+   "tijd": "2027-01-02T14:00:00+01:00",
+   "level": 12,
+   "onderdeel": "blok1",
+   "wat": "Bitcoin uitgelegd als decentrale cryptomunt, met een apart stuk over betalen"
   }
  ]
 }
