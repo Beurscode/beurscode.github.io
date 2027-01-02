@@ -234,6 +234,12 @@
   {
    "tijd": "2027-01-01T20:40:00+01:00",
    "wat": "Uitnodigingsmails vertrekken na bevestiging vanzelf vanaf het adres van Beurscode"
+  },
+  {
+   "tijd": "2027-01-02T11:20:00+01:00",
+   "level": 15,
+   "onderdeel": "blok1",
+   "wat": "Uitleg over de beurstaks korter, en de vraag over niet te vaak kopen en verkopen weg"
   }
  ]
 }

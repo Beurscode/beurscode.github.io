@@ -48,22 +48,17 @@
      "coach": [
       {
        "id": "l15-b1-1",
-       "tekst": "Elke keer dat je op de beurs koopt of verkoopt, betaal je in België een kleine belasting: de beurstaks. Voor de meeste ETF’s is dat 0,12 procent van het bedrag. Op 300 euro is dat 36 cent."
+       "tekst": "Je kent de beurstaks al: de kleine belasting bij elke aankoop en elke verkoop. Voor de meeste ETF’s is dat 0,12 procent. Koop je voor 300 euro en verkoop je later voor 300 euro, dan betaal je twee keer 36 cent."
       },
       {
        "id": "l15-b1-2",
        "tekst": "Voor sommige beleggingen is het meer, zoals 0,35 procent voor losse aandelen en voor een goud-ETC."
-      },
-      {
-       "id": "l15-b1-3",
-       "tekst": "Dat lijkt weinig. Maar wie vaak koopt en verkoopt, betaalt het telkens opnieuw, samen met de kosten van de broker. Hoe vaker je handelt, hoe meer je in totaal betaalt."
       }
      ]
     }
    ],
    "vragen": [
-    "B2",
-    "B1"
+    "B2"
    ]
   },
   {
@@ -194,16 +189,6 @@
   }
  },
  "vragen": {
-  "B1": {
-   "vraag": "Waarom kopen en verkopen veel beleggers liever niet te vaak?",
-   "opties": [
-    "Omdat je broker het aantal transacties per jaar beperkt",
-    "Omdat je elke keer kosten en beurstaks betaalt",
-    "Omdat koersen trager stijgen als je vaak handelt"
-   ],
-   "juist": 1,
-   "uitleg": "Kosten en taksen eten bij elke transactie wat van je rentesneeuwbal op. Daarbovenop lukt timen bijna niemand."
-  },
   "B2": {
    "vraag": "Wat is de beurstaks?",
    "opties": [

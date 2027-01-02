@@ -813,6 +813,8 @@ GETALLEN = [
     # ---------- Level 15 ----------
     dict(level=15, tekst='"label": "Aankoop: beurstaks 0,12%", "waarde": "€ 0,36"', toon='Lijst aankoop en verkoop van € 300: 2 × € 0,36 = € 0,72 beurstaks', soort='berekening', bron='wikifin-tob', status='ok',
          berekening='0,12% × 300 = 0,36 euro bij aankoop en nog eens bij verkoop: samen 0,72 euro.', reken=lambda: 2 * 0.0012 * 300, verwacht=0.72, afronding=0.01),
+    dict(level=15, tekst='dan betaal je twee keer 36 cent', soort='berekening', bron='wikifin-tob', status='ok',
+         berekening='0,12% × 300 euro = 0,36 euro = 36 cent, bij aankoop en bij verkoop.', reken=lambda: 0.0012 * 300 * 100, verwacht=36, afronding=1),
     dict(level=15, tekst='Sinds 2026 is er in België een meerwaardebelasting', soort='bron', bron='fod-meerwaardebelasting', status='ok'),
     dict(level=15, tekst='dan betaal je 10 procent op die winst. Maar de eerste 10.000 euro winst per jaar is vrijgesteld', soort='bron', bron='fod-meerwaardebelasting', status='ok'),
     dict(level=15, tekst='De belasting is 10% op de winst boven €10.000 per jaar', soort='bron', bron='fod-meerwaardebelasting', status='ok'),
