@@ -288,6 +288,8 @@ export async function speelLevel({ inhoud, profiel, gebruiker, levels, naarHuis,
     };
     const verderKnop = knop('Verder', () => {
       if (speler.speelt) tel.overslaan++;
+      // Springt de speler door voor het beeld getoond of bewogen heeft? Dan eerst dat beeld, en daarna is het weer zijn beurt.
+      if (teStarten?.start && !inRust) { speler.stop(); naZin('meteen'); return; }
       sindsRust = 0; keuzeOpen = null;
       if (i < lijst.length - 1) volgende();
       else { stopAlles(); sluitBeeld(); klaar(); }
@@ -311,13 +313,13 @@ export async function speelLevel({ inhoud, profiel, gebruiker, levels, naarHuis,
         // Een beeld waarin je zelf kiest: de tekst gaat pas verder als je gekozen hebt.
         if (keuzeOpen) { keuzeOpen.wachter = () => plan(volgende, 1800); return rust(); }
         // Na een animatie altijd wachten: zo kan je op je gemak kijken, of ze nog eens afspelen.
-        if (naAnimatie) return rust();
+        if (naAnimatie || reden === 'meteen') return rust();
         const nieuwBeeld = nz.visual && nz.visual !== beeldNaam;
         const pauze = reden === 'klaar' ? 600 : 0;
         plan(volgende, nieuwBeeld ? Math.max(pauze, MIN_BEELD_MS - (Date.now() - beeldSinds)) : pauze);
       };
       annuleer();
-      if (reden === 'klaar') door(); else plan(door, leesTijd(lijst[i].tekst));
+      if (reden === 'klaar' || reden === 'meteen') door(); else plan(door, leesTijd(lijst[i].tekst));
     };
     function volgende() {
       annuleer();

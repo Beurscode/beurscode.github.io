@@ -57,6 +57,8 @@ JAAR = re.compile(r"(?<![\d.,€])((?:1[6-9]|20)\d\d)(?![\d.,]\d)")
 UITSPRAAK = [
     (re.compile(r"\b(\w*)([Oo])bligati(\w*)"), lambda m: f"{m[1]}{m[2]}bligaatsi{m[3]}"),  # lange a: obli-gaa-tsie
     (re.compile(r"\b([Pp])ast\b"), lambda m: f"{m[1]}asst"),  # korte a: 'wat bij jou past' klonk als 'paast'
+    (re.compile(r"\b([Bb])itcoinprijs\b"), lambda m: f"{m[1]}itcoin prijs"),  # de p viel weg: 'bitcoinrijs'
+    (re.compile(r"\b([Mm])eebreng(\w*)"), lambda m: f"{m[1]}ee breng{m[2]}"),  # de b viel weg: 'meerengt'
 ]
 
 
