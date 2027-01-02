@@ -270,6 +270,15 @@
    "level": 12,
    "onderdeel": "blok1",
    "wat": "Bitcoin uitgelegd als decentrale cryptomunt, met een apart stuk over betalen"
+  },
+  {
+   "tijd": "2027-01-02T14:35:00+01:00",
+   "level": 13,
+   "wat": "Beelden komen pas als de tekst erover uitgesproken is"
+  },
+  {
+   "tijd": "2027-01-02T14:35:00+01:00",
+   "wat": "Feedbackvenster openen houdt de stem altijd stil; uitspraak van het woord past"
   }
  ]
 }

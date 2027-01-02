@@ -269,6 +269,15 @@ export async function speelLevel({ inhoud, profiel, gebruiker, levels, naarHuis,
     const P = pagina(opties);
     let i = -1; let beeldNaam = null; let teStarten = null; let wacht = null;
     let sindsRust = 0; let beeldSinds = Date.now(); let puntjes = null; let stopKijk = null; let keuzeOpen = null; // keuzeOpen: een beeld waarin je nog moet kiezen
+    // Wat straks vanzelf volgt (de volgende zin). Een venster kan dat laten wachten (speler.tussen).
+    let straks = null;
+    const annuleer = () => { clearTimeout(wacht); straks = null; };
+    const plan = (doe, ms) => { annuleer(); straks = doe; wacht = setTimeout(() => { straks = null; doe(); }, ms); };
+    const tussen = {
+      pauzeer() { if (!straks || !P.blok.isConnected) return false; clearTimeout(wacht); return true; },
+      hervat() { const doe = straks; if (!doe || !P.blok.isConnected) return; plan(doe, 300); },
+    };
+    speler.tussen = tussen;
     let inRust = false; // de tekst wacht op 'Verder' (of op een keuze)
     let beeldMeting = null; // welk beeld (animatie) er staat, en sinds wanneer (actieve tijd)
     const sluitBeeld = () => {
@@ -300,18 +309,18 @@ export async function speelLevel({ inhoud, profiel, gebruiker, levels, naarHuis,
         // Rustpunt: op het einde, na ALINEAS_PER_RUST alinea's, of waar de inhoud dat vraagt (wachtVoor).
         if (!nz || nz.wachtVoor || sindsRust >= ALINEAS_PER_RUST) return rust();
         // Een beeld waarin je zelf kiest: de tekst gaat pas verder als je gekozen hebt.
-        if (keuzeOpen) { keuzeOpen.wachter = () => { wacht = setTimeout(volgende, 1800); }; return rust(); }
+        if (keuzeOpen) { keuzeOpen.wachter = () => plan(volgende, 1800); return rust(); }
         // Na een animatie altijd wachten: zo kan je op je gemak kijken, of ze nog eens afspelen.
         if (naAnimatie) return rust();
         const nieuwBeeld = nz.visual && nz.visual !== beeldNaam;
         const pauze = reden === 'klaar' ? 600 : 0;
-        wacht = setTimeout(volgende, nieuwBeeld ? Math.max(pauze, MIN_BEELD_MS - (Date.now() - beeldSinds)) : pauze);
+        plan(volgende, nieuwBeeld ? Math.max(pauze, MIN_BEELD_MS - (Date.now() - beeldSinds)) : pauze);
       };
-      clearTimeout(wacht);
-      if (reden === 'klaar') door(); else wacht = setTimeout(door, leesTijd(lijst[i].tekst));
+      annuleer();
+      if (reden === 'klaar') door(); else plan(door, leesTijd(lijst[i].tekst));
     };
     function volgende() {
-      clearTimeout(wacht);
+      annuleer();
       stopKijk?.(); stopKijk = null;
       if (!P.blok.isConnected) return;
       verderKnop.classList.remove('wenkt'); inRust = false;
@@ -349,11 +358,11 @@ export async function speelLevel({ inhoud, profiel, gebruiker, levels, naarHuis,
     const weg = speler.opWissel((uit) => {
       if (!P.blok.isConnected) { weg(); return; }
       if (stopKijk) return; // de zin is al uit: na de animatie gaat het vanzelf verder
-      clearTimeout(wacht);
+      annuleer();
       if (uit) naZin('stil');
       else setTimeout(() => { if (!speler.speelt && !speler.gepauzeerd) P.blok.spreek(); }, 0); // al verder gelezen: de huidige zin
     });
-    function stopAlles() { clearTimeout(wacht); stopKijk?.(); stopKijk = null; weg(); }
+    function stopAlles() { annuleer(); if (speler.tussen === tussen) speler.tussen = null; stopKijk?.(); stopKijk = null; weg(); }
     opruimen = stopAlles;
     volgende();
   }

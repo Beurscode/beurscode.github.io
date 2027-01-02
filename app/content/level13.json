@@ -27,6 +27,15 @@
    "titel": "Twee alarmsignalen",
    "kaarten": [
     {
+     "visual": null,
+     "coach": [
+      {
+       "id": "l13-b1-1",
+       "tekst": "Je zag al dat wat meer kan opbrengen, meestal ook meer schommelt. Belooft iemand veel winst zonder risico, bijvoorbeeld 20 procent per maand, dan klopt er iets niet. Dat is het eerste alarmsignaal."
+      }
+     ]
+    },
+    {
      "visual": {
       "type": "kaarten",
       "items": [
@@ -45,10 +54,6 @@
      },
      "coach": [
       {
-       "id": "l13-b1-1",
-       "tekst": "Je zag al dat wat meer kan opbrengen, meestal ook meer schommelt. Belooft iemand veel winst zonder risico, bijvoorbeeld 20 procent per maand, dan klopt er iets niet. Dat is het eerste alarmsignaal."
-      },
-      {
        "id": "l13-b1-2",
        "tekst": "Het tweede: haast. ‘Beslis vandaag nog, morgen is het te laat.’ Een goede belegging is morgen nog altijd goed. Wie je onder druk zet, wil niet dat je nadenkt of iemand om raad vraagt."
       }
@@ -63,6 +68,15 @@
   {
    "titel": "Wat je online en van anderen hoort",
    "kaarten": [
+    {
+     "visual": null,
+     "coach": [
+      {
+       "id": "l13-b2-1",
+       "tekst": "Op sociale media vertellen veel mensen over beleggen. Sommigen noemen ze finfluencers, een samentrekking van financieel en influencer. Er zijn er die goed uitleggen, eerlijk zijn over risico’s en ook hun verliezen tonen. Maar wat ze zeggen, blijft algemene informatie en geen advies voor jouw situatie."
+      }
+     ]
+    },
     {
      "visual": {
       "type": "vergelijk",
@@ -86,16 +100,18 @@
         "‘koop nu, samen met mij’"
        ]
       },
-      "titel": "Finfluencers: waar let je op?"
+      "titel": "Finfluencers: waar let je op?",
+      "naZin": true
      },
      "coach": [
       {
-       "id": "l13-b2-1",
-       "tekst": "Op sociale media vertellen veel mensen over beleggen. Sommigen noemen ze finfluencers, een samentrekking van financieel en influencer. Er zijn er die goed uitleggen, eerlijk zijn over risico’s en ook hun verliezen tonen. Maar wat ze zeggen, blijft algemene informatie en geen advies voor jouw situatie."
-      },
-      {
        "id": "l13-b2-2",
        "tekst": "Let wel op. Bij sommigen zie je alleen de winsten, niet de verliezen. Soms worden ze betaald om iets aan te prijzen. En soms kopen ze eerst zelf, laten hun volgers de prijs omhoog duwen en verkopen dan. Wie het laatst koopt, betaalt de prijs. Dat heet pump and dump: oppompen en dumpen."
+      },
+      {
+       "id": "l13-b2-3",
+       "tekst": "Kan je een finfluencer vertrouwen? Stel jezelf drie vragen. Eén: wie betaalt hem? Krijgt hij geld voor zijn filmpje, dan moet hij dat duidelijk zeggen. Twee: wat laat hij niet zien? Een goede finfluencer vertelt ook over risico’s, kosten en verliezen.",
+       "wachtVoor": true
       }
      ]
     },
@@ -124,10 +140,6 @@
       "rijen": true
      },
      "coach": [
-      {
-       "id": "l13-b2-3",
-       "tekst": "Kan je een finfluencer vertrouwen? Stel jezelf drie vragen. Eén: wie betaalt hem? Krijgt hij geld voor zijn filmpje, dan moet hij dat duidelijk zeggen. Twee: wat laat hij niet zien? Een goede finfluencer vertelt ook over risico’s, kosten en verliezen."
-      },
       {
        "id": "l13-b2-4",
        "tekst": "Drie: wat wil hij dat jij doet? Moet je snel beslissen of via zijn link kopen, neem dan extra tijd. En praat erover met iemand die je vertrouwt."

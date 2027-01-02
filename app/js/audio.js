@@ -123,6 +123,9 @@ export const speler = {
       .catch((e) => { if (huidige === s && !s.gepauzeerd && e?.name !== 'AbortError') { huidige = null; s.einde?.('fout'); } });
     return true;
   },
+  // De korte stilte tussen twee zinnen: een les zet hier wat er straks vanzelf volgt ({ pauzeer, hervat }).
+  // Zo kan een venster (bv. feedback) ook dat laten wachten.
+  tussen: null,
   niveau() {
     if (!this.speelt) return 0;
     const env = huidige.env;

@@ -59,6 +59,7 @@ export function open() {
   meting.knop('melden_open');
   const p = plaatsNu();
   const wasBezig = speler.speelt && !speler.gepauzeerd;
+  const inStilte = !wasBezig && !!speler.tussen?.pauzeer(); // tussen twee zinnen: wat volgt, wacht tot het venster dicht is
   if (wasBezig) speler.pauzeer();
   let gekozen = null;
   const fout = h('p', { class: 'fout-tekst', role: 'alert', style: { margin: 0 } });
@@ -77,7 +78,7 @@ export function open() {
     if (!bedankt) meting.knop('melden_gesloten'); // zonder iets te versturen
     document.removeEventListener('keydown', toets);
     if (bedankt) bedank();
-    if (wasBezig) speler.hervat();
+    if (wasBezig) speler.hervat(); else if (inStilte) speler.tussen?.hervat();
   };
   const toets = (e) => { if (e.key === 'Escape') sluit(false); };
   const verstuur = h('button', { class: 'knop', type: 'button', onclick: () => {

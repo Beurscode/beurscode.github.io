@@ -289,15 +289,16 @@ C[12] = dict(
     fixes=[])
 C[13] = dict(
     start=emoji('📱', '€ 300 wordt € 5.000!', 'Te mooi om waar te zijn?'), badge='🕵️',
-    beelden={1: {0: kaarten([('🚨', 'Veel winst, geen risico'), ('⏰', 'Haast: beslis vandaag nog')], 'Twee alarmsignalen', kolommen=2, opeenvolgend=True)},
-             2: {0: vergelijk(('✅', 'Goed teken', ['legt uit hoe iets werkt', 'vertelt ook over risico’s en kosten', 'toont ook verliezen', 'zegt wanneer hij betaald wordt']), ('🚩', 'Alarmsignaal', ['‘dit aandeel gaat zeker verdubbelen’', 'alleen winst en luxe', 'verzwijgt betalingen', '‘koop nu, samen met mij’']),
-                              'Finfluencers: waar let je op?'),
-                 2: kaarten([('💶', 'Wie betaalt hem?', 'betaalde reclame moet hij duidelijk vermelden'), ('🙈', 'Wat laat hij niet zien?', 'risico’s, kosten en verliezen'), ('👉', 'Wat wil hij dat ik doe?', 'snel beslissen of via zijn link kopen')],
+    beelden={1: {1: kaarten([('🚨', 'Veel winst, geen risico'), ('⏰', 'Haast: beslis vandaag nog')], 'Twee alarmsignalen', kolommen=2, opeenvolgend=True)},
+             2: {1: vergelijk(('✅', 'Goed teken', ['legt uit hoe iets werkt', 'vertelt ook over risico’s en kosten', 'toont ook verliezen', 'zegt wanneer hij betaald wordt']), ('🚩', 'Alarmsignaal', ['‘dit aandeel gaat zeker verdubbelen’', 'alleen winst en luxe', 'verzwijgt betalingen', '‘koop nu, samen met mij’']),
+                              'Finfluencers: waar let je op?') | {'naZin': True},
+                 3: kaarten([('💶', 'Wie betaalt hem?', 'betaalde reclame moet hij duidelijk vermelden'), ('🙈', 'Wat laat hij niet zien?', 'risico’s, kosten en verliezen'), ('👉', 'Wat wil hij dat ik doe?', 'snel beslissen of via zijn link kopen')],
                             'Drie vragen bij elke finfluencer', opeenvolgend=True) | {'rijen': True},
                  4: kaarten([('🗨️', '‘Ik won 40% met dat aandeel’'), ('🗨️', '‘Mijn crypto verdubbelde’'), ('🗨️', '‘Ik zat er net op tijd in’'),
                              {'icoon': '💭', 'titel': '‘Op dat andere aandeel verloor ik 500 euro’', 'tekst': 'zegt niemand'}, {'icoon': '💭', 'titel': '‘Ik verkocht te laat’', 'tekst': 'zegt niemand'}],
                             'Op een feest', opeenvolgend=True) | {'rijen': True}}},
     sim=dict(type='fraude', sleutels={'Coach bij de start': 'start', 'Coach na bericht 1': 'na1', 'Coach na bericht 2': 'na2', 'Coach na bericht 3': 'na3', 'Coach na bericht 4': 'na4', 'Coach na bericht 5': 'na5', 'Coach na bericht 6': 'na6'}),
+    wacht={2: [2]},  # eerst rustig naar de vergelijking kijken
     fixes=[])
 C[14] = dict(
     start=emoji('🧠', 'Verkopen! Kopen!', 'Wat gebeurt er in je hoofd?'), badge='🧘',
@@ -461,6 +462,7 @@ def maak_bonus(md):
                     huidige = {'visual': beelden.get(i), 'coach': []}; kaarten_uit.append(huidige)
                 regel = {'id': f'l{n}-b{b}-{i + 1}', 'tekst': z['tekst']}
                 if z['verdieping']: regel['verdieping'] = True
+                if i in cfg.get('wacht', {}).get(b, []): regel['wachtVoor'] = True
                 huidige['coach'].append(regel)
             blok = {'titel': B['titel'], 'kaarten': kaarten_uit, 'vragen': B['vragen'], **({'verdieping': B['verdieping']} if B['verdieping'] else {})}
             uit['blokjes'].append(blok)
