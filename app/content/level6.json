@@ -98,7 +98,7 @@
       },
       {
        "id": "l6-b2-3",
-       "tekst": "Een ETF is een mandje dat je in één keer koopt via je broker. De meeste aandelen-ETF’s volgen zo’n lijst: ze kopen alle bedrijven van de index, in verhouding tot hun grootte. Een groot bedrijf neemt dus een groter stukje van het mandje in dan een klein. Dat heet passief."
+       "tekst": "Een ETF is een mandje dat je in één keer koopt via je broker. De meeste aandelen-ETF’s volgen zo’n lijst: ze kopen alle of de meeste bedrijven van de index, in verhouding tot hun grootte. Een groot bedrijf neemt dus een groter stukje van het mandje in dan een klein. Dat heet passief."
       },
       {
        "id": "l6-b2-3-2",
@@ -141,7 +141,7 @@
        "icoon": "🌍",
        "titel": "Brede ETF",
        "regels": [
-        "Een stukje van ± 8.000 bedrijven",
+        "Een stukje van duizenden bedrijven",
         "In een paar zinnen uit te leggen"
        ]
       },
@@ -154,7 +154,7 @@
       },
       {
        "id": "l6-b3-2",
-       "tekst": "Een brede ETF is eenvoudig uit te leggen: je bezit een klein stukje van duizenden bedrijven. Daarom kiezen veel beleggers voor zo’n ETF. En welke bedrijven later het best zullen doen, weet niemand op voorhand. Met een brede ETF heb je ze allemaal, dus ook die."
+       "tekst": "Een brede ETF is eenvoudig uit te leggen: je bezit een klein stukje van duizenden bedrijven. Daarom kiezen veel beleggers voor zo’n ETF. En welke bedrijven later het best zullen doen, weet niemand op voorhand. Met een brede ETF heb je ze bijna allemaal, dus bijna zeker ook die."
       }
      ]
     },

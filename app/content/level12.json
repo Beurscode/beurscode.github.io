@@ -52,7 +52,7 @@
      "coach": [
       {
        "id": "l12-b1-1",
-       "tekst": "Bitcoin is digitaal geld dat niet van een bank of een overheid is. Duizenden computers over de hele wereld houden samen bij wie hoeveel bitcoin heeft. Er kunnen er nooit meer dan 21 miljoen bestaan."
+       "tekst": "Bitcoin is een digitale munt die niet van een bank of een overheid is. Het is geen officieel betaalmiddel zoals de euro. Duizenden computers over de hele wereld houden samen bij wie hoeveel bitcoin heeft. Er kunnen er nooit meer dan 21 miljoen bestaan."
       },
       {
        "id": "l12-b1-2",
@@ -159,7 +159,12 @@
      "coach": [
       {
        "id": "l12-b3-1",
-       "tekst": "Wie bitcoin via de beurs wil kopen, kan een ETP kiezen, een exchange traded product. Dat is een belegging op de beurs die de bitcoinprijs volgt, en net als bij ETF’s bestaan er veel van. Je hoeft dus zelf geen bitcoin te bewaren of een wachtwoord te onthouden. Op de risicoschaal van 1 tot 7 die bij zo’n belegging hoort, krijgt een bitcoin-ETP meestal een 6: hoger dan aandelen en goud."
+       "tekst": "Wie bitcoin via de beurs wil kopen, kan een bitcoin-ETP kiezen. ETP, of exchange traded product, is een verzamelnaam voor beleggingen die je op de beurs koopt en die een prijs of een index volgen. Ook een ETF is een ETP. Een bitcoin-ETP volgt de bitcoinprijs."
+      },
+      {
+       "id": "l12-b3-1-2",
+       "tekst": "Je hoeft dus zelf geen bitcoin te bewaren of een wachtwoord te onthouden. Op de risicoschaal van 1 tot 7 die bij zo’n belegging hoort, krijgt een bitcoin-ETP meestal een 6: hoger dan aandelen en goud.",
+       "wachtVoor": true
       },
       {
        "id": "l12-b3-2",

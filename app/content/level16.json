@@ -72,7 +72,7 @@
      "coach": [
       {
        "id": "l16-b1-1",
-       "tekst": "De scores op deze ladder bedenken we niet zelf. Het is de officiële risicoscore van 1 tot 7. Voor fondsen, ETF’s, ETC’s en ETP’s moet elke bank en elke broker ze je tonen voor je koopt, in het essentiële-informatiedocument, kort EID. In het Engels heet het KID. Hoe hoger de score, hoe groter het risico dat je geld verliest."
+       "tekst": "De scores op deze ladder bedenken we niet zelf. Het is de officiële risicoscore van 1 tot 7. Voor fondsen, ETF’s, ETC’s en andere ETP’s moet elke bank en elke broker ze je tonen voor je koopt, in het essentiële-informatiedocument, kort EID. In het Engels heet het KID. Hoe hoger de score, hoe groter het risico dat je geld verliest."
       },
       {
        "id": "l16-b1-2",
@@ -80,7 +80,7 @@
       },
       {
        "id": "l16-b1-3",
-       "tekst": "Wereldaandelen krijgen 4 op 7: duizenden bedrijven in één mandje. Goud krijgt ook 4 op 7: het schommelde ongeveer even veel, maar maakt zelf geen winst. De Nasdaq-100 krijgt 5 op 7: honderd bedrijven uit één land, vooral technologie, minder gespreid en daardoor meer schommeling."
+       "tekst": "Wereldaandelen krijgen 4 op 7: duizenden bedrijven in één mandje. Goud krijgt ook 4 op 7: het schommelde ongeveer even veel, maar maakt zelf geen winst. De Nasdaq-100 krijgt 5 op 7: honderd grote bedrijven, bijna allemaal uit de VS en vooral technologie. Dat is minder gespreid, en daardoor schommelt het meer."
       },
       {
        "id": "l16-b1-4",
@@ -396,7 +396,7 @@
     "Bij de beleggingen die het voorbije jaar het meest stegen"
    ],
    "juist": 0,
-   "uitleg": "Elk fonds, elke ETF, ETC en ETP (beleggingen die je op de beurs koopt) die aan particulieren verkocht wordt, heeft een essentiële-informatiedocument, kort EID (in het Engels KID). Daarin staan de risicoscore van 1 tot 7 en de kosten. Hoe meer de prijs de voorbije jaren schommelde, hoe hoger de score. Een spaarrekening heeft geen score, want het is geen belegging."
+   "uitleg": "Elk fonds en elke ETF, ETC of andere ETP (beleggingen die je op de beurs koopt) die aan particulieren verkocht wordt, heeft een essentiële-informatiedocument, kort EID (in het Engels KID). Daarin staan de risicoscore van 1 tot 7 en de kosten. Hoe meer de prijs de voorbije jaren schommelde, hoe hoger de score. Een spaarrekening heeft geen score, want het is geen belegging."
   },
   "V1": {
    "vraag": "Iemand koopt een wereldaandelen-ETF en een Nasdaq-100-ETF. Wat zegt dat over zijn spreiding?",

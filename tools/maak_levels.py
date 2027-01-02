@@ -170,7 +170,7 @@ C[6] = dict(
              2: {0: kaarten([('🇧🇪', 'BEL20', '20 grote bedrijven op de beurs van Brussel'), ('🇪🇺', 'Euro Stoxx 50', '50 grote bedrijven uit de eurozone'),
                              ('🇺🇸', 'S&P 500', '500 grote Amerikaanse bedrijven'), ('🌍', 'Wereldaandelen-ETF', '± 8.000 bedrijven uit de hele wereld')],
                             'Indexen: lijsten van bedrijven', kolommen=2, opeenvolgend=True)},
-             3: {0: vergelijk(('✨', 'Glimmend product', ['Hoe verdient dit geld?', 'Snel gestegen, iemand raadt het aan']), ('🌍', 'Brede ETF', ['Een stukje van ± 8.000 bedrijven', 'In een paar zinnen uit te leggen']),
+             3: {0: vergelijk(('✨', 'Glimmend product', ['Hoe verdient dit geld?', 'Snel gestegen, iemand raadt het aan']), ('🌍', 'Brede ETF', ['Een stukje van duizenden bedrijven', 'In een paar zinnen uit te leggen']),
                               'Snap je het?'),
                  2: {'type': 'raster', 'titel': 'Ongeveer 4 op de 100 aandelen waren steraandelen', 'totaal': 100, 'kolommen': 20, 'aan': 4,
                      'legende': [{'kleur': 'accent', 'tekst': 'steraandeel'}], 'voetnoot': 'Amerikaanse beursbedrijven van 1926 tot 2016 (onderzoek van Hendrik Bessembinder).'}}},
@@ -320,7 +320,7 @@ C[14] = dict(
                          opeenvolgend=True, tempo=450, voetnoot='Onder elke balk: de maand en de koers van één stukje.'),
                  3: 'strategieen',
                  5: vergelijk(('🚀', 'Alles meteen beleggen', ['bracht ± 2 keer op 3 het meest op', 'in het middelste geval ± 1% meer na een jaar']),
-                              ('📅', 'Gespreid over 3 maanden', ['bracht ± 1 keer op 3 het meest op', 'meestal meer dan op de bank laten staan', 'in het Engels: dollar cost averaging']),
+                              ('📅', 'Gespreid over 3 maanden', ['bracht ± 1 keer op 3 het meest op', 'meestal meer dan op de bank laten staan']),
                               'Een grote som: meteen of gespreid?', 'In 8 op 10 gevallen was het verschil na een jaar hooguit 4%, in het voordeel van de ene of de andere manier (wereldaandelen in euro sinds 2001). Vanguard: wereldaandelen 1976–2022. Het verleden is geen garantie voor de toekomst.')},
              4: {1: vergelijk(('💸', 'Verkopen zonder doel', ['geld terug op de bank', 'de rentesneeuwbal stopt', 'kosten en beurstaks']), ('❄️', 'Laten staan tot je het nodig hebt', ['de rentesneeuwbal rolt verder', '🏠 verkopen voor een doel']),
                               'Je ETF staat 30% hoger') | {'naZin': True}}},
@@ -428,7 +428,7 @@ CB = {
 # Lange stukken in delen, telkens met een rustpunt ('Verder'): bij welke zin een nieuw deel begint (0 = de eerste zin).
 # In het document blijft het één alinea; een stuk van meer dan 450 tekens zonder verdeling geeft een waarschuwing.
 DELEN = {'l2-b2-4': [3], 'l4-b2-3': [2, 7], 'l5-b2-4': [3], 'l6-b2-3': [4], 'l6-b2-4': [3], 'l7-b2-3': [4, 7],
-         'l9-b2-5': [3], 'l11-b4-1': [2], 'l16-b1-4': [2, 5], 'l16-b2-4': [3], 'l101-b2-4': [4]}
+         'l9-b2-5': [3], 'l11-b4-1': [2], 'l12-b3-1': [4], 'l16-b1-4': [2, 5], 'l16-b2-4': [3], 'l101-b2-4': [4]}
 def verdeel(uit):
     for b in uit['blokjes']:
         for k in b['kaarten']:

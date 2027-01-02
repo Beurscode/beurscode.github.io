@@ -963,7 +963,7 @@
       "Het koopt enkel aandelen die net gestegen zijn"
      ],
      "juist": 0,
-     "uitleg": "Het koopt alle bedrijven van een index, in verhouding tot hun grootte."
+     "uitleg": "Het koopt alle of de meeste bedrijven van een index, in verhouding tot hun grootte."
     },
     {
      "code": "T7-B2",
