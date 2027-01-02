@@ -57,13 +57,17 @@ JAAR = re.compile(r"(?<![\d.,€])((?:1[6-9]|20)\d\d)(?![\d.,]\d)")
 UITSPRAAK = [
     (re.compile(r"\b(\w*)([Oo])bligati(\w*)"), lambda m: f"{m[1]}{m[2]}bligaatsi{m[3]}"),  # lange a: obli-gaa-tsie
     (re.compile(r"\b([Pp])ast\b"), lambda m: f"{m[1]}asst"),  # korte a: 'wat bij jou past' klonk als 'paast'
-    (re.compile(r"\bETC(’s|'s|s)?\b"), lambda m: "ee tee sees" if m[1] else "ee tee see"),  # letter per letter: klonk als 'etcetera'
-    (re.compile(r"\bEID\b"), lambda m: "ee ie dee"),  # Nederlandse letters: klonk Engels
+    (re.compile(r"\bETC(?:’s|'s|s)\b"), lambda m: "ee tee sees"),  # letter per letter: klonk als 'etcetera'
+    (re.compile(r"\bEID\b(?=\.)"), lambda m: "ee ie dee"),  # Nederlandse letters: klonk Engels (level 16, goedgekeurd)
     (re.compile(r"\b([Mm])eebreng(\w*)"), lambda m: f"{m[1]}ee breng{m[2]}"),  # de b viel weg: 'meerengt'
 ]
 
+# Afkortingen die letter per letter gelezen worden (gekozen door de beheerder uit vier proefopnames, zie uitspraakproef.py).
+LETTERS = re.compile(r"\bETC\b(?!’s|'s)|\bEID\b(?!\.)")
+
 
 def uitspraak(tekst):
+    tekst = LETTERS.sub(lambda m: f"<say-as interpret-as='characters'>{m[0]}</say-as>", tekst)
     for patroon, hoe in UITSPRAAK:
         tekst = patroon.sub(lambda m: f"<sub alias='{hoe(m)}'>{m[0]}</sub>", tekst)
     return tekst
