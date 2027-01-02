@@ -29,6 +29,7 @@ for s in L['stukjes']:
     if 'blok' in s:
         b = d['blokjes'][s['blok'] - 1]; s['naam'] = b['titel']; s['waar'] = f"{s['blok'] + 2}/{len(d['blokjes']) + 6}"
         zinnen |= {c['id'] for k in b['kaarten'] for c in k['coach']}; kop(f"content/level{s['level']}.json")
+    elif 'opname' in s: shutil.copy(s.pop('opname'), os.path.join(UIT, 'audio/vrouw', f"{s['zin']}.mp3"))  # een proefopname (tools/uitspraakproef.py), met eigen naam en tekst
     else: s['tekst'] = zoek(d, s['zin']); zinnen.add(s['zin'])
     stukjes.append(s)
 for z in zinnen: shutil.copy(os.path.join(AUDIO, 'vrouw', f'{z}.mp3'), os.path.join(UIT, 'audio/vrouw', f'{z}.mp3'))
