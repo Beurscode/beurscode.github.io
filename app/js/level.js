@@ -2,7 +2,7 @@
 // Elk scherm heeft dezelfde opbouw, zodat niets verspringt: bovenaan de voortgang, dan de begeleider met een
 // tekstballon van vaste grootte, dan een vak voor het beeld of de vraag (dat krimpt mee tot alles op één scherm past),
 // en onderaan de knop.
-import { h, toon, veegTerug, begeleiderBlok, stemKnop, svg, sterren, schud, toast, vraag as bevestigVraag, toonIcoon, metBegrippen } from './ui.js';
+import { h, toon, veegTerug, begeleiderBlok, stemKnop, svg, sterren, schud, toast, vraag as bevestigVraag, toonIcoon, metBegrippen, leesTijd, lichtOpNa } from './ui.js';
 import { beeld, simulatieGsm } from './visuals.js';
 import { bouwBeeld } from './bouwstenen.js';
 import { SIMULATIES, EXTRA_BEELDEN } from './simulaties.js';
@@ -22,8 +22,6 @@ const VAST_ZIN = {
 };
 
 const geslaagd = (juist, totaal) => totaal === 0 || juist / totaal >= 0.8 || (totaal === 4 && juist >= 3);
-// Hoe lang iemand ongeveer nodig heeft om een zin te lezen als de stem uit staat.
-const leesTijd = (tekst) => Math.max(2500, (String(tekst).split(/\s+/).length / 2.6) * 1000);
 // Rustpunten: na zoveel alinea's wacht de tekst op "Verder". Een nieuw beeld komt pas als het vorige
 // minstens zo lang te zien was, zodat zijn animatie kon afspelen.
 const ALINEAS_PER_RUST = 3;
@@ -409,7 +407,9 @@ export async function speelLevel({ inhoud, profiel, gebruiker, levels, naarHuis,
       });
       P.blok.vervang(`**${juist ? 'Juist!' : 'Mis.'}** ${metBegrippen(v.uitleg)}`, { stemming: juist ? 'blij' : 'bezorgd', label });
       if (soort === 'basis' && juist) punt.classList.remove('verborgen');
-      P.zetKnoppen(knop('Verder', () => klaar(juist)));
+      const verder = knop('Verder', () => klaar(juist));
+      P.zetKnoppen(verder);
+      lichtOpNa(verder, v.uitleg)('stil'); // een uitleg bij een antwoord wordt niet voorgelezen: na de leestijd
     }
     if (bewaard.gekozen !== null) { gekozen = bewaard.gekozen; antwoord(true); }
   }
@@ -695,8 +695,9 @@ export async function speelLevel({ inhoud, profiel, gebruiker, levels, naarHuis,
       maakBeeld(L.start.visual),
       h('p', { class: 'klein', style: { margin: 0 } }, `Ongeveer ${L.duur} minuten`)));
     // Eén tik is genoeg: de knop toont meteen dat hij gehoord heeft, en een tweede tik doet niets meer.
-    P.zetKnoppen(knop('Start', (e) => { const b = e.currentTarget; if (b.disabled) return; b.disabled = true; b.textContent = 'Even geduld…'; verder(); }));
-    P.blok.zeg(L.start.coach[0]);
+    const start = knop('Start', (e) => { const b = e.currentTarget; if (b.disabled) return; b.disabled = true; b.classList.remove('wenkt'); b.textContent = 'Even geduld…'; verder(); });
+    P.zetKnoppen(start);
+    P.blok.zeg(L.start.coach[0], lichtOpNa(start, L.start.coach[0].tekst));
   }
 
   // De opwarmer: één vraag zonder fout antwoord. Na de keuze praat de begeleider verder op dezelfde pagina.

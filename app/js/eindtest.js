@@ -2,7 +2,7 @@
 // Herkansen mag onbeperkt: eerst komen vragen die de speler nog niet kreeg. Pas na de poging zie je
 // welke vragen fout waren, met het juiste antwoord en de uitleg, en per thema welk level je kan herhalen.
 // Resultaat: voortgang level 17 (afgewerkt = geslaagd, basis_juist = beste score, herhalingen = aantal pogingen).
-import { h, toon, begeleiderBlok, stemKnop, svg, schud, toast, vraag, metBegrippen } from './ui.js';
+import { h, toon, begeleiderBlok, stemKnop, svg, schud, toast, vraag, metBegrippen, lichtOpNa } from './ui.js';
 import { speler, getalId, geluid } from './audio.js';
 import { pasIn } from './level.js';
 import * as data from './data.js';
@@ -84,10 +84,12 @@ export async function speelEindtest({ profiel, gebruiker, levels, naarHuis, naar
           h('div', { class: 'vakje' }, h('span', {}, 'thema’s'), h('b', {}, '10')),
           h('div', { class: 'vakje' }, h('span', {}, 'nodig'), h('b', {}, '16 juist')))),
       pogingen ? h('p', { class: 'zacht', style: { margin: 0, textAlign: 'center' } }, `Poging ${pogingen + 1} · je beste score tot nu toe: ${beste} van 20`) : null);
-    P.zetKnoppen(knop('Start de eindtest', poging), tweede('Eerst de thema’s herhalen', herhaling));
+    const start = knop('Start de eindtest', poging);
+    P.zetKnoppen(start, tweede('Eerst de thema’s herhalen', herhaling));
     const zinnen = [T.intro, zwak ? T.herhalingTip : null].filter(Boolean);
+    const licht = lichtOpNa(start, zinnen.map((z) => z.tekst).join(' '));
     let i = 0;
-    const volgende = (r) => { if (r === 'gestopt' || !P.blok.isConnected || i >= zinnen.length) return; P.blok.zeg(zinnen[i++], volgende); };
+    const volgende = (r) => { if (r === 'gestopt' || !P.blok.isConnected) return; if (i >= zinnen.length) return licht(r); P.blok.zeg(zinnen[i++], volgende); };
     volgende();
   }
 
@@ -96,8 +98,9 @@ export async function speelEindtest({ profiel, gebruiker, levels, naarHuis, naar
     P.zetLijst(...E.themas.map((t) => h('div', { class: 'thema-rij' },
       h('b', {}, `${t.nr}. ${t.naam}`), h('span', {}, t.kern),
       h('div', { class: 'chips' }, t.levels.map((n) => h('button', { class: 'chip', onclick: () => naarLevel(n) }, `Level ${n}`))))));
-    P.zetKnoppen(knop('Start de eindtest', poging), tweede('Terug', intro));
-    P.blok.zeg(T.herhaling);
+    const start = knop('Start de eindtest', poging);
+    P.zetKnoppen(start, tweede('Terug', intro));
+    P.blok.zeg(T.herhaling, lichtOpNa(start, T.herhaling.tekst));
   }
 
   // Kies per thema 2 vragen, voor iedereen uit dezelfde lijst.

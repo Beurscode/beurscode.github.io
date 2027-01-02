@@ -11,6 +11,7 @@ en Google Chrome in `/usr/bin/google-chrome` (Playwright).
 - `s_puntjes.py`, `s_kijk.py`: de aandachtslogica in de lessen (puntjes, gouden randje, Verder).
 - `s_simstem.py`: een filmpje in een simulatie wacht op de begeleider en onderbreekt hem niet (level 5 en 9). `s_wielstart.py`: het wiel begint nooit vlak bij het nieuwe getal.
 - `s_rustig.py`: een rustige speler met de stem aan, op echte snelheid. Meldt een zin die afgekapt wordt, tekst die te snel volgt op een animatie, en vastlopen.
+- `s_licht.py`: 'Start' en 'Verder' na een antwoord lichten op, met de stem aan, uit en tijdens het praten uitgezet. `s_schuif.py`: lange tekst staat stil en schuift in rustige stappen (met de echte stemmen van `gh-pages`).
 - `s_uitnodigingsmail.py`: de uitnodigingsmail lezen, klaarzetten, tegenhouden en opnieuw versturen (START=ik PROFROL=beheerder).
 - `s_tevreden.py`: de smileyvraag.
 - `run_inloggen.py`: inloggen met naam of e-mail, uitloggen op één toestel, geen verbinding.

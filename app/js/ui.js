@@ -113,7 +113,7 @@ function paragraaf(tekst, { verdieping = false, label = null } = {}) {
 }
 
 // De begeleider met tekstballon. Het fotootje staat links bovenaan, met eronder een knop om opnieuw te luisteren.
-// vast: de ballon heeft een vaste hoogte; nieuwe zinnen komen eronder en de tekst schuift mee met de stem.
+// vast: de ballon heeft een vaste hoogte; nieuwe zinnen komen eronder en lange tekst schuift in rustige stappen mee met de stem.
 export function begeleiderBlok(profiel, tekst, { audioIds = [], stemming = 'neutraal', klein = false, groot = false, metKnop = true, vast = false } = {}) {
   const wie = wieVan(profiel);
   let stem = stemming;
@@ -139,13 +139,28 @@ export function begeleiderBlok(profiel, tekst, { audioIds = [], stemming = 'neut
 
   let ids = audioIds; let na = null; let huidigePara = null; let handmatig = false;
   herhaal.hidden = !ids.length;
-  const zelfGescrold = () => { handmatig = true; ballon.style.removeProperty('--schuif'); };
+  const zelfGescrold = () => { handmatig = true; };
   ballon.addEventListener('touchstart', zelfGescrold, { passive: true });
   ballon.addEventListener('wheel', zelfGescrold, { passive: true });
 
   // De mond volgt het geluid, en de ballon schuift mee met wat er voorgelezen wordt.
   let raf = null; let beeldNu = stem; let wisselNa = 0; let luid = 0; let mondNu = 0; let mondPos = 0; let mondDoel = 0; let vorige = 0;
   const zetBeeld = (b) => { if (b !== beeldNu) { img.src = avatarSrc(profiel, b); beeldNu = b; } };
+  // Past de zin niet in de ballon, dan staat de tekst stil tot de stem bijna onderaan is. Dan schuift ze in één rustige beweging
+  // enkele hele regels door. Zo beweegt er niets terwijl je leest.
+  let schuifDoel = null;
+  const schuifMee = (v) => {
+    const begin = Math.max(0, huidigePara.offsetTop - 10), hoogte = ballon.clientHeight;
+    const einde = begin + Math.max(0, huidigePara.offsetHeight - hoogte + 24);
+    const naar = (y) => { schuifDoel = y; ballon.scrollTo({ top: y, behavior: 'smooth' }); };
+    if (schuifDoel === null) return naar(begin);
+    if (schuifDoel >= einde) return;
+    const regel = parseFloat(getComputedStyle(huidigePara).lineHeight) || 24;
+    const bijStem = huidigePara.offsetTop + v * huidigePara.offsetHeight; // ongeveer de regel die nu voorgelezen wordt
+    if (bijStem + 1.5 * regel <= schuifDoel + hoogte) return;
+    const regels = Math.max(2, Math.min(4, Math.floor(hoogte / regel / 2)));
+    naar(Math.min(einde, schuifDoel + regels * regel));
+  };
   const lus = () => {
     if (!blok.isConnected || !speler.speelt) { raf = null; return; }
     const nu = performance.now();
@@ -171,17 +186,7 @@ export function begeleiderBlok(profiel, tekst, { audioIds = [], stemming = 'neut
     }
     if (!MOND_BEWEEGT) { luid += (Math.min(1, speler.niveau() || 0) - luid) * 0.25; img.style.setProperty('--luid', luid.toFixed(2)); }
     const v = speler.voortgang();
-    if (vast && huidigePara && !handmatig && v !== null) {
-      const teVeel = huidigePara.offsetHeight - ballon.clientHeight + 24;
-      if (teVeel > 0) {
-        // Telefoons schuiven per hele pixel: dat geeft kleine schokjes. Daarom schuift de ballon per pixel,
-        // en de tekst zelf schuift het stukje van een pixel dat ontbreekt, zodat alles vloeiend loopt.
-        const doel = huidigePara.offsetTop - 10 + teVeel * Math.min(1, Math.max(0, (v - 0.1) / 0.8));
-        ballon.scrollTop = Math.floor(doel);
-        const rest = doel - ballon.scrollTop;
-        ballon.style.setProperty('--schuif', `${rest > 0 && rest < 1 ? -rest.toFixed(3) : 0}px`);
-      }
-    } else ballon.style.removeProperty('--schuif');
+    if (vast && huidigePara && !handmatig && v !== null) schuifMee(v);
     raf = requestAnimationFrame(lus);
   };
   const stopMond = () => { if (raf) cancelAnimationFrame(raf); raf = null; zetBeeld(stem); luid = 0; mondNu = 0; mondPos = 0; mondDoel = 0; vorige = 0; img.style.removeProperty('--luid'); };
@@ -193,7 +198,7 @@ export function begeleiderBlok(profiel, tekst, { audioIds = [], stemming = 'neut
     if (!beeldenZijnKlaar) { actief = true; beeldenKlaar.then(() => { if (blok.isConnected) spreek(nieuweIds, nieuwNa); }); return; }
     ids = nieuweIds; na = nieuwNa;
     herhaal.hidden = !ids.length;
-    actief = true;
+    actief = true; schuifDoel = null;
     speler.speel(ids, {
       start: () => { blok.classList.add('praat'); knopStand('praat'); if (!raf) raf = requestAnimationFrame(lus); },
       pauze: () => { blok.classList.remove('praat'); knopStand('pauze'); stopMond(); },
@@ -208,7 +213,7 @@ export function begeleiderBlok(profiel, tekst, { audioIds = [], stemming = 'neut
     ballon.querySelectorAll('.zin').forEach((p) => p.classList.add('vorig'));
     const p = paragraaf(z.tekst, { verdieping: z.verdieping, label: z.label });
     ballon.append(p);
-    huidigePara = p; handmatig = false;
+    huidigePara = p; handmatig = false; schuifDoel = null;
     if (vast) ballon.scrollTo({ top: Math.max(0, p.offsetTop - 10), behavior: 'smooth' });
     // Zonder naZin uitdrukkelijk null: anders blijft het vervolg van de vorige zin gelden, en dat zegt deze zin telkens opnieuw.
     spreek(z.ids || (z.id ? [z.id] : []), naZin || null);
@@ -223,6 +228,20 @@ export function begeleiderBlok(profiel, tekst, { audioIds = [], stemming = 'neut
   };
   blok.zetStemming = (s) => { stem = s; zetBeeld(stem); };
   return blok;
+}
+
+// Hoe lang iemand ongeveer nodig heeft om een zin te lezen als de stem uit staat.
+export const leesTijd = (tekst) => Math.max(2500, (String(tekst).split(/\s+/).length / 2.6) * 1000);
+
+// 'Jouw beurt': de knop licht op als de stem klaar is, of na de leestijd als er geen stem is.
+// Geeft de functie terug om als naZin aan blok.zeg te geven.
+export function lichtOpNa(knop, tekst) {
+  let wacht = null;
+  const aan = () => { if (knop.isConnected && !knop.disabled && !speler.speelt && !speler.gepauzeerd) knop.classList.add('wenkt'); };
+  const naLezen = () => { clearTimeout(wacht); wacht = setTimeout(aan, leesTijd(tekst)); };
+  // Stem uitgezet terwijl ze sprak: dan geldt de leestijd (de speler is dan gepauzeerd).
+  const weg = speler.opWissel((uit) => { if (!knop.isConnected) { weg(); return; } if (uit) { clearTimeout(wacht); wacht = setTimeout(() => { if (speler.uit && knop.isConnected && !knop.disabled) knop.classList.add('wenkt'); }, leesTijd(tekst)); } });
+  return (reden) => { if (reden === 'klaar') aan(); else if (reden !== 'gestopt') naLezen(); };
 }
 
 // Knop om de stem aan of uit te zetten. Die keuze blijft bewaard voor alle volgende schermen.
