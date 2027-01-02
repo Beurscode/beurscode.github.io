@@ -198,6 +198,7 @@ export function begeleiderBlok(profiel, tekst, { audioIds = [], stemming = 'neut
     if (!beeldenZijnKlaar) { actief = true; beeldenKlaar.then(() => { if (blok.isConnected) spreek(nieuweIds, nieuwNa); }); return; }
     ids = nieuweIds; na = nieuwNa;
     herhaal.hidden = !ids.length;
+    speler.stop(); // eerst de vorige zin afsluiten: anders zet die 'actief' straks weer uit, en begint de zin opnieuw in plaats van te pauzeren
     actief = true; schuifDoel = null;
     speler.speel(ids, {
       start: () => { blok.classList.add('praat'); knopStand('praat'); if (!raf) raf = requestAnimationFrame(lus); },
